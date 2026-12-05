@@ -112,8 +112,20 @@ degraded transfer in all 3 regions). Commit: `f78e631`.
    nonlinear interactions between spectral reflectance, terrain, and ecosystem class.
 
 ### Planned Single-Group Ablations (Next)
-- **B1:** `B0 + TWI + Heat Load` (Ma et al. 2018; NASADEM 30 m D8/MFD flow accumulation).
-- **B2:** `best + Roy L5/7->L8 harmonization + Tasseled Cap (TCB/TCG/TCW) + robust Median/IQR/Theil-Sen`.
-- **B3:** `best + 2-season phenology (Spring/wet vs Summer/dry)`.
-- **B4:** `best + 1990-2013 disturbance-recovery history (min-NBR year, TSD, drop, recovery slope)`.
-- **B5:** `best + within-block 30 m spatial texture (std/IQR inside 90 m blocks)`.
+- **B1 (DROP):** `B0 + TWI + Heat Load` (Ma et al. 2018; NASADEM 30 m D8/MFD flow accumulation).
+  - 90 m PRIMARY `mean_change`: `0.6004 m` vs `B0 0.6009 m`, `dMAE = -0.0005 [-0.0037, +0.0031]` (null).
+  - 90 m SECONDARY `mean_change`: `0.5183 m` vs `B0 0.5186 m`, `dMAE = -0.0002 [-0.0048, +0.0046]` (null).
+  - 30 m PRIMARY `mean_change`: `0.8978 m` vs `B0 0.8958 m`, `dMAE = +0.0020 [-0.0008, +0.0045]` (`p95_change` worse `+0.0020 [+0.0003, +0.0039]`).
+  - **Decision: DROP** `twi` and `heat_load` (redundant with `slope_deg`, `northness`, `eastness`, `tpi` at 30-90 m inside Sonoma).
+- **B2 (DROP):** `B0 + Roy L5/7->L8 harmonization + Tasseled Cap (TCB/TCG/TCW/TCA) + robust Median/IQR/Theil-Sen` (44 optical layers).
+  - 90 m PRIMARY `mean_change`: `0.6046 m` vs `B0 0.6009 m` (`+0.0038 m` worse; `p95_change` `+0.0068 m` worse).
+  - 90 m SECONDARY `mean_change`: `0.5165 m` vs `B0 0.5186 m` (`-0.0021 m`).
+  - 90 m DIAG `loss<=0.1`: `0.4028 m` vs `B0 0.4089 m` (`-0.0061 m`, R2 `+0.2683`), 30 m SECONDARY `-0.0048 m`.
+  - **Decision: DROP** as a 44-layer bundle (28 correlated optical stats overfit `n=2,001` PRIMARY blocks).
+- **B5 (DROP):** `B0 + within-block 30 m spatial texture` (`tex_std_*` of `ndvi_recent`, `nbr_recent`, `nir_recent`, `swir1_recent`, `elevation_m` inside 90 m blocks).
+  - 90 m PRIMARY `mean_change`: `0.6014 m` vs `B0 0.6009 m`, `dMAE = +0.0006 [-0.0041, +0.0060]` (null; `p95_change` `-0.0038 [-0.0091, +0.0010]`, crosses zero).
+  - 90 m SECONDARY `mean_change`: `0.5182 m` vs `B0 0.5186 m`, `dMAE = -0.0004 [-0.0074, +0.0063]` (null).
+  - 90 m DIAG `loss<=0.1`: `0.4080 m` vs `B0 0.4089 m`, `dMAE = -0.0009 [-0.0086, +0.0069]` (null).
+  - **Decision: DROP** (within-block 30 m std does not beat `B0` on 90 m blocks).
+- **B3 (next, requires Spring 2001-2013 download):** `B0 + 2-season phenology (Spring/wet Mar-May vs Summer/dry Jun-Sep)`.
+- **B4 (requires 1985-2000 Summer download):** `best + 1985-2013 disturbance-recovery history (min-NBR year, TSD, drop, recovery slope)`.
