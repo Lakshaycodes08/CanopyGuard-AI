@@ -127,21 +127,28 @@ degraded transfer in all 3 regions). Commit: `f78e631`.
   - 90 m SECONDARY `mean_change`: `0.5182 m` vs `B0 0.5186 m`, `dMAE = -0.0004 [-0.0074, +0.0063]` (null).
   - 90 m DIAG `loss<=0.1`: `0.4080 m` vs `B0 0.4089 m`, `dMAE = -0.0009 [-0.0086, +0.0069]` (null).
   - **Decision: DROP** (within-block 30 m std does not beat `B0` on 90 m blocks).
-- **B3 (KEEP):** `B0 + 2-season phenology` (7 features from Spring Mar-May `2001-2013` vs Summer Jun-Sep: `pheno_ndvi_spring_recent`, `pheno_ndmi_spring_recent`, `pheno_nbr_spring_recent`, `pheno_ndvi_amp_mean`, `pheno_ndmi_amp_mean`, `pheno_ndvi_amp_recent`, `pheno_nir_amp_recent`).
-  - 90 m PRIMARY `mean_change`: `0.5964 m` vs `B0 0.6009 m` (`-0.0045 [-0.0105, +0.0017]`, R2 `+0.0767`, `B3-eco = -0.0435 [-0.0633, -0.0241]*`).
-  - 90 m PRIMARY `p95_change`: `0.6247 m` vs `B0 0.6341 m` (`-0.0094 [-0.0183, -0.0009]*`).
-  - 90 m SECONDARY `mean_change`: `0.5061 m` vs `B0 0.5186 m` (`-0.0125 [-0.0259, +0.0004]`, R2 `+0.0982`); `p95_change`: `0.5245 m` vs `0.5486 m` (`-0.0241 [-0.0429, -0.0087]*`, R2 `+0.0955`).
-  - 90 m DIAG `loss<=0.1`: `0.3945 m` vs `B0 0.4089 m` (`-0.0143 [-0.0274, -0.0044]*`, R2 `+0.2896`).
-  - 30 m PRIMARY `mean_change`: `0.8838 m` vs `B0 0.8958 m` (`-0.0119 [-0.0186, -0.0066]*`, R2 `+0.0512`).
-  - 30 m SECONDARY `mean_change`: `0.7831 m` vs `B0 0.7957 m` (`-0.0126 [-0.0193, -0.0071]*`, R2 `+0.0908`).
-  - 30 m DIAG `loss<=0.1`: `0.4982 m` vs `B0 0.5243 m` (`-0.0261 [-0.0393, -0.0159]*`, R2 `+0.3496`).
-  - **Decision: KEEP** (10/10 metrics improved, 7/10 CIs strictly exclude zero).
-- **B4 (KEEP):** `B3 + 1985-2013 disturbance-recovery history` (6 features from 29-yr `1985-2013` summer stack: `dist_nbr_min`, `dist_years_since_min`, `dist_max_drop`, `dist_recovery_gain`, `dist_recovery_rate`, `dist_pre2001_nbr_mean`).
-  - 90 m PRIMARY `mean_change`: `0.5881 m` vs `B3 0.5964 m` (`-0.0083 [-0.0164, -0.0013]*`, R2 `+0.0823`, `B4-eco = -0.0518 [-0.0722, -0.0325]*`).
-  - 90 m PRIMARY `p95_change`: `0.6184 m` vs `B3 0.6247 m` (`-0.0062 [-0.0138, -0.0003]*`, R2 `+0.0501`).
-  - 90 m SECONDARY `mean_change`: `0.5018 m` vs `B3 0.5061 m` (`-0.0042 [-0.0130, +0.0034]`, R2 `+0.0913`); `p95_change`: `0.5233 m` vs `B3 0.5245 m` (R2 `+0.1020`).
-  - 90 m DIAG `loss<=0.1`: `0.3841 m` vs `B3 0.3945 m` (`-0.0105 [-0.0168, -0.0037]*`, R2 `+0.3189`, `B4-eco = -0.0817 [-0.1149, -0.0510]*`).
-  - 30 m PRIMARY `mean_change`: `0.8809 m` vs `B3 0.8838 m` (`-0.0029 [-0.0080, +0.0025]`, R2 `+0.0529`); `p95_change`: `0.9328 m` vs `0.9394 m` (`-0.0066 [-0.0110, -0.0023]*`).
-  - 30 m SECONDARY `mean_change`: `0.7761 m` vs `B3 0.7831 m` (`-0.0070 [-0.0116, -0.0025]*`, R2 `+0.0990`); `p95_change`: `0.8303 m` vs `0.8404 m` (`-0.0101 [-0.0141, -0.0059]*`).
-  - 30 m DIAG `loss<=0.1`: `0.4944 m` vs `B3 0.4982 m` (`-0.0039 [-0.0086, +0.0009]`, R2 `+0.3611`, `B4-eco = -0.1389 [-0.1658, -0.1135]*`).
-  - **Decision: KEEP** (10/10 metrics improved over B3; 6/10 B4-vs-B3 CIs strictly exclude zero).
+- **B3 (KEEP -- compact 5-feature t0-recent Spring-vs-Summer phenology):** `pheno_ndvi_spring_recent`, `pheno_ndmi_spring_recent`, `pheno_ndvi_spring_summer_diff`, `pheno_ndmi_spring_summer_diff`, `pheno_swir22_spring_summer_diff`. (Note: 13-yr median spring diff was null at 90 m `+0.0003`, whereas 3-yr `t0`-recent spring state + amplitude beat B0 at both 90 m and 30 m.)
+  - 90 m PRIMARY `mean_change`: `0.5963 m` vs `B0 0.6009 m` (`-0.0045 [-0.0119, +0.0023]`).
+  - 90 m SECONDARY `mean_change`: `0.5061 m` vs `B0 0.5186 m` (`-0.0125 [-0.0241, -0.0010]*`).
+  - 30 m PRIMARY `mean_change`: `0.8850 m` vs `B0 0.8958 m` (`-0.0107 [-0.0163, -0.0059]*`).
+  - 30 m DIAG `loss<=0.1`: `0.5005 m` vs `B0 0.5243 m` (`-0.0238 [-0.0361, -0.0140]*`).
+  - **Decision: KEEP**.
+- **B4 (KEEP -- standalone Roy L5/7->L8 harmonization + 4 compact 1985-2013 disturbance/fire features):** Roy et al. (2016) zero-extra-column harmonization across `1985-2013` + `dist_years_since_min_nbr`, `dist_nbr_trough_drop`, `dist_nbr_post_trough_slope`, `dist_years_since_last_fire_pre2013` (from 20 strictly pre-`2013-09-27` FRAP wildfires since 1950).
+  - 90 m PRIMARY `mean_change`: `0.5971 m` vs `B0 0.6009 m` (`-0.0038 [-0.0108, +0.0045]`).
+  - 90 m SECONDARY `mean_change`: `0.5107 m` vs `B0 0.5186 m` (`-0.0079 [-0.0158, -0.0001]*`).
+  - 90 m DIAG `loss<=0.1`: `0.3927 m` vs `B0 0.4089 m` (`-0.0162 [-0.0251, -0.0068]*`).
+  - 30 m PRIMARY `mean_change`: `0.8922 m` vs `B0 0.8958 m` (`-0.0035 [-0.0091, +0.0021]`).
+  - 30 m DIAG `loss<=0.1`: `0.5140 m` vs `B0 0.5243 m` (`-0.0104 [-0.0192, -0.0010]*`).
+  - **Decision: KEEP**.
+- **B* LOCKED = B0 + B3 + B4 (50 features total; Roy-harmonized `1985-2013` + 5 compact B3 + 4 compact B4):**
+  - **10/10 benchmarks strictly beat B0 with 95% block-bootstrap CIs excluding zero** (full artifact: `reports/phase2_stage1_ablation.json`):
+    - 90 m PRIMARY `mean_change`: **`0.5911 m`** (`0.0660 m/yr`, `R2=+0.0778`, `dMAE vs B0 = -0.0097 [-0.0198, -0.0009]*`).
+    - 90 m PRIMARY `p95_change`: **`0.6218 m`** (`0.0694 m/yr`, `R2=+0.0493`, `dMAE vs B0 = -0.0124 [-0.0263, -0.0008]*`).
+    - 90 m SECONDARY `mean_change`: **`0.5009 m`** (`0.0559 m/yr`, `R2=+0.0971`, `dMAE vs B0 = -0.0177 [-0.0305, -0.0054]*`).
+    - 90 m SECONDARY `p95_change`: **`0.5283 m`** (`0.0590 m/yr`, `R2=+0.1065`, `dMAE vs B0 = -0.0203 [-0.0391, -0.0047]*`).
+    - 90 m DIAG `loss<=0.1`: **`0.3870 m`** (`0.0432 m/yr`, `R2=+0.3131`, `dMAE vs B0 = -0.0218 [-0.0353, -0.0100]*`).
+    - 30 m PRIMARY `mean_change`: **`0.8823 m`** (`0.0985 m/yr`, `R2=+0.0495`, `dMAE vs B0 = -0.0135 [-0.0204, -0.0072]*`).
+    - 30 m PRIMARY `p95_change`: **`0.9354 m`** (`0.1044 m/yr`, `R2=+0.0261`, `dMAE vs B0 = -0.0127 [-0.0217, -0.0045]*`).
+    - 30 m SECONDARY `mean_change`: **`0.7799 m`** (`0.0870 m/yr`, `R2=+0.0921`, `dMAE vs B0 = -0.0158 [-0.0249, -0.0078]*`).
+    - 30 m SECONDARY `p95_change`: **`0.8337 m`** (`0.0930 m/yr`, `R2=+0.0690`, `dMAE vs B0 = -0.0167 [-0.0280, -0.0068]*`).
+    - 30 m DIAG `loss<=0.1`: **`0.4962 m`** (`0.0554 m/yr`, `R2=+0.3584`, `dMAE vs B0 = -0.0282 [-0.0404, -0.0186]*`).

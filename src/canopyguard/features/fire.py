@@ -1,4 +1,4 @@
-"""Burned-area raster from fire perimeters, for screening rows only."""
+"""Burned-area and pre-cutoff fire-age rasters from FRAP fire perimeters."""
 
 from __future__ import annotations
 
@@ -32,6 +32,28 @@ def perimeters_in_window(
     return kept
 
 
+def perimeters_before_cutoff(
+    geojson: dict[str, Any], cutoff: date
+) -> list[tuple[int, dict[str, Any]]]:
+    """Perimeters strictly dated before `cutoff`, sorted oldest-to-newest.
+
+    Undated perimeters are excluded so no post-cutoff fire can ever leak into
+    a pre-cutoff predictor feature.
+    """
+    kept: list[tuple[int, dict[str, Any]]] = []
+    for feature in geojson["features"]:
+        props = feature.get("properties", {})
+        alarm = alarm_date(props.get("ALARM_DATE"))
+        year_raw = props.get("YEAR_")
+        if alarm is not None:
+            if alarm < cutoff:
+                kept.append((alarm.year, feature))
+        elif year_raw is not None and int(year_raw) < cutoff.year:
+            kept.append((int(year_raw), feature))
+    kept.sort(key=lambda pair: pair[0])
+    return kept
+
+
 def burned_raster(
     perimeters: list[dict[str, Any]],
     grid: tuple[float, float, float, int, int],
@@ -61,3 +83,44 @@ def burned_raster(
         dtype="uint8",
     )
     return burned.astype(np.float32)
+
+
+def years_since_last_fire_raster(
+    geojson: dict[str, Any],
+    cutoff: date,
+    grid: tuple[float, float, float, int, int],
+    crs: str,
+    default_years: float = 65.0,
+) -> NDArray[np.float32]:
+    """Years from most recent pre-cutoff wildfire to `cutoff.year`.
+
+    Pixels with no recorded pre-cutoff perimeter get `default_years`.
+    """
+    from pyproj import Transformer
+    from rasterio.features import rasterize
+    from rasterio.transform import from_origin
+    from shapely.geometry import shape
+    from shapely.ops import transform
+
+    left, top, step, width, height = grid
+    dated = perimeters_before_cutoff(geojson, cutoff)
+    if not dated:
+        return np.full((int(height), int(width)), default_years, dtype=np.float32)
+
+    project = Transformer.from_crs("EPSG:4326", crs, always_xy=True).transform
+    tf = from_origin(left, top, step, step)
+    last_year = np.full((int(height), int(width)), -1, dtype=np.int32)
+    # Burn oldest first so newer pre-cutoff fires overwrite older ones.
+    for year, feature in dated:
+        if not feature.get("geometry"):
+            continue
+        geom = transform(project, shape(feature["geometry"]))
+        mask = rasterize([(geom, 1)], (int(height), int(width)), fill=0, transform=tf)
+        last_year = np.where(mask == 1, int(year), last_year)
+
+    years_since = np.where(
+        last_year > 0,
+        np.maximum(0.0, float(cutoff.year) - last_year.astype(np.float32)),
+        float(default_years),
+    )
+    return years_since.astype(np.float32)
