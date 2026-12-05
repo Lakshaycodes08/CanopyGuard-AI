@@ -144,3 +144,60 @@ def test_a_corrupt_scene_is_skipped_and_reported(monkeypatch):
         landsat_stac.year_composite(
             [SimpleNamespace(id="bad")], (0.0, 60.0, 2, 2), {"workers": 1}
         )
+
+
+def test_collect_composites_resumes_from_per_year_cache(tmp_path, monkeypatch):
+    from datetime import datetime
+    from types import SimpleNamespace
+
+    from canopyguard.data import landsat_stac
+
+    calls: list[int] = []
+
+    class FakeCatalog:
+        def search(self, **kwargs):
+            year = int(kwargs["datetime"].split("-")[0])
+            calls.append(year)
+            item = SimpleNamespace(id=f"s{year}", datetime=datetime(year, 7, 1))
+            return SimpleNamespace(items=lambda: [item])
+
+    monkeypatch.setattr(
+        landsat_stac,
+        "read_scene_retrying",
+        lambda item, grid, cfg: np.full((6, 2, 2), 0.3, dtype=np.float32),
+    )
+    cfg = {
+        **CONFIG,
+        "collection": "landsat-c2-l2",
+        "platforms": ["landsat-7"],
+        "max_scene_cloud_percent": 60,
+        "workers": 1,
+    }
+    grid = (0.0, 60.0, 2, 2)
+    cache = tmp_path / "cache"
+    c1, n1, s1 = landsat_stac.collect_composites(
+        FakeCatalog(),
+        (0.0, 0.0, 1.0, 1.0),
+        grid,
+        cfg,
+        [2010, 2011],
+        landsat_stac.season_window,
+        lambda dates: None,
+        cache_dir=cache,
+    )
+    assert calls == [2010, 2011]
+    assert (cache / "year_2010.npz").exists()
+
+    # Second call hits cache and makes zero catalog searches
+    c2, n2, s2 = landsat_stac.collect_composites(
+        FakeCatalog(),
+        (0.0, 0.0, 1.0, 1.0),
+        grid,
+        cfg,
+        [2010, 2011],
+        landsat_stac.season_window,
+        lambda dates: None,
+        cache_dir=cache,
+    )
+    assert calls == [2010, 2011]
+    assert np.allclose(c1, c2) and np.array_equal(n1, n2) and s1 == s2

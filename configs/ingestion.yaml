@@ -114,7 +114,7 @@ landsat:
   grid_crs: EPSG:32610
   grid_origin_offset_m: 15
   grid_resolution_m: 30
-  workers: 8
+  workers: 12
   request_retries: 3
   output_composites: interim/landsat/summer_composites_to_2013.npz
 

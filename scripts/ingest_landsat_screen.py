@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import shutil
 from datetime import date, timedelta
 
 import numpy as np
@@ -42,6 +43,11 @@ def main() -> int:
     )
     cutoff = date.fromisoformat(config["cutoff"])
     years = list(range(int(config["first_year"]), int(config["last_year"]) + 1))
+    left, top, width, height = grid
+    output = ensure_parent(
+        regional_path(data_path(config["output_composites"]), region)
+    )
+    cache_dir = output.with_suffix(".cache")
     composites, clear_counts, skipped = collect_composites(
         catalog,
         region["bbox"],
@@ -50,10 +56,7 @@ def main() -> int:
         years,
         post_cutoff_window,
         lambda dates: assert_after_cutoff(dates, cutoff),
-    )
-    left, top, width, height = grid
-    output = ensure_parent(
-        regional_path(data_path(config["output_composites"]), region)
+        cache_dir=cache_dir,
     )
     np.savez_compressed(
         output,
@@ -66,6 +69,7 @@ def main() -> int:
         crs=config["grid_crs"],
         cutoff=config["cutoff"],
     )
+    shutil.rmtree(cache_dir, ignore_errors=True)
     write_provenance(
         output,
         source_url=config["stac_url"],
