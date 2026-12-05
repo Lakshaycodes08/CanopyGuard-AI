@@ -127,5 +127,21 @@ degraded transfer in all 3 regions). Commit: `f78e631`.
   - 90 m SECONDARY `mean_change`: `0.5182 m` vs `B0 0.5186 m`, `dMAE = -0.0004 [-0.0074, +0.0063]` (null).
   - 90 m DIAG `loss<=0.1`: `0.4080 m` vs `B0 0.4089 m`, `dMAE = -0.0009 [-0.0086, +0.0069]` (null).
   - **Decision: DROP** (within-block 30 m std does not beat `B0` on 90 m blocks).
-- **B3 (next, requires Spring 2001-2013 download):** `B0 + 2-season phenology (Spring/wet Mar-May vs Summer/dry Jun-Sep)`.
-- **B4 (requires 1985-2000 Summer download):** `best + 1985-2013 disturbance-recovery history (min-NBR year, TSD, drop, recovery slope)`.
+- **B3 (KEEP):** `B0 + 2-season phenology` (7 features from Spring Mar-May `2001-2013` vs Summer Jun-Sep: `pheno_ndvi_spring_recent`, `pheno_ndmi_spring_recent`, `pheno_nbr_spring_recent`, `pheno_ndvi_amp_mean`, `pheno_ndmi_amp_mean`, `pheno_ndvi_amp_recent`, `pheno_nir_amp_recent`).
+  - 90 m PRIMARY `mean_change`: `0.5964 m` vs `B0 0.6009 m` (`-0.0045 [-0.0105, +0.0017]`, R2 `+0.0767`, `B3-eco = -0.0435 [-0.0633, -0.0241]*`).
+  - 90 m PRIMARY `p95_change`: `0.6247 m` vs `B0 0.6341 m` (`-0.0094 [-0.0183, -0.0009]*`).
+  - 90 m SECONDARY `mean_change`: `0.5061 m` vs `B0 0.5186 m` (`-0.0125 [-0.0259, +0.0004]`, R2 `+0.0982`); `p95_change`: `0.5245 m` vs `0.5486 m` (`-0.0241 [-0.0429, -0.0087]*`, R2 `+0.0955`).
+  - 90 m DIAG `loss<=0.1`: `0.3945 m` vs `B0 0.4089 m` (`-0.0143 [-0.0274, -0.0044]*`, R2 `+0.2896`).
+  - 30 m PRIMARY `mean_change`: `0.8838 m` vs `B0 0.8958 m` (`-0.0119 [-0.0186, -0.0066]*`, R2 `+0.0512`).
+  - 30 m SECONDARY `mean_change`: `0.7831 m` vs `B0 0.7957 m` (`-0.0126 [-0.0193, -0.0071]*`, R2 `+0.0908`).
+  - 30 m DIAG `loss<=0.1`: `0.4982 m` vs `B0 0.5243 m` (`-0.0261 [-0.0393, -0.0159]*`, R2 `+0.3496`).
+  - **Decision: KEEP** (10/10 metrics improved, 7/10 CIs strictly exclude zero).
+- **B4 (KEEP):** `B3 + 1985-2013 disturbance-recovery history` (6 features from 29-yr `1985-2013` summer stack: `dist_nbr_min`, `dist_years_since_min`, `dist_max_drop`, `dist_recovery_gain`, `dist_recovery_rate`, `dist_pre2001_nbr_mean`).
+  - 90 m PRIMARY `mean_change`: `0.5881 m` vs `B3 0.5964 m` (`-0.0083 [-0.0164, -0.0013]*`, R2 `+0.0823`, `B4-eco = -0.0518 [-0.0722, -0.0325]*`).
+  - 90 m PRIMARY `p95_change`: `0.6184 m` vs `B3 0.6247 m` (`-0.0062 [-0.0138, -0.0003]*`, R2 `+0.0501`).
+  - 90 m SECONDARY `mean_change`: `0.5018 m` vs `B3 0.5061 m` (`-0.0042 [-0.0130, +0.0034]`, R2 `+0.0913`); `p95_change`: `0.5233 m` vs `B3 0.5245 m` (R2 `+0.1020`).
+  - 90 m DIAG `loss<=0.1`: `0.3841 m` vs `B3 0.3945 m` (`-0.0105 [-0.0168, -0.0037]*`, R2 `+0.3189`, `B4-eco = -0.0817 [-0.1149, -0.0510]*`).
+  - 30 m PRIMARY `mean_change`: `0.8809 m` vs `B3 0.8838 m` (`-0.0029 [-0.0080, +0.0025]`, R2 `+0.0529`); `p95_change`: `0.9328 m` vs `0.9394 m` (`-0.0066 [-0.0110, -0.0023]*`).
+  - 30 m SECONDARY `mean_change`: `0.7761 m` vs `B3 0.7831 m` (`-0.0070 [-0.0116, -0.0025]*`, R2 `+0.0990`); `p95_change`: `0.8303 m` vs `0.8404 m` (`-0.0101 [-0.0141, -0.0059]*`).
+  - 30 m DIAG `loss<=0.1`: `0.4944 m` vs `B3 0.4982 m` (`-0.0039 [-0.0086, +0.0009]`, R2 `+0.3611`, `B4-eco = -0.1389 [-0.1658, -0.1135]*`).
+  - **Decision: KEEP** (10/10 metrics improved over B3; 6/10 B4-vs-B3 CIs strictly exclude zero).
