@@ -111,7 +111,15 @@ degraded transfer in all 3 regions). Commit: `f78e631`.
 3. **Ridge fails badly** (worse than `eco_median` on PRIMARY/SECONDARY), confirming strong
    nonlinear interactions between spectral reflectance, terrain, and ecosystem class.
 
-### Planned Single-Group Ablations (Next)
+### Single-Group Ablations (B1-B5) and Locked B*
+
+Note on `eco_median` consistency: In the initial B0 prototype run above, the
+auxiliary mask column `eco_forest_share` (which shared the `eco_` prefix) entered
+`dominant_class`, producing a coarser binary forest/non-forest baseline at 90 m
+(`0.6361 m` PRIMARY, `0.4549 m` DIAG). In Stage 1-4 below, `eco_median` uses the
+true 20-class GAP/LANDFIRE dominant class (`0.6399 m` at 90 m PRIMARY, `0.4657 m`
+at 90 m DIAG, `0.9537 m` at 30 m PRIMARY). All `B0` LightGBM scores match bit-for-bit.
+
 - **B1 (DROP):** `B0 + TWI + Heat Load` (Ma et al. 2018; NASADEM 30 m D8/MFD flow accumulation).
   - 90 m PRIMARY `mean_change`: `0.6004 m` vs `B0 0.6009 m`, `dMAE = -0.0005 [-0.0037, +0.0031]` (null).
   - 90 m SECONDARY `mean_change`: `0.5183 m` vs `B0 0.5186 m`, `dMAE = -0.0002 [-0.0048, +0.0046]` (null).
@@ -152,3 +160,241 @@ degraded transfer in all 3 regions). Commit: `f78e631`.
     - 30 m SECONDARY `mean_change`: **`0.7799 m`** (`0.0870 m/yr`, `R2=+0.0921`, `dMAE vs B0 = -0.0158 [-0.0249, -0.0078]*`).
     - 30 m SECONDARY `p95_change`: **`0.8337 m`** (`0.0930 m/yr`, `R2=+0.0690`, `dMAE vs B0 = -0.0167 [-0.0280, -0.0068]*`).
     - 30 m DIAG `loss<=0.1`: **`0.4962 m`** (`0.0554 m/yr`, `R2=+0.3584`, `dMAE vs B0 = -0.0282 [-0.0404, -0.0186]*`).
+
+## 4. Stage 2 -- Leakage Audit (Target-Shuffled Sham) and Quantile Calibration (`B*`)
+
+Artifact: `reports/phase2_stage2_calibration.json` (git base commit `6413624`, 50 locked `B*`
+features, 2,000 m 5-fold dispersed spatial CV, seed `42`, `YEARS = 8.96`).
+Systematic `truth4` forest noise floor (reported alongside all metrics, not subtracted):
+90 m `mean_change` LoD95 = `0.221 m`, signed bias = `-0.117 m` (`-0.0131 m/yr`);
+30 m `mean_change` LoD95 = `0.411 m`, signed bias = `-0.154 m` (`-0.0172 m/yr`);
+90 m `p95_change` LoD95 = `0.434 m`, signed bias = `-0.209 m`.
+
+### 4.1 Target-Shuffled Sham Audit (3-Seed Mean: `[42, 43, 44]`, Evaluated vs Real `y`)
+
+| Case (`n`, blocks) | Real `B*` MAE m (`m/yr`) | Real `B*` R2 | Sham-Train MAE m (`m/yr`) | Sham-Train R2 (max) | Sham-Global MAE m (`m/yr`) | Sham-Global R2 (max) | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `90m PRIMARY mean` (2,001, 75) | 0.5911 (0.0660) | +0.0778 | 0.6578 (0.0734) | -0.0431 (-0.0262) | 0.6477 (0.0723) | -0.0297 (-0.0158) | PASS |
+| `90m DIAG mean` (1,417, 73) | 0.3870 (0.0432) | +0.3131 | 0.4925 (0.0550) | -0.0870 (-0.0828) | 0.4841 (0.0540) | -0.0539 (-0.0150) | PASS |
+| `90m PRIMARY p95` (2,001, 75) | 0.6218 (0.0694) | +0.0493 | 0.6987 (0.0780) | -0.0361 (-0.0309) | 0.6945 (0.0775) | -0.0344 (-0.0216) | PASS |
+| `30m PRIMARY mean` (22,131, 83) | 0.8823 (0.0985) | +0.0495 | 0.9613 (0.1073) | -0.0128 (-0.0091) | 0.9599 (0.1071) | -0.0101 (-0.0084) | PASS |
+| `30m DIAG mean` (15,868, 83) | 0.4962 (0.0554) | +0.3584 | 0.6544 (0.0730) | -0.0592 (-0.0544) | 0.6474 (0.0723) | -0.0450 (-0.0413) | PASS |
+
+- **Zero leakage confirmed (`5/5` PASS):** Every single sham seed and permutation mode yields
+  strictly negative out-of-fold `R2` (max single-seed `R2 = -0.0084`). Stage 1 L1 MAE/R2
+  reproduced bit-for-bit (`dMAE = 0.00e+00`, `dR2 = 0.00e+00`).
+
+### 4.2 Quantile Regression (`Q10`, `Q50`, `Q90`) and Spatial Split-Conformal Calibration (CQR)
+
+Raw LightGBM quantile regression under-covers out-of-spatial-fold in all 5 cases (`81.4%-85.5%`
+for `Q90`, `62.7%-72.0%` for central 80% `[Q10, Q90]`). Spatial fold-aware split-conformal
+calibration using strictly nested inner-fold OOF residuals (`C(5,2)=10` inner 3-fold models,
+zero test leakage) restores exact nominal coverage (`89.9%-90.6%` for `Q90`, `80.2%-81.2%` for
+symmetric CQR 80%) AND strictly reduces pinball loss across all 5 cases with `0.0%` quantile
+crossing. A strict single-split 3-fold-train / 1-fold-cal diagnostic (zero train-size mismatch)
+confirms `Q90 = 89.8%-90.3%` and `CQR 80% = 79.9%-80.6%`.
+
+| Case | Q50 MAE m (`m/yr`) / cov(<=) | Raw Q90 cov(<=) / pb m (`m/yr`) | Cal Q90 cov(<=) [fold min,max] | Cal Q90 pb m (`m/yr`) / s90 m | Cal Q10 cov(<=) / pb m | Sym CQR 80% cov (Raw -> Cal) | Sym CQR 80% width m (`m/yr`) | Q90 Band (87-93%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `90m PRIMARY mean` | 0.5909 (0.0659) / 0.5002 | 0.8336 / 0.1313 (0.0147) | 0.8986 [0.865, 0.936] | 0.1256 (0.0140) / +0.1913 | 0.0960 / 0.1855 | 0.6822 -> 0.8021 | 1.8847 (0.2103) | PASS |
+| `90m DIAG mean` | 0.3870 (0.0432) / 0.4947 | 0.8137 / 0.1082 (0.0121) | 0.9047 [0.870, 0.931] | 0.0996 (0.0111) / +0.2190 | 0.0910 / 0.0804 | 0.6267 -> 0.8109 | 1.2443 (0.1389) | PASS |
+| `90m PRIMARY p95` | 0.6214 (0.0694) / 0.5137 | 0.8371 / 0.1357 (0.0151) | 0.9055 [0.878, 0.929] | 0.1309 (0.0146) / +0.1899 | 0.0960 / 0.2064 | 0.6847 -> 0.8066 | 1.9452 (0.2171) | PASS |
+| `30m PRIMARY mean` | 0.8823 (0.0985) / 0.4999 | 0.8551 / 0.1798 (0.0201) | 0.9052 [0.883, 0.924] | 0.1768 (0.0197) / +0.1783 | 0.0990 / 0.3018 | 0.7196 -> 0.8076 | 2.7585 (0.3079) | PASS |
+| `30m DIAG mean` | 0.4962 (0.0554) / 0.5037 | 0.8508 / 0.1352 (0.0151) | 0.9062 [0.888, 0.931] | 0.1314 (0.0147) / +0.1936 | 0.0957 / 0.1053 | 0.7063 -> 0.8117 | 1.6400 (0.1830) | PASS |
+
+- Raw `Q90` pinball skill vs constant training quantile is strongly positive across all 5 cases
+  (`+17.0%` 90 m PRIMARY mean, `+20.7%` 90 m DIAG, `+17.6%` 90 m PRIMARY p95, `+19.5%` 30 m
+  PRIMARY, `+29.7%` 30 m DIAG), and conformal calibration improves pinball loss further in all 5.
+
+## 5. Stage 3 -- Two-Head Operational Formulation on `PRIMARY` (Zero Future-LiDAR Inputs)
+
+Artifact: `reports/phase2_stage3_twohead.json` (2,000 m 5-fold dispersed CV, 2,000-draw paired
+block bootstrap, strictly nested 5-fold spatial inner-OOF Platt/Isotonic calibration, zero
+future-LiDAR inputs at test time).
+
+### 5.1 Head 1 -- Non-Fire Canopy Loss / Mortality Hazard Classifier
+
+| Scale & Target (Prevalence) | Model | ROC-AUC | PR-AUC | Brier (BSS vs base) | R@10% | R@20% | ECE (q5) | dROC-AUC vs `eco_only` [95% CI] |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `90m loss_share > 0.1` (0.2919) | `eco_only` | 0.5667 | 0.3825 | 0.2023 (+0.0229) | 0.1421 | 0.2901 | 0.0394 | ref |
+| `90m loss_share > 0.1` (0.2919) | `B* raw` | **0.7209** | **0.5677** | 0.1809 (+0.1261) | **0.2466** (2.47x) | **0.3973** (1.99x) | 0.0726 | **+0.1541 [+0.1107, +0.2032]*** |
+| `90m loss_share > 0.1` (0.2919) | `B* Platt` | 0.7185 | 0.5613 | **0.1770 (+0.1453)** | 0.2450 | 0.3959 | 0.0240 | dBrier vs eco `-0.0253 [-0.0360, -0.0155]*` |
+| `90m loss_share > 0.1` (0.2919) | `B* Isotonic` | 0.7149 | 0.5447 | 0.1771 (+0.1445) | 0.2415 | 0.3864 | **0.0082** | calibrated |
+| `30m loss_share > 0.1` (0.2830) | `eco_only` | 0.5783 | 0.3653 | 0.1971 (+0.0299) | 0.1498 | 0.2757 | 0.0276 | ref |
+| `30m loss_share > 0.1` (0.2830) | `B* raw` | **0.7221** | **0.5201** | 0.1773 (+0.1275) | **0.2262** (2.26x) | **0.3739** (1.87x) | 0.0401 | **+0.1439 [+0.1131, +0.1821]*** |
+| `30m loss_share > 0.1` (0.2830) | `B* Platt` | 0.7188 | 0.5159 | **0.1762 (+0.1329)** | 0.2251 | 0.3698 | **0.0107** | dBrier vs eco `-0.0209 [-0.0296, -0.0136]*` |
+| `90m mean_change < -1.0m` (0.0650) | `eco_only` | 0.4849 | 0.0709 | 0.0623 (-0.0261) | 0.1387 | 0.2002 | -- | ref (HONEST NEGATIVE at 90 m) |
+| `90m mean_change < -1.0m` (0.0650) | `B* raw` | 0.5301 | 0.0913 | 0.0635 (-0.0458) | 0.1692 | 0.2923 | 0.0431 | +0.0453 [-0.0628, +0.1585] (ns) |
+| `30m mean_change < -1.0m` (0.1150) | `eco_only` | 0.5530 | 0.1460 | 0.1011 (+0.0067) | 0.1555 | 0.2824 | 0.0141 | ref |
+| `30m mean_change < -1.0m` (0.1150) | `B* raw` | **0.6393** | **0.1955** | 0.1003 (+0.0144) | **0.2150** (2.15x) | **0.3581** (1.79x) | 0.0333 | **+0.0862 [+0.0548, +0.1199]*** |
+| `30m mean_change < -1.0m` (0.1150) | `B* Platt` | 0.6337 | 0.1873 | **0.0992 (+0.0253)** | 0.2091 | 0.3510 | **0.0120** | dBrier vs eco `-0.0019 [-0.0030, -0.0009]*` |
+
+- Honest negative finding: block-average drops `mean_change < -1.0 m` at 90 m are not reliably
+  predictable from pre-2013 satellite data (`AUC = 0.530`, ns, `BSS < 0`), whereas pixel-scale
+  drops at 30 m show modest statistically significant skill (`AUC = 0.639*`, Platt `BSS = +0.025`).
+  In contrast, `loss_share > 0.1` has strong calibrated hazard skill at both scales (`AUC = 0.721-0.722`,
+  Platt `BSS = +0.133 to +0.145`).
+
+### 5.2 Head 2A -- Top-Decile Growth Exceedance (`y >= P90(train_fold)`, Zero Threshold Leakage)
+
+Strongest operational signal in Phase 2 (`train P90` mean = `1.340 m` / `0.150 m/yr` at 90 m;
+`1.772 m` / `0.198 m/yr` at 30 m). Dedicated exceedance classification strictly beats both
+`eco_only` and continuous single-head L1 ranking.
+
+| Scale (Prevalence) | Model | ROC-AUC | PR-AUC | Brier (BSS) | R@10% (Lift) | R@20% (Lift) | ECE (q5) | Key Paired Bootstrap CIs |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `90m` (0.1039) | `eco_only` | 0.6553 | 0.2098 | 0.0893 (+0.0415) | 0.2620 (2.62x) | 0.4290 (2.15x) | 0.0200 | ref |
+| `90m` (0.1039) | `single_head_L1` | 0.7680 | 0.2851 | -- | 0.3029 (3.03x) | 0.5240 (2.62x) | -- | ranking comparator |
+| `90m` (0.1039) | `B* raw` | **0.8369** | **0.3461** | 0.0850 (+0.0877) | 0.3846 (3.85x) | **0.6442 (3.22x)** | 0.0286 | vs eco `+0.1816 [+0.1259, +0.2617]*`; vs L1 `+0.0689 [+0.0279, +0.1215]*` |
+| `90m` (0.1039) | `B* Platt` | 0.8275 | 0.3391 | **0.0791 (+0.1514)** | **0.3894 (3.89x)** | **0.6442 (3.22x)** | 0.0237 | dBrier vs eco `-0.0102 [-0.0146, -0.0061]*`; vs raw `-0.0059*` |
+| `30m` (0.1028) | `eco_only` | 0.5968 | 0.1309 | 0.0918 (+0.0053) | 0.1243 (1.24x) | 0.3028 (1.51x) | 0.0067 | ref |
+| `30m` (0.1028) | `single_head_L1` | 0.7885 | 0.3480 | -- | 0.3682 (3.68x) | 0.5967 (2.98x) | -- | ranking comparator |
+| `30m` (0.1028) | `B* raw` | **0.8354** | 0.3471 | 0.0793 (+0.1411) | **0.3862 (3.86x)** | **0.6200 (3.10x)** | 0.0196 | vs eco `+0.2386 [+0.2090, +0.2741]*`; vs L1 `+0.0469 [+0.0248, +0.0816]*` |
+| `30m` (0.1028) | `B* Platt` | 0.8352 | **0.3482** | **0.0774 (+0.1613)** | 0.3845 (3.85x) | 0.6191 (3.10x) | **0.0079** | dBrier vs eco `-0.0144 [-0.0189, -0.0103]*` |
+
+### 5.3 Head 2B -- Two-Stage Expected Change Mixture vs Single-Head L1 and L2 (`PRIMARY`)
+
+Mixture `y_hat_mix = (1 - p_loss(x)) * g_pos(x) + p_loss(x) * g_neg(x)` uses `loss_share > 0.1`
+strictly inside outer training folds (zero future LiDAR at test time).
+
+| Scale | Model | MAE m (`m/yr`) | RMSE m (`m/yr`) | Bias m (`m/yr`) | R2 | Contrast vs `single_head_L1` [95% CI] |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| `90m` | `eco_median` | 0.6399 (0.0714) | 0.9286 (0.1036) | +0.0470 (+0.0052) | -0.0176 | -- |
+| `90m` | `single_head_L1` | **0.5911 (0.0660)** | **0.8840 (0.0987)** | +0.0854 (+0.0095) | **+0.0778** | ref (vs eco `-0.0487 [-0.0699, -0.0279]*`) |
+| `90m` | `single_head_L2` | 0.6168 (0.0688) | 0.9046 (0.1010) | +0.0051 (+0.0006) | +0.0344 | worse than L1 & mixture |
+| `90m` | `two_stage_mix_L1_raw` | 0.5962 (0.0665) | 0.8849 (0.0988) | +0.0365 (+0.0041) | +0.0759 | dMAE `+0.0051 [-0.0027, +0.0135]` (ns); vs L2 `-0.0206*` |
+| `90m` | `two_stage_mix_L1_platt` | 0.5977 (0.0667) | 0.8844 (0.0987) | **+0.0118 (+0.0013)** | +0.0770 | dMAE `+0.0066 [-0.0032, +0.0173]` (ns); bias cut 86% |
+| `90m` | `two_stage_mix_L2_platt` | 0.6075 (0.0678) | 0.8915 (0.0995) | +0.0042 (+0.0005) | +0.0621 | dMAE `+0.0163 [+0.0037, +0.0299]*` |
+| `30m` | `eco_median` | 0.9537 (0.1064) | 1.5142 (0.1690) | +0.1187 (+0.0132) | -0.0077 | -- |
+| `30m` | `single_head_L1` | **0.8823 (0.0985)** | 1.4706 (0.1641) | +0.2105 (+0.0235) | +0.0495 | ref (vs eco `-0.0714 [-0.0892, -0.0550]*`) |
+| `30m` | `single_head_L2` | 0.9346 (0.1043) | 1.4656 (0.1636) | +0.0086 (+0.0010) | +0.0559 | dominated by `two_stage_mix_L1` on all metrics |
+| `30m` | `two_stage_mix_L1_raw` | 0.8961 (0.1000) | **1.4540 (0.1623)** | +0.0852 (+0.0095) | **+0.0708** | dMAE `+0.0138 [+0.0046, +0.0233]*`; **dRMSE `-0.0165*`, dR2 `+0.0213 [+0.0081, +0.0326]*`** |
+| `30m` | `two_stage_mix_L1_platt` | 0.8967 (0.1001) | 1.4558 (0.1625) | +0.0785 (+0.0088) | +0.0685 | dMAE `+0.0144*`; **dRMSE `-0.0148*`, dR2 `+0.0190*`** |
+| `30m` | `two_stage_mix_L2_platt` | 0.9193 (0.1026) | 1.4557 (0.1625) | +0.0184 (+0.0021) | +0.0687 | dMAE `+0.0370*`; vs L2 dMAE `-0.0153*` |
+
+- **Regime diagnostic (oracle ceiling, not a deployable score):** Conditional `g_pos` alone on
+  intact canopy achieves `R2 = +0.3167` (90 m) / `+0.3584` (30 m L1), whereas conditional `g_neg`
+  alone on disturbed cells has near-zero `R2` (`-0.0755` at 90 m, `-0.0413` at 30 m) because
+  non-fire loss magnitude is largely stochastic given pre-2013 predictors. If the binary loss
+  indicator were known (oracle), L1 mixture jumps to `MAE = 0.4890 m, R2 = +0.3817` (90 m) and
+  `MAE = 0.6976 m, R2 = +0.3892` (30 m). Operationally, separate outputs `(Head 1 P_loss,
+  Head 2A P_fast_growth, Calibrated Q50/Q90)` are far more informative than collapsing both
+  phenomena into one scalar mean.
+
+## 6. Stage 4 -- Spatial Forecast Horizon and Extrapolation Audit (Roberts et al., 2017)
+
+Artifact: `reports/phase2_stage4_horizon.json` (7 spatial CV regimes, 22 PCs explaining 90.5%
+variance of the 50 `B*` features, 2,000-draw paired 2 km block bootstrap).
+
+### 6.1 Forecast Horizon Table (Block Size and Contiguous Splits vs PCA Dissimilarity)
+
+| Population | Regime | Median Gap (m) | `B*` MAE m (`m/yr`) | `B*` R2 | `eco` MAE m | `dMAE vs eco` [95% CI] | `dMAE vs glob` [95% CI] | PCA Centroid | PCA NN Ratio | Out Train P95 |
+| --- | --- | ---: | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: |
+| `90m PRIMARY` | `dispersed_2km` | 636 | 0.5911 (0.0660) | +0.0778 | 0.6399 | **-0.0487 [-0.0699, -0.0279]*** | **-0.0485 [-0.0760, -0.0215]*** | 1.51 | 1.167 | 10.1% |
+| `90m PRIMARY` | `dispersed_4km` | 927 | 0.5996 (0.0669) | +0.0661 | 0.6413 | **-0.0417 [-0.0620, -0.0222]*** | **-0.0399 [-0.0661, -0.0164]*** | 1.81 | 1.194 | 11.5% |
+| `90m PRIMARY` | `dispersed_6km` | 1,811 | 0.6195 (0.0691) | +0.0254 | 0.6513 | **-0.0318 [-0.0542, -0.0100]*** | -0.0181 [-0.0386, +0.0032] | 2.07 | 1.217 | 12.4% |
+| `90m PRIMARY` | `contiguous_EW` | 1,053 | 0.6040 (0.0674) | +0.0626 | 0.6548 | **-0.0508 [-0.0752, -0.0292]*** | **-0.0350 [-0.0606, -0.0087]*** | 1.47 | 1.236 | 13.2% |
+| `90m PRIMARY` | `contiguous_EW_buf2km` | 3,260 | 0.6265 (0.0699) | +0.0171 | 0.6850 | **-0.0585 [-0.0783, -0.0380]*** | -0.0149 [-0.0353, +0.0061] | 1.77 | 1.355 | 15.3% |
+| `90m PRIMARY` | `contiguous_NS` | 5,716 | 0.6354 (0.0709) | -0.0049 | 0.6508 | -0.0154 [-0.0409, +0.0115] | -0.0084 [-0.0347, +0.0201] | 2.53 | 1.484 | 25.8% |
+| `90m PRIMARY` | `contiguous_NS_buf2km` | 7,651 | 0.6364 (0.0710) | -0.0072 | 0.6550 | -0.0186 [-0.0457, +0.0073] | -0.0080 [-0.0341, +0.0191] | 2.57 | 1.520 | 26.9% |
+| `90m DIAG` | `dispersed_2km` | 726 | 0.3870 (0.0432) | +0.3131 | 0.4657 | **-0.0787 [-0.1098, -0.0487]*** | **-0.0873 [-0.1280, -0.0528]*** | 1.41 | 1.157 | 9.9% |
+| `90m DIAG` | `dispersed_6km` | 1,879 | 0.4148 (0.0463) | +0.2216 | 0.4749 | **-0.0601 [-0.0820, -0.0374]*** | **-0.0639 [-0.0890, -0.0391]*** | 2.10 | 1.213 | 10.8% |
+| `90m DIAG` | `contiguous_EW_buf2km` | 3,360 | 0.4335 (0.0484) | +0.1660 | 0.5155 | **-0.0820 [-0.1102, -0.0552]*** | **-0.0464 [-0.0701, -0.0234]*** | 2.04 | 1.379 | 14.8% |
+| `90m DIAG` | `contiguous_NS` | 6,084 | 0.4238 (0.0473) | +0.1903 | 0.4885 | **-0.0647 [-0.0897, -0.0423]*** | **-0.0550 [-0.0776, -0.0329]*** | 2.61 | 1.482 | 24.3% |
+| `90m DIAG` | `contiguous_NS_buf2km` | 8,082 | 0.4371 (0.0488) | +0.1399 | 0.4926 | **-0.0555 [-0.0829, -0.0329]*** | **-0.0426 [-0.0674, -0.0190]*** | 2.67 | 1.494 | 24.7% |
+| `30m PRIMARY` | `dispersed_2km` | 543 | 0.8823 (0.0985) | +0.0495 | 0.9537 | **-0.0714 [-0.0892, -0.0550]*** | **-0.0736 [-0.0959, -0.0518]*** | 1.49 | 1.326 | 16.1% |
+| `30m PRIMARY` | `dispersed_6km` | 1,516 | 0.9023 (0.1007) | +0.0345 | 0.9622 | **-0.0599 [-0.0725, -0.0471]*** | **-0.0548 [-0.0729, -0.0370]*** | 1.66 | 1.397 | 18.8% |
+| `30m PRIMARY` | `contiguous_EW_buf2km` | 3,199 | 0.9259 (0.1033) | +0.0132 | 0.9788 | **-0.0529 [-0.0712, -0.0354]*** | **-0.0287 [-0.0513, -0.0066]*** | 1.43 | 1.600 | 24.9% |
+| `30m PRIMARY` | `contiguous_NS` | 6,245 | 0.9151 (0.1021) | +0.0233 | 0.9716 | **-0.0564 [-0.0753, -0.0381]*** | **-0.0471 [-0.0677, -0.0269]*** | 2.10 | 1.921 | 32.0% |
+| `30m PRIMARY` | `contiguous_NS_buf2km` | 8,161 | 0.9278 (0.1035) | +0.0147 | 0.9760 | **-0.0482 [-0.0669, -0.0311]*** | **-0.0366 [-0.0567, -0.0180]*** | 2.15 | 1.951 | 33.2% |
+
+### 6.2 Per-Fold Diagnosis and Feature-Group Extrapolation Attribution (`90m PRIMARY`)
+
+- **Why `contiguous_NS` breaks down ONLY in the North band:** South (`R2 = +0.0231`, `MAE = 0.6485` vs
+  `eco 0.6808`, `NN ratio = 1.304`) and Center (`R2 = +0.0688`, `MAE = 0.6099` vs `eco 0.6561`,
+  `NN ratio = 1.193`) both remain skilled. The North band (`n = 666`, median gap `12,962 m`,
+  Mayacamas high-elevation terrain) lies completely outside South+Center training elevation support
+  (`elevation_m` max SMD = `8.27`, `PCA centroid = 3.34`, `NN ratio = 1.955`, `53.0%` of cells
+  outside training 95th-percentile NN distance) and collapses to `R2 = -0.1598` (`MAE = 0.6477` vs
+  `eco 0.6153`). Thus the Roberts PCA NN-ratio gate (`> 1.5`) flags out-of-support extrapolation
+  a priori without touching labels.
+- **Feature-group attribution (`dMAE vs B_star_full`, 95% block-bootstrap CI):**
+  - Dropping `eco_*` (`B_star_no_eco`, 30 features) is statistically neutral on `90m PRIMARY`
+    (`-0.0012 [-0.0050, +0.0031]` 2 km, `-0.0011 [-0.0052, +0.0033]` N/S, `-0.0030 [-0.0086, +0.0018]`
+    E/W) and slightly hurts `90m DIAG` N/S (`+0.0060 [+0.0010, +0.0109]*`).
+  - Dropping `terrain` (`B_star_no_terrain`, 45 features) causes the LARGEST accuracy drop on EVERY
+    split: `+0.0193 [+0.0070, +0.0341]*` (2 km), `+0.0247 [+0.0081, +0.0420]*` (N/S),
+    `+0.0181 [+0.0047, +0.0327]*` (N/S buf2km), `+0.0246 [+0.0103, +0.0417]*` (E/W),
+    `+0.0177 [+0.0031, +0.0340]*` (E/W buf2km).
+  - `B_star_optical_only` (25 features) performs worst on nearly every split (`+0.0250*` 2 km,
+    `+0.0198*` N/S, `+0.0307*` E/W).
+  - **Conclusion:** Terrain is indispensable real biophysical signal, not overfitting; cross-region
+    transfer (Phase 3) requires multi-region elevation/bioclimate training coverage and an explicit
+    PCA applicability-domain flag (`NN_ratio > 1.5`).
+
+## 7. Stage 5 -- Corridor Span-Ranking Benchmark (`ALS t0 + B*`, 41 CEC Lines)
+
+Artifact: `reports/phase2_stage5_spans.json` (41 CEC lines, `364.4 km`, 1,221 candidate 300 m
+segments; primary half-width `60 m`, `min_pixels >= 5`; `B*` trained strictly on non-ROW
+`>= 50 m`, wire-clean, unburned satellite canopy `n = 22,131` across 85 2 km blocks, zero fold
+overlap; 2,000-draw 2 km block bootstrap). Disclaimer: CEC lines are approximate centerlines
+without conductor height or sag; research prioritization only, not NERC FAC-003 / GO-95 clearance
+certification.
+
+### 7.1 D4 PG&E Trimming Confounding Audit (Unburned Wire-Clean Canopy)
+
+- **Regime A (Side-Encroachment / Tall Edge, `p95_start >= 10 m`):** Strong selective trimming in
+  `0-30 m` ROW (`n = 379`: `44.3%` loss>0.1, mean `dH = -0.416 m` all vs `+0.845 m` untrimmed)
+  relaxing across `30-60 m` (`37.3%`, `+0.001 m` vs `+0.926 m`), `60-100 m` (`34.5%`, `+0.175 m` vs
+  `+0.967 m`), and `>= 100 m` background (`37.1%`, `+0.173 m` vs `+0.990 m`).
+- **Regime B (Under-Wire / Low Regrowth, `2 <= p95_start < 10 m`):** Minimal selective topping in
+  `0-30 m` ROW (`n = 275`: `17.8%` loss>0.1, mean `dH = +0.557 m` all vs `+0.862 m` untrimmed),
+  matching `>= 100 m` background (`18.6%`, `+0.546 m` vs `+0.859 m`).
+- Non-ROW trained `B*` predicts uniform positive biological growth across all distance bands
+  (`+0.469` to `+0.501 m` Q50; `+1.360` to `+1.454 m` Q90 in Regime A), confirming zero trimming
+  leakage into the biological growth model.
+
+### 7.2 Primary 60 m Corridor Ranking Results (300 m Segments)
+
+| Regime & Truth Split (`n` segs, km) | Task Target (Top-20% Threshold) | Ranker | R@10% | R@20% | P@20% | NDCG@20% | Spearman rho | dR@20% vs `ALS_t0` [95% CI] | dR@20% vs `cyclic` / `random` |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| **A: Side-Encroachment** Untrimmed (`89`, 26.7 km) | `H_t1_obs` (`>= 12.46 m`) | `ALS_t0 + B*_risk_adj` | 0.444 | **0.944** | **1.000** | **1.000** | **+0.975** | +0.000 [0.000, +0.096] (saturated) | **+0.667*** / **+0.752*** |
+| **A: Side-Encroachment** Untrimmed (`89`, 26.7 km) | `H_t1_obs` (`>= 12.46 m`) | `current_height_first` | 0.444 | 0.944 | 1.000 | 1.000 | +0.962 | ref (`cyclic` 0.278, `random` 0.192) | -- |
+| **A: Side-Encroachment** Untrimmed (`89`, 26.7 km) | `delta_H_obs` (`>= +1.23 m`) | `B*_Q90_growth` | **0.389** | 0.556 | 0.586 | 0.681 | **+0.703** | **+0.389 [+0.188, +0.692]*** | **+0.444*** / **+0.369*** |
+| **A: Side-Encroachment** Untrimmed (`89`, 26.7 km) | `delta_H_obs` (`>= +1.23 m`) | `B*_risk_adj_growth` | 0.333 | **0.611** | **0.645** | **0.705** | +0.669 | **+0.444 [+0.158, +0.706]*** | **+0.500*** / **+0.425*** |
+| **A: Side-Encroachment** Untrimmed (`89`, 26.7 km) | `delta_H_obs` (`>= +1.23 m`) | `current_height_first` | 0.167 | 0.167 | 0.176 | 0.307 | -0.255 | ref (`cyclic` 0.111, `random` 0.187) | -- |
+| **A: Side-Encroachment** All-Unburned (`129`, 38.7 km) | `H_t1_obs` (with trimming) | `ALS_t0 + B*_Q50` | 0.423 | 0.808 | 0.840 | 0.833 | +0.881 | matches `ALS_t0` (0.808, rho +0.886) | **+0.577*** / **+0.613*** |
+| **A: Side-Encroachment** All-Unburned (`129`, 38.7 km) | `delta_H_obs` (with trimming) | `B*_risk_adj_growth` | 0.192 | **0.385** | 0.398 | 0.483 | +0.323 | **+0.346 [+0.182, +0.667]*** (vs `ALS_t0` 0.038) | **+0.308*** / **+0.194*** |
+| **A: Side-Encroachment** All-Unburned (`129`, 38.7 km) | `loss_rate` (`>= 0.630`) | `Head1_P_loss` | **0.269** | **0.500** | **0.523** | **0.620** | **+0.482** | **+0.192 [+0.032, +0.444]*** | +0.269 [0.000, +0.650] / **+0.305*** |
+| **B: Under-Wire** Untrimmed (`81`, 24.3 km) | `H_t1_obs` (`>= 4.89 m`) | `ALS_t0 + B*_Q50` | 0.471 | **0.765** | **0.812** | **0.867** | **+0.854** | +0.176 [-0.050, +0.313]; **drho +0.050 [+0.006, +0.093]*** | **+0.588*** / **+0.569*** |
+| **B: Under-Wire** Untrimmed (`81`, 24.3 km) | `H_t1_obs` (`>= 4.89 m`) | `current_height_first` | 0.471 | 0.588 | 0.625 | 0.743 | +0.804 | ref (`cyclic` 0.176, `random` 0.196) | -- |
+| **B: Under-Wire** Untrimmed (`81`, 24.3 km) | `delta_H_obs` (`>= +1.18 m`) | `B*_Q50` / `B*_Q90` | **0.353** | **0.588** | **0.625** | **0.691** | +0.542 / **+0.662** | **+0.412 [+0.059, +0.647]***; **Q90 drho +0.527*** | Q50 vs `random` **+0.391*** |
+| **B: Under-Wire** All-Unburned (`112`, 33.7 km) | `H_t1_obs` (with trimming) | `ALS_t0 + B*_risk_adj` | 0.391 | **0.652** | **0.684** | **0.747** | +0.725 (`Q50` +0.753) | vs `ALS_t0` 0.565 (`Q50` 0.609) | `Q50` vs `cyclic` **+0.478*** / `random` **+0.413*** |
+| **B: Under-Wire** All-Unburned (`112`, 33.7 km) | `delta_H_obs` | `B*_Q50` | **0.304** | **0.435** | **0.455** | **0.528** | **+0.281** | **+0.261 [+0.043, +0.478]*** | vs `random` **+0.239*** |
+| **All-Canopy** Untrimmed (`179`, 53.9 km) | `H_t1_obs` | `ALS_t0 + B*_Q50` | 0.472 | **0.972** | **1.000** | **1.000** | **+0.981** | +0.056 [0.000, +0.093] vs `ALS_t0` (0.917) | **+0.722*** / **+0.774*** |
+| **All-Canopy** All-Unburned (`222`, 66.7 km) | `loss_rate` | `Head1_P_loss` | **0.268** | **0.446** | **0.572** | **0.645** | **+0.385** | **+0.214 [+0.050, +0.339]*** | **+0.232*** / **+0.250*** |
+
+### 7.3 Key Operational Interpretation and Sensitivities
+
+- **Why `ALS t0` and `B*` are strictly complementary:**
+  1. In **Regime A (tall side-encroachment >= 10 m)**, baseline height spread (~5-25 m) dwarfs
+     9-year vertical growth (~0.9 m), so `ALS_t0` alone saturates future-height `R@20%` at `0.944`.
+     `B*` preserves that ceiling (lifting `rho` from `+0.962` to `+0.975`) and solves the two
+     tasks `ALS_t0` fails at: **fast-growth ranking** (`B*_Q90 R@20% = 0.556, rho = +0.703`;
+     `B*_risk_adj R@20% = 0.611` vs `ALS_t0 0.167, rho = -0.255`) and **mortality/loss hotspot
+     ranking** (`Head1_P_loss R@20% = 0.500, rho = +0.482` vs `ALS_t0 0.308, rho = +0.208`).
+  2. In **Regime B (under-wire regrowth 2-10 m)**, 9-year growth (~0.80 m) is ~25% of starting
+     height (~3.25 m), so `ALS_t0 + B*_Q50` directly reorders future encroachment height itself:
+     `R@20%` jumps **`0.588 -> 0.765` (+17.6 pp)** and Spearman `rho` rises significantly from
+     **`+0.804 -> +0.854` (`drho = +0.050 [+0.006, +0.093]*`)**.
+  3. **Why `B*_Q90` beats `B*_Q50` for biological growth ranking (`rho +0.703` vs `+0.645` in A;
+     `+0.662` vs `+0.542` in B):** Because the causal non-ROW training set contains 28.3% unscreened
+     natural mortality, `Q50` is pulled downward by mortality mixture while `Q90` isolates the
+     upper intact-growth envelope with zero post-t0 leakage.
+- **Sensitivities confirmed:** Strictly `t0`-observable all-pixel scores evaluated against untrimmed
+  biological truth reproduce the exact same lifts (`Regime A delta_H B*_Q90 R@20% = 0.556, rho = +0.705`,
+  `dR20 vs ALS_t0 = +0.389*`). Findings hold across the `30-60 m` outer edge buffer (`Regime B H_t1`
+  `drho = +0.071 [+0.020, +0.130]*`), `100 m` buffer (`Regime A delta_H Q90 rho = +0.771`,
+  `Regime B all-unburned H_t1 drho = +0.044*`), and `min_pixels >= 10`. Inner `30 m` ROW is too
+  sparse for stratified Regime A/B ranking (`< 20` segments) and exhibits peak D4 trimming inversion
+  (`ALS_t0 delta_H rho = -0.530`).
