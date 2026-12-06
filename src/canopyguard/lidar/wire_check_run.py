@@ -39,6 +39,10 @@ def line_union(lines_path: str):
 
 def line_distance(lines_path: str, x: np.ndarray, y: np.ndarray) -> np.ndarray:
     """Distance in metres from each cell centre to the nearest mapped line."""
+    features = json.loads(Path(lines_path).read_text(encoding="utf-8"))["features"]
+    if not features:
+        # Empty geometry yields NaN distances; treat all cells as far controls.
+        return np.full(len(x), 999999.0, dtype=float)
     return shapely.distance(shapely.points(x, y), line_union(lines_path))
 
 

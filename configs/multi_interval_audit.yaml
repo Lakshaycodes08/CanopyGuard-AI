@@ -1,0 +1,79 @@
+seed: 42
+target_crs: "EPSG:32610"
+sonoma_baseline_years: 8.96
+spatial_buffer_m: 3000.0
+seam_regions:
+  - "seam1"
+  - "seam2"
+  - "seam3"
+  - "seam4"
+  - "seam5"
+  - "seam6"
+  - "seam7"
+
+cover_strata:
+  dominant_min_share: 0.50
+  evergreen_cols:
+    - "eco_california_coastal_redwood_forest"
+    - "eco_california_coastal_closed_cone_conifer_forest_and_woodland"
+    - "eco_mediterranean_california_dry_mesic_mixed_conifer_forest_and_woodland"
+    - "eco_california_coastal_live_oak_woodland_and_savanna"
+  deciduous_cols:
+    - "eco_california_central_valley_mixed_oak_savanna"
+    - "eco_california_lower_montane_blue_oak_foothill_pine_woodland_and_savanna"
+    - "eco_mediterranean_california_lower_montane_black_oak_conifer_forest_and_woodland"
+    - "eco_mediterranean_california_foothill_and_lower_montane_riparian_woodland"
+
+lake_pair:
+  name: "LakeCounty_2015_to_NorthCoastRanges_2023"
+  project_a: "CA_LakeCounty_2015"
+  project_b: "CA_NorthCoastRanges_2_B23"
+  ept_project_a: "USGS_LPC_CA_LakeCounty_2015_LAS_2017"
+  ept_project_b: "CA_NorthCoastRanges_2_B23"
+  wesmg_query_url: "https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/24/query"
+  clean_core_bbox_wgs84: [-122.95, 38.83, -122.60, 39.10]
+  landsat_cutoff: "2015-12-28"
+  work_dir: "work/lake_audit"
+  sampling:
+    tile_size_m: 280.0
+    tile_buffer_m: 20.0
+    edge_crop_m: 5
+    n_non_row: 18
+    n_near_row: 6
+    non_row_min_dist_m: 100.0
+    near_row_max_dist_m: 60.0
+    fire_buffer_m: 200.0
+    fire_year_min: 2015
+    fire_year_max: 2024
+    min_tile_spacing_m: 1000.0
+    max_ept_depth: 11
+    max_workers: 24
+  filtering:
+    max_abs_scan_angle_deg: 15.0
+    drop_classes: [7, 9, 12, 18]
+    min_density_pts_m2: 1.5
+    min_valid_fraction: 0.70
+    min_block_valid_fraction: 0.50
+    canopy_min_height_m: 2.0
+    canopy_min_share: 0.50
+    open_ground_max_height_m: 1.0
+    loss_limit_m: 3.0
+
+echosat_audit:
+  sierra_config: "configs/sierra_snr_gate.yaml"
+  tile_urls:
+    - "https://echosat.uni-muenster.de/ECHOSAT_T10S.tif"
+    - "https://echosat.uni-muenster.de/ECHOSAT_T10T.tif"
+  band_start_year: 2018
+  band_end_year: 2022
+  height_bins_m: [0.0, 2.0, 3.0, 100.0]
+  disturbance_drop_m: 3.0
+  min_valid_fraction: 0.70
+
+truth4_reference:
+  lod95_90m_m: 0.221
+  signed_bias_90m_m: -0.117
+  lod95_30m_m: 0.411
+  signed_bias_30m_m: -0.154
+
+output_json: "reports/phase2_multi_interval_audit.json"

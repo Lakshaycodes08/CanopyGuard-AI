@@ -678,14 +678,238 @@ closed `>=70%` (`n = 187`) = `+0.5295 m`; `90m` `p95_change` = `+0.3961 m`, clos
 
 ---
 
-## 11. Phase 2 Exit Summary & Next-Step Decisions
+## 11. Stage A & B: Multi-Region Sonoma Expansion (`Study + West + East`, `2013->2022`)
 
-1. **Canonical Sonoma Flagship (`Fused = ALS_t0_struct + B*`, 58 features):**
-   - `B* = B0 + B3 + B4` beats `B0` on `10/10` benchmarks (`95% CI < 0`), passes `0/5` sham-leakage checks (`max R2 = -0.0077`), and achieves calibrated `90.2%-90.8%` `Q90` CQR coverage.
-   - `loss_share > 0.1` is retired from operational claims (`26.0%-30.5%` null rate on `truth4`); optically confirmed `sat_disturbed > 0.1` is the primary Head 1 disturbance target (`30 m Fused AUC = 0.7178`), with `30 m loss_share > 0.25` retained strictly as secondary (`truth4` null `4.1%`, `Fused AUC = 0.7686`).
-   - `Head 2A` retains strongest skill inside closed canopy (`canopy_share >= 0.90`: `Fused AUC = 0.8821` at `90 m`, `0.8922` at `30 m`), `Stage 5` corridor ranking reaches `Regime B R@20% = 0.765`, and near-3 m threshold-breach (`seg_p95_max C=15 m`) lifts `0.649 -> 0.831 (+0.182*)`.
-   - Meyer & Pebesma (2021) weighted AoA cleanly flags out-of-support transfer (`in-AoA R2 = +0.058 / +0.253` vs `out-AoA = -0.243 / -0.115` on `N/S` split).
-2. **External Validation Sequence:**
-   - Rebuild **Sonoma West & East (`2013->2022`)** from 3DEP EPT for pure `8.96-yr` spatial transfer + AoA validation, then test a `>= 6 yr` CA pair (`CA_LakeCounty_2015 -> CA_NorthCoastRanges_2_B23`, `~7.9 yr`) after Phase 1 SNR screening (Sierra `2018->2022` halted at `1.159x < 1.5x` 30 m SNR).
-3. **Phase 3 Deep Learning Scope (Post Multi-Region Tabular Baseline):**
-   - Focus strictly on multi-year 30 m Landsat (and post-2017 Sentinel-2 where applicable) spatio-temporal patch context for `Head 1` and `Head 2A`, benchmarked on the exact same 2,000 m dispersed and cross-region splits.
+Artifacts: `reports/change_2013-2022_west.json`, `reports/change_2013-2022_east.json`,
+and `reports/phase2_multiregion_transfer.json` (`scripts/build_phase2_region_table.py`,
+`scripts/phase2_multiregion_transfer.py`, `src/canopyguard/evaluation/sonoma_multiregion*.py`,
+locked `seed = 42`, `8.958 yr` baseline, 69-column `B*` parquet parity verified,
+`.provenance.json` sidecars validated via `tests/test_provenance.py`).
+Systematic `truth4` floor reported alongside all metrics: `-0.117 m` bias / `0.221 m` LoD95
+at 90 m; `-0.154 m` bias / `0.411 m` LoD95 at 30 m.
+
+### 11.1 Three-Region Sonoma Data & Corridor Inventory
+
+- **`Study`** (`41` CEC lines, `198.47 km` in bbox / `364.39 km` full features):
+  `18,539` (90 m) / `165,176` (30 m) total blocks; `2,001` (90 m) / `22,131` (30 m)
+  `PRIMARY`; `1,417` / `15,868` `DIAG`; `453` (90 m) / `4,058` (30 m) unburned corridor
+  cells (`mean p95_start = 12.34 m`, `PRIMARY` median `dH = +0.363 m`, `sat_disturbed`
+  `36.1%`, overall burned `49.5%`).
+- **`West`** (`8` CEC lines, `58.57 km` in bbox / `195.55 km` full features, coastal
+  redwood / Douglas-fir): `366/366` tiles admitted, `terrain_check.scale = 1.00033`,
+  `dz = 9.318 m`, `bare_floor` median `-0.0228 m` (`nmad = 0.0729 m`). `10,295` (90 m) /
+  `92,408` (30 m) total blocks; `3,621` / `34,138` `PRIMARY`; `2,635` / `24,558` `DIAG`;
+  `270` (90 m) / `2,496` (30 m) unburned corridor cells (`mean p95_start = 19.49 m`,
+  median `dH = +0.520 m`, `sat_disturbed` `30.2%`, overall burned `28.2%`).
+- **`East`** (`14` CEC lines, `95.85 km` in bbox / `176.61 km` full features, drier
+  interior oak / chaparral; `86.7%` burned overall by Tubbs / Kincade / Glass fires):
+  `336/338` tiles admitted, `terrain_check.scale = 1.00052`, `dz = 9.278 m`,
+  `bare_floor` median `-0.0107 m` (`nmad = 0.0682 m`). `10,200` (90 m) / `91,145` (30 m)
+  total blocks; `838` / `8,114` `PRIMARY`; `659` / `6,295` `DIAG`; only `7` (90 m) /
+  `111` (30 m) unburned corridor cells (`mean p95_start = 15.88 m`, median `dH = +0.825 m`,
+  `sat_disturbed` `24.8%`).
+- **Combined Sonoma Pool:** `63` CEC line intersections (`352.89 km` inside bboxes),
+  `39,034` (90 m) / `348,729` (30 m) total blocks, yielding **`6,460` (90 m) / `64,383`
+  (30 m) `PRIMARY`** (`185` / `205` `2 km` blocks) and `4,711` / `46,721` `DIAG`.
+
+### 11.2 Zero-Shot (`3,000 m` Buffer), AoA, LORO, Within-Region & Pooled 3-Region CV
+
+| Scale & Split (`n_train` -> `n_test`) | Out-of-AoA (`DI` med / thr) | `eco_only` MAE / R2 | `ALS_t0` MAE / R2 | `B*` MAE / R2 | **`Fused` MAE / R2** | `Fused` In-AoA vs Out-AoA (`PRIMARY`) | `Fused` `DIAG` MAE / R2 | `Fused` Head1 / Head2A AUC |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
+| `90m Study -> West` (`2,001 -> 2,716`) | `7.4%` (`0.287 / 0.469`) | 0.8404 / +0.029 | 0.8135 / +0.075 | 0.8098 / +0.066 | **0.7898 / +0.089** | `0.774 / +0.090` vs `0.983 / +0.071` | **0.5998 / +0.292** | 0.645 / **0.830** |
+| `90m Study -> East` (`2,001 -> 672`) | `31.0%` (`0.389 / 0.469`) | 0.8749 / +0.018 | 0.8861 / -0.034 | 0.8229 / +0.128 | **0.7888 / +0.169** | `0.757 / +0.172` vs `0.860 / +0.115` | **0.5711 / +0.209** | 0.529 / **0.843** |
+| `90m LORO -> West` (`2,839 -> 2,716`) | `1.5%` | 0.8300 / +0.051 | 0.8207 / +0.062 | 0.7394 / +0.212 | **0.7312 / +0.219** | -- | **0.5568 / +0.423** | 0.640 / **0.878** |
+| `90m LORO -> East` (`5,622 -> 672`) | `37.9%` | 0.8694 / -0.016 | 0.8570 / +0.006 | 0.7406 / +0.227 | **0.7082 / +0.270** | -- | **0.5108 / +0.375** | 0.594 / **0.873** |
+| `90m LORO -> Study` (`4,459 -> 1,241`) | `9.3%` | 0.6388 / -0.018 | 0.6344 / +0.014 | 0.6059 / +0.039 | **0.5977 / +0.059** | -- | **0.3907 / +0.276** | 0.681 / 0.779 |
+| `90m Within West CV` (`3,621`, `79` blk) | -- | 0.8487 / +0.060 | 0.8203 / +0.051 | 0.7222 / +0.246 | **0.7121 / +0.252** | -- | **0.5219 / +0.495** | -- |
+| `90m Within East CV` (`838`, `31` blk) | -- | 0.8182 / +0.012 | 0.7678 / +0.086 | 0.6628 / +0.265 | **0.6388 / +0.307** | -- | **0.4793 / +0.383** | -- |
+| **`90m Pooled 3-Reg CV`** (`6,460`, `185` blk) | -- | 0.7771 / +0.060 | 0.7598 / +0.071 | 0.6686 / +0.250 | **0.6574 / +0.265** | CQR `Q90 = 0.8988` | **0.4653 / +0.503** | **0.732 / 0.907** |
+| `30m Study -> West` (`22,131 -> 25,776`) | `7.6%` | 1.1422 / +0.002 | 1.0953 / +0.050 | 1.0358 / +0.121 | **1.0264 / +0.128** | -- | **0.6820 / +0.341** | **0.708 / 0.849** |
+| `30m Study -> East` (`22,131 -> 6,404`) | `31.1%` | 1.1322 / +0.007 | 1.1259 / -0.005 | 1.0326 / +0.107 | **1.0227 / +0.118** | -- | **0.6318 / +0.255** | 0.566 / **0.800** |
+| `30m LORO -> West` (`30,245 -> 25,776`) | `1.8%` | 1.1227 / +0.021 | 1.0937 / +0.044 | 0.9923 / +0.165 | **0.9739 / +0.178** | -- | **0.6496 / +0.423** | -- |
+| `30m LORO -> East` (`56,269 -> 6,404`) | `27.9%` | 1.1183 / -0.002 | 1.1147 / -0.026 | 0.9914 / +0.149 | **0.9543 / +0.194** | -- | **0.5983 / +0.330** | -- |
+| **`30m Pooled 3-Reg CV`** (`64,383`, `205` blk) | -- | 1.0722 / +0.016 | 1.0288 / +0.041 | 0.9413 / +0.152 | **0.9177 / +0.176** | CQR `Q90 = 0.9002` | **0.5496 / +0.484** | **0.793 / 0.893** |
+
+- **Key Multi-Region Takeaways:**
+  1. **Spatial diversity unlocks strong multi-region predictability:** Pooled 3-region CV lifts
+     `Fused` `PRIMARY R2` from `+0.085` (Study alone) to **`+0.2647` (90 m) / `+0.1763` (30 m)**
+     and `DIAG R2` to **`+0.5034` (90 m, `MAE = 0.4653 m`) / `+0.4835` (30 m)**, with
+     `Head 2A` reaching **`AUC = 0.9073`** (`90 m`) / `0.8929` (`30 m`) and `Head 1 (sat_disturbed)`
+     `0.7320` / **`0.7929`**. Both `Fused - ALS_t0` (`-0.1024 m*` at 90 m, `-0.1110 m*` at 30 m)
+     and `Fused - B*` (`-0.0112 m*` at 90 m, `-0.0236 m*` at 30 m) exclude zero at 95% CI.
+  2. **Zero-shot `ALS_t0` fails under ecological shift (`Study -> East`, `31.0%` out-of-AoA)
+     while `B*`/`Fused` transfer positively:** `ALS_t0` drops to `R2 = -0.034` (`PRIMARY`) and
+     `-0.078` (`DIAG`) at 90 m on `Study -> East`, whereas `Fused` maintains `R2 = +0.169`
+     (`PRIMARY`, `dMAE vs ALS_t0 = -0.0973 [-0.1448, -0.0443]*`), `R2 = +0.209` (`DIAG`;
+     `+0.275` in-AoA vs `+0.075` out-AoA), and `Head 2A AUC = 0.843` (`ALS_t0 0.609`).
+  3. **LORO recovers `out-of-AoA` coverage on West (`7.4% -> 1.5%`) and boosts `Study -> East`:**
+     Adding the third region cuts `Study -> West` `MAE` from `0.790 -> 0.731 m` (`R2 +0.089 -> +0.219`)
+     and `East` `MAE` from `0.789 -> 0.708 m` (`R2 +0.169 -> +0.270`), while honestly confirming
+     that `East` still has `27.9%-37.9%` out-of-AoA interior habitats not fully spanned by
+     `Study + West`.
+
+### 11.3 Multi-Region `60 m` Corridor Span Ranking & Near-3m Clearance Breach
+
+- **Zero-shot `Study -> West` (`1,993` corridor px, `1,532` joined; `East` skipped with `29` joined px because CEC lines burned):**
+  - Untrimmed `Regime A delta_H` (`n = 57` segs): `Fused_Q90 R@20% = 0.667, rho = +0.716` vs `ALS_t0 0.417, rho = +0.385`; `All-canopy H_t1` (`n = 87`) holds `R@20% = 0.944, rho = +0.981`; `All-canopy all_unburned sat_disturbed_rate` (`n = 111`) lifts `Head1_sat_Fused` `0.462 -> 0.577` (`rho +0.664`).
+  - Zero-shot near-3m pixel breach (`Study -> West`): `pix_p95 C=15 m` untrimmed (`38/174`) `ALS_t0 0.742 -> Fused_Q90_cal 0.844 (+0.102*)`, all-unburned (`46/274`) `0.721 -> 0.822 (+0.101*)`; `pix_p95 C=20 m` untrimmed (`18/55`) `0.764 -> 0.880 (+0.116*)`; `pix_mean C=8 m` untrimmed (`73/268`) `0.864 -> Fused_Q50 0.942 (+0.078*)`.
+- **Pooled 3-Region `60 m` CV (`6,665` corridor px, `5,135` joined; `362` all-canopy `300 m` segs):**
+  - Span ranking: `All-canopy untrimmed H_t1` (`n=289`) `Fused_Q50 R@20% = 0.983, rho = +0.982`; `Regime A delta_H` (`n=161`) `Fused_Q90 R@20% = 0.667, rho = +0.734` (`ALS_t0 0.515, rho = +0.208`); `Regime B all_unburned H_t1` (`n=144`) `0.517 -> Fused_Q50 0.621` (`delta_H 0.172 -> B*_Q90 0.552`).
+  - Near-3m clearance breach: `seg_p95_max C=15 m` untrimmed (`33/75`) `ALS_t0 0.603 -> Fused_Q90_cal 0.791 (+0.188*)` & all-unburned (`22/60`) `0.644 -> 0.807 (+0.164*)`; `pix_p95 C=15 m` all-unburned (`189/1,146`) `0.766 -> 0.839 (+0.073*)`; `pix_mean C=15 m` all-unburned (`107/605`) `0.840 -> Fused_Q50 0.890 (+0.050*, R@20% = 0.682)`.
+  - Honest small-`n` caveat: `seg_p95_max C=10 m` (`n=18-24`) and `C=20 m` (`n=40-68`) show non-significant (`ns`) segment-level `dAUC` vs `ALS_t0` even where pixel-level `30 m` breach gains remain `+0.036*` to `+0.063*`.
+
+---
+
+## 12. Stage C: Open Research Formulations (`C1`, `C2`, `C3`)
+
+Artifact: `reports/phase2_open_formulations.json` (`scripts/phase2_open_formulations.py`,
+`src/canopyguard/evaluation/open_formulations*.py`, `seed = 42`, zero future LiDAR in causal models).
+
+- **`C1` -- Adaptive Conformal Prediction Under Cross-Region Shift (`Q90`):**
+  - Height-tertile **Mondrian CQR** consistently beats global Split-CQR slightly on cross-region
+    pinball loss and tall-canopy conditional coverage (`Study -> West`: 90 m `cov 0.830 vs 0.826`,
+    tall tertile `0.794 vs 0.783`, pinball `0.187 vs 0.190`; `LORO -> West`: 90 m `0.890` [tall
+    `0.861 vs 0.840`], 30 m **`0.8995`** vs `0.8970`), because tall redwood canopies (`> 14.7 m`)
+    have wider growth residuals than short woodlands.
+  - Under true ecological distribution shift (`Study -> East`, `31%` out-of-AoA), both Split-CQR
+    and Mondrian CQR under-cover out-of-AoA (`0.823` in-AoA vs `0.702` out-of-AoA at 90 m;
+    `0.848` vs `0.782` at 30 m), and DI-scaled conformal selects `gamma = 0.0` in inner CV.
+- **`C2` -- Strictly `t0`-Causal Multi-Scale Optical + Terrain Spatial Context (`3x3` / `5x5`):**
+  - Pooled 3-region CV (`n = 6,460` at 90 m; `64,383` at 30 m): **honest null at 90 m**
+    (`PRIMARY dMAE = -0.000009 [-0.0033, +0.0033]`, ns; `DIAG +0.0017`, ns) and a **tiny
+    significant lift at 30 m** (`PRIMARY MAE 0.9177 -> 0.9156 m`, `dMAE = -0.00212 [-0.00364,
+    -0.00064]*`; `Head 1 AUC 0.7933 -> 0.7969`), leaving `58`-feature `Fused` as the clean
+    parsimonious tabular baseline while confirming `30 m` multi-year spatio-temporal patches as a
+    natural Phase 3 deep-learning target.
+- **`C3` -- Strictly Isolated `t0 <= 2013` Forecast vs `2014-2021` Post-`t0` Optical Monitoring (`30 m` Diagnostic, `n = 64,383`):**
+  - Adding `2014-2021` optical monitoring trajectory features (stopping strictly before 2022
+    LiDAR) cuts `PRIMARY MAE` from **`0.9177 -> 0.8285 m` (`-0.0892 [-0.1038, -0.0757]*`,
+    `R2 +0.1763 -> +0.3891`)**, `DIAG MAE` from `0.5496 -> 0.5225 m` (`R2 +0.4835 -> +0.5323`),
+    lifts `loss_share > 0.25` AUC **`0.7952 -> 0.9001`** (`BSS 0.115 -> 0.271`), lifts
+    `sat_disturbed > 0.1` AUC **`0.7933 -> 0.9776`**, and lifts `Head 2A` `0.8929 -> 0.9124`.
+  - On `60 m` corridor near-3m pixel breach (`all_unburned`), `Mon_Fused_Q90` adds sharp gain on
+    `pix_mean C=10 m` (`0.819 ALS_t0 -> 0.862 t0_Fused_Q90 -> 0.903 Mon_Fused_Q90`, `R@20% 0.537 ->
+    0.556 -> 0.648`), moderate gain on `pix_p95 C=15 m` (`0.766 -> 0.839 -> 0.853`) and `C=20 m`
+    (`0.765 -> 0.822 -> 0.841`), clearly framing two distinct operational roles: **`t0` forecast**
+    for multi-year maintenance budgeting vs **post-`t0` optical monitoring** for annual anomaly updating.
+
+---
+
+## 13. Stage D: Multi-Interval (`seam1..7`), Seasonal (`LakeCounty`), & Diagnostic `ECHOSAT` Audits
+
+Artifact: `reports/phase2_multi_interval_audit.json` (`configs/multi_interval_audit.yaml`,
+`scripts/phase2_multi_interval_audit.py`, `src/canopyguard/evaluation/multi_interval_*.py`).
+
+### 13.1 Sonoma-North Coast Seam Cluster (`2013->2023`, `9.966 yr`, Rate Scale `1.1123x`)
+
+- **Campaign build & honest exclusion:** `6/7` seam boxes (`seam1..seam5, seam7`, `46` admitted
+  tiles, `terrain_check.scale = 0.99938..1.00162`, `open_dchm` median `-0.0284..+0.0304 m`)
+  yielded **`235` (90 m) / `2,143` (30 m) `PRIMARY`** blocks (`227 / 2,039 DIAG`).
+  `seam6` (`[-122.398, 38.162, -122.344, 38.272]`, Napa-Sonoma Marshes / San Pablo Bay) failed
+  the `max_terrain_scale_error = 0.01` gate (`fitted scale = 1.0462` over `<1.7 m` tidal-marsh
+  relief, `96%` ground points, `<2%` canopy `>= 2 m`) and is honestly excluded.
+- **Campaign acquisition shift & cover stratification:** Across the 6 admitted seams, classified
+  ground fraction shifted upward by **`+0.1370`** (`0.3690` in 2013 -> `0.5059` in 2023;
+  retained density `10.43 -> 8.13 pts/m2`). Despite the higher 2023 ground share, fast coastal-range
+  growth dominates: `90 m PRIMARY` observed median `mean_change` = **`+1.1387 m` (`+0.1143 m/yr`)**;
+  **`evergreen_dominant` (`n=175`) = `+1.3415 m` (`0.1346 m/yr`)**, **`deciduous_dominant`
+  (`n=26`) = `+0.9379 m` (`0.0941 m/yr`)**, **`mixed` (`n=34`) = `+0.6880 m` (`0.0690 m/yr`)**
+  (at 30 m: evergreen `+1.2948 m`, deciduous `+0.9616 m`, mixed `+0.6308 m`).
+- **Buffered Sonoma (`8.96 yr`) -> Seam (`9.966 yr`) transfer:**
+  - `x 1.1123` rate scaling consistently lowers MAE and bias (`90m Fused PRIMARY MAE 0.6396 -> 0.5825 m`,
+    `DIAG MAE 0.5546 -> 0.4992 m`, `R2 +0.031 -> +0.192`; `30m Fused PRIMARY MAE 0.7152 -> 0.6701 m`,
+    `R2 +0.002 -> +0.089`, `DIAG MAE 0.5392 -> 0.4943 m`, `R2 +0.231 -> +0.341`).
+  - **Weighted AoA sharply gates cross-interval regression (`86.4%` out-of-AoA at 90 m, `76.1%` at 30 m):**
+    On 90 m `in-AoA` (`n=32`), `Fused` achieves **`MAE = 0.4472 m, bias = -0.0522 m, R2 = +0.221`**
+    vs `out-of-AoA` (`n=203`, `MAE = 0.6038 m, bias = -0.5458 m, R2 = -0.133`); on 30 m `in-AoA` (`n=512`),
+    **`MAE = 0.4976 m, R2 = +0.313`** vs `out-of-AoA` (`0.7242 m, R2 = +0.004`).
+  - **`Head 2A` (`y >= P90` scaled) transfers robustly without retraining:** `90m Fused AUC = 0.9006`
+    (`R@20% = 0.724`, vs `ALS_t0 0.6697`); `30m Fused AUC = 0.8518` (`ALS_t0 0.6651`).
+  - Honest limitation: scaled `CQR Q90` under-covers on seams (`69.4%` at 90 m, `82.2%` at 30 m)
+    because coast-range seam growth rates (`+0.114 m/yr`) exceed Sonoma median training rates
+    (`+0.056 m/yr`) and most seam blocks lie outside the Sonoma AoA.
+
+### 13.2 `CA_LakeCounty_2015 -> CA_NorthCoastRanges_2_B23` (`7.617 yr`, Winter QL2 -> Autumn QL1)
+
+- **Acquisition & seasonal/penetration confound (`20/24` tiles admitted, `65` 90 m / `584` 30 m `PRIMARY`):**
+  GPS median dates span `2016-02-09` (winter leaf-off QL2) -> `2023-09-22` (early-autumn QL1),
+  **`7.617 yr`** (`scale_factor = 0.8501`). Nuth-Kaab co-registration is tight (`dx=-0.168, dy=-0.111,
+  dz=+0.038 m`, `ddtm_1m` NMAD `0.1018 m`, `open_dchm_1m` median `-0.0247 m`, NMAD `0.0787 m`).
+- **Observed signal & ground-return shift:** Classified ground fraction increased **`+0.1222`**
+  (`0.2994 -> 0.4216`). Across `65` 90 m `PRIMARY` (`55` `DIAG`) blocks, observed median `mean_change`
+  collapses to **`+0.0349 m` (`0.0046 m/yr`)** while `p95_change - mean_change` is strongly
+  positive (`+0.1538 m` at 90 m `PRIMARY`; `+0.1823 m` on `30 m DIAG` `n=474`, where `p95` grows
+  `+0.3826 m` / `+0.050 m/yr` while `mean` shifts only `+0.1594 m` / `+0.021 m/yr`). Stratification
+  shows `deciduous_dominant` (`n=177` at 30 m DIAG) nearly flat (`mean +0.0470 m`, `0.0062 m/yr` vs
+  `p95 +0.2403 m`), `evergreen_dominant` (`n=150` at 30 m DIAG) `+0.1809 m` (`0.0237 m/yr`, `p95 +0.4890 m`;
+  negative `-0.0713 m` at 90 m `PRIMARY`, `n=17`), and `mixed` (`n=147`) `+0.3340 m` (`0.0438 m/yr`).
+- **Transfer verdict:** Because winter QL2 -> autumn QL1 ground-return and penetration shifts pull
+  observed `mean_change` near zero relative to Sonoma summer QL1 baselines, Sonoma-trained
+  regression over-predicts growth slightly and degrades on `PRIMARY` (`Fused` scaled `MAE = 0.6739 m`,
+  `bias = +0.118 m`, `R2 = -0.0428`; `B* MAE = 0.6411 m, R2 = -0.0272`; `ALS_t0 MAE = 0.7811 m, R2 = -0.164`),
+  with only `Fused DIAG` (`n=55`) remaining slightly positive (`MAE = 0.7244 m, R2 = +0.0258`).
+  This establishes an essential D1 rule: **do not pool cross-season / QL2->QL1 pairs with summer
+  QL1 baselines without explicit ground-penetration and leaf-phenology calibration.**
+
+### 13.3 Strictly Diagnostic `ECHOSAT (2018-2022)` Boundary Audit
+
+Explicit caveats (per user source notes & `configs/ingestion.yaml`): ECHOSAT predicts `2018-2024`
+jointly using imagery through `2024` (`allowed_as_feature: false`), GEDI only began late 2018
+(2018 lacks GEDI training labels), published evaluations set a `~3 m` ALS plantation lower bound
+(`3.05 m` MAE on plantations, `~4.89-6.27 m` MAE vs GEDI), annual increments can lie within
+uncertainty, and Sierra `90 m` contains only **`n = 22`** blocks -- so every comparison below is
+strictly a passive diagnostic boundary check, never a training target or multi-region growth proof.
+
+- **Sonoma 3-region `90 m` (`n = 39,034` joined, `18,995` canopy; ECHOSAT `4 yr` vs ALS `8.96 yr`):**
+  - **Abrupt disturbance (`>= 3 m` drop):** `ECHOSAT` achieves **high precision (`0.915-1.000`) at
+    very low recall (`3.0%-12.0%`)**, with best discrimination in single-year `min_step` drops
+    (`ROC-AUC = 0.7811` on `als_drop > 3 m`, `0.6933` on `burned_post_2013`, `0.6920` on
+    `sat_disturbed > 0.1`, vs `0.613-0.653` for 4-yr net change).
+  - **Gradual growth & `3 m` floor (`mean_start >= 3 m`, `n=5,925 PRIMARY` / `4,185 DIAG`):**
+    Weak correlation (`DIAG`: `echo_med = +0.285 m / 0.071 m/yr` vs `als_med = +0.756 m / 0.084 m/yr`,
+    `r = 0.226`, `rho = 0.162`, `direct R2 = -0.402`). On `< 2 m` shrub/low-height strata (`n=398`),
+    `als_mean_start_med = 1.167 m` vs `echo_2018_med = 3.758 m` (`echo` rate `0.008 m/yr`),
+    empirically confirming ECHOSAT's `~3 m` short-canopy floor.
+- **Sierra Plumas `2018->2022` (`3.789 yr` ALS vs `4.0 yr` ECHOSAT; `n = 22` at 90 m, `n = 388-400` at 30 m; stitched `T10S` + `T10T`):**
+  - `90 m` (`n = 22`, strictly diagnostic small sample): ECHOSAT recovers only ~19% of ALS growth
+    rate (`als_med = +0.5097 m` / `+0.1345 m/yr` vs `echo_med = +0.1019 m` / `+0.0255 m/yr`,
+    `bias = -0.4120 m`, `direct R2 = -1.0922`, `r = 0.282, rho = 0.278`, `std_ratio = 0.427`,
+    `echo NMAD = 0.1894 m > echo_med`).
+  - `30 m` (`n = 388` undisturbed): `als_med = +0.4767 m` (`+0.1258 m/yr`) vs `echo_med = +0.1422 m`
+    (`+0.0356 m/yr`), `bias = -0.3799 m`, `direct R2 = -0.9252`, `r = 0.127, rho = 0.100`,
+    `echo NMAD = 0.2883 m` (`2.0x` its own median signal). Confirms 4-year background growth is
+    dwarfed by ECHOSAT's multi-meter noise and joint temporal smoothing.
+
+---
+
+## 14. Complete Phase 2 Synthesis & Phase 3 Scope
+
+1. **Canonical Multi-Region Pipeline (`Fused = ALS_t0_struct + B*`, 58 features across `Study + West + East`, `352.89 km` / `63` CEC lines):**
+   - `B* = B0 + B3 + B4` (50 causal satellite/terrain/pre-fire features) beats `B0` on `10/10`
+     Sonoma Study benchmarks (`95% CI < 0`), passes `0/5` sham-leakage checks (`max R2 = -0.0077`),
+     and transfers positively across regions where `ALS_t0` fails (`Study -> East` 90 m `PRIMARY`
+     `ALS_t0 R2 = -0.034` vs `Fused +0.169` and `DIAG -0.078 -> +0.209`).
+   - Across pooled 3-region CV (`n = 6,460` at 90 m / `64,383` at 30 m), `Fused` achieves
+     **`PRIMARY R2 = +0.2647` / `DIAG R2 = +0.5034`** (90 m) and **`+0.1763` / `+0.4835`** (30 m),
+     `Head 2A` `AUC = 0.9073 / 0.8929`, calibrated `Q90` CQR coverage `89.9%-90.0%`, and significant
+     corridor near-3m pixel breach gains (`+0.036*` to `+0.108*` AUC zero-shot; `+0.188*` at
+     `seg_p95_max C=15 m` pooled). `truth4` signed bias / LoD95 (`-0.117 m / 0.221 m` at 90 m;
+     `-0.154 m / 0.411 m` at 30 m) is reported explicitly alongside every result, `loss_share > 0.1`
+     stays retired (`sat_disturbed > 0.1` primary Head 1), and all risk/breach rankings remain
+     research prioritizations rather than regulatory clearance determinations.
+2. **Boundary Conditions Established Honest & Quantified:**
+   - **Spatial/ecological AoA:** Meyer & Pebesma (2021) weighted AoA consistently separates skilled
+     (`in-AoA`) from degraded (`out-of-AoA`) transfer on N/S splits, `Study -> East` (`31%` out-AoA),
+     and `seam1..7` (`90m Fused R2 = +0.221` in-AoA vs `-0.133` out-AoA; `30m +0.313 vs +0.004`).
+     Height-tertile Mondrian CQR improves tall-canopy interval calibration under mild shift.
+   - **Baseline length & campaign comparability:** Short leaf-on baselines (`Sierra 3.79 yr`: `1.159x`
+     SNR at 30 m) and winter QL2 -> autumn QL1 seasonal/penetration shifts (`LakeCounty 7.62 yr`:
+     `+12.2%` ground-return shift, near-zero `dCHM` `+0.035 m`, deciduous `+0.047 m` at 30 m DIAG)
+     require `>= 6 yr` like-season QL1 pairs (as verified by `seam1..5,7` `9.97 yr` rate-scaled
+     transfer and `Head 2A AUC = 0.901`). `ECHOSAT 2018-2022` detects abrupt `>= 3 m` drops at
+     `0.915-1.000` precision (`3%-12%` recall) but cannot resolve 4-yr gradual background growth.
+   - **Pre-`t0` forecasting vs `2014-2021` monitoring (`C3`):** Separately quantified (`R2 0.176 -> 0.389`,
+     `sat_disturbed AUC 0.793 -> 0.978`) while keeping `t0 <= 2013` strictly causal for multi-year forecasting.
+3. **Phase 3 Deep Learning Scope:** Focus strictly on `30 m` multi-year Landsat (and post-2017 Sentinel-2)
+   spatio-temporal patch representations for `Head 1 (sat_disturbed)` and `Head 2A (fast growth)` on
+   this exact 3-region `Study + West + East` + `seam1..7` (`2013->2023`) testbed.
