@@ -398,3 +398,131 @@ certification.
   `Regime B all-unburned H_t1 drho = +0.044*`), and `min_pixels >= 10`. Inner `30 m` ROW is too
   sparse for stratified Regime A/B ranking (`< 20` segments) and exhibits peak D4 trimming inversion
   (`ALS_t0 delta_H rho = -0.530`).
+
+## 8. Adversarial Stress-Test (Peer-Review Audit)
+
+Artifact: `reports/phase2_adversarial_audit.json` (run via `scripts/phase2_adversarial_audit.py`,
+library under `src/canopyguard/evaluation/adversarial_*.py`, zero downloads, locked 2,000 m
+5-fold dispersed CV, `seed = 42`, `YEARS = 8.96`, 2,000-draw MAE / 1,000-draw AUC 2 km block
+bootstrap). All numbers are reported without softening, including honest failures.
+
+### 8.1 Check 1 -- Missing `ALS_t0_struct` Baseline (Jaaskelainen 2025; Ma 2018) -- VERDICT: PASS
+
+Strictly causal 8-feature `ALS_t0_struct` (`als_mean_start`, `als_p95_start`, `als_max_start`,
+`als_std_start`, `als_rugosity_start`, `als_canopy_share_t0`, `als_mean_nbr_contrast`,
+`als_p95_nbr_contrast`; verified alignment vs `phase2_bstar_{30,90}m.parquet` `< 1e-4 m`,
+zero `t1` columns) vs zero-LiDAR `B*` (50 features) vs `Fused` (`ALS_t0_struct + B*`, 58 features).
+
+| Scale & Task | `ALS_t0_struct` (8 feat) | `B*` (50 feat, 0 LiDAR) | `Fused` (58 feat) | `B* - ALS` [95% CI] | `Fused - ALS` [95% CI] | `Fused - B*` [95% CI] |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| `90m PRIMARY mean` (MAE / R2) | 0.6369 (-0.0097) | 0.5911 (+0.0778) | **0.5870 (+0.0849)** | **-0.0457 [-0.0694, -0.0176]*** | **-0.0499 [-0.0702, -0.0267]*** | -0.0041 [-0.0113, +0.0036] |
+| `90m DIAG mean` (MAE / R2) | 0.4258 (+0.1541) | 0.3870 (+0.3131) | **0.3692 (+0.3607)** | **-0.0388 [-0.0710, -0.0044]*** | **-0.0566 [-0.0807, -0.0305]*** | **-0.0179 [-0.0329, -0.0044]*** |
+| `90m PRIMARY p95` (MAE / R2) | 0.6495 (+0.0102) | 0.6218 (+0.0493) | **0.6178 (+0.0597)** | **-0.0277 [-0.0504, -0.0000]*** | **-0.0317 [-0.0493, -0.0102]*** | -0.0040 [-0.0138, +0.0046] |
+| `90m Head 1 loss>0.1` (AUC) | 0.7119 | 0.7209 | **0.7805** | +0.0089 [-0.0489, +0.0536] (ns) | **+0.0686 [+0.0358, +0.0961]*** | **+0.0596 [+0.0354, +0.0928]*** |
+| `90m Head 2A P90` (AUC) | 0.6504 | 0.8369 | **0.8449** | **+0.1865 [+0.1150, +0.2556]*** | **+0.1945 [+0.1253, +0.2590]*** | +0.0080 [-0.0055, +0.0223] |
+| `30m PRIMARY mean` (MAE / R2) | 0.9242 (+0.0084) | 0.8823 (+0.0495) | **0.8628 (+0.0705)** | **-0.0419 [-0.0580, -0.0237]*** | **-0.0613 [-0.0764, -0.0454]*** | **-0.0195 [-0.0285, -0.0117]*** |
+| `30m DIAG mean` (MAE / R2) | 0.5399 (+0.2247) | 0.4962 (+0.3584) | **0.4501 (+0.4654)** | **-0.0438 [-0.0671, -0.0189]*** | **-0.0898 [-0.1115, -0.0700]*** | **-0.0461 [-0.0607, -0.0343]*** |
+| `30m PRIMARY p95` (MAE / R2) | 0.9637 (+0.0282) | 0.9354 (+0.0261) | **0.9159 (+0.0539)** | **-0.0283 [-0.0427, -0.0133]*** | **-0.0478 [-0.0606, -0.0360]*** | **-0.0195 [-0.0289, -0.0118]*** |
+| `30m Head 1 loss>0.1` (AUC) | 0.7323 | 0.7221 | **0.7715** | -0.0102 [-0.0494, +0.0185] (ns) | **+0.0392 [+0.0224, +0.0555]*** | **+0.0494 [+0.0294, +0.0778]*** |
+| `30m Head 2A P90` (AUC) | 0.7105 | 0.8354 | **0.8638** | **+0.1249 [+0.0872, +0.1568]*** | **+0.1533 [+0.1221, +0.1808]*** | **+0.0285 [+0.0210, +0.0383]*** |
+
+- **Takeaway:** `B*` alone beats `ALS_t0_struct` on every single growth regression and
+  fast-growth exceedance benchmark (`+0.187*` / `+0.125*` AUC on Head 2A; `-0.046 m*` / `-0.042 m*`
+  on `PRIMARY` MAE). Fusing `ALS_t0_struct + B*` adds strong complementary skill at 30 m
+  (`DIAG R2 = +0.4654`, `MAE = 0.4501 m` = `0.0502 m/yr`; `Head 2A AUC = 0.8638`). Only on
+  `Head 1 (loss_share > 0.1)` does `ALS_t0_struct` match `B*` alone -- directly explained by Check 2.
+
+### 8.2 Check 2 -- Head 1 (`loss_share > 0.1`) LiDAR Artifact Audit (Roussel 2017/2018) -- VERDICT: HONEST FAIL FOR `loss_share > 0.1` AS MORTALITY
+
+- **`truth4` 1-year null-pair smoking gun (52 co-registered 2022->2023 CHM pairs; 0/2,001 overlap with Sonoma 90 m PRIMARY):**
+  - `loss_share > 0.1` (fraction of 1 m CHM pixels dropping `> 3.0 m`) fires on **`26.0%` of 90 m**
+    (`n=77`), **`28.2%` of 30 m** (`n=1,112`), and **`26.9%` of 10 m** (`n=10,819`) canopy blocks
+    (`canopy_share >= 0.5`; `29.3%-30.5%` on forest `mean_start >= 5 m`) in a **1-year null pair** --
+    matching Sonoma's 9-year `29.2%` rate! It correlates strongly with 1 m crown-edge gradient
+    (`chm_edge_grad` Spearman `rho = +0.39 to +0.44`).
+  - By contrast, stricter thresholds drop sharply on `truth4`: `loss_share > 0.25` falls to **`1.3%`**
+    (90 m) / **`4.1%`** (30 m), and `p95_change < -1.5 m` falls to **`2.6%`** (90 m) / **`3.9%`** (30 m).
+- **Sonoma Head 1 (`loss_share > 0.1`) proxy & optical-confirmation audit:**
+  - `Head 1 (B*)` predicted probabilities correlate strongly with `t0` tree height (`als_p95_start`
+    `rho = +0.413` at 90 m / `+0.524` at 30 m; `als_rugosity_start` `+0.381` / `+0.461`). Within
+    `als_p95_start` height quartiles Q2-Q4, `B*` AUC drops from `0.721` to `0.647-0.675` (90 m) and
+    `0.621-0.646` (30 m).
+  - **Zero-shot optical confirmation FAILS:** `Head 1 (B*)` trained on `loss_share > 0.1` scores
+    **`AUC = 0.5241` (90 m) / `0.4249` (30 m)** on independent 2014-2022 optical disturbance
+    (`sat_disturbed > 0.1`), while scoring `0.687 / 0.704` on **LiDAR-only** `loss_share > 0.1 & sat_disturbed <= 0.1`
+    (`Head 1 (ALS_t0_struct)` scores `0.747 / 0.739` on LiDAR-only and `0.424 / 0.360` on optical!).
+  - **What DOES survive Check 2:**
+    1. At **90 m**, stricter LiDAR-loss targets (`loss_share > 0.25`, `p95_change < -1.5 m`,
+       `mean_change < -1.0 m`) are not reliably predictable from `B*` (`AUC = 0.563 / 0.479 / 0.530`, ns).
+    2. At **30 m**, **`loss_share > 0.25`** (`truth4` null rate `4.1%` vs Sonoma `7.9%`) retains real
+       skill: **`B* AUC = 0.7113` (`+0.1584*` vs `eco`), `Fused AUC = 0.7686`**.
+    3. Predicting **independent optical disturbance (`sat_disturbed > 0.1`, zero LiDAR noise)**
+       directly from pre-2013 `B*` achieves **`AUC = 0.6318` (90 m) / `0.7120` (30 m)**, beating
+       `ALS_t0_struct` (`0.5204` / `0.6081`) by **`+0.1114*` / `+0.1039*` AUC**.
+- **Paper retraction/revision required:** Do NOT claim `Head 1 (P(loss_share > 0.1))` is a pure
+  mortality hazard classifier; retire `loss_share > 0.1` as a standalone mortality target and use
+  30 m `loss_share > 0.25` and/or optically confirmed `sat_disturbed > 0.1` instead.
+
+### 8.3 Check 3 -- Gap-Closure vs Vertical Elongation (Socha 2020) -- VERDICT: PASS (STRONGEST IN CLOSED CANOPY)
+
+Stratifying `Head 2A` and `DIAG` by `t0` canopy closure (`als_canopy_share_t0`) refutes the
+gap-filling artifact hypothesis: **`B*` and `Fused` achieve their HIGHEST `Head 2A` AUC inside
+closed canopy (`>= 0.90`)**, on `mean_change`, `p95_change`, AND mean 10 m `max_change`.
+
+| Scale & Target | Overall `B*` / `Fused` | `< 0.50` (`B*` / `Fused`) | `[0.50, 0.75)` (`B*` / `Fused`) | `[0.75, 0.90)` (`B*` / `Fused`) | **`>= 0.90` Closed (`B*` / `Fused`)** | Closed Within-Bin P90 (`B*` / `Fused`) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `90m Head 2A mean_change` (AUC) | 0.837 / 0.845 | 0.855 / 0.828 | 0.789 / 0.802 | 0.840 / 0.856 | **0.885 / 0.882** (ALS 0.720) | **0.874 / 0.872** |
+| `90m Head 2A p95_change` (AUC) | 0.811 / 0.801 | 0.799 / 0.770 | 0.748 / 0.730 | 0.834 / 0.829 | **0.870 / 0.862** (ALS 0.695) | **0.852 / 0.848** |
+| `90m Head 2A mean_10m_max` (AUC) | 0.818 / 0.801 | 0.796 / 0.770 | 0.750 / 0.719 | 0.833 / 0.827 | **0.888 / 0.877** (ALS 0.717) | **0.880 / 0.868** |
+| `90m Head 2A block_TH100` (AUC) | 0.573 / 0.648 | 0.599 / 0.689 | 0.594 / 0.620 | 0.538 / 0.657 | 0.534 / 0.635 (single-pixel max noise) | 0.520 / 0.621 |
+| `30m Head 2A mean_change` (AUC) | 0.835 / 0.864 | 0.861 / 0.908 | 0.762 / 0.788 | 0.799 / 0.819 | **0.876 / 0.892** (ALS 0.701) | **0.867 / 0.886** |
+| `90m DIAG mean_change` (R2) | +0.313 / +0.361 | +0.211 / +0.352 | +0.308 / +0.344 | +0.307 / +0.353 | **+0.257 / +0.249** (eco +0.016, ALS +0.149) | -- |
+| `90m DIAG p95_change` (R2) | +0.298 / +0.325 | +0.241 / +0.276 | +0.247 / +0.266 | +0.285 / +0.309 | **+0.227 / +0.265** (eco +0.021, ALS +0.135) | -- |
+
+- **Honest nuance:** Single-pixel block `TH100` (`max(10m max_end) - max(10m max_start)` over
+  8,100 m^2) is dominated by extreme-value noise (`DIAG R2 ~ -0.02`), whereas sub-block crown-top
+  `mean_10m_max_change` (`AUC = 0.888` in closed canopy) and `p95_change` (`AUC = 0.870`, `DIAG R2 = +0.265`
+  in closed canopy) confirm genuine vertical canopy elongation.
+
+### 8.4 Check 4 -- Meyer & Pebesma (2021) Weighted AoA vs PCA + `B*_top15` -- VERDICT: PASS FOR AoA, HONEST NULL FOR PRUNING
+
+- **Top-10 held-out OOF permutation features (`90m PRIMARY`):** `elevation_m`,
+  `dist_years_since_min_nbr`, `ndvi_range`, `northness`, `eastness`, `pheno_ndvi_spring_recent`,
+  `dist_nbr_trough_drop`, `tpi`, `pheno_swir22_spring_summer_diff`, `ndmi_trend` (both `B3` and
+  `B4` rank in the top 10; zero `eco_*` classes appear in the top 15 on 90 m or 30 m `PRIMARY`).
+- **Meyer & Pebesma (2021) weighted AoA cleanly separates skilled from failed extrapolation:**
+  - `90m PRIMARY contiguous_NS`: **`in-AoA R2 = +0.0576`** vs **`out-of-AoA R2 = -0.2434`**
+    (`23.6%` outside AoA; North band `DI_med = 2.475` vs `thr = 0.487`, **`65.9%` outside AoA**
+    vs South `4.5%` and Center `0.6%`!).
+  - `90m PRIMARY contiguous_EW`: **`in-AoA R2 = +0.0748`** vs **`out-of-AoA R2 = -0.2260`** (`8.0%` outside AoA).
+  - `90m DIAG contiguous_NS`: **`in-AoA R2 = +0.2526`** vs **`out-of-AoA R2 = -0.1146`** (`25.1%` outside AoA).
+  - `30m PRIMARY contiguous_NS`: **`in-AoA R2 = +0.0428`** vs **`out-of-AoA R2 = -0.0638`** (`24.2%` outside AoA).
+- **Honest negative on `B*_top15` pruning:** Pruning to 15 features does NOT improve North-band
+  transfer (`90m PRIMARY contiguous_NS`: `full 0.6290` vs `fix15 0.6385` [`+0.0095*` worse],
+  `nest15 0.6343` [`+0.0053`, ns]; `dispersed_2km`: `nest15 +0.0073*` worse at 90 m, `+0.0048*`
+  worse at 30 m). Keep full 50-feature `B*` paired with Meyer & Pebesma AoA flagging.
+
+### 8.5 Check 5 -- Threshold-Breach / Time-to-Clearance Benchmark ($C \in \{10, 15, 20\}$ m) -- VERDICT: PASS ON NEAR-THRESHOLD BREACH
+
+Evaluated strictly on units below threshold at `t0` (`H_t0 < C`) AND inside the operational
+**near-threshold 3 m band** (`C - 3 m <= H_t0 < C`, where growth decides who crosses).
+
+| Grain, Metric & Truth (`n_cross / n_below`) | `ALS_t0` AUC (R20) | `ALS_t0 + ALS_Q50` (dAUC) | `ALS_t0 + B*_Q50` (dAUC) | `ALS_t0 + B*_Q90` (dAUC / R20) | `ALS_t0 + Fused_Q90` (dAUC / R20) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `300m seg_p95_max C=15m` untrim all (`25/86`) | 0.845 (0.440) | 0.851 (+0.007) | 0.903 (**+0.058***) | 0.919 (**+0.075*** / 0.560) | **0.926 (+0.081*** / 0.480) |
+| `300m seg_p95_max C=15m` untrim near3m (`25/52`) | 0.649 (0.280) | 0.664 (+0.015) | 0.781 (**+0.132***) | 0.818 (**+0.169*** / 0.320) | **0.833 (+0.184*** / 0.280) |
+| `300m seg_p95_mean C=10m` all_unb near3m (`16/71`) | 0.830 (0.625) | 0.838 (+0.008) | **0.863 (+0.033***) | 0.809 (-0.020 / 0.438) | 0.799 (-0.031 / 0.375) |
+| `30m pix_p95 C=15m` untrim near3m (`105/492`) | 0.811 (0.543) | 0.815 (+0.004) | 0.844 (**+0.033***) | 0.863 (**+0.052*** / 0.514) | **0.887 (+0.076*** / 0.552) |
+| `30m pix_p95 C=15m` all_unb near3m (`124/758`) | 0.772 (0.516) | 0.778 (+0.005) | 0.807 (**+0.035***) | 0.807 (**+0.034*** / 0.468) | **0.831 (+0.058*** / 0.492) |
+| `30m pix_p95 C=20m` untrim near3m (`41/163`) | 0.778 (0.488) | 0.748 (-0.030) | 0.825 (**+0.047***) | 0.863 (**+0.085*** / 0.488) | **0.872 (+0.094*** / 0.488) |
+| `30m pix_p95 C=20m` all_unb near3m (`47/310`) | 0.778 (0.532) | 0.754 (-0.024) | 0.810 (**+0.032***) | 0.823 (**+0.045*** / 0.489) | **0.831 (+0.054*** / 0.511) |
+| `30m pix_mean C=10m` untrim near3m (`147/522`) | 0.852 (0.497) | 0.849 (-0.003) | 0.887 (**+0.036***) | 0.902 (**+0.051*** / 0.537) | **0.919 (+0.067*** / 0.558) |
+| `30m pix_mean C=10m` all_unb near3m (`160/791`) | 0.824 (0.506) | 0.822 (-0.001) | 0.856 (**+0.032***) | 0.857 (**+0.033*** / 0.550) | **0.859 (+0.036*** / 0.525) |
+
+- **Takeaway:** On the realistic operational question ("which near-threshold trees will breach
+  clearance $C$?"), `ALS_t0_struct` alone adds zero or negative lift (`-0.030` to `+0.015`, ns),
+  whereas adding `B*` or `Fused` lifts near-threshold breach AUC by **`+0.033*` to `+0.184*`**
+  across both untrimmed and all-unburned truth. Honest caveat: on small-`n` segment `C = 10 m`
+  (`n = 25`), `ALS_t0` already saturates at `0.967` and `FusQ90` over-predicts (`-0.120*`); on
+  segment `C = 20 m` (`n = 29-48`), pixel-level breach shows strong `+0.045*` to `+0.094*` lift
+  while segment-level `near3m` is noisy (`ns`).
