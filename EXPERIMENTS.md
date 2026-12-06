@@ -526,3 +526,67 @@ Evaluated strictly on units below threshold at `t0` (`H_t0 < C`) AND inside the 
   (`n = 25`), `ALS_t0` already saturates at `0.967` and `FusQ90` over-predicts (`-0.120*`); on
   segment `C = 20 m` (`n = 29-48`), pixel-level breach shows strong `+0.045*` to `+0.094*` lift
   while segment-level `near3m` is noisy (`ns`).
+
+## 9. Canonical Sonoma Flagship Pipeline (`Fused = ALS_t0_struct + B*`, `loss_share > 0.1` Retired)
+
+Artifact: `reports/phase2_sonoma_flagship.json` (run via `scripts/phase2_sonoma_flagship.py`,
+modules `src/canopyguard/evaluation/sonoma_flagship*.py`, zero downloads, locked 2,000 m 5-fold
+CV, `seed = 42`, `YEARS = 8.96`, 2,000-draw MAE/R20 & 1,000-draw AUC/Brier 2 km block bootstrap).
+
+### 9.1 Consolidation & Retirement Policy
+
+1. **Retired operational target:** `loss_share > 0.1` is retired from all operational hazard and
+   corridor `risk_adj` scoring after Check 2 showed a `26.0%-30.5%` 1-year null false-positive
+   rate on `truth4` (`loss_share <= 0.1` remains strictly an offline biological evaluation mask
+   for `DIAG` / `untrimmed` upper bounds).
+2. **Primary Head 1 target:** Optically confirmed disturbance **`sat_disturbed > 0.1`**
+   (`2014-2022` Landsat dNBR drop >= 0.10; zero LiDAR noise).
+3. **Secondary Head 1 diagnostic (`30m` only):** Severe loss **`loss_share > 0.25`** (explicitly
+   paired with its `truth4` 1-yr null artifact rate of `4.05%` vs `7.92%` 9-yr Sonoma rate).
+
+### 9.2 `Fused` (58 feat) Target-Shuffled Sham Audit & Spatial Split-Conformal Calibration (CQR)
+
+Zero leakage confirmed (`5/5` cases negative `R2` on all 3 seeds x 2 shuffle modes; max single-seed
+`R2 = -0.0077`). Spatial fold-aware split-conformal calibration (`C(5,2)=10` inner 3-fold models,
+zero test leakage) restores `Q90` empirical coverage to **`90.2%-90.8%`** (`5/5` in `87%-93%`),
+lifts `CQR 80%` to **`80.6%-81.1%`** with `0.0%` crossing, and strictly reduces pinball loss and
+interval width relative to `B*` alone (Stage 2) across every case.
+(Systematic `truth4` floor remains explicitly reported alongside all metrics: `-0.117 m` bias /
+`0.221 m` LoD95 at 90 m; `-0.154 m` bias / `0.411 m` LoD95 at 30 m.)
+
+| Case (`n`, blocks) | Fused L1 MAE m (`m/yr`) / R2 | Sham max R2 (Train / Global) | `Q90` Cov (Raw -> Cal) [fold min,max] | Cal `Q90` pb m (`m/yr`) / `dPb vs B*` | `CQR 80%` Cov (Raw -> Cal) | `CQR 80%` Width m (`m/yr`) / `dW vs B*` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `90m PRIMARY mean` (2,001, 75) | 0.5870 (0.0655) / +0.0849 | -0.0207 / -0.0089 | 0.8321 -> **0.9040** [0.875, 0.943] | **0.1195 (0.0133)** / `-0.0062` | 0.668 -> 0.810 | **1.832 (0.2045)** / `-0.053` |
+| `90m DIAG mean` (1,417, 73) | 0.3692 (0.0412) / +0.3607 | -0.0679 / -0.0358 | 0.7975 -> **0.9040** [0.893, 0.921] | **0.0903 (0.0101)** / `-0.0094` | 0.610 -> 0.811 | **1.185 (0.1323)** / `-0.059` |
+| `90m PRIMARY p95` (2,001, 75) | 0.6178 (0.0690) / +0.0597 | -0.0251 / -0.0242 | 0.8311 -> **0.9020** [0.882, 0.926] | **0.1301 (0.0145)** / `-0.0008` | 0.667 -> 0.806 | **1.865 (0.2082)** / `-0.080` |
+| `30m PRIMARY mean` (22,131, 83) | 0.8628 (0.0963) / +0.0705 | -0.0090 / -0.0077 | 0.8607 -> **0.9076** [0.896, 0.920] | **0.1637 (0.0183)** / `-0.0130` | 0.724 -> 0.810 | **2.706 (0.3020)** / `-0.053` |
+| `30m DIAG mean` (15,868, 83) | **0.4501 (0.0502) / +0.4654** | -0.0571 / -0.0423 | 0.8491 -> **0.9060** [0.895, 0.926] | **0.1110 (0.0124)** / **`-0.0204`** | 0.707 -> 0.810 | **1.466 (0.1636)** / **`-0.174`** |
+
+### 9.3 Flagship Comparison Table: `ALS_t0_struct` vs `B*` vs `Fused` (90 m & 30 m `PRIMARY`)
+
+| Scale & Task (Target) | `eco_only` | `ALS_t0_struct` (8 feat) | `B*` (50 feat, 0 LiDAR) | **`Fused` (58 feat)** | Platt `BSS` / `ECE` (`Fused`) | Closed Canopy (`>=0.90`) AUC | Key Contrasts [95% CI] |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `90m Reg PRIMARY mean` (MAE / R2) | 0.6399 (-0.018) | 0.6369 (-0.010) | 0.5911 (+0.078) | **0.5870 (+0.085)** | -- | -- | `Fused-ALS`: **`-0.0499*`**; `Fused-B*`: `-0.0041` |
+| `90m Reg DIAG mean` (MAE / R2) | 0.4657 (+0.011) | 0.4258 (+0.154) | 0.3870 (+0.313) | **0.3692 (+0.361)** | -- | +0.249 (`B*` +0.257) | `Fused-ALS`: **`-0.0566*`**; `Fused-B*`: **`-0.0179*`** |
+| `90m Head 1 sat_disturbed>0.1` (AUC) | 0.5634 | 0.5204 | 0.6318 | **0.6400** (R20 0.303) | +0.0469 / 0.0377 | -- | `Fused-ALS`: **`+0.1196*`**; `Fused-eco`: **`+0.0766*`** |
+| `90m Head 2A mean>=P90` (AUC) | 0.6553 | 0.6504 | 0.8369 | **0.8449** (R20 0.644) | +0.1527 / 0.0124 | **0.8821** (`B*` 0.8846) | `Fused-ALS`: **`+0.1945*`**; `Fused-B*`: `+0.0080` |
+| `90m Head 2A p95>=P90` (AUC) | 0.5873 | 0.6353 | **0.8113** | 0.8007 (R20 0.547) | +0.0930 / 0.0191 | 0.8621 (`B*` 0.8698) | `B*-ALS`: **`+0.1760*`**; `Fused-ALS`: **`+0.1654*`** |
+| `30m Reg PRIMARY mean` (MAE / R2) | 0.9537 (-0.008) | 0.9242 (+0.008) | 0.8823 (+0.050) | **0.8628 (+0.071)** | -- | -- | `Fused-ALS`: **`-0.0613*`**; `Fused-B*`: **`-0.0195*`** |
+| `30m Reg DIAG mean` (MAE / R2) | 0.6333 (+0.016) | 0.5399 (+0.225) | 0.4962 (+0.358) | **0.4501 (+0.465)** | -- | -- | `Fused-ALS`: **`-0.0898*`**; `Fused-B*`: **`-0.0461*`** |
+| `30m Head 1 sat_disturbed>0.1` (AUC) | 0.6049 | 0.6081 | 0.7120 | **0.7178** (R20 0.436) | +0.0966 / 0.0090 | -- | `Fused-ALS`: **`+0.1097*`**; `Fused-eco`: **`+0.1129*`** |
+| `30m Head 1 loss>0.25` (sec, 4.1% t4) | 0.5583 | 0.6991 | 0.7113 | **0.7686** (R20 0.527) | +0.0856 / 0.0049 | -- | `Fused-ALS`: **`+0.0696*`**; `Fused-B*`: **`+0.0574*`** |
+| `30m Head 2A mean>=P90` (AUC) | 0.5968 | 0.7105 | 0.8354 | **0.8638** (R20 0.663) | +0.1960 / 0.0060 | **0.8922** (`B*` 0.8756) | `Fused-ALS`: **`+0.1533*`**; `Fused-B*`: **`+0.0285*`** |
+| `30m Head 2A p95>=P90` (AUC) | 0.5717 | 0.7468 | 0.8074 | **0.8392** (R20 0.597) | +0.1499 / 0.0080 | **0.8632** (`B*` 0.8379) | `Fused-ALS`: **`+0.0924*`**; `Fused-B*`: **`+0.0318*`** |
+
+### 9.4 Flagship Corridor Ranking & Near-Threshold Clearance Breach (60 m, `risk_adj = (1 - P_sat_dist) * Q90`)
+
+- **30 m non-ROW conformal `s90` shifts (`mean / p95`):** `B*` `+0.178 m / +0.179 m`, `Fused` `+0.159 m / +0.139 m`.
+- **Span ranking highlights (41 CEC lines, 300 m segments):**
+  - `Regime A untrimmed delta_H`: **`Fused_Q90` reaches `R20 = 0.722, rho = +0.753`** (`dR20 vs ALS_t0 = +0.556 [+0.294, +0.800]*`), beating `B*_Q90` (`0.667`) and `ALS_Q90` (`0.611`).
+  - `Regime B untrimmed H_t1`: **`ALS_t0 + Fused_risk_adj` hits `R20 = 0.765, rho = +0.870`** (vs `ALS_t0 0.706, rho +0.832`; `Fused_Q50 rho = +0.885`); on `all_unburned H_t1`, **`ALS_t0 + Fused_Q50` lifts `R20` from `0.542 -> 0.708`** (`dR20 = +0.167 [-0.059, +0.259]`).
+  - `All-canopy all_unburned sat_disturbed_rate`: `Head1_sat_Fused` hits `R20 = 0.400` vs `ALS 0.244` (`+0.156 [-0.054, +0.348]`, `ALS_t0 0.311`).
+- **Near-threshold clearance breach (`C - 3 m <= H_t0 < C`, with `Fused Q90_cal`):**
+  - `300m seg_p95_max C=15m untrim near3m` (`25/52`): `ALS_t0 = 0.649` -> `ALS_Q50 = 0.664 (+0.015)` -> `B*_Q90_cal = 0.816 (+0.167*)` -> **`Fused_Q90_cal = 0.831 (+0.182*)`**.
+  - `30m pix_p95 C=15m near3m`: untrim (`105/492`) `ALS_t0 0.811` -> **`Fused_Q90_cal 0.887 (+0.076*)`**; all-unburned (`124/758`) `0.772` -> **`0.830 (+0.058*)`**.
+  - `30m pix_p95 C=20m near3m`: untrim (`41/163`) `ALS_t0 0.778` -> **`Fused_Q90_cal 0.872 (+0.094*)`**; all-unburned (`47/310`) `0.778` -> **`0.832 (+0.054*)`**.
+  - `30m pix_mean C=10m near3m`: untrim (`147/522`) `ALS_t0 0.852` -> **`Fused_Q90_cal 0.918 (+0.066*)`**; all-unburned (`160/791`) `0.824` -> **`0.859 (+0.035)`** (`Fused_Q50 0.861 (+0.037*)`).
