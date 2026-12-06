@@ -1,0 +1,1236 @@
+{
+  "generated_utc": "2026-12-06T08:33:42.528984+00:00",
+  "git_commit": "c93514c6985764c0c5c55384961123f16f7935e6",
+  "config": "configs/sierra_snr_gate.yaml",
+  "sonoma_west_east_inventory": {
+    "regions_yaml_defined": {
+      "west": {
+        "bbox": {
+          "west": -123.06,
+          "south": 38.475,
+          "east": -122.9,
+          "north": 38.82
+        },
+        "suffix": null,
+        "baseline_years": null
+      },
+      "east": {
+        "bbox": {
+          "west": -122.74,
+          "south": 38.475,
+          "east": -122.58,
+          "north": 38.82
+        },
+        "suffix": null,
+        "baseline_years": null
+      }
+    },
+    "seam_clusters_reserved": [
+      "seam1",
+      "seam2",
+      "seam3",
+      "seam4",
+      "seam5",
+      "seam6",
+      "seam7"
+    ],
+    "local_prebuilt_files": {
+      "west": [],
+      "east": []
+    },
+    "prebuilt_label_npzs_present": false,
+    "documented_legacy_counts": {
+      "study_10m_cells": 1478103,
+      "west_10m_cells": 923611,
+      "east_10m_cells": 965770,
+      "study_90m_blocks": 18539,
+      "west_90m_blocks": 11377,
+      "east_90m_blocks": 11919
+    },
+    "rebuild_source": "USGS 3DEP EPT USGS_LPC_CA_Sonoma_{2013,A2,A3,A4} -> CA_NorthernCA_1_B22"
+  },
+  "sierra_d1_acquisition": {
+    "primary_pair": {
+      "name": "Sierra_Plumas_2018_to_2022",
+      "epoch_a": {
+        "workunit": "CA_NoCAL_Wildfires_PlumasNF_B2_2018",
+        "ql": "QL 1",
+        "spec": "USGS Lidar Base Specification 2.0",
+        "p_method": "linear-mode lidar",
+        "collect_start": "2018-07-07",
+        "collect_end": "2018-09-20",
+        "horiz_crs": "6350",
+        "vert_crs": "5703",
+        "geoid": "GEOID12B",
+        "dem_gsd_meters": 0.5
+      },
+      "epoch_b": {
+        "workunit": "CA_SierraNevada_6_2022",
+        "ql": "QL 1",
+        "spec": "USGS Lidar Base Specification 2022 Revision A",
+        "p_method": "linear-mode lidar",
+        "collect_start": "2021-11-03",
+        "collect_end": "2022-08-19",
+        "horiz_crs": "6339",
+        "vert_crs": "5703",
+        "geoid": "GEOID18",
+        "dem_gsd_meters": 0.5
+      },
+      "overlap_km2": 1897.01,
+      "overlap_bbox_wgs84": [
+        -120.97753,
+        39.60009,
+        -120.0888,
+        40.03639
+      ]
+    },
+    "contrast_pair": {
+      "name": "Sierra_Plumas_B1_2018_to_Sierra4_2022",
+      "epoch_a": {
+        "workunit": "CA_NoCAL_Wildfires_PlumasNF_B1_2018",
+        "ql": "QL 1",
+        "spec": "USGS Lidar Base Specification 2.0",
+        "p_method": "linear-mode lidar",
+        "collect_start": "2017-12-01",
+        "collect_end": "2018-04-24",
+        "horiz_crs": "6350",
+        "vert_crs": "5703",
+        "geoid": "GEOID12B",
+        "dem_gsd_meters": 0.5
+      },
+      "epoch_b": {
+        "workunit": "CA_SierraNevada_4_2022",
+        "ql": "QL 1",
+        "spec": "USGS Lidar Base Specification 2022 Revision A",
+        "p_method": "linear-mode lidar",
+        "collect_start": "2021-11-03",
+        "collect_end": "2021-12-05",
+        "horiz_crs": "6339",
+        "vert_crs": "5703",
+        "geoid": "GEOID18",
+        "dem_gsd_meters": 0.5
+      },
+      "overlap_km2": 958.7,
+      "overlap_bbox_wgs84": [
+        -121.59906,
+        39.93447,
+        -120.80768,
+        40.40714
+      ]
+    },
+    "ept_stream_info": {
+      "epoch_a": {
+        "project": "CA_NoCAL_Wildfires_PlumasNF_B2_2018",
+        "unique_nodes": 934,
+        "bounds_3857": [
+          -13539773,
+          4733936,
+          -13366793,
+          4906916
+        ],
+        "max_depth": 11
+      },
+      "epoch_b": {
+        "project": "CA_SierraNevada_6_2022",
+        "unique_nodes": 1269,
+        "bounds_3857": [
+          -13483119,
+          4753154,
+          -13341587,
+          4894686
+        ],
+        "max_depth": 11
+      }
+    },
+    "gps_dates": {
+      "epoch_a": {
+        "median_date": "2018-09-16",
+        "median_doy": 259,
+        "min_date": "2018-07-14",
+        "max_date": "2018-09-20"
+      },
+      "epoch_b": {
+        "median_date": "2022-07-01",
+        "median_doy": 182,
+        "min_date": "2022-06-01",
+        "max_date": "2022-07-01"
+      }
+    },
+    "baseline_years": 3.789,
+    "frap_2017_2023_fires_in_overlap": 30,
+    "cec_lines_in_overlap": 19
+  },
+  "sierra_d2_admission_and_coreg": {
+    "tiles_selected": 16,
+    "tiles_admitted": 16,
+    "nuth_kaab_shift": {
+      "dx_m": -0.045,
+      "dy_m": 0.0952,
+      "dz_m": -0.0504,
+      "magnitude_m": 0.1053,
+      "iterations": 4.0,
+      "converged": 1.0,
+      "tiles": 16.0,
+      "cells": 742956.0,
+      "rmse_before_m": 0.1658,
+      "rmse_after_m": 0.1539
+    },
+    "per_tile": [
+      {
+        "tile_id": "near_row_00",
+        "stratum": "near_row",
+        "line_dist_m": 3.0,
+        "stats_a": {
+          "n_raw": 1066076,
+          "n_clean": 1066071,
+          "n_kept": 668653,
+          "scan_angle_retained": 0.6272124464505647,
+          "flags_and_class_retained": 0.9999953099028587
+        },
+        "stats_b": {
+          "n_raw": 1242300,
+          "n_clean": 1236306,
+          "n_kept": 732517,
+          "scan_angle_retained": 0.5925046064647426,
+          "flags_and_class_retained": 0.9951750784834581
+        },
+        "density_a": 8.11,
+        "density_b": 8.84,
+        "matched_density": 7.39,
+        "ground_frac_a": 0.8773,
+        "ground_frac_b": 0.6094,
+        "admitted": true,
+        "valid_a": 1.0,
+        "valid_b": 1.0
+      },
+      {
+        "tile_id": "near_row_01",
+        "stratum": "near_row",
+        "line_dist_m": 2.7,
+        "stats_a": {
+          "n_raw": 594489,
+          "n_clean": 594412,
+          "n_kept": 529372,
+          "scan_angle_retained": 0.8905809438571227,
+          "flags_and_class_retained": 0.9998704769978923
+        },
+        "stats_b": {
+          "n_raw": 1209344,
+          "n_clean": 1206276,
+          "n_kept": 556455,
+          "scan_angle_retained": 0.46129990151507616,
+          "flags_and_class_retained": 0.9974630874259103
+        },
+        "density_a": 6.29,
+        "density_b": 6.46,
+        "matched_density": 5.0,
+        "ground_frac_a": 0.9428,
+        "ground_frac_b": 0.6054,
+        "admitted": true,
+        "valid_a": 0.9951,
+        "valid_b": 0.9887
+      },
+      {
+        "tile_id": "near_row_02",
+        "stratum": "near_row",
+        "line_dist_m": 2.0,
+        "stats_a": {
+          "n_raw": 1525188,
+          "n_clean": 1525138,
+          "n_kept": 779479,
+          "scan_angle_retained": 0.5110875212603712,
+          "flags_and_class_retained": 0.9999672171561801
+        },
+        "stats_b": {
+          "n_raw": 2214083,
+          "n_clean": 2062448,
+          "n_kept": 1196121,
+          "scan_angle_retained": 0.5799520763675011,
+          "flags_and_class_retained": 0.9315134075822813
+        },
+        "density_a": 9.06,
+        "density_b": 14.25,
+        "matched_density": 9.01,
+        "ground_frac_a": 0.3625,
+        "ground_frac_b": 0.212,
+        "admitted": true,
+        "valid_a": 1.0,
+        "valid_b": 0.9993
+      },
+      {
+        "tile_id": "near_row_03",
+        "stratum": "near_row",
+        "line_dist_m": 1.8,
+        "stats_a": {
+          "n_raw": 1078123,
+          "n_clean": 1078112,
+          "n_kept": 607228,
+          "scan_angle_retained": 0.5632327624588169,
+          "flags_and_class_retained": 0.9999897970825221
+        },
+        "stats_b": {
+          "n_raw": 1238272,
+          "n_clean": 1238100,
+          "n_kept": 560127,
+          "scan_angle_retained": 0.45240852919796465,
+          "flags_and_class_retained": 0.9998610967541864
+        },
+        "density_a": 7.31,
+        "density_b": 6.49,
+        "matched_density": 5.52,
+        "ground_frac_a": 0.8521,
+        "ground_frac_b": 0.4503,
+        "admitted": true,
+        "valid_a": 0.9998,
+        "valid_b": 0.9999
+      },
+      {
+        "tile_id": "non_row_04",
+        "stratum": "non_row",
+        "line_dist_m": 245.8,
+        "stats_a": {
+          "n_raw": 1839407,
+          "n_clean": 1839363,
+          "n_kept": 944000,
+          "scan_angle_retained": 0.5132211531927086,
+          "flags_and_class_retained": 0.9999760792472792
+        },
+        "stats_b": {
+          "n_raw": 2903701,
+          "n_clean": 2768898,
+          "n_kept": 1642922,
+          "scan_angle_retained": 0.593348689623092,
+          "flags_and_class_retained": 0.9535754542220428
+        },
+        "density_a": 10.99,
+        "density_b": 19.44,
+        "matched_density": 10.99,
+        "ground_frac_a": 0.3183,
+        "ground_frac_b": 0.1734,
+        "admitted": true,
+        "valid_a": 0.9999,
+        "valid_b": 0.9991
+      },
+      {
+        "tile_id": "non_row_05",
+        "stratum": "non_row",
+        "line_dist_m": 16329.6,
+        "stats_a": {
+          "n_raw": 1472484,
+          "n_clean": 1472142,
+          "n_kept": 591982,
+          "scan_angle_retained": 0.40212289303613374,
+          "flags_and_class_retained": 0.9997677394117696
+        },
+        "stats_b": {
+          "n_raw": 2289529,
+          "n_clean": 2097120,
+          "n_kept": 1382620,
+          "scan_angle_retained": 0.6592946517128252,
+          "flags_and_class_retained": 0.9159613178081606
+        },
+        "density_a": 7.0,
+        "density_b": 16.16,
+        "matched_density": 7.0,
+        "ground_frac_a": 0.3478,
+        "ground_frac_b": 0.2552,
+        "admitted": true,
+        "valid_a": 0.9963,
+        "valid_b": 0.9969
+      },
+      {
+        "tile_id": "non_row_06",
+        "stratum": "non_row",
+        "line_dist_m": 6131.8,
+        "stats_a": {
+          "n_raw": 839845,
+          "n_clean": 839720,
+          "n_kept": 506105,
+          "scan_angle_retained": 0.602706854665841,
+          "flags_and_class_retained": 0.9998511630122225
+        },
+        "stats_b": {
+          "n_raw": 2674102,
+          "n_clean": 2505224,
+          "n_kept": 1112423,
+          "scan_angle_retained": 0.4440413312342529,
+          "flags_and_class_retained": 0.9368468368072721
+        },
+        "density_a": 5.84,
+        "density_b": 12.44,
+        "matched_density": 5.84,
+        "ground_frac_a": 0.3456,
+        "ground_frac_b": 0.1836,
+        "admitted": true,
+        "valid_a": 0.9934,
+        "valid_b": 0.995
+      },
+      {
+        "tile_id": "non_row_07",
+        "stratum": "non_row",
+        "line_dist_m": 1728.3,
+        "stats_a": {
+          "n_raw": 1233338,
+          "n_clean": 1233329,
+          "n_kept": 690430,
+          "scan_angle_retained": 0.5598100750083717,
+          "flags_and_class_retained": 0.999992702730314
+        },
+        "stats_b": {
+          "n_raw": 1770357,
+          "n_clean": 1614211,
+          "n_kept": 1053491,
+          "scan_angle_retained": 0.6526352502863628,
+          "flags_and_class_retained": 0.9117997104538802
+        },
+        "density_a": 8.16,
+        "density_b": 12.5,
+        "matched_density": 8.13,
+        "ground_frac_a": 0.6688,
+        "ground_frac_b": 0.3669,
+        "admitted": true,
+        "valid_a": 1.0,
+        "valid_b": 0.9997
+      },
+      {
+        "tile_id": "non_row_08",
+        "stratum": "non_row",
+        "line_dist_m": 9287.4,
+        "stats_a": {
+          "n_raw": 1808160,
+          "n_clean": 1807654,
+          "n_kept": 1027978,
+          "scan_angle_retained": 0.5686807320427472,
+          "flags_and_class_retained": 0.9997201575081851
+        },
+        "stats_b": {
+          "n_raw": 2877025,
+          "n_clean": 2639123,
+          "n_kept": 1402139,
+          "scan_angle_retained": 0.5312897504208784,
+          "flags_and_class_retained": 0.9173097209791364
+        },
+        "density_a": 12.6,
+        "density_b": 16.57,
+        "matched_density": 12.39,
+        "ground_frac_a": 0.2535,
+        "ground_frac_b": 0.1339,
+        "admitted": true,
+        "valid_a": 0.9986,
+        "valid_b": 0.9969
+      },
+      {
+        "tile_id": "non_row_09",
+        "stratum": "non_row",
+        "line_dist_m": 976.0,
+        "stats_a": {
+          "n_raw": 1542474,
+          "n_clean": 1542155,
+          "n_kept": 790646,
+          "scan_angle_retained": 0.5126890617350396,
+          "flags_and_class_retained": 0.9997931893827708
+        },
+        "stats_b": {
+          "n_raw": 2025712,
+          "n_clean": 1999325,
+          "n_kept": 780853,
+          "scan_angle_retained": 0.3905583134307829,
+          "flags_and_class_retained": 0.9869739627350779
+        },
+        "density_a": 9.38,
+        "density_b": 9.09,
+        "matched_density": 8.53,
+        "ground_frac_a": 0.4684,
+        "ground_frac_b": 0.2205,
+        "admitted": true,
+        "valid_a": 1.0,
+        "valid_b": 0.9998
+      },
+      {
+        "tile_id": "non_row_10",
+        "stratum": "non_row",
+        "line_dist_m": 4074.9,
+        "stats_a": {
+          "n_raw": 1197127,
+          "n_clean": 1197029,
+          "n_kept": 927762,
+          "scan_angle_retained": 0.7750539042913748,
+          "flags_and_class_retained": 0.9999181373404826
+        },
+        "stats_b": {
+          "n_raw": 2461012,
+          "n_clean": 2149636,
+          "n_kept": 1698880,
+          "scan_angle_retained": 0.790310545599348,
+          "flags_and_class_retained": 0.8734764397735566
+        },
+        "density_a": 11.56,
+        "density_b": 20.41,
+        "matched_density": 11.56,
+        "ground_frac_a": 0.278,
+        "ground_frac_b": 0.1748,
+        "admitted": true,
+        "valid_a": 0.9964,
+        "valid_b": 0.9978
+      },
+      {
+        "tile_id": "non_row_11",
+        "stratum": "non_row",
+        "line_dist_m": 1591.3,
+        "stats_a": {
+          "n_raw": 1797786,
+          "n_clean": 1797751,
+          "n_kept": 905046,
+          "scan_angle_retained": 0.5034323440787962,
+          "flags_and_class_retained": 0.9999805316094351
+        },
+        "stats_b": {
+          "n_raw": 3094750,
+          "n_clean": 2885125,
+          "n_kept": 1738269,
+          "scan_angle_retained": 0.602493479485291,
+          "flags_and_class_retained": 0.9322643186040875
+        },
+        "density_a": 10.9,
+        "density_b": 21.08,
+        "matched_density": 10.9,
+        "ground_frac_a": 0.2519,
+        "ground_frac_b": 0.115,
+        "admitted": true,
+        "valid_a": 0.9997,
+        "valid_b": 0.9997
+      },
+      {
+        "tile_id": "non_row_12",
+        "stratum": "non_row",
+        "line_dist_m": 11117.3,
+        "stats_a": {
+          "n_raw": 2032471,
+          "n_clean": 2032111,
+          "n_kept": 1133336,
+          "scan_angle_retained": 0.5577136288322833,
+          "flags_and_class_retained": 0.9998228757015475
+        },
+        "stats_b": {
+          "n_raw": 3507776,
+          "n_clean": 3409930,
+          "n_kept": 1336323,
+          "scan_angle_retained": 0.39189162240867115,
+          "flags_and_class_retained": 0.9721059725592512
+        },
+        "density_a": 13.71,
+        "density_b": 15.69,
+        "matched_density": 13.48,
+        "ground_frac_a": 0.3003,
+        "ground_frac_b": 0.1375,
+        "admitted": true,
+        "valid_a": 0.9981,
+        "valid_b": 0.9977
+      },
+      {
+        "tile_id": "non_row_13",
+        "stratum": "non_row",
+        "line_dist_m": 2117.0,
+        "stats_a": {
+          "n_raw": 1251696,
+          "n_clean": 1251666,
+          "n_kept": 663910,
+          "scan_angle_retained": 0.5304210548181384,
+          "flags_and_class_retained": 0.9999760325190781
+        },
+        "stats_b": {
+          "n_raw": 1872380,
+          "n_clean": 1731149,
+          "n_kept": 1114664,
+          "scan_angle_retained": 0.6438868058150974,
+          "flags_and_class_retained": 0.9245714011044767
+        },
+        "density_a": 7.95,
+        "density_b": 13.32,
+        "matched_density": 7.95,
+        "ground_frac_a": 0.6801,
+        "ground_frac_b": 0.272,
+        "admitted": true,
+        "valid_a": 1.0,
+        "valid_b": 0.9992
+      },
+      {
+        "tile_id": "non_row_14",
+        "stratum": "non_row",
+        "line_dist_m": 3920.2,
+        "stats_a": {
+          "n_raw": 1912918,
+          "n_clean": 1912872,
+          "n_kept": 1055900,
+          "scan_angle_retained": 0.551997206295037,
+          "flags_and_class_retained": 0.9999759529681879
+        },
+        "stats_b": {
+          "n_raw": 2233476,
+          "n_clean": 2230587,
+          "n_kept": 865589,
+          "scan_angle_retained": 0.38805435519887815,
+          "flags_and_class_retained": 0.9987065005399655
+        },
+        "density_a": 12.66,
+        "density_b": 9.81,
+        "matched_density": 9.58,
+        "ground_frac_a": 0.3972,
+        "ground_frac_b": 0.2108,
+        "admitted": true,
+        "valid_a": 0.9998,
+        "valid_b": 1.0
+      },
+      {
+        "tile_id": "non_row_15",
+        "stratum": "non_row",
+        "line_dist_m": 17629.8,
+        "stats_a": {
+          "n_raw": 1135237,
+          "n_clean": 1135110,
+          "n_kept": 523146,
+          "scan_angle_retained": 0.46087691941750136,
+          "flags_and_class_retained": 0.9998881290867018
+        },
+        "stats_b": {
+          "n_raw": 2878453,
+          "n_clean": 2870710,
+          "n_kept": 1094437,
+          "scan_angle_retained": 0.38124261942167614,
+          "flags_and_class_retained": 0.9973100133995587
+        },
+        "density_a": 6.44,
+        "density_b": 12.44,
+        "matched_density": 6.44,
+        "ground_frac_a": 0.3131,
+        "ground_frac_b": 0.1605,
+        "admitted": true,
+        "valid_a": 0.8414,
+        "valid_b": 0.8668
+      }
+    ]
+  },
+  "sierra_d4_d5_scale_table": {
+    "1m": {
+      "ddtm_all": {
+        "n": 921600,
+        "median_m": 0.005,
+        "mean_m": -0.0062,
+        "iqr_m": 0.0791,
+        "nmad_m": 0.0578,
+        "lod95_m": 0.1132,
+        "std_m": 0.3048,
+        "p10_m": -0.075,
+        "p25_m": -0.0307,
+        "p75_m": 0.0485,
+        "p90_m": 0.1002,
+        "skewness": -1.398,
+        "annual_median_m_yr": 0.0013
+      },
+      "dchm_open": {
+        "n": 470340,
+        "median_m": 0.012,
+        "mean_m": 0.0454,
+        "iqr_m": 0.075,
+        "nmad_m": 0.0489,
+        "lod95_m": 0.0959,
+        "std_m": 0.1617,
+        "p10_m": -0.0569,
+        "p25_m": -0.0135,
+        "p75_m": 0.0615,
+        "p90_m": 0.1947,
+        "skewness": 1.77,
+        "annual_median_m_yr": 0.0032
+      },
+      "canopy_nonrow": {
+        "n": 317656,
+        "median_m": 0.289,
+        "mean_m": 0.4,
+        "iqr_m": 1.5274,
+        "nmad_m": 1.0797,
+        "lod95_m": 2.1163,
+        "std_m": 2.3039,
+        "p10_m": -1.1983,
+        "p25_m": -0.278,
+        "p75_m": 1.2494,
+        "p90_m": 2.4391,
+        "skewness": -2.159,
+        "annual_median_m_yr": 0.0763
+      },
+      "canopy_nonrow_forest_ge5m": {
+        "n": 267721,
+        "median_m": 0.2828,
+        "mean_m": 0.4337,
+        "iqr_m": 1.5465,
+        "nmad_m": 1.0957,
+        "lod95_m": 2.1476,
+        "std_m": 2.0088,
+        "p10_m": -1.2066,
+        "p25_m": -0.2903,
+        "p75_m": 1.2562,
+        "p90_m": 2.427,
+        "skewness": -1.175,
+        "annual_median_m_yr": 0.0747
+      },
+      "canopy_nonrow_loss_le10pct": {
+        "n": 306973,
+        "median_m": 0.3316,
+        "mean_m": 0.6537,
+        "iqr_m": 1.5028,
+        "nmad_m": 1.0328,
+        "lod95_m": 2.0242,
+        "std_m": 1.6559,
+        "p10_m": -0.8748,
+        "p25_m": -0.2072,
+        "p75_m": 1.2956,
+        "p90_m": 2.4827,
+        "skewness": 2.533,
+        "annual_median_m_yr": 0.0875
+      },
+      "canopy_nonrow_p95": {
+        "n": 0,
+        "median_m": null,
+        "nmad_m": null
+      },
+      "canopy_nonrow_closed": {
+        "n": 0,
+        "median_m": null,
+        "nmad_m": null
+      },
+      "canopy_near_row": {
+        "n": 21089,
+        "median_m": 0.3053,
+        "mean_m": 0.5149,
+        "iqr_m": 1.4613,
+        "nmad_m": 1.0081,
+        "lod95_m": 1.9758,
+        "std_m": 2.2277,
+        "p10_m": -0.8756,
+        "p25_m": -0.2073,
+        "p75_m": 1.254,
+        "p90_m": 2.4432,
+        "skewness": -1.626,
+        "annual_median_m_yr": 0.0806,
+        "mean_loss_share": 0.0254
+      },
+      "sierra_ground_sigma_m": 0.0578,
+      "sierra_ground_lod95_m": 0.1133,
+      "forest_lod95_floor_m": 0.1133,
+      "snr_all_vs_sierra_ground_sigma": 5.0,
+      "snr_all_vs_sierra_ground_lod95": 2.551,
+      "snr_all_vs_forest_lod95_floor": 2.551,
+      "snr_undisturbed_vs_sierra_ground_sigma": 5.737,
+      "snr_undisturbed_vs_sierra_ground_lod95": 2.927,
+      "snr_undisturbed_vs_forest_lod95_floor": 2.927
+    },
+    "10m": {
+      "ddtm_all": {
+        "n": 9216,
+        "median_m": 0.0002,
+        "mean_m": -0.0062,
+        "iqr_m": 0.0633,
+        "nmad_m": 0.0438,
+        "lod95_m": 0.0858,
+        "std_m": 0.2198,
+        "p10_m": -0.0509,
+        "p25_m": -0.024,
+        "p75_m": 0.0393,
+        "p90_m": 0.0805,
+        "skewness": -11.028,
+        "annual_median_m_yr": 0.0001
+      },
+      "dchm_open": {
+        "n": 6163,
+        "median_m": 0.0375,
+        "mean_m": 0.0507,
+        "iqr_m": 0.0743,
+        "nmad_m": 0.0494,
+        "lod95_m": 0.0968,
+        "std_m": 0.0557,
+        "p10_m": -0.002,
+        "p25_m": 0.0079,
+        "p75_m": 0.0822,
+        "p90_m": 0.127,
+        "skewness": 0.91,
+        "annual_median_m_yr": 0.0099
+      },
+      "canopy_nonrow": {
+        "n": 3483,
+        "median_m": 0.4929,
+        "mean_m": 0.4731,
+        "iqr_m": 0.6817,
+        "nmad_m": 0.5033,
+        "lod95_m": 0.9864,
+        "std_m": 0.8552,
+        "p10_m": -0.2069,
+        "p25_m": 0.1602,
+        "p75_m": 0.8419,
+        "p90_m": 1.2647,
+        "skewness": -4.26,
+        "annual_median_m_yr": 0.1301
+      },
+      "canopy_nonrow_forest_ge5m": {
+        "n": 3168,
+        "median_m": 0.4992,
+        "mean_m": 0.464,
+        "iqr_m": 0.6817,
+        "nmad_m": 0.504,
+        "lod95_m": 0.9878,
+        "std_m": 0.8732,
+        "p10_m": -0.2288,
+        "p25_m": 0.1614,
+        "p75_m": 0.8431,
+        "p90_m": 1.242,
+        "skewness": -4.42,
+        "annual_median_m_yr": 0.1318
+      },
+      "canopy_nonrow_loss_le10pct": {
+        "n": 3245,
+        "median_m": 0.5375,
+        "mean_m": 0.5963,
+        "iqr_m": 0.6429,
+        "nmad_m": 0.468,
+        "lod95_m": 0.9173,
+        "std_m": 0.5658,
+        "p10_m": -0.0343,
+        "p25_m": 0.2311,
+        "p75_m": 0.8741,
+        "p90_m": 1.2967,
+        "skewness": 0.759,
+        "annual_median_m_yr": 0.1419
+      },
+      "canopy_nonrow_p95": {
+        "n": 3483,
+        "median_m": 0.4036,
+        "mean_m": 0.4522,
+        "iqr_m": 0.9349,
+        "nmad_m": 0.6655,
+        "lod95_m": 1.3045,
+        "std_m": 1.2754,
+        "p10_m": -0.385,
+        "p25_m": 0.0127,
+        "p75_m": 0.9475,
+        "p90_m": 1.5922,
+        "skewness": -6.018,
+        "annual_median_m_yr": 0.1065
+      },
+      "canopy_nonrow_closed": {
+        "n": 2203,
+        "median_m": 0.5516,
+        "mean_m": 0.5521,
+        "iqr_m": 0.7287,
+        "nmad_m": 0.5411,
+        "lod95_m": 1.0605,
+        "std_m": 0.782,
+        "p10_m": -0.161,
+        "p25_m": 0.19,
+        "p75_m": 0.9187,
+        "p90_m": 1.4057,
+        "skewness": -2.032,
+        "annual_median_m_yr": 0.1456
+      },
+      "canopy_near_row": {
+        "n": 209,
+        "median_m": 0.5327,
+        "mean_m": 0.4983,
+        "iqr_m": 0.8693,
+        "nmad_m": 0.6024,
+        "lod95_m": 1.1806,
+        "std_m": 0.9001,
+        "p10_m": -0.067,
+        "p25_m": 0.1648,
+        "p75_m": 1.0341,
+        "p90_m": 1.3304,
+        "skewness": -3.035,
+        "annual_median_m_yr": 0.1406,
+        "mean_loss_share": 0.0421
+      },
+      "sierra_ground_sigma_m": 0.0494,
+      "sierra_ground_lod95_m": 0.0968,
+      "forest_lod95_floor_m": 0.515,
+      "snr_all_vs_sierra_ground_sigma": 9.978,
+      "snr_all_vs_sierra_ground_lod95": 5.091,
+      "snr_all_vs_forest_lod95_floor": 0.957,
+      "snr_undisturbed_vs_sierra_ground_sigma": 10.881,
+      "snr_undisturbed_vs_sierra_ground_lod95": 5.551,
+      "snr_undisturbed_vs_forest_lod95_floor": 1.044
+    },
+    "30m": {
+      "ddtm_all": {
+        "n": 1024,
+        "median_m": -0.001,
+        "mean_m": -0.0062,
+        "iqr_m": 0.0562,
+        "nmad_m": 0.0387,
+        "lod95_m": 0.0758,
+        "std_m": 0.1751,
+        "p10_m": -0.0422,
+        "p25_m": -0.0219,
+        "p75_m": 0.0343,
+        "p90_m": 0.0746,
+        "skewness": -10.833,
+        "annual_median_m_yr": -0.0003
+      },
+      "dchm_open": {
+        "n": 738,
+        "median_m": 0.0468,
+        "mean_m": 0.0497,
+        "iqr_m": 0.0581,
+        "nmad_m": 0.0434,
+        "lod95_m": 0.085,
+        "std_m": 0.0394,
+        "p10_m": 0.001,
+        "p25_m": 0.0175,
+        "p75_m": 0.0757,
+        "p90_m": 0.1064,
+        "skewness": 0.496,
+        "annual_median_m_yr": 0.0124
+      },
+      "canopy_nonrow": {
+        "n": 400,
+        "median_m": 0.4667,
+        "mean_m": 0.4872,
+        "iqr_m": 0.4394,
+        "nmad_m": 0.3262,
+        "lod95_m": 0.6394,
+        "std_m": 0.4913,
+        "p10_m": 0.0015,
+        "p25_m": 0.2533,
+        "p75_m": 0.6928,
+        "p90_m": 0.9659,
+        "skewness": 0.609,
+        "annual_median_m_yr": 0.1232
+      },
+      "canopy_nonrow_forest_ge5m": {
+        "n": 389,
+        "median_m": 0.4675,
+        "mean_m": 0.4782,
+        "iqr_m": 0.4347,
+        "nmad_m": 0.3251,
+        "lod95_m": 0.6372,
+        "std_m": 0.4792,
+        "p10_m": -0.0024,
+        "p25_m": 0.254,
+        "p75_m": 0.6888,
+        "p90_m": 0.9617,
+        "skewness": 0.527,
+        "annual_median_m_yr": 0.1234
+      },
+      "canopy_nonrow_loss_le10pct": {
+        "n": 388,
+        "median_m": 0.4764,
+        "mean_m": 0.5188,
+        "iqr_m": 0.4301,
+        "nmad_m": 0.3193,
+        "lod95_m": 0.6258,
+        "std_m": 0.4623,
+        "p10_m": 0.0563,
+        "p25_m": 0.2653,
+        "p75_m": 0.6954,
+        "p90_m": 0.9686,
+        "skewness": 0.935,
+        "annual_median_m_yr": 0.1257
+      },
+      "canopy_nonrow_p95": {
+        "n": 400,
+        "median_m": 0.4378,
+        "mean_m": 0.457,
+        "iqr_m": 0.678,
+        "nmad_m": 0.5031,
+        "lod95_m": 0.986,
+        "std_m": 0.6918,
+        "p10_m": -0.2549,
+        "p25_m": 0.0933,
+        "p75_m": 0.7714,
+        "p90_m": 1.2304,
+        "skewness": -0.109,
+        "annual_median_m_yr": 0.1155
+      },
+      "canopy_nonrow_closed": {
+        "n": 187,
+        "median_m": 0.5295,
+        "mean_m": 0.6132,
+        "iqr_m": 0.4801,
+        "nmad_m": 0.3612,
+        "lod95_m": 0.708,
+        "std_m": 0.5589,
+        "p10_m": 0.0512,
+        "p25_m": 0.3455,
+        "p75_m": 0.8256,
+        "p90_m": 1.1862,
+        "skewness": 0.687,
+        "annual_median_m_yr": 0.1398
+      },
+      "canopy_near_row": {
+        "n": 16,
+        "median_m": 0.5342,
+        "mean_m": 0.6068,
+        "iqr_m": 0.4057,
+        "nmad_m": 0.3395,
+        "lod95_m": 0.6654,
+        "std_m": 0.3498,
+        "p10_m": 0.205,
+        "p25_m": 0.4401,
+        "p75_m": 0.8458,
+        "p90_m": 0.9514,
+        "skewness": 0.171,
+        "annual_median_m_yr": 0.141,
+        "mean_loss_share": 0.0379
+      },
+      "sierra_ground_sigma_m": 0.0434,
+      "sierra_ground_lod95_m": 0.0851,
+      "forest_lod95_floor_m": 0.411,
+      "snr_all_vs_sierra_ground_sigma": 10.753,
+      "snr_all_vs_sierra_ground_lod95": 5.486,
+      "snr_all_vs_forest_lod95_floor": 1.136,
+      "snr_undisturbed_vs_sierra_ground_sigma": 10.977,
+      "snr_undisturbed_vs_sierra_ground_lod95": 5.6,
+      "snr_undisturbed_vs_forest_lod95_floor": 1.159
+    },
+    "90m": {
+      "ddtm_all": {
+        "n": 64,
+        "median_m": -0.0055,
+        "mean_m": -0.0021,
+        "iqr_m": 0.049,
+        "nmad_m": 0.0298,
+        "lod95_m": 0.0585,
+        "std_m": 0.0906,
+        "p10_m": -0.0367,
+        "p25_m": -0.0191,
+        "p75_m": 0.03,
+        "p90_m": 0.0748,
+        "skewness": -5.249,
+        "annual_median_m_yr": -0.0015
+      },
+      "dchm_open": {
+        "n": 50,
+        "median_m": 0.0515,
+        "mean_m": 0.0509,
+        "iqr_m": 0.0499,
+        "nmad_m": 0.0378,
+        "lod95_m": 0.0741,
+        "std_m": 0.0333,
+        "p10_m": 0.0049,
+        "p25_m": 0.0255,
+        "p75_m": 0.0754,
+        "p90_m": 0.0946,
+        "skewness": 0.236,
+        "annual_median_m_yr": 0.0136
+      },
+      "canopy_nonrow": {
+        "n": 22,
+        "median_m": 0.5097,
+        "mean_m": 0.527,
+        "iqr_m": 0.3213,
+        "nmad_m": 0.2367,
+        "lod95_m": 0.4639,
+        "std_m": 0.3942,
+        "p10_m": 0.0909,
+        "p25_m": 0.3257,
+        "p75_m": 0.647,
+        "p90_m": 0.8677,
+        "skewness": 1.759,
+        "annual_median_m_yr": 0.1345
+      },
+      "canopy_nonrow_forest_ge5m": {
+        "n": 22,
+        "median_m": 0.5097,
+        "mean_m": 0.527,
+        "iqr_m": 0.3213,
+        "nmad_m": 0.2367,
+        "lod95_m": 0.4639,
+        "std_m": 0.3942,
+        "p10_m": 0.0909,
+        "p25_m": 0.3257,
+        "p75_m": 0.647,
+        "p90_m": 0.8677,
+        "skewness": 1.759,
+        "annual_median_m_yr": 0.1345
+      },
+      "canopy_nonrow_loss_le10pct": {
+        "n": 22,
+        "median_m": 0.5097,
+        "mean_m": 0.527,
+        "iqr_m": 0.3213,
+        "nmad_m": 0.2367,
+        "lod95_m": 0.4639,
+        "std_m": 0.3942,
+        "p10_m": 0.0909,
+        "p25_m": 0.3257,
+        "p75_m": 0.647,
+        "p90_m": 0.8677,
+        "skewness": 1.759,
+        "annual_median_m_yr": 0.1345
+      },
+      "canopy_nonrow_p95": {
+        "n": 22,
+        "median_m": 0.3961,
+        "mean_m": 0.346,
+        "iqr_m": 0.4484,
+        "nmad_m": 0.3722,
+        "lod95_m": 0.7295,
+        "std_m": 0.6601,
+        "p10_m": -0.3078,
+        "p25_m": 0.229,
+        "p75_m": 0.6773,
+        "p90_m": 1.0418,
+        "skewness": -0.504,
+        "annual_median_m_yr": 0.1045
+      },
+      "canopy_nonrow_closed": {
+        "n": 6,
+        "median_m": 0.7269,
+        "mean_m": 0.8008,
+        "iqr_m": 0.3003,
+        "nmad_m": 0.2695,
+        "lod95_m": 0.5282,
+        "std_m": 0.6051,
+        "p10_m": 0.2858,
+        "p25_m": 0.5834,
+        "p75_m": 0.8836,
+        "p90_m": 1.3897,
+        "skewness": null,
+        "annual_median_m_yr": 0.1919
+      },
+      "canopy_near_row": {
+        "n": 2,
+        "median_m": null,
+        "nmad_m": null,
+        "mean_loss_share": 0.0208
+      },
+      "sierra_ground_sigma_m": 0.0378,
+      "sierra_ground_lod95_m": 0.0741,
+      "forest_lod95_floor_m": 0.221,
+      "snr_all_vs_sierra_ground_sigma": 13.484,
+      "snr_all_vs_sierra_ground_lod95": 6.88,
+      "snr_all_vs_forest_lod95_floor": 2.306,
+      "snr_undisturbed_vs_sierra_ground_sigma": 13.484,
+      "snr_undisturbed_vs_sierra_ground_lod95": 6.88,
+      "snr_undisturbed_vs_forest_lod95_floor": 2.306
+    }
+  },
+  "sierra_snr_gate": {
+    "min_snr_required": 1.5,
+    "median_growth_all_30m_m": 0.4667,
+    "median_growth_all_90m_m": 0.5097,
+    "median_growth_undisturbed_30m_m": 0.4764,
+    "median_growth_undisturbed_90m_m": 0.5097,
+    "snr_30m_undisturbed": 1.159,
+    "snr_90m_undisturbed": 2.306,
+    "snr_30m_all": 1.136,
+    "snr_90m_all": 2.306,
+    "open_bias_30m_m": 0.0468,
+    "bias_inverted": false,
+    "passed_90m_only": true,
+    "passed": false,
+    "verdict": "FAIL_KILL_SWITCH",
+    "reasons": [
+      "snr_30m_undisturbed_1.159_below_1.5"
+    ]
+  },
+  "backup_ca_3dep_pairs_ge6yr": [
+    {
+      "name": "LakeCounty_2015_to_NorthCoastRanges_2023",
+      "epoch_a": {
+        "workunit": "CA_LakeCounty_2015",
+        "ql": "QL 2",
+        "spec": "USGS Lidar Base Specification 1.2",
+        "p_method": "linear-mode lidar",
+        "collect_start": "2015-12-29",
+        "collect_end": "2016-02-14",
+        "horiz_crs": "6339",
+        "vert_crs": "5703",
+        "geoid": "GEOID12B",
+        "dem_gsd_meters": 1
+      },
+      "epoch_b": {
+        "workunit": "CA_NorthCoastRanges_2_B23",
+        "ql": "QL 1",
+        "spec": "USGS Lidar Base Specification 2022 Revision A",
+        "p_method": "linear-mode lidar",
+        "collect_start": "2023-09-16",
+        "collect_end": "2023-12-15",
+        "horiz_crs": "6339",
+        "vert_crs": "5703",
+        "geoid": "GEOID18",
+        "dem_gsd_meters": 0.5
+      },
+      "overlap_km2": 2788.0,
+      "overlap_bbox_wgs84": [
+        -123.09537,
+        38.66663,
+        -122.33901,
+        39.36219
+      ]
+    },
+    {
+      "name": "SanBernardino_2013_to_EMRI_2021",
+      "epoch_a": {
+        "workunit": "CA_SanBernardinoCo_AreaB_2013",
+        "ql": "QL 2",
+        "spec": "USGS Lidar Base Specification 1.0",
+        "p_method": "linear-mode lidar",
+        "collect_start": "2013-03-10",
+        "collect_end": "2013-03-19",
+        "horiz_crs": "6424",
+        "vert_crs": "6360",
+        "geoid": "GEOID12A",
+        "dem_gsd_meters": 0.9144000000000001
+      },
+      "epoch_b": {
+        "workunit": "CA_SanBern_EMRI_2_2021",
+        "ql": "QL 2",
+        "spec": "USGS Lidar Base Specification 2021 Revision A",
+        "p_method": "linear-mode lidar",
+        "collect_start": "2021-11-07",
+        "collect_end": "2021-11-16",
+        "horiz_crs": "6340",
+        "vert_crs": "5703",
+        "geoid": "GEOID18",
+        "dem_gsd_meters": 1
+      },
+      "overlap_km2": 12.01,
+      "overlap_bbox_wgs84": [
+        -117.51754,
+        34.34804,
+        -116.86507,
+        34.92535
+      ]
+    },
+    {
+      "name": "LosAngeles_2016_to_B23",
+      "epoch_a": {
+        "workunit": "CA_LosAngeles_2016",
+        "ql": "QL 2",
+        "spec": "USGS Lidar Base Specification 1.2",
+        "p_method": "linear-mode lidar",
+        "collect_start": "2015-09-27",
+        "collect_end": "2016-10-18",
+        "horiz_crs": "2229",
+        "vert_crs": "6360",
+        "geoid": "GEOID12B",
+        "dem_gsd_meters": null
+      },
+      "epoch_b": {
+        "workunit": "CA_LosAngeles_1_B23",
+        "ql": "QL 1",
+        "spec": "USGS Lidar Base Specification 2023 Revision A",
+        "p_method": "linear-mode lidar",
+        "collect_start": "2023-01-08",
+        "collect_end": "2024-01-07",
+        "horiz_crs": "6340",
+        "vert_crs": "5703",
+        "geoid": "GEOID18",
+        "dem_gsd_meters": 0.5
+      },
+      "overlap_km2": 10561.44,
+      "overlap_bbox_wgs84": [
+        -118.94574,
+        33.29609,
+        -117.64529,
+        34.8242
+      ]
+    }
+  ]
+}

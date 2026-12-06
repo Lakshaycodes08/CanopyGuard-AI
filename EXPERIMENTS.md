@@ -590,3 +590,102 @@ interval width relative to `B*` alone (Stage 2) across every case.
   - `30m pix_p95 C=15m near3m`: untrim (`105/492`) `ALS_t0 0.811` -> **`Fused_Q90_cal 0.887 (+0.076*)`**; all-unburned (`124/758`) `0.772` -> **`0.830 (+0.058*)`**.
   - `30m pix_p95 C=20m near3m`: untrim (`41/163`) `ALS_t0 0.778` -> **`Fused_Q90_cal 0.872 (+0.094*)`**; all-unburned (`47/310`) `0.778` -> **`0.832 (+0.054*)`**.
   - `30m pix_mean C=10m near3m`: untrim (`147/522`) `ALS_t0 0.852` -> **`Fused_Q90_cal 0.918 (+0.066*)`**; all-unburned (`160/791`) `0.824` -> **`0.859 (+0.035)`** (`Fused_Q50 0.861 (+0.037*)`).
+
+---
+
+## 10. Step 2 External Expansion: Sonoma West/East Inventory & Sierra `2018->2022` Phase 1 SNR Gate
+
+Artifact: `reports/phase2_sierra_snr_gate.json` (`scripts/phase2_sierra_snr_gate.py`,
+`configs/sierra_snr_gate.yaml`, `seed = 42`). Executed strictly before any external
+satellite downloads or model training.
+
+### 10.1 Sonoma West & East (`2013->2022`) Inventory Check
+
+- **`configs/regions.yaml`:** `west` (`[-123.06, 38.475, -122.90, 38.82]`) and `east`
+  (`[-122.74, 38.475, -122.58, 38.82]`) are configured, plus `seam1`..`seam7`.
+- **Storage check:** `0` prebuilt `west`/`east` files exist under local `data/`
+  (`prebuilt_label_npzs_present: false`), in any remote compute cache,
+  or in Drive as `labels_2013-2022_{west,east}.npz` (Drive contains only `truth4`,
+  `echosat_drop_percent_x3_{study,west,east}.tif`, `canopyGuard_Notes`, and individual
+  `labels1322` CHM GeoTIFF tiles).
+- **Documented legacy counts (`8.96 yr`, same baseline as Sonoma Study):** `study`:
+  `1,478,103` (10 m) / `18,539` (90 m); `west`: `923,611` / `11,377`; `east`:
+  `965,770` / `11,919`.
+- **Rebuild path:** Stream USGS 3DEP EPT `USGS_LPC_CA_Sonoma_{2013,A2,A3,A4} -> CA_NorthernCA_1_B22`.
+
+### 10.2 Sierra `2018->2022` Mandatory Phase 1 Audit (`D1` / `D2` / `D4` / `D5`)
+
+- **D1 Acquisition & Leaf-On Pair:**
+  - Primary pair: `CA_NoCAL_Wildfires_PlumasNF_B2_2018` (`QL 1`, WESMG `2018-07-07` to
+    `2018-09-20`, `EPSG:6350/5703`, `GEOID12B`) -> `CA_SierraNevada_6_2022` (`QL 1`, WESMG
+    `2021-11-03` to `2022-08-19`, `EPSG:6339/5703`, `GEOID18`), overlapping **`1,897.01 km^2`**
+    (`[-120.97753, 39.60009, -120.0888, 40.03639]`).
+  - Contrast pair: `PlumasNF_B1_2018` (`QL 1`, `2017-12-01..2018-04-24`, `GEOID12B`) ->
+    `SierraNevada_4_2022` (`QL 1`, `2021-11-03..2021-12-05`, `GEOID18`), `958.7 km^2` (winter
+    leaf-off; excluded).
+  - Streamed `gps_time` across 16 tiles: Epoch A median `2018-09-16` (`DOY 259`,
+    `2018-07-14..2018-09-20`), Epoch B median `2022-07-01` (`DOY 182`, `2022-06-01..2022-07-01`),
+    actual elapsed interval = **`3.789 years`** (leaf-on summer overlap).
+  - Hazards & corridors in overlap: `30` FRAP `2017-2023` fires and `19` CEC lines intersect
+    the overlap box; selected `16` dispersed 250 m tiles (`12` non-ROW `245.8..17,629.8 m`,
+    `4` near-ROW `1.8..3.0 m`) in `[-120.74, 39.595, -120.35, 39.84]`, strictly disjoint from
+    `200 m` FRAP fire buffers (`depth <= 11`, `934` + `1,269` unique LAZ nodes).
+  - Harmonization & class shift: Filtered `|SA| <= 15 deg` (`39%-89%` kept), dropped classes
+    `{7, 9, 12, 18}` and synthetic/withheld/overlap flags (scrubbing up to `12.7%` 2022
+    outliers), and matched 10 m local densities (`5.84..13.71` vs `6.46..21.08` -> matched
+    `5.00..13.48 pts/m2`). Classified ground fraction (`cls == 2`) shifted systematically
+    downward in all 16 tiles (`0.252..0.943` in 2018 -> `0.115..0.609` in 2022).
+- **D2 Admission & Pooled Nuth-Kaab Coregistration:**
+  - **`16 / 16` tiles admitted** (`valid_a = 0.8414..1.0000`, `valid_b = 0.8668..1.0000`).
+  - Pooled Nuth-Kaab across 16 DTMs (`742,956` cells): converged in `4` iterations with
+    `dx = -0.0450 m`, `dy = +0.0952 m`, `dz = -0.0504 m`, magnitude **`0.1053 m`**, reducing
+    DTM RMSE `0.1658 m -> 0.1539 m` (`240x240` core after `5 m` border crop).
+
+| Scale | `ddtm_all` NMAD m | `dchm_open` med / NMAD m | Non-ROW all med m (`m/yr`) / skew (`n`) | Non-ROW `loss<=10%` med m (`m/yr`) / skew | Conservative `forest_lod95_floor` m | SNR undisturbed (`vs ground_sigma` / **`vs forest_lod95`**) | Near-ROW `<=60m` med m (`loss_share`) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `1m` | 0.0578 | +0.0120 / 0.0489 | +0.2890 (0.0763) / -2.159 (`317,656`) | +0.3316 (0.0875) / +2.533 | 0.1133 | 5.74x / 2.93x | +0.3053 (0.0254) |
+| `10m` | 0.0438 | +0.0375 / 0.0494 | +0.4929 (0.1301) / -4.260 (`3,483`) | +0.5375 (0.1419) / +0.759 | 0.5150 | 10.88x / 1.04x | +0.5327 (0.0421) |
+| **`30m`** | 0.0387 | +0.0468 / 0.0434 | +0.4667 (0.1232) / +0.609 (`400`) | +0.4764 (0.1257) / +0.935 | **0.4110** | 10.98x / **`1.159x`** (`1.136x` all) | +0.5342 (0.0379) |
+| **`90m`** | 0.0298 | +0.0515 / 0.0378 | +0.5097 (0.1345) / +1.759 (`22`) | +0.5097 (0.1345) / +1.759 | **0.2210** | 13.48x / **`2.306x`** | `n=2` (0.0208) |
+
+Additional D4/D5 breakdown: `30m` `p95_change` median = `+0.4378 m` (`0.1155 m/yr`),
+closed `>=70%` (`n = 187`) = `+0.5295 m`; `90m` `p95_change` = `+0.3961 m`, closed `>=70%`
+(`n = 6`) = `+0.7269 m` (`0.1919 m/yr`).
+
+### 10.3 Hard Kill-Switch Verdict & Verified `>= 6 yr` CA Backup Pairs
+
+- **Verdict: `FAIL_KILL_SWITCH`** (`passed = false`, `passed_90m_only = true`,
+  `bias_inverted = false`, `reasons = ["snr_30m_undisturbed_1.159_below_1.5"]`).
+- **Interpretation:** Although Sierra `2018->2022` detects real positive conifer growth
+  (`+0.476 m` at 30 m, `+0.510 m` at 90 m, `~0.126-0.135 m/yr`) and clears `1.5x` at 90 m
+  (`2.306x`), the `3.789 yr` baseline leaves 30 m growth below the mandatory `1.5x` threshold
+  against the conservative cross-campaign forest LoD95 noise floor (`1.159x < 1.5x`). Per the
+  hard kill-switch rule, halt before downloading Sierra Landsat or training Sierra models.
+- **Verified CA `>= 6 yr` 3DEP Backup Pairs (live WESMG metadata):**
+  1. `CA_LakeCounty_2015` (QL2, `2015-12-29..2016-02-14`, `GEOID12B`) ->
+     `CA_NorthCoastRanges_2_B23` (QL1, `2023-09-16..2023-12-15`, `GEOID18`): **`2,788.0 km^2`**
+     (`~7.9 yr`, Coast Range contiguous to Sonoma; verify winter/autumn phenology in D1/D2).
+  2. `CA_LosAngeles_2016` (QL2, `2015-09-27..2016-10-18`, `GEOID12B`) ->
+     `CA_LosAngeles_1_B23` (QL1, `2023-01-08..2024-01-07`, `GEOID18`): **`10,561.44 km^2`**
+     (`~7.3 yr`, chaparral/WUI biome differs sharply from northern conifer/redwood forest).
+  3. `CA_SanBernardinoCo_AreaB_2013` -> `CA_SanBern_EMRI_2_2021`: only **`12.01 km^2`**
+     overlap (too small for operational benchmarking).
+- **Next recommendation:** Rebuild **Sonoma West & East (`2013->2022`)** (`8.96 yr`, matching
+  configs already in `configs/regions.yaml`) from USGS 3DEP EPT for pure spatial transfer +
+  Meyer & Pebesma AoA validation without a 3.8-yr baseline confound, and optionally follow with
+  `CA_LakeCounty_2015 -> CA_NorthCoastRanges_2_B23` (`2,788.0 km^2`, `~7.9 yr`) after Phase 1
+  screening.
+
+---
+
+## 11. Phase 2 Exit Summary & Next-Step Decisions
+
+1. **Canonical Sonoma Flagship (`Fused = ALS_t0_struct + B*`, 58 features):**
+   - `B* = B0 + B3 + B4` beats `B0` on `10/10` benchmarks (`95% CI < 0`), passes `0/5` sham-leakage checks (`max R2 = -0.0077`), and achieves calibrated `90.2%-90.8%` `Q90` CQR coverage.
+   - `loss_share > 0.1` is retired from operational claims (`26.0%-30.5%` null rate on `truth4`); optically confirmed `sat_disturbed > 0.1` is the primary Head 1 disturbance target (`30 m Fused AUC = 0.7178`), with `30 m loss_share > 0.25` retained strictly as secondary (`truth4` null `4.1%`, `Fused AUC = 0.7686`).
+   - `Head 2A` retains strongest skill inside closed canopy (`canopy_share >= 0.90`: `Fused AUC = 0.8821` at `90 m`, `0.8922` at `30 m`), `Stage 5` corridor ranking reaches `Regime B R@20% = 0.765`, and near-3 m threshold-breach (`seg_p95_max C=15 m`) lifts `0.649 -> 0.831 (+0.182*)`.
+   - Meyer & Pebesma (2021) weighted AoA cleanly flags out-of-support transfer (`in-AoA R2 = +0.058 / +0.253` vs `out-AoA = -0.243 / -0.115` on `N/S` split).
+2. **External Validation Sequence:**
+   - Rebuild **Sonoma West & East (`2013->2022`)** from 3DEP EPT for pure `8.96-yr` spatial transfer + AoA validation, then test a `>= 6 yr` CA pair (`CA_LakeCounty_2015 -> CA_NorthCoastRanges_2_B23`, `~7.9 yr`) after Phase 1 SNR screening (Sierra `2018->2022` halted at `1.159x < 1.5x` 30 m SNR).
+3. **Phase 3 Deep Learning Scope (Post Multi-Region Tabular Baseline):**
+   - Focus strictly on multi-year 30 m Landsat (and post-2017 Sentinel-2 where applicable) spatio-temporal patch context for `Head 1` and `Head 2A`, benchmarked on the exact same 2,000 m dispersed and cross-region splits.
