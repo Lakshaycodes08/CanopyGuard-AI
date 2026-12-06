@@ -2,171 +2,87 @@
 
 [![CI](https://github.com/Lakshaycodes08/CanopyGuard-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Lakshaycodes08/CanopyGuard-AI/actions/workflows/ci.yml)
 
-CanopyGuard-AI forecasts, from an airborne LiDAR survey at t0 and open data
-available up to t0, which transmission-corridor spans will carry vegetation
-within clearance distance by t0 + k years, and ranks spans against cyclic,
-current-height-first and random allocation.
+CanopyGuard-AI forecasts, from an airborne LiDAR survey at `t0` and open Earth-observation data available strictly up to `t0`, which transmission-corridor spans will experience vegetation growth or clearance breach by `t0 + k` years, and ranks spans against operational baselines (`cyclic`, `current_height_first`, and `random`).
 
-The project is built as a reproducible research pipeline, not an application. Each stage reads files from disk and writes documented outputs that can be rerun independently.
+The project is built as a reproducible research pipeline, not an application. Each stage reads documented files from disk (with `.provenance.json` SHA-256 sidecars) and writes outputs that can be rerun independently.
 
-New to the project, remote sensing, or machine learning? Start with
-[`docs/PROJECT_FROM_SCRATCH.md`](docs/PROJECT_FROM_SCRATCH.md).
+> **Disclaimer:** All corridor rankings, risk scores, and near-threshold breach probabilities in this repository are research prioritizations, not NERC FAC-003, CPUC GO-95, regulatory clearance, or safety certifications (`AGENTS.md` Section 6). Public CEC power-line geometries are approximate centerlines without conductor height or sag.
 
-## Research goal
+## Documentation & Phase 2 Results
 
-The goal is a defensible journal paper. The research question, hypotheses,
-baselines, and evaluation rules are in
-[`reports/research_design.md`](reports/research_design.md) and are revised as
-evidence accumulates. The current manuscript direction is:
+- **Full Experiment Ledger:** [`EXPERIMENTS.md`](EXPERIMENTS.md) (Sections 1-14) records the locked Phase 1-2 data/evaluation contract, `truth4` 1-year null error floor (`-0.117 m` bias / `0.221 m` LoD95 at `90 m`; `-0.154 m` / `0.411 m` at `30 m`), `B0-B5` ablations (`B*` locked), spatial split-conformal CQR (`89.9%-90.8%` `Q90` coverage), Two-Head modeling (`sat_disturbed > 0.1` + `Head 2A`), `Fused` (`ALS_t0_struct + B*`, 58 features), Meyer & Pebesma (2021) weighted Applicability Domain (AoA), multi-region Sonoma transfer (`Study + West + East`, `63` CEC lines / `352.89 km`), open formulations (`C1-C3`), and multi-interval/seasonal/`ECHOSAT` boundary audits (`seam1..5,7`, `LakeCounty 2015->2023`, Sierra `2018->2022` SNR Gate).
+- **Research Design & Claims:** [`reports/research_design.md`](reports/research_design.md), [`reports/claims_log.md`](reports/claims_log.md), and [`reports/direction_brief.md`](reports/direction_brief.md).
+- **Structured Output Artifacts:** JSON evaluation reports live under [`reports/`](reports/) (`phase2_sonoma_flagship.json`, `phase2_multiregion_transfer.json`, `phase2_open_formulations.json`, `phase2_multi_interval_audit.json`, `phase2_sierra_snr_gate.json`, `phase2_adversarial_audit.json`).
 
-> Span-level forecasting of vegetation encroachment on transmission corridors from airborne LiDAR and open earth-observation data, ranked against operational allocation baselines.
+## Data Roles & Causal Contract
 
-## Data roles
+- **Repeat airborne LiDAR (Sonoma 2013, 2022, 2023; plus seam/external EPT checks):** Supplies `t0` canopy structure (`ALS_t0_struct`, strictly at `t0`), `t1 - t0` change labels, and the 1-year `2022->2023` (`truth4`) detection noise floor. Target-epoch LiDAR never enters predictors, and `loss_share <= 0.1` (`DIAG`) is strictly an offline biological growth upper bound.
+- **Landsat 5/7/8 Collection 2 Level-2 (`<= t0`):** Roy-harmonized `1985-2013` optical history (`B0` summer composites, `B3` spring-vs-summer phenology, `B4` disturbance-recovery) via Planetary Computer STAC. Post-`t0` `2014-2021` imagery is strictly isolated to diagnostic monitoring (`C3`) and `SECONDARY` optical disturbance labels (`sat_disturbed`).
+- **USGS 3DEP / NASADEM:** Elevation, slope, aspect, TWI, heat load, and local relief.
+- **USGS GAP / LANDFIRE 2011 & Sonoma Veg Map:** Ecosystem strata and vegetation-alliance baselines.
+- **CAL FIRE FRAP / MTBS:** Pre-cutoff fire-age predictors and post-cutoff disturbance screening.
+- **California Energy Commission (CEC) transmission lines:** Approximate corridor context (`60 m` corridor evaluation; `>= 50 m` non-ROW training).
+- **ECHOSAT (`2018-2024`):** Strictly passive external diagnostic cross-check (`allowed_as_feature: false`); never used as a feature or training target.
 
-- Sonoma County 2013, 2022 and 2023 airborne LiDAR: label source and
-  label-quality truth. The 2022 and 2023 pair is one year apart and measures
-  the detection noise floor.
-- Landsat 5/7/8 history to the forecast cutoff: as-of temporal predictors.
-- USGS 3DEP: terrain predictors and site quality.
-- LANDFIRE / Sonoma vegetation map: vegetation type stratification.
-- TerraClimate: climate normals and climatic water deficit.
-- CAL FIRE FRAP, MTBS: disturbance history before the cutoff.
-- GEDI: independent cross-check, not a training target.
-- OpenStreetMap power lines, cross-checked against California Energy
-  Commission transmission lines: span construction and voltage.
+`tests/test_truth_isolation.py` fails the build if a feature or model module imports the LiDAR package or references a truth path at or after its own epoch.
 
-No source dated after its forecast cutoff enters a feature for that cutoff.
-`tests/test_truth_isolation.py` fails the build if a feature or model module
-imports the LiDAR package or references a truth path at or after its own
-epoch.
-
-## Pipeline
+## Pipeline & Key Entrypoints
 
 ```text
-LiDAR epochs -> matched CHMs -> co-registration -> label-quality noise floor
-LiDAR t0 structure + terrain + Landsat history + climate + fire + veg type
-                                        -> as-of feature store (per cutoff)
-feature store -> disturbance hazard head + conditional growth head
-              -> product benchmark
-              -> corridor spans -> span ranking -> output table and map
+3DEP EPT / LiDAR epochs -> density-matched CHMs -> Nuth-Kaab coreg -> noise floor (D1-D5)
+ALS_t0_struct + B* (Landsat <= t0, terrain, GAP 2011, FRAP <= t0) -> feature table
+feature table -> Head 1 (sat_disturbed) + Head 2A (fast growth) + CQR (Q50/Q90) + AoA
+              -> 60 m corridor spans -> span ranking & near-3m breach evaluation
 ```
 
-Every arrow is a file under `data/interim` or `data/processed`. Root data directories are present in git with `.gitkeep` files, but real data is ignored by git and should be tracked with DVC.
+Key Phase 2 scripts in [`scripts/`](scripts/):
+- `scripts/build_phase2_region_table.py`: Build provenance-verified 3-region (`Study`, `West`, `East`) feature/label tables.
+- `scripts/phase2_sonoma_flagship.py`: Canonical Sonoma `Fused` (`ALS_t0_struct + B*`) sham audit, CQR, Two-Head, and corridor ranking.
+- `scripts/phase2_multiregion_transfer.py`: Zero-shot, LORO, AoA, and pooled 3-region Sonoma transfer + corridor breach evaluation.
+- `scripts/phase2_open_formulations.py`: Adaptive conformal (`C1`), `3x3`/`5x5` spatial context (`C2`), and `t0` forecast vs post-`t0` monitoring (`C3`).
+- `scripts/phase2_sierra_snr_gate.py`: Mandatory Phase 1 D1/D2/D4/D5 SNR gate on `Sierra 2018->2022` and Sonoma `West`/`East` inventory.
+- `scripts/phase2_multi_interval_audit.py`: Multi-interval (`seam1..7`), cross-season (`LakeCounty`), and diagnostic `ECHOSAT` boundary audits.
+- `scripts/phase2_adversarial_audit.py`: 6-check adversarial peer-review stress test.
 
-## Dependency strategy
+## Dependency Strategy
 
-`environment.yml` is the canonical dependency source and is what CI installs
-from. Use conda because the geospatial stack relies on compiled packages.
-
-A plain virtual environment also works for day-to-day development, since
-every dependency in `pyproject.toml` ships a wheel and needs no compiler:
+`environment.yml` is the canonical dependency source used by CI. Use conda when compiled geospatial packages are needed, or a local virtual environment for day-to-day CPU development:
 
 ```bash
 uv venv --python 3.11 --seed
 source .venv/bin/activate
-uv pip install -e ".[dev]"
-make check
+uv pip install -e ".[dev,models]"
 ```
 
-`python -m venv` and `pip` work identically if uv is not installed. Keep
-`pyproject.toml` a subset of `environment.yml`, not an independent source: a
-dependency belongs in `environment.yml` first.
+`environment-lidar.yml` is separate and carries PDAL/GDAL for streaming USGS 3DEP EPT point clouds into canopy height rasters. Keep `pyproject.toml` a subset of `environment.yml`, and never commit `.venv/`.
 
-Optional extras: `.[models]` adds SciPy, scikit-learn and LightGBM for the
-modelling stage. LightGBM needs an OpenMP runtime on macOS, so install that
-extra only when the modelling stage begins.
-
-`environment-lidar.yml` is separate and carries PDAL and GDAL. It is used
-only for the step that turns LiDAR point clouds into canopy height rasters.
-That step reads USGS 3DEP cloud-optimised point clouds over HTTPS by bounding
-box, so no point-cloud file is downloaded, and it normally runs on a hosted
-notebook rather than a laptop. Its outputs are small rasters consumed by the
-working environment.
-
-```bash
-uv venv --python 3.11 --seed
-source .venv/bin/activate
-uv pip install -e ".[dev]"
-python -m pytest
-```
-
-Do not add a second dependency source unless there is a concrete reason. A local `.venv` may exist on one machine for temporary execution, but it is ignored and is not the project setup path.
-
-## Checks
+## Checks & Text Hygiene
 
 ```bash
 source .venv/bin/activate
 make check
-npm audit
 ```
 
-On Windows without Make, `scripts/check.ps1` runs the same steps.
+`make check` runs `ruff check .`, `scripts/check_text_hygiene.py`, `ruff format --check .`, `pytest`, `pip check`, and `compileall -q src tests scripts`. On Windows without Make, `scripts/check.ps1` runs the same checks.
 
-The confirmed study area is northern Sonoma County. The first DVC stage records
-the Sentinel-2 tile-10SEH catalogue manifest. Processing is scoped to a
-corridor buffer plus a stratified tile sample, roughly 64 km2, and every
-required result runs on CPU.
-
-## DVC
-
-DVC is initialized in this repository. The remote is intentionally not
-configured yet because the NSUT storage target and scheduler details are
-pending. The access checklist and capacity estimate are in
-[`reports/hpc_readiness.md`](reports/hpc_readiness.md).
-
-After choosing storage, configure it with a command such as:
-
-```bash
-dvc remote add -d storage <remote-url>
-```
-
-Do not commit raw data. Use DVC for large data and model artifacts.
-
-## Project-local skills and Node files
-
-Two project-local paper skills are intentionally tracked under `.agents/skills`:
-
-- `research-paper-writer`
-- `firecrawl-research-papers`
-
-`package.json` and `package-lock.json` are present only to anchor `npm audit` to this repository. CanopyGuard-AI is still a Python research project and has no Node runtime dependency. `node_modules/` is ignored and must not be committed.
-
-Use the tracked skills for paper structure and literature discovery. Do not add tools that hide AI assistance, bypass a publisher policy, strip required provenance, or make authorship misleading. AI assistance must be disclosed according to the target venue policy.
-
-## Text hygiene
-
-Project prose should stay plain ASCII unless a technical term requires otherwise. Avoid em dashes, smart quotes, invisible Unicode, emoji, and decorative characters. This rule exists to keep code, CSVs, diffs, and manuscript files clean and reproducible. It must not be used as a provenance-removal or disclosure-evasion workflow.
-
-Run:
+Project prose must stay plain ASCII unless a technical term requires otherwise (no em dashes, en dashes, smart quotes, invisible Unicode, or emoji):
 
 ```bash
 python scripts/check_text_hygiene.py
 ```
 
+## Project-Local Skills & AI Disclosure
 
-## Teammate setup
+Two project-local skills are tracked under [`.agents/skills/`](.agents/skills/) (`research-paper-writer`, `firecrawl-research-papers`) for literature discovery and paper formatting. Never add tools that hide AI assistance, strip provenance, or bypass publisher policies; disclose AI assistance according to venue policy.
 
-New contributors should follow `CONTRIBUTING.md`. The short version is:
-
-```bash
-git clone https://github.com/Lakshaycodes08/CanopyGuard-AI.git
-cd CanopyGuard-AI
-uv venv --python 3.11 --seed
-source .venv/bin/activate
-uv pip install -e ".[dev]"
-make check
-```
-
-The expected empty data folders are tracked with `.gitkeep` files, so a fresh clone includes `data/raw`, `data/interim`, and `data/processed`.
-
-## Repository layout
+## Repository Layout
 
 ```text
-configs/                 YAML settings
-data/                    ignored data workspace with tracked placeholders
-src/canopyguard/         Python package
-scripts/                 thin command-line entrypoints
-tests/                   fast offline tests
-reports/                 claims log and figures
-paper/                   manuscript files
+configs/                 YAML settings (study_area, regions, evaluation, growth, spans, etc.)
+data/                    Ignored data workspace with tracked .gitkeep placeholders
+src/canopyguard/         Python package (data, features, forecasting, lidar, evaluation, risk, viz)
+scripts/                 Thin CLI entrypoints
+tests/                   Fast offline pytest suite
+reports/                 Claims log, research design, figures, and JSON evaluation artifacts
+EXPERIMENTS.md           Complete Phase 1-2 experiment ledger and Phase 3 scope
 ```
