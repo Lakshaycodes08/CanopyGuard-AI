@@ -23,6 +23,7 @@ from canopyguard.features.landsat import (
     summer_composite,
     with_indices,
 )
+from canopyguard.io import data_path
 from canopyguard.lidar.gridio import read_grid
 from canopyguard.lidar.noise_floor import surface_paths
 
@@ -43,7 +44,7 @@ def main() -> int:
         description="Landsat predictors against LiDAR canopy change, grouped by tile."
     )
     parser.add_argument("--pair", default="2013-2022")
-    parser.add_argument("--out", default="/content/change2")
+    parser.add_argument("--out", default=str(data_path(config["work_dirs"]["optical"])))
     parser.add_argument("--project", required=True)
     parser.add_argument("--factor", type=int, default=30)
     parser.add_argument("--months", type=int, nargs=2, default=[6, 9])

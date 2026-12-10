@@ -263,6 +263,12 @@ tiers:
   slope_bands_deg: [[0, 15], [15, 30], [30, 90]]
   seed: 42
 
+# Default output folders for the surface-building scripts, relative to data/.
+work_dirs:
+  truth: interim/truth
+  change: interim/change
+  optical: interim/change_optical
+
 wire_check:
   cell_m: 10.0
   min_valid_fraction: 0.5

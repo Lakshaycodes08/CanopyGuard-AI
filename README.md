@@ -44,6 +44,10 @@ Key Phase 2 scripts in [`scripts/`](scripts/):
 - `scripts/phase2_multi_interval_audit.py`: Multi-interval (`seam1..7`), cross-season (`LakeCounty`), and diagnostic `ECHOSAT` boundary audits.
 - `scripts/phase2_adversarial_audit.py`: 6-check adversarial peer-review stress test.
 
+## Reproducing the research
+
+See [`docs/REPRODUCE.md`](docs/REPRODUCE.md) and `dvc.yaml`.
+
 ## Dependency Strategy
 
 `environment.yml` is the canonical dependency source used by CI. Use conda when compiled geospatial packages are needed, or a local virtual environment for day-to-day CPU development:

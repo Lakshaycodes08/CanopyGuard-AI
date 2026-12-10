@@ -31,9 +31,11 @@ BRANCH = os.environ.get("BRANCH", "feat/lidar-truth-pipeline")
 TILES = os.environ.get("TILES", "40")
 WORKERS = os.environ.get("WORKERS", "1")
 RUN_TESTS = os.environ.get("RUN_TESTS", "1") != "0"
-WORK = Path(os.environ.get("WORK", "/content/CanopyGuard-AI"))
-ENV_PREFIX = Path(os.environ.get("ENV_PREFIX", "/content/lidar-env"))
-OUT = Path(os.environ.get("OUT", "/content/truth"))
+# The repo is not cloned yet, so defaults come from the environment.
+BASE = Path(os.environ.get("BASE", Path.cwd()))
+WORK = Path(os.environ.get("WORK", BASE / "CanopyGuard-AI"))
+ENV_PREFIX = Path(os.environ.get("ENV_PREFIX", BASE / "lidar-env"))
+OUT = Path(os.environ.get("OUT", BASE / "truth"))
 SCRIPT = os.environ.get("SCRIPT", "run_noise_floor.py")
 PAIR = os.environ.get("PAIR", "")
 EXTRA_ARGS = os.environ.get("EXTRA_ARGS", "")
@@ -42,7 +44,7 @@ MAMBA_URL = os.environ.get(
     "MAMBA_URL",
     f"https://micro.mamba.pm/api/micromamba/{_micromamba_platform()}/latest",
 )
-MAMBA = Path(os.environ.get("MAMBA_PATH", "/content/bin/micromamba"))
+MAMBA = Path(os.environ.get("MAMBA_PATH", BASE / "bin" / "micromamba"))
 PROJ_DATA = ENV_PREFIX / "share" / "proj"
 
 
@@ -105,7 +107,7 @@ def fetch_micromamba() -> None:
         return
     print(f"\n=== micromamba ===\ndownloading {MAMBA_URL}", flush=True)
     MAMBA.parent.mkdir(parents=True, exist_ok=True)
-    archive = Path("/content/micromamba.tar.bz2")
+    archive = BASE / "micromamba.tar.bz2"
     urllib.request.urlretrieve(MAMBA_URL, archive)  # noqa: S310
     with tarfile.open(archive, "r:bz2") as bundle:
         member = bundle.getmember("bin/micromamba")

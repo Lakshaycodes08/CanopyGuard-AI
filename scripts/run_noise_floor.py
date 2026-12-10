@@ -7,22 +7,25 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 from canopyguard.config import load_config
+from canopyguard.io import data_path
 from canopyguard.lidar.chm import build_terrain_pipeline, run_pipeline
 from canopyguard.lidar.noise_floor import measure, surface_paths
 from canopyguard.lidar.plan import calibration_plan, noise_floor_footprints
+from canopyguard.utils import set_seeds
 
 
 def main() -> int:
+    config = load_config("configs/lidar.yaml")
     parser = argparse.ArgumentParser(
         description="Build surfaces and measure the floor."
     )
     parser.add_argument("--tiles", type=int, default=None)
-    parser.add_argument("--seed", type=int, default=None)
-    parser.add_argument("--out", default="/content/truth")
+    parser.add_argument("--seed", type=int, default=int(config["tiers"]["seed"]))
+    parser.add_argument("--out", default=str(data_path(config["work_dirs"]["truth"])))
     parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
 
-    config = load_config("configs/lidar.yaml")
+    set_seeds(args.seed)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 

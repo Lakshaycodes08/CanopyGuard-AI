@@ -1,0 +1,537 @@
+stages:
+  label_quality:
+    cmd: python scripts/deduplicate_labels.py
+    deps:
+      - scripts/deduplicate_labels.py
+      - configs/lidar.yaml
+      - data/interim/labels_2013-2022.npz
+      - src/canopyguard
+    outs:
+      - data/processed/labels_2013-2022_unique.npz:
+          cache: false
+      - data/processed/label_quality_2013-2022.json:
+          cache: false
+  cec_lines:
+    cmd: python scripts/ingest_cec_lines.py
+    deps:
+      - scripts/ingest_cec_lines.py
+      - configs/ingestion.yaml
+      - src/canopyguard
+    outs:
+      - data/interim/cec/cec_lines_study_box.geojson:
+          cache: false
+  fire_perimeters:
+    cmd: python scripts/ingest_fire_perimeters.py
+    deps:
+      - scripts/ingest_fire_perimeters.py
+      - configs/ingestion.yaml
+      - src/canopyguard
+    outs:
+      - data/interim/fire/frap_perimeters.geojson:
+          cache: false
+  site_sources:
+    cmd: python scripts/ingest_site_sources.py
+    deps:
+      - scripts/ingest_site_sources.py
+      - configs/ingestion.yaml
+      - src/canopyguard
+    outs:
+      - data/interim/terrain/terrain_features.npz:
+          cache: false
+      - data/interim/climate/terraclimate_normals_1981-2010.npz:
+          cache: false
+      - data/interim/vegetation/sonoma_veg_classes.npz:
+          cache: false
+      - data/interim/vegetation/gap_landfire_ecosystems.npz:
+          cache: false
+  landsat_summer:
+    cmd: python scripts/ingest_landsat.py
+    deps:
+      - scripts/ingest_landsat.py
+      - configs/ingestion.yaml
+      - src/canopyguard
+    outs:
+      - data/interim/landsat/summer_composites_to_2013.npz:
+          cache: false
+      - data/interim/landsat/summer_composites_2014-2022.npz:
+          cache: false
+  landsat_spring:
+    cmd: python scripts/ingest_landsat_extra.py --mode spring
+    deps:
+      - scripts/ingest_landsat_extra.py
+      - configs/ingestion.yaml
+      - src/canopyguard
+    outs:
+      - data/interim/landsat/spring_composites_2001-2013.npz:
+          cache: false
+  landsat_early:
+    cmd: python scripts/ingest_landsat_extra.py --mode early
+    deps:
+      - scripts/ingest_landsat_extra.py
+      - configs/ingestion.yaml
+      - src/canopyguard
+    outs:
+      - data/interim/landsat/summer_composites_1985-2000.npz:
+          cache: false
+  wire_flags:
+    cmd: python scripts/flag_wire_suspects.py
+    deps:
+      - scripts/flag_wire_suspects.py
+      - configs/lidar.yaml
+      - data/processed/labels_2013-2022_unique.npz
+      - data/interim/cec/cec_lines_study_box.geojson
+      - src/canopyguard
+    outs:
+      - data/processed/labels_2013-2022_wire_flags.npz:
+          cache: false
+      - data/processed/wire_flags_summary.json:
+          cache: false
+  phase1_diagnostics:
+    cmd: python scripts/phase1_diagnostics.py
+    deps:
+      - scripts/phase1_diagnostics.py
+      - configs/lidar.yaml
+      - data/processed/labels_2013-2022_unique.npz
+      - data/processed/labels_2013-2022_wire_flags.npz
+      - data/processed/truth4
+      - data/interim/cec/cec_lines_study_box.geojson
+      - data/interim/fire/frap_perimeters.geojson
+      - src/canopyguard
+    outs:
+      - reports/phase1_diagnostics_output.txt:
+          cache: false
+  b0_contract:
+    cmd: python scripts/phase2_b0_contract.py
+    deps:
+      - scripts/phase2_b0_contract.py
+      - configs/growth.yaml
+      - configs/lidar.yaml
+      - configs/ingestion.yaml
+      - data/processed/labels_2013-2022_unique.npz
+      - data/processed/labels_2013-2022_wire_flags.npz
+      - data/interim/landsat/summer_composites_to_2013.npz
+      - data/interim/fire/frap_perimeters.geojson
+      - src/canopyguard
+      - data/interim/terrain/terrain_features.npz
+      - data/interim/climate/terraclimate_normals_1981-2010.npz
+      - data/interim/vegetation/sonoma_veg_classes.npz
+      - data/interim/vegetation/gap_landfire_ecosystems.npz
+    outs:
+      - reports/phase2_b0_contract_results.json:
+          cache: false
+  b1_ablation:
+    cmd: python scripts/phase2_b1_ablation.py
+    deps:
+      - scripts/phase2_b1_ablation.py
+      - reports/phase2_b0_contract_results.json
+      - configs/growth.yaml
+      - configs/lidar.yaml
+      - configs/ingestion.yaml
+      - data/processed/labels_2013-2022_unique.npz
+      - data/processed/labels_2013-2022_wire_flags.npz
+      - data/interim/landsat/summer_composites_to_2013.npz
+      - data/interim/fire/frap_perimeters.geojson
+      - src/canopyguard
+      - data/interim/terrain/terrain_features.npz
+      - data/interim/climate/terraclimate_normals_1981-2010.npz
+      - data/interim/vegetation/sonoma_veg_classes.npz
+      - data/interim/vegetation/gap_landfire_ecosystems.npz
+    outs:
+      - reports/phase2_b1_results.json:
+          cache: false
+  b2_ablation:
+    cmd: python scripts/phase2_b2_ablation.py
+    deps:
+      - scripts/phase2_b2_ablation.py
+      - reports/phase2_b0_contract_results.json
+      - configs/growth.yaml
+      - configs/lidar.yaml
+      - configs/ingestion.yaml
+      - data/processed/labels_2013-2022_unique.npz
+      - data/processed/labels_2013-2022_wire_flags.npz
+      - data/interim/landsat/summer_composites_to_2013.npz
+      - data/interim/fire/frap_perimeters.geojson
+      - src/canopyguard
+      - data/interim/terrain/terrain_features.npz
+      - data/interim/climate/terraclimate_normals_1981-2010.npz
+      - data/interim/vegetation/sonoma_veg_classes.npz
+      - data/interim/vegetation/gap_landfire_ecosystems.npz
+    outs:
+      - reports/phase2_b2_results.json:
+          cache: false
+  b3_ablation:
+    cmd: python scripts/phase2_b3_ablation.py
+    deps:
+      - scripts/phase2_b3_ablation.py
+      - data/interim/landsat/spring_composites_2001-2013.npz
+      - configs/growth.yaml
+      - configs/lidar.yaml
+      - configs/ingestion.yaml
+      - data/processed/labels_2013-2022_unique.npz
+      - data/processed/labels_2013-2022_wire_flags.npz
+      - data/interim/landsat/summer_composites_to_2013.npz
+      - data/interim/fire/frap_perimeters.geojson
+      - src/canopyguard
+      - data/interim/terrain/terrain_features.npz
+      - data/interim/climate/terraclimate_normals_1981-2010.npz
+      - data/interim/vegetation/sonoma_veg_classes.npz
+      - data/interim/vegetation/gap_landfire_ecosystems.npz
+    outs:
+      - reports/phase2_b3_results.json:
+          cache: false
+  b4_ablation:
+    cmd: python scripts/phase2_b4_ablation.py
+    deps:
+      - scripts/phase2_b4_ablation.py
+      - data/interim/landsat/spring_composites_2001-2013.npz
+      - data/interim/landsat/summer_composites_1985-2000.npz
+      - configs/growth.yaml
+      - configs/lidar.yaml
+      - configs/ingestion.yaml
+      - data/processed/labels_2013-2022_unique.npz
+      - data/processed/labels_2013-2022_wire_flags.npz
+      - data/interim/landsat/summer_composites_to_2013.npz
+      - data/interim/fire/frap_perimeters.geojson
+      - src/canopyguard
+      - data/interim/terrain/terrain_features.npz
+      - data/interim/climate/terraclimate_normals_1981-2010.npz
+      - data/interim/vegetation/sonoma_veg_classes.npz
+      - data/interim/vegetation/gap_landfire_ecosystems.npz
+    outs:
+      - reports/phase2_b4_results.json:
+          cache: false
+  b5_ablation:
+    cmd: python scripts/phase2_b5_ablation.py
+    deps:
+      - scripts/phase2_b5_ablation.py
+      - configs/growth.yaml
+      - configs/lidar.yaml
+      - configs/ingestion.yaml
+      - data/processed/labels_2013-2022_unique.npz
+      - data/processed/labels_2013-2022_wire_flags.npz
+      - data/interim/landsat/summer_composites_to_2013.npz
+      - data/interim/fire/frap_perimeters.geojson
+      - src/canopyguard
+      - data/interim/terrain/terrain_features.npz
+      - data/interim/climate/terraclimate_normals_1981-2010.npz
+      - data/interim/vegetation/sonoma_veg_classes.npz
+      - data/interim/vegetation/gap_landfire_ecosystems.npz
+    outs:
+      - reports/phase2_b5_results.json:
+          cache: false
+  stage1_ablation:
+    cmd: python scripts/phase2_stage1_ablation.py
+    deps:
+      - scripts/phase2_stage1_ablation.py
+      - data/interim/landsat/spring_composites_2001-2013.npz
+      - data/interim/landsat/summer_composites_1985-2000.npz
+      - data/interim/fire/frap_perimeters_pre2013.geojson
+      - configs/growth.yaml
+      - configs/lidar.yaml
+      - configs/ingestion.yaml
+      - data/processed/labels_2013-2022_unique.npz
+      - data/processed/labels_2013-2022_wire_flags.npz
+      - data/interim/landsat/summer_composites_to_2013.npz
+      - data/interim/fire/frap_perimeters.geojson
+      - src/canopyguard
+      - data/interim/terrain/terrain_features.npz
+      - data/interim/climate/terraclimate_normals_1981-2010.npz
+      - data/interim/vegetation/sonoma_veg_classes.npz
+      - data/interim/vegetation/gap_landfire_ecosystems.npz
+    outs:
+      - reports/phase2_stage1_ablation.json:
+          cache: false
+      - data/processed/phase2_bstar_30m.parquet:
+          cache: false
+      - data/processed/phase2_bstar_90m.parquet:
+          cache: false
+  stage2_calibration:
+    cmd: python scripts/run_stage2_calibration.py
+    deps:
+      - scripts/run_stage2_calibration.py
+      - configs/growth.yaml
+      - reports/phase2_stage1_ablation.json
+      - data/processed/phase2_bstar_30m.parquet
+      - data/processed/phase2_bstar_90m.parquet
+      - src/canopyguard
+    outs:
+      - reports/phase2_stage2_calibration.json:
+          cache: false
+  stage3_twohead:
+    cmd: python scripts/run_stage3_twohead.py
+    deps:
+      - scripts/run_stage3_twohead.py
+      - configs/growth.yaml
+      - reports/phase2_stage1_ablation.json
+      - data/processed/phase2_bstar_30m.parquet
+      - data/processed/phase2_bstar_90m.parquet
+      - src/canopyguard
+    outs:
+      - reports/phase2_stage3_twohead.json:
+          cache: false
+  stage4_horizon:
+    cmd: python scripts/run_stage4_horizon.py
+    deps:
+      - scripts/run_stage4_horizon.py
+      - configs/growth.yaml
+      - reports/phase2_stage1_ablation.json
+      - data/processed/phase2_bstar_30m.parquet
+      - data/processed/phase2_bstar_90m.parquet
+      - src/canopyguard
+    outs:
+      - reports/phase2_stage4_horizon.json:
+          cache: false
+  stage5_spans:
+    cmd: python scripts/run_stage5_spans.py
+    deps:
+      - scripts/run_stage5_spans.py
+      - configs/spans.yaml
+      - data/interim/cec/cec_lines_study_box.geojson
+      - configs/growth.yaml
+      - reports/phase2_stage1_ablation.json
+      - data/processed/phase2_bstar_30m.parquet
+      - data/processed/phase2_bstar_90m.parquet
+      - src/canopyguard
+    outs:
+      - reports/phase2_stage5_spans.json:
+          cache: false
+  sonoma_flagship:
+    cmd: python scripts/phase2_sonoma_flagship.py
+    deps:
+      - scripts/phase2_sonoma_flagship.py
+      - reports/phase2_stage2_calibration.json
+      - configs/growth.yaml
+      - reports/phase2_stage1_ablation.json
+      - data/processed/phase2_bstar_30m.parquet
+      - data/processed/phase2_bstar_90m.parquet
+      - src/canopyguard
+      - data/processed/labels_2013-2022_unique.npz
+      - data/processed/labels_2013-2022_wire_flags.npz
+    outs:
+      - reports/phase2_sonoma_flagship.json:
+          cache: false
+  adversarial_audit:
+    cmd: python scripts/phase2_adversarial_audit.py
+    deps:
+      - scripts/phase2_adversarial_audit.py
+      - reports/phase2_stage3_twohead.json
+      - configs/growth.yaml
+      - reports/phase2_stage1_ablation.json
+      - data/processed/phase2_bstar_30m.parquet
+      - data/processed/phase2_bstar_90m.parquet
+      - src/canopyguard
+      - data/processed/labels_2013-2022_unique.npz
+      - data/processed/labels_2013-2022_wire_flags.npz
+    outs:
+      - reports/phase2_adversarial_audit.json:
+          cache: false
+  sierra_snr_gate:
+    cmd: python scripts/phase2_sierra_snr_gate.py --config configs/sierra_snr_gate.yaml
+    deps:
+      - scripts/phase2_sierra_snr_gate.py
+      - configs/sierra_snr_gate.yaml
+      - configs/regions.yaml
+      - src/canopyguard
+    outs:
+      - reports/phase2_sierra_snr_gate.json:
+          cache: false
+  multiregion_transfer:
+    cmd: python scripts/phase2_multiregion_transfer.py
+    deps:
+      - scripts/phase2_multiregion_transfer.py
+      - configs/regions.yaml
+      - data/processed/phase2_bstar_30m.parquet
+      - data/processed/phase2_bstar_90m.parquet
+      - data/processed/labels_2013-2022_unique_west.npz
+      - data/processed/labels_2013-2022_unique_east.npz
+      - data/processed/labels_2013-2022_wire_flags_west.npz
+      - data/processed/labels_2013-2022_wire_flags_east.npz
+      - data/processed/phase2_bstar_30m_west.parquet
+      - data/processed/phase2_bstar_90m_west.parquet
+      - data/processed/phase2_bstar_30m_east.parquet
+      - data/processed/phase2_bstar_90m_east.parquet
+      - src/canopyguard
+    outs:
+      - reports/phase2_multiregion_transfer.json:
+          cache: false
+  open_formulations:
+    cmd: python scripts/phase2_open_formulations.py
+    deps:
+      - scripts/phase2_open_formulations.py
+      - configs/regions.yaml
+      - data/processed/phase2_bstar_30m.parquet
+      - data/processed/phase2_bstar_90m.parquet
+      - data/processed/labels_2013-2022_unique_west.npz
+      - data/processed/labels_2013-2022_unique_east.npz
+      - data/processed/labels_2013-2022_wire_flags_west.npz
+      - data/processed/labels_2013-2022_wire_flags_east.npz
+      - data/processed/phase2_bstar_30m_west.parquet
+      - data/processed/phase2_bstar_90m_west.parquet
+      - data/processed/phase2_bstar_30m_east.parquet
+      - data/processed/phase2_bstar_90m_east.parquet
+      - src/canopyguard
+    outs:
+      - reports/phase2_open_formulations.json:
+          cache: false
+  multi_interval_audit:
+    cmd: python scripts/phase2_multi_interval_audit.py --config configs/multi_interval_audit.yaml
+    deps:
+      - scripts/phase2_multi_interval_audit.py
+      - configs/multi_interval_audit.yaml
+      - configs/regions.yaml
+      - data/processed/truth4
+      - data/interim/reserved/seam2023_tiles.json
+      - src/canopyguard
+    outs:
+      - reports/phase2_multi_interval_audit.json:
+          cache: false
+  growth_table:
+    cmd: python scripts/build_growth_table.py
+    deps:
+      - scripts/build_growth_table.py
+      - configs/growth.yaml
+      - data/processed/labels_2013-2022_unique.npz
+      - data/processed/labels_2013-2022_wire_flags.npz
+      - data/interim/landsat/summer_composites_to_2013.npz
+      - data/interim/landsat/summer_composites_2014-2022.npz
+      - data/interim/fire/frap_perimeters.geojson
+      - data/interim/terrain/terrain_features.npz
+      - data/interim/climate/terraclimate_normals_1981-2010.npz
+      - data/interim/vegetation/sonoma_veg_classes.npz
+      - data/interim/vegetation/gap_landfire_ecosystems.npz
+      - src/canopyguard
+    outs:
+      - data/processed/growth_table_2013-2022.parquet:
+          cache: false
+  growth_baseline:
+    cmd: python scripts/train_growth_model.py
+    deps:
+      - scripts/train_growth_model.py
+      - configs/growth.yaml
+      - data/processed/growth_table_2013-2022.parquet
+      - src/canopyguard
+    outs:
+      - reports/growth_forecast_baseline.json:
+          cache: false
+  growth_bootstrap:
+    cmd: python scripts/bootstrap_growth_model.py
+    deps:
+      - scripts/bootstrap_growth_model.py
+      - configs/growth.yaml
+      - data/processed/growth_table_2013-2022.parquet
+      - src/canopyguard
+    outs:
+      - reports/growth_forecast_bootstrap.json:
+          cache: false
+  growth_region_transfer:
+    cmd: python scripts/train_growth_regions.py
+    deps:
+      - scripts/train_growth_regions.py
+      - configs/growth.yaml
+      - data/processed/growth_table_2013-2022.parquet
+      - src/canopyguard
+      - data/interim/reserved/seam2023_tiles.json
+      - data/processed/growth_table_2013-2022_west_x3.parquet
+      - data/processed/growth_table_2013-2022_east_x3.parquet
+    outs:
+      - reports/growth_region_transfer.json:
+          cache: false
+  growth_sham:
+    cmd: python scripts/check_growth_sham.py
+    deps:
+      - scripts/check_growth_sham.py
+      - configs/growth.yaml
+      - data/processed/growth_table_2013-2022.parquet
+      - src/canopyguard
+    outs:
+      - reports/growth_sham_check.json:
+          cache: false
+  hazard:
+    cmd: python scripts/train_hazard.py
+    deps:
+      - scripts/train_hazard.py
+      - configs/growth.yaml
+      - data/processed/growth_table_2013-2022.parquet
+      - src/canopyguard
+      - data/interim/reserved/seam2023_tiles.json
+      - data/processed/growth_table_2013-2022_west_x3.parquet
+      - data/processed/growth_table_2013-2022_east_x3.parquet
+    outs:
+      - reports/hazard_forecast.json:
+          cache: false
+  screen_crosscheck:
+    cmd: python scripts/check_screens.py
+    deps:
+      - scripts/check_screens.py
+      - configs/growth.yaml
+      - data/processed/growth_table_2013-2022.parquet
+      - src/canopyguard
+      - data/interim/reserved/seam2023_tiles.json
+      - data/processed/growth_table_2013-2022_west_x3.parquet
+      - data/processed/growth_table_2013-2022_east_x3.parquet
+    outs:
+      - reports/screen_crosscheck.json:
+          cache: false
+  span_ranking:
+    cmd: python scripts/rank_spans.py
+    deps:
+      - scripts/rank_spans.py
+      - configs/growth.yaml
+      - data/processed/growth_table_2013-2022.parquet
+      - src/canopyguard
+      - data/interim/reserved/seam2023_tiles.json
+      - data/processed/growth_table_2013-2022_west_x3.parquet
+      - data/processed/growth_table_2013-2022_east_x3.parquet
+      - data/interim/cec/cec_lines_study_box.geojson
+    outs:
+      - reports/span_ranking.json:
+          cache: false
+  echosat_coverage:
+    cmd: python scripts/check_echosat.py
+    deps:
+      - scripts/check_echosat.py
+      - configs/ingestion.yaml
+      - src/canopyguard
+    outs:
+      - reports/echosat_coverage.json:
+          cache: false
+  lidar_pair_coverage:
+    cmd: python scripts/check_lidar_pair_coverage.py
+    deps:
+      - scripts/check_lidar_pair_coverage.py
+      - configs/lidar.yaml
+      - src/canopyguard
+    outs:
+      - reports/lidar_pair_coverage_2018_2023.json:
+          cache: false
+  wire_check:
+    cmd: python scripts/check_wire_labels.py
+    deps:
+      - scripts/check_wire_labels.py
+      - configs/lidar.yaml
+      - data/processed/labels_2013-2022_unique.npz
+      - data/interim/cec/cec_lines_study_box.geojson
+      - src/canopyguard
+    outs:
+      - data/processed/wire_check/results.json:
+          cache: false
+  wire_inspect:
+    cmd: python scripts/inspect_wire_points.py
+    deps:
+      - scripts/inspect_wire_points.py
+      - configs/lidar.yaml
+      - data/processed/wire_check/results.json
+      - src/canopyguard
+    outs:
+      - data/processed/wire_check/inspection_summary.json:
+          cache: false
+  wire_verify:
+    cmd: python scripts/verify_wire_check.py
+    deps:
+      - scripts/verify_wire_check.py
+      - configs/lidar.yaml
+      - data/processed/wire_check/results.json
+      - src/canopyguard
+    outs:
+      - data/processed/wire_check/verification.json:
+          cache: false

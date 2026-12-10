@@ -9,9 +9,11 @@ from run_noise_floor import _build_log, _checkpointed_build, _guard_plan, _signa
 
 from canopyguard.config import load_config
 from canopyguard.data.osm_power import fetch_power_lines, parse_overpass, spans
+from canopyguard.io import data_path
 from canopyguard.lidar.change import measure_pair
 from canopyguard.lidar.label_quality import select_unique_valid_labels
 from canopyguard.lidar.plan import change_plan, pair_projects, resource_footprints
+from canopyguard.utils import set_seeds
 
 
 def main() -> int:
@@ -23,8 +25,8 @@ def main() -> int:
     )
     parser.add_argument("--pair", choices=pairs, default=pairs[0])
     parser.add_argument("--tiles", type=int, default=None)
-    parser.add_argument("--seed", type=int, default=None)
-    parser.add_argument("--out", default="/content/change")
+    parser.add_argument("--seed", type=int, default=int(config["tiers"]["seed"]))
+    parser.add_argument("--out", default=str(data_path(config["work_dirs"]["change"])))
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--corridor", action="store_true")
     parser.add_argument("--lines", default=None)
@@ -37,6 +39,7 @@ def main() -> int:
     )
     args = parser.parse_args()
 
+    set_seeds(args.seed)
     pair = tuple(args.pair.split("-"))
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)

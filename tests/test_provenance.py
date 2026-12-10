@@ -12,6 +12,7 @@ from canopyguard.provenance import (
     sidecar_path,
     study_area_box,
     tracked_data_files,
+    working_tree_dirty,
     write_provenance,
 )
 
@@ -101,3 +102,22 @@ def test_every_data_file_declares_provenance_inside_the_study_area():
         record = read_provenance(path)
         declared = tuple(record["bbox_wgs84"])
         assert any(boxes_intersect(declared, box) for box in allowed), path
+
+
+def test_working_tree_dirty_is_true_outside_a_repository(tmp_path):
+    assert working_tree_dirty(tmp_path) is True
+
+
+def test_sidecar_records_dirty_flag(data_file):
+    write_provenance(
+        data_file,
+        source_url="local",
+        script_name="test",
+        bbox_wgs84=SONOMA,
+        crs="EPSG:4326",
+        root=data_file.parent,
+    )
+
+    record = json.loads(sidecar_path(data_file).read_text(encoding="utf-8"))
+
+    assert record["git_dirty"] is True

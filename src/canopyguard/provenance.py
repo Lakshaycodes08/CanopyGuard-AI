@@ -52,6 +52,25 @@ def current_commit(root: str | Path | None = None) -> str:
     return result.stdout.strip()
 
 
+def working_tree_dirty(root: str | Path | None = None) -> bool:
+    """Return True when tracked or untracked files differ from HEAD.
+
+    A clean commit hash alone can hide untracked scripts, so sidecars also
+    record this flag. Unknown (no git) counts as dirty.
+    """
+    try:
+        result = subprocess.run(  # noqa: S603
+            ["git", "status", "--porcelain", "--untracked-files=normal"],  # noqa: S607
+            cwd=project_root(root),
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return True
+    return bool(result.stdout.strip())
+
+
 def sidecar_path(path: str | Path) -> Path:
     """Return the sidecar path for a data file."""
     return Path(f"{path}{SIDECAR_SUFFIX}")
@@ -96,6 +115,7 @@ def write_provenance(
         "bbox_wgs84": list(bbox_wgs84),
         "crs": crs,
         "git_commit": current_commit(root),
+        "git_dirty": working_tree_dirty(root),
         "config_sha256": config_sha256,
         "script_name": script_name,
     }

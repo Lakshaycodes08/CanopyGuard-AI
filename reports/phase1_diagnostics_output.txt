@@ -1,0 +1,172 @@
+================================================================================
+D1: LIDAR METADATA, SCAN ANGLE, THINNING & SEASON AUDIT
+================================================================================
+Configured epochs:
+  2013 | 2013-09-28 to 2013-11-26 | density=13.73 pts/m2 | datum=NAVD88/GEOID12A | role=long_baseline_start
+  2022 | 2022-09-13 to 2022-11-11 | density=21.51 pts/m2 | datum=NAVD88/GEOID18 | role=reference
+  2023 | 2023-09-16 to 2023-12-15 | density=21.32 pts/m2 | datum=NAVD88/GEOID18 | role=noise_floor_pair
+  2007 | 2007-03-21 to 2007-04-17 | density=None pts/m2 | datum=None/None | role=optional_long_baseline
+
+truth4 plan: tile_count=284, tile_size_m=250.0, sample_radius_m=0.2258
+truth4 noise_floor keys: ['rows', 'shift', 'tiles', 'heights', 'stable_fraction', 'gate']
+truth4 admitted tiles: 52 / 284
+truth4 shift: {'dx_m': 0.053185165976944754, 'dy_m': -0.12591244223602768, 'dz_m': 0.03178077755122454, 'magnitude_m': 0.136684326057658, 'iterations': 3.0, 'converged': 1.0, 'tiles': 52.0, 'cells': 2153732.0, 'rmse_before_m': 0.1758081887724563, 'rmse_after_m': 0.15030651487112362}
+build_log entries: 568
+Sample build_log keys: ['tile', 'epoch', 'note', 'ground_points', 'retained_points', 'ground_fraction', 'scan_angle_min', 'scan_angle_max', 'gps_time']
+  tile: 0
+  epoch: 2022
+  note: 
+  ground_points: 0
+  retained_points: 0
+  ground_fraction: 0.0
+  scan_angle_min: inf
+  scan_angle_max: -inf
+  gps_time: keys=['count', 'minimum', 'maximum', 'average']
+
+Admitted tiles parsed: 52
+  2022 GPS date range: 2022-09-13 to 2022-10-29 (median DOY 292)
+  2023 GPS date range: 2023-09-20 to 2023-12-04 (median DOY 265)
+  DOY(2023) - DOY(2022): median=-27 days, min=-37, max=+38
+  2022 max|SA| across tiles: median=15.0 deg, max=15.0 deg
+  2023 max|SA| across tiles: median=15.0 deg, max=15.0 deg
+  |SA_mid_2023 - SA_mid_2022|: median=7.50 deg, share >10 deg=17.3%
+  Retained pts (post-thinning): 2022 median=493,498, 2023 median=424,251
+  Ground fraction: 2022 median=0.581, 2023 median=0.590, median diff=-0.0020
+
+================================================================================
+D2: CANOPY-STRATIFIED NOISE FLOOR AT 10m, 30m, 50m, 90m (MEAN vs P95)
+================================================================================
+Loaded 52 tile pairs; raster shape=(252, 254)
+
+--- Scale: 10 m ---
+Stratum              |      n | mean_NMAD mean_LoD95 mean_bias | p95_NMAD p95_LoD95 p95_bias
+--------------------------------------------------------------------------------------------
+Pooled (all)         |  25569 |    0.1201     0.2353   -0.0800 |   0.2311    0.4530  -0.1507
+Bare (0-1 m)         |  10492 |    0.0344     0.0674   -0.0058 |   0.0333    0.0653  +0.0146
+Low (1-2 m)          |   3334 |    0.1405     0.2754   -0.0426 |   0.1921    0.3766  -0.0887
+Shrub/sapl (2-5 m)   |   3522 |    0.2096     0.4108   -0.1228 |   0.2783    0.5454  -0.2286
+Canopy (5-10 m)      |   4103 |    0.2594     0.5084   -0.1976 |   0.3562    0.6981  -0.2798
+Canopy (10-20 m)     |   3314 |    0.2755     0.5400   -0.1722 |   0.3585    0.7026  -0.2583
+Tall (>20 m)         |    804 |    0.2257     0.4424   -0.0337 |   0.4235    0.8301  -0.0658
+ALL CANOPY >=2 m     |  11743 |    0.2459     0.4820   -0.1568 |   0.3496    0.6852  -0.2288
+FOREST >=5 m         |   8221 |    0.2629     0.5152   -0.1713 |   0.3717    0.7285  -0.2288
+
+--- Scale: 30 m ---
+Stratum              |      n | mean_NMAD mean_LoD95 mean_bias | p95_NMAD p95_LoD95 p95_bias
+--------------------------------------------------------------------------------------------
+Pooled (all)         |   2704 |    0.1013     0.1986   -0.0803 |   0.2101    0.4118  -0.1548
+Bare (0-1 m)         |    894 |    0.0373     0.0731   -0.0145 |   0.0241    0.0471  -0.0028
+Low (1-2 m)          |    393 |    0.0983     0.1927   -0.0374 |   0.1361    0.2668  -0.0863
+Shrub/sapl (2-5 m)   |    505 |    0.1364     0.2673   -0.0979 |   0.2390    0.4683  -0.2108
+Canopy (5-10 m)      |    541 |    0.2184     0.4281   -0.1735 |   0.2759    0.5408  -0.2612
+Canopy (10-20 m)     |    310 |    0.2061     0.4039   -0.1367 |   0.2631    0.5157  -0.2272
+Tall (>20 m)         |     61 |    0.1598     0.3131   -0.0629 |   0.2812    0.5511  -0.0393
+ALL CANOPY >=2 m     |   1417 |    0.1785     0.3499   -0.1337 |   0.2728    0.5347  -0.1973
+FOREST >=5 m         |    912 |    0.2097     0.4110   -0.1536 |   0.2793    0.5475  -0.1943
+
+--- Scale: 50 m ---
+Stratum              |      n | mean_NMAD mean_LoD95 mean_bias | p95_NMAD p95_LoD95 p95_bias
+--------------------------------------------------------------------------------------------
+Pooled (all)         |   1016 |    0.1018     0.1995   -0.0825 |   0.2037    0.3992  -0.1745
+Bare (0-1 m)         |    293 |    0.0401     0.0787   -0.0229 |   0.0200    0.0392  -0.0113
+Low (1-2 m)          |    156 |    0.0999     0.1958   -0.0342 |   0.1356    0.2658  -0.1053
+Shrub/sapl (2-5 m)   |    207 |    0.1212     0.2376   -0.0786 |   0.2090    0.4096  -0.2103
+Canopy (5-10 m)      |    238 |    0.2171     0.4256   -0.1831 |   0.2322    0.4552  -0.2694
+Canopy (10-20 m)     |    109 |    0.1634     0.3203   -0.0965 |   0.2606    0.5107  -0.2384
+Tall (>20 m)         |     13 |    0.1728     0.3387   -0.1058 |   0.2252    0.4415  -0.0511
+ALL CANOPY >=2 m     |    567 |    0.1653     0.3239   -0.1265 |   0.2486    0.4871  -0.2056
+FOREST >=5 m         |    360 |    0.2096     0.4109   -0.1541 |   0.2575    0.5048  -0.2047
+
+--- Scale: 90 m ---
+Stratum              |      n | mean_NMAD mean_LoD95 mean_bias | p95_NMAD p95_LoD95 p95_bias
+--------------------------------------------------------------------------------------------
+Pooled (all)         |    174 |    0.0744     0.1458   -0.0800 |   0.2226    0.4364  -0.2055
+Bare (0-1 m)         |     43 |    0.0267     0.0523   -0.0302 |   0.0057    0.0111  -0.0290
+Low (1-2 m)          |     24 |    0.0679     0.1332   -0.0523 |   0.0814    0.1595  -0.1002
+Shrub/sapl (2-5 m)   |     48 |    0.1199     0.2350   -0.0933 |   0.1851    0.3628  -0.3025
+Canopy (5-10 m)      |     45 |    0.1289     0.2526   -0.1303 |   0.2174    0.4260  -0.2861
+Canopy (10-20 m)     |     13 |    0.0688     0.1349   -0.0766 |   0.2212    0.4335  -0.2320
+Tall (>20 m)         |      1 |       nan        nan   -0.0261 |   0.1833    0.3592  -0.0550
+ALL CANOPY >=2 m     |    107 |    0.1172     0.2296   -0.1062 |   0.2210    0.4331  -0.2269
+FOREST >=5 m         |     59 |    0.1129     0.2213   -0.1167 |   0.2214    0.4340  -0.2090
+
+Tile-level causes of >=5m canopy bias (n=40 tiles):
+  abs_sa_diff  | vs mean_bias: rho=-0.100 (p=0.538) | vs p95_bias: rho=-0.325 (p=0.0409)
+  sa_diff      | vs mean_bias: rho=-0.036 (p=0.826) | vs p95_bias: rho=-0.092 (p=0.571)
+  doy_diff     | vs mean_bias: rho=+0.372 (p=0.0182) | vs p95_bias: rho=+0.187 (p=0.248)
+  doy_2023     | vs mean_bias: rho=-0.235 (p=0.144) | vs p95_bias: rho=-0.084 (p=0.607)
+  gf_diff      | vs mean_bias: rho=-0.544 (p=0.000285) | vs p95_bias: rho=-0.471 (p=0.00217)
+  pts_ratio    | vs mean_bias: rho=+0.496 (p=0.00113) | vs p95_bias: rho=+0.370 (p=0.0187)
+
+================================================================================
+D4: ROW TRIMMING & WIRE CONTAMINATION AUDIT (1,478,103 CELLS)
+================================================================================
+wire_flags keys: ['cell_id', 'dist_to_line_m', 'wire_suspect', 'within_exclusion_m', 'exclude_max_p95']
+labels len=1,478,103, wire_flags len=1,477,905
+Cells in labels but absent in wire_flags (e.g. disputed overlaps): 198
+Total cells: 1,478,103 | finite: 1,478,103 | burned (2013-2022): 713,754 (48.3%) | wire_suspect: 1,620 | exclude_max_p95: 33,621
+Unburned canopy cells (p95_start>=2m, canopy_share>=0.3): 304,346
+
+--- Unburned Canopy (ALL loss levels, raw BEFORE wire exclusion) ---
+Dist band                |       n |  wire% | loss>0.1% | mean_med mean_avg |  p95_med  p95_avg
+----------------------------------------------------------------------------------------------------
+0-10 m (under/on line)   |    8333 | 100.0% |     67.4% |   -0.970   -1.680 |   -1.124   -2.382
+10-20 m (inner ROW)      |    6997 |   0.4% |     37.0% |   +0.354   -0.517 |   +0.300   -0.803
+20-30 m (outer ROW)      |    6908 |   1.2% |     29.7% |   +0.485   -0.151 |   +0.380   -0.403
+30-50 m (near buffer)    |   13553 |   0.0% |     27.7% |   +0.522   +0.132 |   +0.435   -0.033
+50-100 m (buffer)        |   30973 |   0.0% |     25.2% |   +0.560   +0.289 |   +0.458   +0.138
+100-250 m (far buffer)   |   81125 |   0.0% |     24.8% |   +0.562   +0.303 |   +0.432   +0.139
+>250 m (background)      |  156457 |   0.0% |     27.1% |   +0.576   +0.321 |   +0.434   +0.168
+
+--- Unburned Canopy AFTER wire_excl + tall edge (p95_start>=15m) vs low/under-wire (2-10m) ---
+
+  [Low/Under-wire (p95 2-10 m)] (unburned, ~wire_excl)
+    0-30 m (ROW)         n=   4283 | loss>0.1=21.0% | mean_med=+0.546 (avg +0.539) | p95_med=+0.483 (avg +0.437)
+    30-100 m (buffer)    n=  14828 | loss>0.1=17.7% | mean_med=+0.523 (avg +0.595) | p95_med=+0.449 (avg +0.569)
+    >250 m (background)  n=  47880 | loss>0.1=17.8% | mean_med=+0.516 (avg +0.704) | p95_med=+0.425 (avg +0.637)
+
+  [Mid canopy (p95 10-20 m)] (unburned, ~wire_excl)
+    0-30 m (ROW)         n=   8120 | loss>0.1=36.0% | mean_med=+0.397 (avg -0.359) | p95_med=+0.318 (avg -0.634)
+    30-100 m (buffer)    n=  24934 | loss>0.1=28.4% | mean_med=+0.573 (avg +0.204) | p95_med=+0.445 (avg -0.023)
+    >250 m (background)  n=  88245 | loss>0.1=29.5% | mean_med=+0.600 (avg +0.260) | p95_med=+0.420 (avg +0.056)
+
+  [Tall edge (p95 >=20 m)] (unburned, ~wire_excl)
+    0-30 m (ROW)         n=   1391 | loss>0.1=55.8% | mean_med=-0.327 (avg -2.872) | p95_med=-0.014 (avg -3.618)
+    30-100 m (buffer)    n=   4764 | loss>0.1=38.7% | mean_med=+0.522 (avg -0.666) | p95_med=+0.503 (avg -0.851)
+    >250 m (background)  n=  20332 | loss>0.1=39.2% | mean_med=+0.626 (avg -0.318) | p95_med=+0.562 (avg -0.450)
+
+================================================================================
+D5: SCALE-DEPENDENT SNR, SKEWNESS & TUKEY IQR OUTLIER AUDIT (UNBURNED NON-ROW CANOPY)
+================================================================================
+
+--- Scale: 10 m (n_blocks=194,267) ---
+  [Unburned canopy (all loss)] n=194,267
+    mean_change: med=+0.578m (+0.064m/yr) avg=+0.222m std=2.668 IQR=1.765 skew=-2.66 kurt=15.7 | Tukey out=10.6% (lo 8.1%, hi 2.6%) | LoD95(>=2m)=0.482m SNR=1.20x | LoD95(>=5m)=0.515m SNR=1.12x | MAE(avg)-MAE(med)=+0.0442m
+    p95_change : med=+0.454m (+0.051m/yr) avg=+0.135m std=3.051 IQR=1.447 skew=-3.33 kurt=21.7 | Tukey out=13.5% (lo 8.6%, hi 4.9%) | LoD95(>=2m)=0.685m SNR=0.66x | LoD95(>=5m)=0.729m SNR=0.62x | MAE(avg)-MAE(med)=+0.0449m
+  [Unburned + loss_share<=0.1] n=138,664
+    mean_change: med=+0.946m (+0.106m/yr) avg=+1.238m std=1.290 IQR=1.447 skew=+1.44 kurt=4.0 | Tukey out=4.0% (lo 0.1%, hi 3.9%) | LoD95(>=2m)=0.482m SNR=1.96x | LoD95(>=5m)=0.515m SNR=1.84x | MAE(avg)-MAE(med)=+0.0313m
+    p95_change : med=+0.647m (+0.072m/yr) avg=+0.956m std=1.475 IQR=1.334 skew=+1.42 kurt=11.0 | Tukey out=6.6% (lo 1.0%, hi 5.6%) | LoD95(>=2m)=0.685m SNR=0.94x | LoD95(>=5m)=0.729m SNR=0.89x | MAE(avg)-MAE(med)=+0.0389m
+
+--- Scale: 30 m (n_blocks=21,378) ---
+  [Unburned canopy (all loss)] n=21,378
+    mean_change: med=+0.474m (+0.053m/yr) avg=+0.250m std=1.672 IQR=1.356 skew=-2.20 kurt=13.0 | Tukey out=7.8% (lo 6.1%, hi 1.8%) | LoD95(>=2m)=0.350m SNR=1.36x | LoD95(>=5m)=0.411m SNR=1.15x | MAE(avg)-MAE(med)=+0.0216m
+    p95_change : med=+0.454m (+0.051m/yr) avg=+0.237m std=1.963 IQR=1.249 skew=-3.13 kurt=21.9 | Tukey out=10.3% (lo 7.4%, hi 2.9%) | LoD95(>=2m)=0.535m SNR=0.85x | LoD95(>=5m)=0.548m SNR=0.83x | MAE(avg)-MAE(med)=+0.0241m
+  [Unburned + loss_share<=0.1] n=13,931
+    mean_change: med=+0.803m (+0.090m/yr) avg=+0.970m std=0.878 IQR=1.007 skew=+1.33 kurt=3.5 | Tukey out=3.7% (lo 0.0%, hi 3.6%) | LoD95(>=2m)=0.350m SNR=2.29x | LoD95(>=5m)=0.411m SNR=1.95x | MAE(avg)-MAE(med)=+0.0157m
+    p95_change : med=+0.685m (+0.076m/yr) avg=+0.896m std=1.002 IQR=1.068 skew=+1.27 kurt=4.6 | Tukey out=4.6% (lo 0.6%, hi 4.0%) | LoD95(>=2m)=0.535m SNR=1.28x | LoD95(>=5m)=0.548m SNR=1.25x | MAE(avg)-MAE(med)=+0.0210m
+
+--- Scale: 50 m (n_blocks=7,355) ---
+  [Unburned canopy (all loss)] n=7,355
+    mean_change: med=+0.398m (+0.044m/yr) avg=+0.253m std=1.312 IQR=1.146 skew=-1.91 kurt=11.3 | Tukey out=6.7% (lo 4.8%, hi 1.9%) | LoD95(>=2m)=0.324m SNR=1.23x | LoD95(>=5m)=0.411m SNR=0.97x | MAE(avg)-MAE(med)=+0.0100m
+    p95_change : med=+0.410m (+0.046m/yr) avg=+0.263m std=1.527 IQR=1.112 skew=-2.67 kurt=17.3 | Tukey out=8.6% (lo 6.1%, hi 2.5%) | LoD95(>=2m)=0.487m SNR=0.84x | LoD95(>=5m)=0.505m SNR=0.81x | MAE(avg)-MAE(med)=+0.0135m
+  [Unburned + loss_share<=0.1] n=4,720
+    mean_change: med=+0.685m (+0.076m/yr) avg=+0.820m std=0.756 IQR=0.868 skew=+1.27 kurt=3.3 | Tukey out=3.8% (lo 0.0%, hi 3.7%) | LoD95(>=2m)=0.324m SNR=2.11x | LoD95(>=5m)=0.411m SNR=1.67x | MAE(avg)-MAE(med)=+0.0117m
+    p95_change : med=+0.633m (+0.071m/yr) avg=+0.795m std=0.839 IQR=0.894 skew=+1.31 kurt=4.6 | Tukey out=4.5% (lo 0.5%, hi 4.0%) | LoD95(>=2m)=0.487m SNR=1.30x | LoD95(>=5m)=0.505m SNR=1.25x | MAE(avg)-MAE(med)=+0.0147m
+
+--- Scale: 90 m (n_blocks=2,151) ---
+  [Unburned canopy (all loss)] n=2,151
+    mean_change: med=+0.365m (+0.041m/yr) avg=+0.276m std=0.988 IQR=0.954 skew=-1.22 kurt=5.4 | Tukey out=5.6% (lo 4.0%, hi 1.6%) | LoD95(>=2m)=0.230m SNR=1.59x | LoD95(>=5m)=0.221m SNR=1.65x | MAE(avg)-MAE(med)=+0.0047m
+    p95_change : med=+0.404m (+0.045m/yr) avg=+0.318m std=1.124 IQR=0.919 skew=-2.17 kurt=12.2 | Tukey out=6.8% (lo 4.8%, hi 2.0%) | LoD95(>=2m)=0.433m SNR=0.93x | LoD95(>=5m)=0.434m SNR=0.93x | MAE(avg)-MAE(med)=+0.0053m
+  [Unburned + loss_share<=0.1] n=1,420
+    mean_change: med=+0.594m (+0.066m/yr) avg=+0.687m std=0.622 IQR=0.708 skew=+1.10 kurt=2.3 | Tukey out=3.9% (lo 0.1%, hi 3.8%) | LoD95(>=2m)=0.230m SNR=2.59x | LoD95(>=5m)=0.221m SNR=2.68x | MAE(avg)-MAE(med)=+0.0063m
+    p95_change : med=+0.590m (+0.066m/yr) avg=+0.701m std=0.668 IQR=0.761 skew=+1.00 kurt=2.1 | Tukey out=3.2% (lo 0.1%, hi 3.2%) | LoD95(>=2m)=0.433m SNR=1.36x | LoD95(>=5m)=0.434m SNR=1.36x | MAE(avg)-MAE(med)=+0.0077m

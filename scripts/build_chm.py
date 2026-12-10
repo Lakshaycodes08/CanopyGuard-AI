@@ -12,18 +12,20 @@ from canopyguard.lidar.chm import (
 )
 from canopyguard.lidar.plan import calibration_plan, noise_floor_footprints
 from canopyguard.provenance import file_sha256, write_provenance
+from canopyguard.utils import set_seeds
 
 GRID_CRS = "EPSG:6339"
 
 
 def main() -> int:
+    config = load_config("configs/lidar.yaml")
     parser = argparse.ArgumentParser(description="Build matched canopy surfaces.")
     parser.add_argument("--tiles", type=int, default=None)
-    parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--seed", type=int, default=int(config["tiers"]["seed"]))
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
-    config = load_config("configs/lidar.yaml")
+    set_seeds(args.seed)
     config["harmonization"]["sample_radius_m"] = None
     count = args.tiles or int(config["tiers"]["sample_tile_count"])
     plan = calibration_plan(config, count, noise_floor_footprints(config), args.seed)
