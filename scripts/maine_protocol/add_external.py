@@ -8,7 +8,9 @@ NLCD 2011 comes from the MRLC WCS (EPSG:5070, 30 m). Hansen GFC-2023-v1.11 lossy
 from __future__ import annotations
 
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -30,7 +32,14 @@ def nlcd_code(x, y, epsg):
     ex, ey = Transformer.from_crs(epsg, 5070, always_xy=True).transform(x, y)
     pad = 120.0
     url = WCS.format(x0=ex.min() - pad, x1=ex.max() + pad, y0=ey.min() - pad, y1=ey.max() + pad)
-    r = requests.get(url, timeout=300)
+    for attempt in range(12):  # the MRLC proxy returns sporadic 500s
+        try:
+            r = requests.get(url, timeout=300)
+            if r.status_code < 500:
+                break
+        except requests.ConnectionError:
+            pass
+        time.sleep(min(20 * (attempt + 1), 60))
     r.raise_for_status()
     with MemoryFile(r.content) as mf, mf.open() as src:
         a = src.read(1)
@@ -83,10 +92,17 @@ def search_by_year(bbox, flight_year):
 
 def items_covering(all_items, lon, lat):
     import planetary_computer as pc
-    return lambda yr: [pc.sign(i) for i in all_items[yr] if i.bbox[0] <= lon <= i.bbox[2] and i.bbox[1] <= lat <= i.bbox[3]]
+    def fresh(item):
+        # search() signs at query time; strip that token so a long run never reuses an expired one
+        it = item.clone()
+        for asset in it.assets.values():
+            asset.href = asset.href.split("?")[0]
+        return pc.sign(it)
+
+    return lambda yr: [fresh(i) for i in all_items[yr] if i.bbox[0] <= lon <= i.bbox[2] and i.bbox[1] <= lat <= i.bbox[3]]
 
 
-def run(df, epsg, flight_year, h_first, h_last, chunk_col, landsat=True):
+def run(df, epsg, flight_year, h_first, h_last, chunk_col, landsat=True, cache_dir=None):
     df = df.reset_index(drop=True)
     x, y = df["x"].to_numpy(), df["y"].to_numpy()
     df["nlcd_code"] = np.nan
@@ -103,9 +119,24 @@ def run(df, epsg, flight_year, h_first, h_last, chunk_col, landsat=True):
     all_items = search_by_year((lon.min() - 0.1, lat.min() - 0.1, lon.max() + 0.1, lat.max() + 0.1), flight_year)
     keys = pd.unique(chunk).tolist()
 
+    cache = Path(cache_dir) if cache_dir else None
+
     def one(k):
         m = np.flatnonzero(chunk == k)
-        f = landsat_cells(x[m], y[m], epsg, flight_year, items_covering(all_items, lon[m].mean(), lat[m].mean()))
+        part = cache / f"landsat_{k}.npz" if cache else None
+        if part is not None and part.exists():
+            with np.load(part) as z:
+                return m, {n: z[n] for n in z.files}
+        for attempt in range(4):  # transient blob read errors; items are re-signed on every try
+            try:
+                f = landsat_cells(x[m], y[m], epsg, flight_year, items_covering(all_items, lon[m].mean(), lat[m].mean()))
+                break
+            except RuntimeError:
+                if attempt == 3:
+                    raise
+                time.sleep(30 * (attempt + 1))
+        if part is not None:
+            np.savez(part, **f)
         return m, f
 
     with ThreadPoolExecutor(4) as ex:
@@ -120,6 +151,6 @@ def run(df, epsg, flight_year, h_first, h_last, chunk_col, landsat=True):
 if __name__ == "__main__":
     a = sys.argv
     out = run(pd.read_parquet(a[1]), int(a[3]), int(a[4]), int(a[5]), int(a[6]), None if a[7] == "none" else a[7],
-              landsat="--no-landsat" not in a)
+              landsat="--no-landsat" not in a, cache_dir=a[8] if len(a) > 8 and not a[8].startswith("--") else None)
     out.to_parquet(a[2])
     print(out[[c for c in out.columns if c.startswith(("nlcd", "hansen", "ndvi", "nbr", "swir"))]].describe().T)
