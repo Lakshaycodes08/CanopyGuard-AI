@@ -10,23 +10,25 @@ from __future__ import annotations
 
 import numpy as np
 
-BANDS = ("SR_B3", "SR_B4", "SR_B5", "SR_B7", "QA_PIXEL")
+BANDS = ("red", "nir08", "swir16", "swir22", "qa_pixel")  # PC asset keys for SR_B3, SR_B4, SR_B5, SR_B7, QA_PIXEL
 BAD_BITS = (0, 1, 3, 4, 5)
 
 
-def yearly_median(items_by_year, bbox, epsg, res=30):
+def yearly_median(items_by_year, bbox, epsg, res=30, bounds=None):
+    """bounds (minx, miny, maxx, maxy in epsg) overrides bbox and is not snapped, so pixel centres sit on a caller-chosen grid."""
     import stackstac
     out = {}
     for year, items in items_by_year.items():
         if not items:
             continue
-        da = stackstac.stack(items, assets=list(BANDS), bounds_latlon=bbox, epsg=epsg, resolution=res, dtype="float64", fill_value=np.nan)
-        qa = da.sel(band="QA_PIXEL").fillna(0).astype("uint16")
+        area = {"bounds": bounds, "snap_bounds": False} if bounds is not None else {"bounds_latlon": bbox}
+        da = stackstac.stack(items, assets=list(BANDS), epsg=epsg, resolution=res, dtype="float64", fill_value=np.nan, rescale=False, **area)
+        qa = da.sel(band="qa_pixel").fillna(0).astype("uint16")
         bad = sum(((qa >> b) & 1) for b in BAD_BITS) > 0
-        sr = da.sel(band=["SR_B3", "SR_B4", "SR_B5", "SR_B7"]) * 0.0000275 - 0.2
+        sr = da.sel(band=["red", "nir08", "swir16", "swir22"]) * 0.0000275 - 0.2
         sr = sr.where(~bad)
         med = sr.median("time", skipna=True).compute()
-        r, n, s1, s2 = (med.sel(band=b).values for b in ("SR_B3", "SR_B4", "SR_B5", "SR_B7"))
+        r, n, s1, s2 = (med.sel(band=b).values for b in ("red", "nir08", "swir16", "swir22"))
         out[year] = {"ndvi": (n - r) / (n + r), "nbr": (n - s2) / (n + s2), "swir1": s1}
     return out
 
