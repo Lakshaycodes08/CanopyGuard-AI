@@ -25,7 +25,8 @@ def block_reduce(a, f, stat="mean", min_valid=0.5):
 def predictors_epoch_a(chm_a, dtm_a, f=CELL_PX):
     """Epoch-A-only predictors on the f-pixel grid (inputs are 1 m arrays)."""
     start_h = block_reduce(chm_a, f, "mean")
-    p95 = block_reduce(chm_a, f, "p95")
+    # Sonoma labels hold a p95 per 10 m cell; match it: p95 at 10 m, then mean of the 10 m values inside the 30 m cell
+    p95 = block_reduce(block_reduce(chm_a, 10, "p95"), f // 10, "mean")
     ok = np.isfinite(chm_a)
     canopy = np.where(ok, (chm_a >= 2.0).astype(float), np.nan)
     cover = block_reduce(canopy, f, "mean")

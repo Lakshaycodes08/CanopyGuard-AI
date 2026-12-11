@@ -9,3 +9,12 @@ Parent: docs/protocols/maine_protocol_v1.md (commit 3f5d7eb). No Maine score exi
 5. Tooling: code in scripts/maine_protocol, tests in tests/test_maine_protocol.py (synthetic data only; 7 pass). Python 3.13, numpy, pandas, scikit-learn, LightGBM as installed in Colab; versions are printed into the run log at execution.
 6. Maine epoch-B change is written only to a separate sealed folder; the prediction step never reads it, and score.py refuses to run if the predictions file hash differs from the lock.
 7. Not yet written: the Sonoma 30 m training table (needs the label-archive columns inspected in Colab first), Hansen and NLCD joins. If the Sonoma table cannot be built with the same definitions as Maine, the run stops and the protocol is amended again before anything is scored.
+
+## Addendum 1a (2026-12-11, still before any Maine label was opened): Sonoma label archive inspected
+
+labels_2013-2022.npz (sha256 dc91f03b...0763, verified on the user's machine) holds 1,719,567 ten-metre cells for the original study box only, with columns cell_id, x, y, valid_start, valid_end, loss_share, canopy_share, mean_start, mean_end, mean_change, p95_start, p95_end, p95_change, max_*, tile. The west and east Sonoma regions are in other archives. Consequences:
+- `start_p95` is defined as the mean, over the 30 m cell, of the 10 m-cell 95th percentiles (Sonoma: mean of 3 by 3 `p95_start` values; Maine: the same computed from the 1 m CHM). This replaces the single 30 m percentile in item 2.
+- Sonoma `start_h` = mean of `mean_start`, `canopy_fraction` = mean of `canopy_share`, target = mean of `mean_change` over the 3 by 3 ten-metre cells, requiring at least 5 of 9 cells valid.
+- Sonoma terrain comes from data/interim/terrain_10m.parquet, aggregated the same way; its columns are checked in the build step.
+- Training uses the study box unless the west and east archives are rebuilt with the same definitions before the lock; the lock file records which.
+- Landsat, NLCD and Hansen columns for Sonoma are still to be built (network needed).
