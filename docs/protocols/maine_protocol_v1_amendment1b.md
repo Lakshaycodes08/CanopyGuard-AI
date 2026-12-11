@@ -1,0 +1,10 @@
+# Amendment 1b to maine_protocol_v1 (2026-12-11, made before any Maine label was opened)
+
+Parent: docs/protocols/maine_protocol_v1.md and amendment 1 (with addendum 1a). No Maine score existed when this was written.
+
+1. Tile admission. The seed-2027 draw of 100 tiles in the footprint bbox gave only 17 admitted tiles, because 74 of the 100 lay outside the project footprints (zero LiDAR density). That is too few for 30 five-km blocks. With the project owner's approval (decision card, 2026-12-11) the draw was extended to 600 tiles with the same seed. The first 100 draws are the identical prefix of the original draw. The first 100 admitted tiles in draw order are kept. Admitted per batch of 100 draws: 17, 17, 21, 18, 18, 20 (111 in total); the 100th kept tile is non_row_538.
+2. Earlier gate tiles. The original 25-tile id list was not available. Draws with seeds 11, 12 and 42 were regenerated at 20 tiles each (superset), and any new tile within 250 m of one was excluded. One tile (non_row_533) was affected and it lies beyond the cap.
+3. Batching. The 600-tile run was executed in six batches of 100 draws (batch_gate.py) because a single run exhausted memory. The horizontal alignment shift (about 0.13 m) is therefore fitted per batch instead of pooled.
+4. External data. NLCD 2011 comes from the MRLC WCS (Planetary Computer no longer hosts NLCD). Hansen GFC-2023-v1.11 loss year is sampled at 9 points per 30 m cell; hansen_clean means none of them lost in 2016 to 2023 (Maine) or 2014 to 2022 (Sonoma). Landsat follows amendment 1, sampled at cell centres on a grid centred on the cells; asset keys are the Planetary Computer names and rescale is off.
+5. Sonoma training table: the study box only (167,356 cells, 61,293 forest). Terrain slope, aspect and TPI are recomputed from the 30 m elevation with the same formulas as the Maine cells.
+6. Lock. Selection on Sonoma CV: ridge alpha 1000, primary model lgbm on Set B, primary baseline B1. Predictions SHA-256 a9a11ace5fe699346e1f6c8e595df8041c52b97ac9a02bd36408fe8e0e954668 (reports/maine_protocol/maine_lock_v1.json). Maine table: 6,400 cells, 4,847 forest, 82 five-km blocks.
