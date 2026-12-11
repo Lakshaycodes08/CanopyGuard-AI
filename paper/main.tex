@@ -5,7 +5,9 @@
 \usepackage{hyperref}
 \usepackage{graphicx}
 \title{Simple Growth Priors Versus Forecast Models for Canopy-Height Change: A Spatially Blocked Test in Sonoma County and a Pre-Specified Zero-Shot Test in Central Maine}
-\author{CanopyGuard-AI contributors}
+% Author list to be confirmed by the project lead. Candidates per the repository and report record:
+% Lakshay Rawat (setup, label and leakage checks, protocol), Rehaan (pipeline, Landsat, evaluation), Satvik (LiDAR truth pipeline), Priyal Anand (biology side, report title page).
+\author{[Author list and affiliations to be confirmed by the project lead]}
 \date{}
 
 \begin{document}
@@ -259,7 +261,7 @@ pre-specified density rule, giving 4,847 forest cells (epoch-A mean height $\geq
 in 82 distinct 5~km blocks; 4,777 cells have a valid change value. The epochs are 8.0 years
 apart (May 2015, May 2023). On these tiles the open-ground change at 30~m has a 95\% limit of
 detection of 0.058~m with a bias of 0.016~m, and the 30~m signal-to-noise ratio of canopy
-change is 4.75 on undisturbed canopy and 2.82 on all canopy. These cell-level limits are not
+change is 4.75 on undisturbed canopy and 2.82 on all canopy. These Maine limits apply to the Maine analyses only; the Sonoma analyses use the separate Sonoma floor (Section~\ref{sec:budget}). Cell-level limits are not
 the same quantity as a difference in mean absolute error and are reported for context only.
 The horizontal alignment shift was fitted per batch of tiles rather than pooled (Amendment 1c).
 
@@ -312,7 +314,7 @@ wrong only by that noise would have an MAE of about 0.040~m (Gaussian approximat
 1.97~m. The open-ground noise is therefore about 0.06\% of the variance of forest change and about 3\% of the best Maine MAE (1.280~m, local class median).
 The models' errors are thus dominated by real variation in growth and disturbance that none of our predictors captures, not by instrument noise measured on open ground.
 This is a lower bound on measurement error: canopy-specific error (point-density and sensor differences over canopy) was not measured and could be larger.
-The earlier Sonoma measurement, a 10~m limit of detection of 0.235~m, likewise describes cell-level noise and not the error of a forecast.
+The Sonoma noise floor (10~m limit of detection of 0.235~m, measured on the 2022--2023 repeat pair over the Sonoma study box) is a separate measurement from a different region, epoch pair and cell size; it applies to the Sonoma analyses, and the two floors are not interchangeable. Both describe cell-level noise, not the error of a forecast.
 
 \begin{figure}[ht]
 \centering
@@ -373,7 +375,7 @@ problem we measure. Schwartz et al.\ find, for 10--15\,m trees, that 2020--2022 
 \cite{schwartz2025}. Gaber et al.\ report negative $R^2$ for every evaluated model on height increases
 alone, with a median label uncertainty of 1.1\,m in forest at 3\,m cells \cite{gaber2026}.
 Neither study reports a no-change or vegetation-type median baseline for growth, so
-we cannot say how much of their skill exceeds such a baseline. Our measured 10\,m LoD95 of 0.235\,m
+we cannot say how much of their skill exceeds such a baseline. Our Sonoma noise floor, a 10\,m LoD95 of 0.235\,m measured on the 2022--2023 repeat pair in the Sonoma study box,
 is of the same order as the road-surface residual spread of 0.17--0.23\,m reported by Gaber et al.,
 although the two statistics differ in definition and cell size.
 
@@ -389,7 +391,7 @@ cutoff, so results describe not-later-disturbed forest, not a prospective foreca
 \item \textbf{Maine design caveats.} Alignment shifts were fitted per tile batch; 8\% of Maine forest cells and 44\% of Sonoma training cells fall in an ``other'' land-cover class; the ridge penalty selected the top of its frozen grid; the frozen rule compared the model against a Sonoma-selected baseline that performed worse than no change in Maine; negative bias in all transferred models may reflect fire and loss in Sonoma training changes; one exploratory, post hoc rerun with loss-free training cells reduced the deficit and beat no change by 0.102~m, but it was chosen after seeing the primary result.
 \item \textbf{Span ranking not reported.} Earlier span-ranking results did not reproduce on rerun and are excluded.
 \item \textbf{Gains below the noise floor.} The 0.121\,m screened-forest gain and the 0.062\,m all-forest gain
-are smaller than the 10\,m LoD95 of 0.235\,m, so cell-level improvements cannot be separated from
+are smaller than the Sonoma 10\,m LoD95 of 0.235\,m (2022--2023 repeat pair), so cell-level improvements cannot be separated from
 measurement error; only aggregate differences are interpretable.
 \item \textbf{Exploratory satellite results.} The satellite-model comparison used 10 to 21 spatial blocks
 and a region-holdout design added after the first results; it is not confirmatory.
