@@ -32,3 +32,15 @@ Citation checks (2026-12-11, all 16 literature entries). Status codes: FT = clai
 - Pellissier-Tanon 2024: ABS, growth curves from NFI plus satellite (confirmed). de Lame 2026: ABS; volume 153, article 105570; the claim 'never checked against remeasured plots' was not confirmed and was removed.
 - Ploton 2020: confirmed from the PMC full text: R2 0.53 under random 10-fold and 0.14 under spatial 44-fold CV (central African biomass).
 Other open items: Sonoma numbers in earlier sections come from committed reports on main and were not re-run; the Scopus or Web of Science search is the owner's. The manuscript compiles (10 pages).
+
+## Exploratory, post hoc: fire-free Sonoma training (reports/maine_protocol/maine_exploratory_fire_free_results.json, lock maine_lock_exploratory_fire_free.json, plan docs/protocols/exploratory_fire_free_plan.md, predictions sha256 f3febc4f...5160, committed before scoring)
+| Claim | Value |
+|---|---|
+| Sonoma training cells kept | 47,952 of 61,293 (Hansen-clean only; no fire-perimeter column in the table) |
+| Selection | LightGBM set B; primary baseline no change |
+| Maine MAE (m): no change / class median / LGBM B / ridge B / ridge A / LGBM A | 1.762 / 1.777 / 1.660 / 1.834 / 1.935 / 2.084 |
+| LGBM B vs no change | +0.102 m [0.050, 0.160], frozen label WEAK |
+| LGBM B vs class median | +0.117 m [0.064, 0.172] |
+| Hansen-clean Maine subset | vs no change +0.110 m [0.054, 0.170]; vs class median +0.127 m |
+| Bias LGBM B | -0.895 m |
+Status: one run, post hoc, chosen after the primary result; does not replace the primary verdict.

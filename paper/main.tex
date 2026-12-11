@@ -20,7 +20,7 @@ We then tested zero-shot transfer to Central Maine (100 tiles, 4,777 forest cell
 LiDAR) under a protocol frozen before scoring. No Sonoma-trained model beat assuming no change. The best, LightGBM with Landsat
 history, was 0.074 m worse than no change (interval $-0.161$ to $+0.010$ m); it met the frozen pass rule only because the
 pre-selected comparator, a Sonoma-trained class median, was worse than no change (improvement 0.201 m, interval 0.113 to 0.289 m).
-Refit inside Maine, a regional median beat no change by 0.483 m and no fitted model beat that median. Open-ground measurement noise at 30 m
+Refit inside Maine, a regional median beat no change by 0.483 m and no fitted model beat that median. In a single exploratory, post hoc rerun trained only on Sonoma cells without detected forest loss, LightGBM did beat no change in Maine by 0.102 m (interval 0.050 to 0.160 m), which suggests that loss in the training changes contributed to the transfer failure. Open-ground measurement noise at 30 m
 (standard deviation 0.05 m) explains only about 3\% of the best model MAE, so the remaining error is dominated by real, unmodelled
 variation rather than instrument noise. These are preliminary, single-region results, not a validated corridor clearance forecast;
 conductor geometry is unavailable, so any span ranking would be research prioritisation.
@@ -285,8 +285,16 @@ while LightGBM (set B) versus no change and ridge (set B) versus the class media
 All transferred models and medians under-predict growth in Maine (mean prediction minus observation
 between $-1.1$ and $-1.8$~m, versus $-1.0$~m for no change, since Maine canopy grew by a median of 1.16~m
 over the interval). A possible contributor is that the Sonoma training changes include fire and other loss
-and have a negative mean, whereas Maine over this interval shows net growth. We have not tested this
-explanation; it is a hypothesis for future work, not a finding.
+and have a negative mean, whereas Maine over this interval shows net growth. A single exploratory test of this explanation is reported in Section~\ref{sec:firefree}; the pre-specified result above is unchanged by it.
+
+\subsection{Exploratory, post hoc: training on Sonoma cells without detected loss}\label{sec:firefree}
+After the primary score was known, we tested this explanation once. The plan and the SHA-256 of the predictions
+(beginning \texttt{f3febc4f}) were committed before scoring. Everything was kept identical except that Sonoma training used only forest cells with no Hansen loss in the
+post-cutoff window (47,952 of 61,293 cells; the Sonoma table has no separate fire-perimeter column). Sonoma cross-validation then selected LightGBM on set B and no change as the primary baseline.
+In Maine, LightGBM (set B) had an MAE of 1.660~m against 1.762~m for no change, an improvement of 0.102~m (95\% interval 0.050 to 0.160~m), and 0.117~m (0.064 to 0.172~m) over the class median;
+on the loss-screened Maine subset the improvements were 0.110~m (0.054 to 0.170~m) and 0.127~m. By the frozen rule this is WEAK (lower bound above zero, below the 0.10~m margin). The other models
+remained above the no-change MAE (ridge set B 1.834~m, ridge set A 1.935~m, LightGBM set A 2.084~m), and LightGBM (set B) still under-predicted growth (bias $-0.895$~m).
+This was one pre-declared variant of one post hoc idea, run once, and it does not replace the primary result; it supports, but does not establish, the view that loss in the Sonoma training changes contributed to the transfer failure.
 
 \subsection{Within-Maine refit (secondary, not zero-shot)}
 To separate transfer failure from a lack of predictable signal, models and baselines were refit inside
@@ -378,7 +386,7 @@ In the single Maine hold-out region, no Sonoma-trained model provided a useful f
 \item \textbf{Retrospective population.} Screening uses fire perimeters and loss maps from after the forecast
 cutoff, so results describe not-later-disturbed forest, not a prospective forecast.
 \item \textbf{Two regions only.} Transfer was tested in one hold-out region (Maine) under a protocol frozen before scoring; the Sonoma side used one study box.
-\item \textbf{Maine design caveats.} Alignment shifts were fitted per tile batch; 8\% of Maine forest cells and 44\% of Sonoma training cells fall in an ``other'' land-cover class; the ridge penalty selected the top of its frozen grid; the frozen rule compared the model against a Sonoma-selected baseline that performed worse than no change in Maine; negative bias in all transferred models may reflect fire and loss in Sonoma training changes, which we did not test.
+\item \textbf{Maine design caveats.} Alignment shifts were fitted per tile batch; 8\% of Maine forest cells and 44\% of Sonoma training cells fall in an ``other'' land-cover class; the ridge penalty selected the top of its frozen grid; the frozen rule compared the model against a Sonoma-selected baseline that performed worse than no change in Maine; negative bias in all transferred models may reflect fire and loss in Sonoma training changes; one exploratory, post hoc rerun with loss-free training cells reduced the deficit and beat no change by 0.102~m, but it was chosen after seeing the primary result.
 \item \textbf{Span ranking not reported.} Earlier span-ranking results did not reproduce on rerun and are excluded.
 \item \textbf{Gains below the noise floor.} The 0.121\,m screened-forest gain and the 0.062\,m all-forest gain
 are smaller than the 10\,m LoD95 of 0.235\,m, so cell-level improvements cannot be separated from
