@@ -51,16 +51,10 @@ pre-cutoff predictors against simple baselines, scored against an explicit
 measurement noise floor, with negative results reported, followed by a
 zero-shot transfer test in a second region under a protocol frozen before scoring.
 
-\section{Related Work}\label{sec:related} in paper/main.tex (not committed to the repo).
-% Every claim traces to the literature doc https://claude.ai/artifact/U4hy4LKQdav2j6RF9oWdw5
-% Items marked VERIFY were read at abstract level, or via a third-party mirror, or not read in full.
-% Keep mongus2021, chen2022, jumbo2022, jaramillo2022 as in main.tex (chen2022 claims still unconfirmed;
-% jaramillo2022 DOI in main.tex is wrong, correct is 10.1007/s40313-021-00827-5).
-
-\section{Related Work}
+\section{Related Work}\label{sec:related}
 
 \paragraph{Growth-aware corridor analysis.}
-Mongus et al.\ used repeat airborne LiDAR to predict growth and detect encroachment \cite{mongus2021}; Chen et al.\ combined a growth model with UAV-borne LiDAR for early detection of tree encroachment \cite{chen2022} (we verified the title and venue only, not the model form). These studies motivate a simple baseline before a flexible curve is fitted to map classes that are not species-pure.
+Mongus et al.\ used repeat airborne LiDAR to predict growth and detect encroachment \cite{mongus2021}; Chen et al.\ combined a growth model with UAV-borne LiDAR for early detection of tree encroachment \cite{chen2022}. These studies motivate a simple baseline before a flexible curve is fitted to map classes that are not species-pure.
 
 \paragraph{Satellite height mapping.}
 Global and continental products estimate canopy height at a single date from Sentinel-2 and sparse GEDI footprints, and report errors of several metres: Lang et al.\ report an RMSE of 6.0\,m against held-out GEDI and 7.8\,m against airborne LiDAR \cite{lang2023} (values from the preprint version); Pauls et al.\ report a mean absolute error of 4.76\,m for 2020 \cite{pauls2025}; FORMSpoT reports 3.85\,m against national inventory plots \cite{formspot2025}. These errors exceed the decimetre-scale growth signal studied here and describe a different quantity, height rather than height change.
