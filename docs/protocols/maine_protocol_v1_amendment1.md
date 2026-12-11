@@ -29,3 +29,7 @@ The seed-2027 draw of 100 tiles in the bounding box gave 17 admitted tiles (74 h
 - The horizontal alignment shift between epochs (about 0.13 m) was fitted per batch, not pooled over all tiles. This is a deviation from the pooled fit used in the noise-gate runs and is disclosed here.
 - One tile overlapping the earlier gate draws (non_row_533) lies beyond the first 100 admitted and is not used. The original 25 gate tile ids were not available on the analysis machine, so the earlier draws (seeds 11, 12, 42) were regenerated to check overlap; none overlapped the kept tiles.
 - Build scripts for the Sonoma 30 m table and the external layers are on branch maine-holdout-inputs (commit 02c820d).
+
+## Amendment 1d (2026-12-11, before any Maine change data was opened): class-median bug fix and re-lock
+
+Review of lock v1 (predictions sha256 a9a11ace...4668, not scored) found that `nlcd_class()` assigned cells outside NLCD classes 41, 42, 43 and 90 (shrub, pasture and others) to class 41 through an argmax over all-zero one-hot columns. Fix: an explicit class 0 ("other") with its own median, in Sonoma training and in Maine. A unit test covers it. Lock v1 is kept as superseded; lock v2 replaces it before scoring. The ridge alpha grid (0.1 to 1000) is unchanged even though v1 selected the top edge; this is stated as a limitation and the primary model was LightGBM in v1.
