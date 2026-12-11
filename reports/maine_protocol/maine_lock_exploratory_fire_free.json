@@ -1,0 +1,16 @@
+{
+ "n_cells": 4847,
+ "predictions_sha256": "f3febc4fa5319627c52cd1deb2be02b899d44ec697e5924e1b0465618beb5160",
+ "protocol": "docs/protocols/maine_protocol_v1.md",
+ "selection_on_sonoma_only": {
+  "cv_mae": {
+   "B0": 0.14949096063668235,
+   "B1": 0.1497564345807906,
+   "lgbm_B": 0.14339740716081625,
+   "ridge_B": 0.14997082140030227
+  },
+  "primary_baseline": "B0_nochange",
+  "primary_model": "lgbm",
+  "ridge_alpha": 1000.0
+ }
+}
