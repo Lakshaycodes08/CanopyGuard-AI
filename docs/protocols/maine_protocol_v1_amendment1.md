@@ -22,3 +22,10 @@ labels_2013-2022.npz (sha256 dc91f03b...0763, verified on the user's machine) ho
 ## Amendment 1b (2026-12-11, before any Maine change data was opened): tile admission rule
 
 The seed-2027 draw of 100 tiles in the bounding box gave 17 admitted tiles (74 had no LiDAR coverage because the box is larger than the project footprints; 1,088 cells, far under 30 five-km blocks). Rule applied, same seed and no outcome information: draw 600 tiles with seed 2027 (the first 100 are the identical prefix of the original draw), keep the first 100 admitted tiles in draw order, excluding overlaps with the earlier noise-gate tiles. Approved by the project owner by decision card on 2026-12-11. The 17-tile result and its noise gate (30 m signal-to-noise 4.8 undisturbed, 2.3 all canopy) are kept in the record.
+
+## Amendment 1c (2026-12-11, before any Maine change data was opened): execution notes
+
+- The 600-tile draw (seed 2027) was downloaded in six batches of 100 draws because a single run exceeded memory. Admitted tiles per batch: 17, 17, 21, 18, 18, 20 (111 in total); the first 100 admitted in draw order are used. Tile ids are the same as the original single draw.
+- The horizontal alignment shift between epochs (about 0.13 m) was fitted per batch, not pooled over all tiles. This is a deviation from the pooled fit used in the noise-gate runs and is disclosed here.
+- One tile overlapping the earlier gate draws (non_row_533) lies beyond the first 100 admitted and is not used. The original 25 gate tile ids were not available on the analysis machine, so the earlier draws (seeds 11, 12, 42) were regenerated to check overlap; none overlapped the kept tiles.
+- Build scripts for the Sonoma 30 m table and the external layers are on branch claude/project-thread-w6ibyy (commit 02c820d).
