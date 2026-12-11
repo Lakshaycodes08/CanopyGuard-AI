@@ -79,3 +79,10 @@ def test_other_nlcd_class_is_separate():
     assert M.nlcd_class(df).tolist() == [41, 90, 0, 0]
     y = np.array([1.0, 2.0, 5.0, 7.0])
     assert M.ClassMedian().fit(df, y).predict(df).tolist() == [1.0, 2.0, 6.0, 6.0]
+
+
+def test_v2_underpowered_below_60_blocks():
+    import score_v2
+    assert score.decide(0.2, 0.3, 0 if 59 < score_v2.MIN_BLOCKS_V2 else 59) == "UNDERPOWERED"
+    assert score.decide(0.2, 0.3, 60) == "PASS"
+
