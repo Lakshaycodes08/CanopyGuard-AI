@@ -18,3 +18,7 @@ labels_2013-2022.npz (sha256 dc91f03b...0763, verified on the user's machine) ho
 - Sonoma terrain comes from data/interim/terrain_10m.parquet, aggregated the same way; its columns are checked in the build step.
 - Training uses the study box unless the west and east archives are rebuilt with the same definitions before the lock; the lock file records which.
 - Landsat, NLCD and Hansen columns for Sonoma are still to be built (network needed).
+
+## Amendment 1b (2026-12-11, before any Maine change data was opened): tile admission rule
+
+The seed-2027 draw of 100 tiles in the bounding box gave 17 admitted tiles (74 had no LiDAR coverage because the box is larger than the project footprints; 1,088 cells, far under 30 five-km blocks). Rule applied, same seed and no outcome information: draw 600 tiles with seed 2027 (the first 100 are the identical prefix of the original draw), keep the first 100 admitted tiles in draw order, excluding overlaps with the earlier noise-gate tiles. Approved by the project owner by decision card on 2026-12-11. The 17-tile result and its noise gate (30 m signal-to-noise 4.8 undisturbed, 2.3 all canopy) are kept in the record.
