@@ -28,4 +28,4 @@ The seed-2027 draw of 100 tiles in the bounding box gave 17 admitted tiles (74 h
 - The 600-tile draw (seed 2027) was downloaded in six batches of 100 draws because a single run exceeded memory. Admitted tiles per batch: 17, 17, 21, 18, 18, 20 (111 in total); the first 100 admitted in draw order are used. Tile ids are the same as the original single draw.
 - The horizontal alignment shift between epochs (about 0.13 m) was fitted per batch, not pooled over all tiles. This is a deviation from the pooled fit used in the noise-gate runs and is disclosed here.
 - One tile overlapping the earlier gate draws (non_row_533) lies beyond the first 100 admitted and is not used. The original 25 gate tile ids were not available on the analysis machine, so the earlier draws (seeds 11, 12, 42) were regenerated to check overlap; none overlapped the kept tiles.
-- Build scripts for the Sonoma 30 m table and the external layers are on branch claude/project-thread-w6ibyy (commit 02c820d).
+- Build scripts for the Sonoma 30 m table and the external layers are on branch maine-holdout-inputs (commit 02c820d).
