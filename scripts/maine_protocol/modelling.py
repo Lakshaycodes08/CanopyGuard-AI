@@ -17,8 +17,10 @@ LGBM_PARAMS = dict(n_estimators=300, learning_rate=0.05, num_leaves=15, min_chil
 
 
 def nlcd_class(df):
+    """Forest class code (41, 42, 43, 90) or 0 for any other NLCD class (all four one-hot columns zero)."""
     cols = [f"nlcd_{c}" for c in C.NLCD_CLASSES]
-    return np.array(C.NLCD_CLASSES)[df[cols].to_numpy().argmax(1)]
+    onehot = df[cols].to_numpy()
+    return np.where(onehot.sum(1) > 0, np.array(C.NLCD_CLASSES)[onehot.argmax(1)], 0)
 
 
 def make_model(kind, alpha=10.0):
