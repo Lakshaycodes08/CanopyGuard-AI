@@ -66,16 +66,16 @@ Mongus et al.\ used repeat airborne LiDAR to predict growth and detect encroachm
 Global and continental products estimate canopy height at a single date from Sentinel-2 and sparse GEDI footprints, and report errors of several metres: Lang et al.\ report an RMSE of 6.0\,m against held-out GEDI and 7.8\,m against airborne LiDAR \cite{lang2023} (values from the preprint version); Pauls et al.\ report a mean absolute error of 4.76\,m for 2020 \cite{pauls2025}; FORMSpoT reports 3.85\,m against national inventory plots \cite{formspot2025}. These errors exceed the decimetre-scale growth signal studied here and describe a different quantity, height rather than height change.
 
 \paragraph{Annual maps and change.}
-Time series products extend height mapping to years. ECHOSAT adds a growth loss but is evaluated against GEDI only; its authors state that GEDI cannot validate year-to-year change and that a single airborne-LiDAR check is qualitative \cite{pauls2026}. THREASURE-Net states that without multi-year validation data its growth results cannot be evaluated \cite{threasure2025}. Favrichon et al.\ detect fire-driven height change in California and exclude increases below 2\,m as too small relative to uncertainty \cite{favrichon2025}. Turubanova et al.\ map canopy removal from Landsat \cite{turubanova2023}, and Su et al.\ derive annual 30\,m canopy height for Italy from Landsat and track post-disturbance regrowth in an unreviewed preprint \cite{su2025}.
+Time series products extend height mapping to years. ECHOSAT adds a growth loss but is evaluated against GEDI only; its authors state that GEDI cannot validate year-to-year change and that a single airborne-LiDAR check is qualitative \cite{pauls2026}. THREASURE-Net states that without multi-year validation data its growth results cannot be evaluated \cite{threasure2025}. Favrichon et al.\ map California canopy height at 10\,m and compare two periods (2019--2020 and 2021--2022) to detect fire- and mortality-driven disturbance \cite{favrichon2025}. Turubanova et al.\ map canopy removal from Landsat \cite{turubanova2023}, and Su et al.\ derive annual 30\,m canopy height for Italy from Landsat and track post-disturbance regrowth in an unreviewed preprint \cite{su2025}.
 
 \paragraph{Validation of satellite growth against repeat airborne LiDAR.}
 Direct validation exists but is recent and narrow. Schwartz et al.\ (FORMS-T) compare satellite growth with two airborne scans from different sensors at one site; for 10--15\,m trees the MAE of 2020--2022 height change falls from 0.82\,m at 10\,m pixels to 0.25\,m at 10\,km, $r^2$ is below 0.1 from 10 to 100\,m and reaches 0.60 at 5\,km, and the authors conclude that growth is captured for aggregated areas but not at pixel level \cite{schwartz2025}. FORMSpoT validates height loss over 5\,m against repeat airborne LiDAR at 19 sites \cite{formspot2025}. Gaber et al.\ release a 3\,m height-change dataset from two airborne campaigns (2018, 2023) over Spain with an uncertainty layer and a geographically blocked split; the best model reaches RMSE 5.25\,m and $R^2=0.55$ on test pixels whose change z-score exceeds 1.65, yet $R^2$ is negative for every model on height increases alone (best $-0.73$) and the median label uncertainty in forest is 1.1\,m \cite{gaber2026}. These works establish that repeat-LiDAR validation of satellite change is not new. None of the papers we read reports a comparison against a no-change or vegetation-type median baseline for multi-year growth, or scores every cell against a measured noise floor; we cannot exclude that such work exists outside our search (Section~\ref{sec:limits}).
 
 \paragraph{Growth from repeat LiDAR and measurement limits.}
-Two-epoch airborne scanning recovers stand increments only moderately well: over 2013--2022 in Poland the agreement with inventory increments was $r=0.6$, bias 0.2\,m and RMSE 0.7\,m \cite{jaczewska2025}. Sensor and point-density differences between epochs bias change estimates \cite{heiskanen2024,penanhoat2026}, and mean increments over six years in mature spruce were 1.28\,m \cite{penanhoat2026}. This is the context for the noise floor we measure (10\,m LoD95 0.235\,m).
+Two-epoch airborne scanning recovers stand increments only moderately well: over 2013--2022 in northern Poland the agreement with inventory increments for 216 stands was $r=0.6$ \cite{jaczewska2025}. Differences in point density between epochs can bias canopy-height change estimates, and coarser cells reduce that bias \cite{heiskanen2024}. In mature Norway spruce, repeated scanning gave median height growth of roughly 0.17 to 0.27\,m per year across drought phases \cite{penanhoat2026}. This is the context for the noise floor we measure (10\,m LoD95 0.235\,m).
 
 \paragraph{Space-for-time growth models and spatial validation.}
-Height--age curves from inventory and satellite maps are used to describe growth \cite{pellissier2024}; de Lame et al.\ derive growth from multi-source canopy-height time series and note that growth was never checked against remeasured plots \cite{delame2026}. Random cross-validation inflates skill for spatially structured ecological maps: for African forest biomass, $R^2$ fell from 0.53 under random folds to 0.14 under spatial folds \cite{ploton2020}. We therefore use blocked evaluation throughout.
+Height--age curves from inventory and satellite maps are used to describe growth \cite{pellissier2024}; de Lame et al.\ derive growth from harmonised multi-source canopy-height time series in the Belgian Ardenne and model it as a function of initial height \cite{delame2026}. Random cross-validation inflates skill for spatially structured ecological maps: for African forest biomass, $R^2$ fell from 0.53 under random folds to 0.14 under spatial folds \cite{ploton2020}. We therefore use blocked evaluation throughout.
 
 \paragraph{Maintenance scheduling.}
 Jumbo and Moghaddass connected image-derived vegetation risk to resource optimisation and image processing for vegetation management \cite{jumbo2022}; Jaramillo-Leon and Leite studied preventive trimming schedules \cite{jaramillo2022}. Growth curves, satellite height mapping and scheduling are therefore not new components. Our contribution is a spatially blocked, noise-floor-aware test of whether simple priors and pre-cutoff predictors forecast multi-year canopy change.
@@ -388,7 +388,7 @@ and a region-holdout design added after the first results; it is not confirmator
 about 18 sources in full or in part; work exists that we have not seen, so statements that no study
 reports a given baseline apply only to the sources read.
 \item \textbf{Sensor and season differences} between the two LiDAR epochs bias change estimates
-\cite{heiskanen2024,penanhoat2026}; Schwartz et al.\ note the same for leaf-off airborne scans
+\cite{heiskanen2024}; Schwartz et al.\ note the same for leaf-off airborne scans
 against leaf-on imagery \cite{schwartz2025}.
 \end{itemize}
 
@@ -423,19 +423,19 @@ and citations under the target venue's policy.
 \bibitem{jaramillo2022} Jaramillo-Leon and Leite (2022).
 \href{https://doi.org/10.1007/s40313-021-00827-5}{doi:10.1007/s40313-021-00827-5}.
 \bibitem{pauls2025} Pauls et al. (2025). arXiv:2501.19328.
-\bibitem{formspot2025} FORMSpoT (2025). arXiv:2512.17021.
-\bibitem{threasure2025} THREASURE-Net (2025). arXiv:2512.11524.
-\bibitem{favrichon2025} Favrichon et al. (2024). \href{https://doi.org/10.3389/frsen.2024.1459524}{doi:10.3389/frsen.2024.1459524}.
-\bibitem{turubanova2023} Turubanova et al. (2023). Remote Sens. Environ. 298:113797.
+\bibitem{formspot2025} Schwartz et al. (2025). FORMSpoT: a decade of tree-level, country-scale forest monitoring. arXiv:2512.17021.
+\bibitem{threasure2025} Kalinicheva et al. (2025). Super-resolved canopy height mapping from Sentinel-2 time series using airborne LiDAR HD reference data across metropolitan France (THREASURE-Net). arXiv:2512.11524.
+\bibitem{favrichon2025} Favrichon et al. (2025). Monitoring changes of forest height in California. Front. Remote Sens. 5:1459524. \href{https://doi.org/10.3389/frsen.2024.1459524}{doi:10.3389/frsen.2024.1459524}.
+\bibitem{turubanova2023} Turubanova et al. (2023). Tree canopy extent and height change in Europe, 2001--2021, quantified using Landsat data archive. Remote Sens. Environ. 298:113797.
 \bibitem{su2025} Su et al. (2025). Preprint essd-2025-378 (Earth Syst. Sci. Data discussion paper, Sep 2025; not accepted for publication after discussion as of our check, so cited as an unreviewed preprint).
-\bibitem{schwartz2025} Schwartz et al. (2025). \href{https://doi.org/10.1016/j.rse.2025.114959}{doi:10.1016/j.rse.2025.114959}.
-\bibitem{gaber2026} Gaber et al. (2026). arXiv:2607.00638.
-\bibitem{jaczewska2025} Jaczewska et al. (2025). \href{https://doi.org/10.3390/s25216606}{doi:10.3390/s25216606}.
-\bibitem{heiskanen2024} Heiskanen et al. (2024). ISPRS Ann. X-3-2024:179--185.
-\bibitem{penanhoat2026} Penanhoat and Huo (2026). ISPRS Arch. XLIX-B3-2026.
-\bibitem{pellissier2024} Pellissier-Tanon et al. (2024). \href{https://doi.org/10.3389/frsen.2024.1432577}{doi:10.3389/frsen.2024.1432577}.
-\bibitem{delame2026} de Lame et al. (2026). Int. J. Appl. Earth Obs. Geoinf. 153.
-\bibitem{ploton2020} Ploton et al. (2020). \href{https://doi.org/10.1038/s41467-020-18321-y}{doi:10.1038/s41467-020-18321-y}.
+\bibitem{schwartz2025} Schwartz et al. (2025). Retrieving yearly forest growth from satellite data: a deep learning based approach. Remote Sens. Environ. 330:114959. \href{https://doi.org/10.1016/j.rse.2025.114959}{doi:10.1016/j.rse.2025.114959}.
+\bibitem{gaber2026} Gaber et al. (2026). Uncertainty-aware tree height change regression. arXiv:2607.00638.
+\bibitem{jaczewska2025} Jaczewska, Sekrecka and Czarnecki (2025). Stand height increment from two-epoch aerial laser scanning data and inventory data. Sensors 25(21):6606. \href{https://doi.org/10.3390/s25216606}{doi:10.3390/s25216606}.
+\bibitem{heiskanen2024} Heiskanen, Haurinen, Wekesa and Pellikka (2024). Repeat airborne laser scanning to assess canopy height changes in tropical montane forests. ISPRS Ann. X-3-2024:179--185.
+\bibitem{penanhoat2026} Penanhoat and Huo (2026). Repeated airborne laser scanning for analyzing drought-related crown dynamics in mature Norway spruce. ISPRS Arch. XLIX-B3-2026:1043.
+\bibitem{pellissier2024} Pellissier-Tanon et al. (2024). Combining satellite images with national forest inventory measurements for monitoring post-disturbance forest height growth. Front. Remote Sens. 5:1432577. \href{https://doi.org/10.3389/frsen.2024.1432577}{doi:10.3389/frsen.2024.1432577}.
+\bibitem{delame2026} de Lame et al. (2026). Monitoring forest growth dynamics from harmonized multi-source time series of canopy height. Int. J. Appl. Earth Obs. Geoinf. 153:105570.
+\bibitem{ploton2020} Ploton et al. (2020). Spatial validation reveals poor predictive performance of large-scale ecological mapping models. Nat. Commun. 11:4540. \href{https://doi.org/10.1038/s41467-020-18321-y}{doi:10.1038/s41467-020-18321-y}.
 \bibitem{cecsource} California Energy Commission transmission-line layer.
 \href{https://socogis.sonomacounty.ca.gov/map/rest/services/OWTSPublic/California_Electric_Transmission_Lines/MapServer/0}{Sonoma County service}.
 \bibitem{sonomaveg} Sonoma County, 2013 vegetation map.
