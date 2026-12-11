@@ -11,32 +11,19 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Forecasting canopy-height change from repeat airborne light detection and
-ranging (LiDAR) requires a baseline evaluated without using the target survey
-as a predictor. We compare no height change, a map-class median increment,
-and a Chapman--Richards curve on screened 2013--2022 observations in northern
-Sonoma County. Five-fold spatial cross-validation with 2 km blocks finds
-that the type-specific or pooled broad-group median reduces mean absolute
-error (MAE) relative to no change by 0.121 m on forest cells selected
-using later fire and Hansen loss records. In a post hoc analysis of all
-eligible forest cells, the improvement is 0.062 m and its 2 km block
-interval includes zero. The height-dependent curve adds no measurable
-improvement. We then tested transfer to Central Maine (100 tiles, 4,777 forest
-cells at 30 m in 82 five-kilometre blocks; 2015 and 2023 LiDAR) under a protocol
-frozen before scoring. Models fitted in Sonoma did not forecast Maine change:
-the best, LightGBM with Landsat history, beat the Sonoma class median by 0.201 m
-(interval 0.113 to 0.289 m), which meets the frozen pass rule, but it did not beat
-assuming no change (difference $-0.074$ m, interval $-0.161$ to $+0.010$ m). Refitting inside Maine,
-a regional median beat no change by 0.483 m and no fitted model beat that median. In a stage-two residual test pre-specified and committed
-locally before fitting, without an independent timestamp, ridge and
-LightGBM both increase MAE on the screened population and fail
-the gate. A post hoc diagnostic shows that squared-error training can
-itself worsen MAE relative to the median prior. These are preliminary
-growth-prior results, not a validated
-corridor clearance forecast. The LiDAR-loss-on subset is retrospectively
-selected; persistent-forest selection still needs visual audit.
-Conductor geometry is unavailable, so future span rankings would be
-research prioritization rather than clearance or safety determinations.
+Forecasting canopy-height change from repeat airborne light detection and ranging (LiDAR) requires baselines that do not use
+the target survey as a predictor. We test simple growth priors and fitted models against no change, scored against a measured
+noise floor and with spatially blocked evaluation. In northern Sonoma County (2013--2022), a map-class median increment reduces
+mean absolute error (MAE) relative to no change by 0.121 m on forest cells selected using later fire and Hansen loss records; on all
+eligible forest the gain is 0.062 m and its 2 km block interval includes zero, and a Chapman--Richards curve adds nothing.
+We then tested zero-shot transfer to Central Maine (100 tiles, 4,777 forest cells at 30 m in 82 five-kilometre blocks; 2015 and 2023
+LiDAR) under a protocol frozen before scoring. No Sonoma-trained model beat assuming no change. The best, LightGBM with Landsat
+history, was 0.074 m worse than no change (interval $-0.161$ to $+0.010$ m); it met the frozen pass rule only because the
+pre-selected comparator, a Sonoma-trained class median, was worse than no change (improvement 0.201 m, interval 0.113 to 0.289 m).
+Refit inside Maine, a regional median beat no change by 0.483 m and no fitted model beat that median. Open-ground measurement noise at 30 m
+(standard deviation 0.05 m) explains only about 3\% of the best model MAE, so the remaining error is dominated by real, unmodelled
+variation rather than instrument noise. These are preliminary, single-region results, not a validated corridor clearance forecast;
+conductor geometry is unavailable, so any span ranking would be research prioritisation.
 \end{abstract}
 
 \section{Introduction}
@@ -171,6 +158,18 @@ replaces each training-group median increment with its mean. These
 comparisons quantify an objective mismatch, not added feature skill.
 
 
+\subsection{Predictors and external data (both regions)}\label{sec:predictors}
+All predictors use information available before the first LiDAR epoch. Height-based predictors (epoch-A mean and 95th-percentile height
+of the canopy height model, canopy cover above 2~m) and terrain (elevation, slope, aspect as sine and cosine, topographic position index
+from the epoch-A terrain model) are computed on 30~m cells; the Sonoma values are aggregated from the 10~m label cells and the Maine values from
+the 1~m surface models. Land cover is the National Land Cover Database 2011 class (deciduous, evergreen, mixed forest or woody wetland, with all other
+classes pooled as ``other''), taken from the MRLC web coverage service. Landsat predictors use Collection~2 Level-2 surface reflectance from Landsat~5 and~7 only
+(Landsat~8 is excluded so that the sensor is the same in both regions), June to September scenes with scene cloud cover below 60\%, masked for fill, cloud, cloud shadow, dilated cloud and snow
+with the quality band, and combined into one per-pixel median per year over the twelve calendar years before the epoch-A flight year (Maine 2003--2014, Sonoma 2001--2012).
+From each yearly series we take the mean of the last five years and the least-squares slope per year over all available years (at least three) of NDVI, the normalised burn ratio and shortwave-infrared reflectance, sampled at the cell centre.
+Landsat~7 scenes after 2003 carry scan-line gaps, which the yearly median mitigates but does not remove. Hansen Global Forest Change (version 1.11) loss year is sampled at nine points per cell,
+and a cell is ``loss-free'' when none of them is flagged in the post-cutoff window; this screen is a labelled sensitivity only and never a predictor.
+
 \subsection{Zero-shot hold-out test in Central Maine}
 The Maine test was fixed in a written protocol and five dated amendments committed before any Maine change value was opened
 (\texttt{docs/protocols/maine\_protocol\_v1.md}; amendments 1 to 1d). Training used the Sonoma study box only. Test data were
@@ -272,10 +271,10 @@ land-cover class median (B1) as the primary baseline. On Maine the 30~m mean abs
 no change 1.762; class median 2.037; global median 2.010; ridge (set A) 2.275; LightGBM (set A) 2.349;
 ridge (set B) 1.968; LightGBM (set B) 1.836.
 
-By the frozen decision rule the primary comparison is PASS: LightGBM (set B) improves on the class median
+The headline result is that no Sonoma-trained model beats no change. The frozen decision rule nevertheless returns PASS, because the pre-selected comparator was the class median: LightGBM (set B) improves on the class median
 by 0.201~m (95\% block-bootstrap interval 0.113 to 0.289~m; lower bound above the 0.10~m margin),
 and the same holds on the Hansen-loss-screened subset (0.220~m, interval 0.123 to 0.315~m).
-\emph{This result must be read with its caveat.} The comparator is a Sonoma-trained class median
+\emph{This pass is not evidence of forecast skill.} The comparator is a Sonoma-trained class median
 that performs worse on Maine than simply predicting no change. LightGBM (set B) does not beat
 no change (difference $-0.074$~m, interval $-0.161$ to $+0.010$~m), and all models without satellite
 predictors are clearly worse than no change (Holm-adjusted $p=0.0016$). After Holm correction over the
@@ -298,6 +297,14 @@ LightGBM (set A) 1.476; LightGBM (set B) 1.443. A local median improves on no ch
 interval $-0.075$ to $+0.050$~m; LightGBM set B: $-0.164$~m, interval $-0.245$ to $-0.081$~m).
 The global and class medians are nearly equal, so most of the gain over no change is a regional offset
 rather than vegetation-type structure.
+
+\subsection{Error budget: measurement noise versus real variation}\label{sec:budget}
+At 30~m the open-ground change has a standard deviation of 0.050~m (robust spread 0.030~m), so an estimator that predicted the true change exactly and was
+wrong only by that noise would have an MAE of about 0.040~m (Gaussian approximation). The observed change in forest cells of 5~m or more has a standard deviation of
+1.97~m. The open-ground noise is therefore about 0.06\% of the variance of forest change and about 3\% of the best Maine MAE (1.280~m, local class median).
+The models' errors are thus dominated by real variation in growth and disturbance that none of our predictors captures, not by instrument noise measured on open ground.
+This is a lower bound on measurement error: canopy-specific error (point-density and sensor differences over canopy) was not measured and could be larger.
+The earlier Sonoma measurement, a 10~m limit of detection of 0.235~m, likewise describes cell-level noise and not the error of a forecast.
 
 \begin{figure}[ht]
 \centering
@@ -364,7 +371,7 @@ although the two statistics differ in definition and cell size.
 
 
 \paragraph{Transfer to Maine.}
-In the single Maine hold-out region, no Sonoma-trained model provided a useful forecast. The formal pass is relative to a transferred class median that is itself worse than no change on Maine; the model does not beat no change, and models without satellite predictors are significantly worse than both baselines after Holm correction. Within Maine, a regional median captures most of the signal and no fitted model improves on it. These results are consistent with a measurement-limits reading, but they come from one region, one training box, 82 spatial blocks and a protocol that ranked a transferred baseline against models trained on a different disturbance regime, so they do not show that transfer is impossible.
+In the single Maine hold-out region, no Sonoma-trained model provided a useful forecast. The formal pass is relative to a transferred class median that is itself worse than no change on Maine; the model does not beat no change, and models without satellite predictors are significantly worse than both baselines after Holm correction. Within Maine, a regional median captures most of the signal and no fitted model improves on it. These results indicate a limit on predictability at 30~m, not on measurement: open-ground noise accounts for only a few percent of the model error (Section~\ref{sec:budget}), although canopy-specific measurement error was not measured. They come from one region, one training box, 82 spatial blocks and a protocol that ranked a transferred baseline against models trained on a different disturbance regime, so they do not show that transfer is impossible.
 
 \section{Limitations}\label{sec:limits}
 \begin{itemize}
