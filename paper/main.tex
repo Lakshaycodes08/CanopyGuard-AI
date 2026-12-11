@@ -3,7 +3,8 @@
 \usepackage{booktabs}
 \usepackage{amsmath}
 \usepackage{hyperref}
-\title{A Spatially Blocked Test of a Map-Class Canopy-Height Growth Prior in Northern Sonoma County}
+\usepackage{graphicx}
+\title{Simple Growth Priors Versus Forecast Models for Canopy-Height Change: A Spatially Blocked Test in Sonoma County and a Pre-Specified Zero-Shot Test in Central Maine}
 \author{CanopyGuard-AI contributors}
 \date{}
 
@@ -20,7 +21,13 @@ error (MAE) relative to no change by 0.121 m on forest cells selected
 using later fire and Hansen loss records. In a post hoc analysis of all
 eligible forest cells, the improvement is 0.062 m and its 2 km block
 interval includes zero. The height-dependent curve adds no measurable
-improvement. In a stage-two residual test pre-specified and committed
+improvement. We then tested transfer to Central Maine (100 tiles, 4,777 forest
+cells at 30 m in 82 five-kilometre blocks; 2015 and 2023 LiDAR) under a protocol
+frozen before scoring. Models fitted in Sonoma did not forecast Maine change:
+the best, LightGBM with Landsat history, beat the Sonoma class median by 0.201 m
+(interval 0.113 to 0.289 m), which meets the frozen pass rule, but it did not beat
+assuming no change (difference $-0.074$ m, interval $-0.161$ to $+0.010$ m). Refitting inside Maine,
+a regional median beat no change by 0.483 m and no fitted model beat that median. In a stage-two residual test pre-specified and committed
 locally before fitting, without an independent timestamp, ridge and
 LightGBM both increase MAE on the screened population and fail
 the gate. A post hoc diagnostic shows that squared-error training can
@@ -39,29 +46,39 @@ validated span rankings. The immediate question is narrower: does a simple
 vegetation-map-class increment improve a 2013-to-2022 height forecast over
 assuming no change, and does a height-dependent growth curve improve on that
 increment? The study uses 2013 airborne LiDAR and vegetation mapping at the
-forecast cutoff and reserves 2022 LiDAR for the outcome. Its present
-contribution is a spatially blocked comparison of growth priors with
-explicit treatment of label contamination and retrospective screening.
+forecast cutoff and reserves 2022 LiDAR for the outcome. Its contribution is a spatially blocked comparison of growth priors and
+pre-cutoff predictors against simple baselines, scored against an explicit
+measurement noise floor, with negative results reported, followed by a
+zero-shot transfer test in a second region under a protocol frozen before scoring.
+
+\section{Related Work}\label{sec:related} in paper/main.tex (not committed to the repo).
+% Every claim traces to the literature doc https://claude.ai/artifact/U4hy4LKQdav2j6RF9oWdw5
+% Items marked VERIFY were read at abstract level, or via a third-party mirror, or not read in full.
+% Keep mongus2021, chen2022, jumbo2022, jaramillo2022 as in main.tex (chen2022 claims still unconfirmed;
+% jaramillo2022 DOI in main.tex is wrong, correct is 10.1007/s40313-021-00827-5).
 
 \section{Related Work}
-Growth-aware corridor analysis predates this study. Mongus et al.\ used
-repeat airborne LiDAR to predict growth and detect encroachment
-\cite{mongus2021}; Chen et al.\ combined UAV LiDAR, species information,
-and Richards curves for future tree encroachment \cite{chen2022}. These
-studies motivate a simple baseline before fitting a more flexible curve
-to map classes that are not species-pure.
 
-Satellite height mapping and maintenance allocation address related tasks.
-Lang et al.\ mapped canopy height from Sentinel-2 and GEDI with independent
-airborne-LiDAR evaluation \cite{lang2023}. Pauls et al.\ released
-retrospective annual ECHOSAT maps while stating that year-to-year height
-changes lack direct validation against independent repeated observations
-\cite{pauls2026}. Jumbo and Moghaddass connected image-derived vegetation
-risk to crew routing \cite{jumbo2022}; Jaramillo-Leon and Leite studied
-preventive trimming schedules \cite{jaramillo2022}. These works establish
-that growth curves, satellite height mapping, and scheduling are not
-new components. The present result concerns the measured value of a
-map-class growth prior under a fixed spatial evaluation.
+\paragraph{Growth-aware corridor analysis.}
+Mongus et al.\ used repeat airborne LiDAR to predict growth and detect encroachment \cite{mongus2021}; Chen et al.\ combined UAV LiDAR, species information and Richards curves \cite{chen2022}. These studies motivate a simple baseline before a flexible curve is fitted to map classes that are not species-pure.
+
+\paragraph{Satellite height mapping.}
+Global and continental products estimate canopy height at a single date from Sentinel-2 and sparse GEDI footprints, and report errors of several metres: Lang et al.\ report an RMSE of 6.0\,m against held-out GEDI and 7.8\,m against airborne LiDAR \cite{lang2023} (values from the preprint version); Pauls et al.\ report a mean absolute error of 4.76\,m for 2020 \cite{pauls2025}; FORMSpoT reports 3.85\,m against national inventory plots \cite{formspot2025}. These errors exceed the decimetre-scale growth signal studied here and describe a different quantity, height rather than height change.
+
+\paragraph{Annual maps and change.}
+Time series products extend height mapping to years. ECHOSAT adds a growth loss but is evaluated against GEDI only; its authors state that GEDI cannot validate year-to-year change and that a single airborne-LiDAR check is qualitative \cite{pauls2026}. THREASURE-Net states that without multi-year validation data its growth results cannot be evaluated \cite{threasure2025}. Favrichon et al.\ detect fire-driven height change in California and exclude increases below 2\,m as too small relative to uncertainty \cite{favrichon2025}. Turubanova et al.\ and Su et al.\ map canopy removal from Landsat \cite{turubanova2023,su2025}; the latter state that their recovery curves are not empirically validated.
+
+\paragraph{Validation of satellite growth against repeat airborne LiDAR.}
+Direct validation exists but is recent and narrow. Schwartz et al.\ (FORMS-T) compare satellite growth with two airborne scans from different sensors at one site; for 10--15\,m trees the MAE of 2020--2022 height change falls from 0.82\,m at 10\,m pixels to 0.25\,m at 10\,km, $r^2$ is below 0.1 from 10 to 100\,m and reaches 0.60 at 5\,km, and the authors conclude that growth is captured for aggregated areas but not at pixel level \cite{schwartz2025}. FORMSpoT validates height loss over 5\,m against repeat airborne LiDAR at 19 sites \cite{formspot2025}. Gaber et al.\ release a 3\,m height-change dataset from two airborne campaigns (2018, 2023) over Spain with an uncertainty layer and a geographically blocked split; the best model reaches RMSE 5.25\,m and $R^2=0.55$ on test pixels whose change z-score exceeds 1.65, yet $R^2$ is negative for every model on height increases alone (best $-0.73$) and the median label uncertainty in forest is 1.1\,m \cite{gaber2026}. These works establish that repeat-LiDAR validation of satellite change is not new. None of the papers we read reports a comparison against a no-change or vegetation-type median baseline for multi-year growth, or scores every cell against a measured noise floor; we cannot exclude that such work exists outside our search (Section~\ref{sec:limits}).
+
+\paragraph{Growth from repeat LiDAR and measurement limits.}
+Two-epoch airborne scanning recovers stand increments only moderately well: over 2013--2022 in Poland the agreement with inventory increments was $r=0.6$, bias 0.2\,m and RMSE 0.7\,m \cite{jaczewska2025}. Sensor and point-density differences between epochs bias change estimates \cite{heiskanen2024,penanhoat2026}, and mean increments over six years in mature spruce were 1.28\,m \cite{penanhoat2026}. This is the context for the noise floor we measure (10\,m LoD95 0.235\,m).
+
+\paragraph{Space-for-time growth models and spatial validation.}
+Height--age curves from inventory and satellite maps are used to describe growth \cite{pellissier2024}; de Lame et al.\ derive growth from multi-source canopy-height time series and note that growth was never checked against remeasured plots \cite{delame2026}. Random cross-validation inflates skill for spatially structured ecological maps: for African forest biomass, $R^2$ fell from 0.53 under random folds to 0.14 under spatial folds \cite{ploton2020}. We therefore use blocked evaluation throughout.
+
+\paragraph{Maintenance scheduling.}
+Jumbo and Moghaddass connected image-derived vegetation risk to resource allocation \cite{jumbo2022} (VERIFY wording); Jaramillo-Leon and Leite studied preventive trimming schedules \cite{jaramillo2022}. Growth curves, satellite height mapping and scheduling are therefore not new components. Our contribution is a spatially blocked, noise-floor-aware test of whether simple priors and pre-cutoff predictors forecast multi-year canopy change.
 
 \section{Study Area and Data}
 The configured northern Sonoma County box spans $122.90^\circ$--$122.74^\circ$
@@ -159,6 +176,24 @@ training-fold mean residual as a global intercept, and the other
 replaces each training-group median increment with its mean. These
 comparisons quantify an objective mismatch, not added feature skill.
 
+
+\subsection{Zero-shot hold-out test in Central Maine}
+The Maine test was fixed in a written protocol and four dated amendments committed before any Maine change value was opened
+(\texttt{docs/protocols/maine\_protocol\_v1.md}; amendments 1 to 1d). Training used the Sonoma study box only. Test data were
+USGS 3DEP airborne LiDAR from May 2015 and May 2023 (8.0 years apart, matched season) in Central Maine. One hundred tiles were
+taken in draw order from a seeded random draw (seed 2027; six download batches, 111 admitted, first 100 kept). Cells were 30\,m;
+the population was every cell with epoch-A mean height of at least 5\,m, with no screening on later events (a
+Hansen-loss-screened subset was a labelled sensitivity). Predictors were strictly pre-cutoff and identical in both regions:
+set A (epoch-A mean and 95th-percentile height, canopy cover, terrain, NLCD 2011 forest class) and set B (set A plus Landsat 5 and 7
+summer composites, 5-year means and 12-year trends of NDVI, NBR and SWIR1, ending the year before the epoch-A flight). The canopy mask based on
+satellite NDVI used in earlier Sonoma work was dropped because it had been chosen using LiDAR labels. Ridge penalty, primary model and
+primary baseline were chosen by Sonoma spatial cross-validation only. The metric was 30\,m mean absolute error; comparisons used paired
+bootstrap over 5\,km blocks (10,000 draws, seed 42) with a 0.10\,m practical margin, and fewer than 30 blocks would have been declared
+underpowered. Predictions were written and hashed (SHA-256 beginning \texttt{571f76e7}) before the Maine change values were opened,
+and scoring was run once. A bug that assigned cells outside four NLCD forest classes to the deciduous class was found and fixed
+before scoring (amendment 1d). A secondary, pre-specified analysis refit all models inside Maine with buffered 5-fold spatial-block
+cross-validation (5\,km blocks, 1\,km buffer). Secondary comparisons use Holm correction.
+
 \section{Results}
 \begin{table}[ht]
 \centering
@@ -223,6 +258,65 @@ for part of the $+0.052$ m LightGBM and $+0.080$ m ridge deficits.
 It does not establish how much of either fitted model's deficit is
 caused by the objective rather than disturbance or other errors.
 
+\section{Results: zero-shot transfer from Sonoma to Central Maine}\label{sec:maine}
+
+\subsection{Test set and noise floor}
+The Maine test set comprises 100 tiles drawn with a fixed seed (2027) and admitted by the
+pre-specified density rule, giving 4,847 forest cells (epoch-A mean height $\geq 5$~m) at 30~m
+in 82 distinct 5~km blocks; 4,777 cells have a valid change value. The epochs are 8.0 years
+apart (May 2015, May 2023). On these tiles the open-ground change at 30~m has a 95\% limit of
+detection of 0.058~m with a bias of 0.016~m, and the 30~m signal-to-noise ratio of canopy
+change is 4.75 on undisturbed canopy and 2.82 on all canopy. These cell-level limits are not
+the same quantity as a difference in mean absolute error and are reported for context only.
+The horizontal alignment shift was fitted per batch of tiles rather than pooled (Amendment 1c).
+
+\subsection{Primary comparison}
+Models were trained on the Sonoma study box only (61,293 forest cells) and applied to Maine without
+refitting. Model and baseline choices were fixed by Sonoma spatial-block cross-validation before any
+Maine value was opened: LightGBM on the satellite predictor set (B) as the primary model and the
+land-cover class median (B1) as the primary baseline. On Maine the 30~m mean absolute errors (m) were:
+no change 1.762; class median 2.037; global median 2.010; ridge (set A) 2.275; LightGBM (set A) 2.349;
+ridge (set B) 1.968; LightGBM (set B) 1.836.
+
+By the frozen decision rule the primary comparison is PASS: LightGBM (set B) improves on the class median
+by 0.201~m (95\% block-bootstrap interval 0.113 to 0.289~m; lower bound above the 0.10~m margin),
+and the same holds on the Hansen-loss-screened subset (0.220~m, interval 0.123 to 0.315~m).
+\emph{This result must be read with its caveat.} The comparator is a Sonoma-trained class median
+that performs worse on Maine than simply predicting no change. LightGBM (set B) does not beat
+no change (difference $-0.074$~m, interval $-0.161$ to $+0.010$~m), and all models without satellite
+predictors are clearly worse than no change (Holm-adjusted $p=0.0016$). After Holm correction over the
+eight secondary comparisons per population, LightGBM (set B) versus the class median remains significant,
+while LightGBM (set B) versus no change and ridge (set B) versus the class median do not.
+
+\subsection{Bias}
+All transferred models and medians under-predict growth in Maine (mean prediction minus observation
+between $-1.1$ and $-1.8$~m, versus $-1.0$~m for no change, since Maine canopy grew by a median of 1.16~m
+over the interval). A possible contributor is that the Sonoma training changes include fire and other loss
+and have a negative mean, whereas Maine over this interval shows net growth. We have not tested this
+explanation; it is a hypothesis for future work, not a finding.
+
+\subsection{Within-Maine refit (secondary, not zero-shot)}
+To separate transfer failure from a lack of predictable signal, models and baselines were refit inside
+buffered 5-fold spatial-block cross-validation on the Maine cells (5~km blocks, 1~km buffer). MAEs (m):
+no change 1.762; global median 1.293; in-region class median 1.280; ridge (set A) 1.312; ridge (set B) 1.291;
+LightGBM (set A) 1.476; LightGBM (set B) 1.443. A local median improves on no change by 0.483~m
+(interval 0.327 to 0.635~m), but no model improves on the local class median (ridge set B: $-0.011$~m,
+interval $-0.075$ to $+0.050$~m; LightGBM set B: $-0.164$~m, interval $-0.245$ to $-0.081$~m).
+The global and class medians are nearly equal, so most of the gain over no change is a regional offset
+rather than vegetation-type structure.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_maine_mae.pdf}
+\caption{Maine 30\,m mean absolute error. (a) Models and medians trained on Sonoma only. (b) Models refit inside Maine by spatial-block
+cross-validation. Dashed line: no change. Source: \texttt{reports/maine\_protocol}.}
+\end{figure}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{figs/fig_maine_improvement.pdf}
+\caption{MAE improvement with 95\% block-bootstrap intervals for the frozen primary comparison and selected secondary comparisons.}
+\end{figure}
+
 \section{Discussion}
 The measured contribution is a map-class median increment that improves
 on no change in the retrospectively screened forest population. The
@@ -260,6 +354,45 @@ The stage-two analysis plan appears before the fit in local Git
 history, but its commits were first pushed together after the fit;
 there is no independent server timestamp for the plan before fitting.
 
+\paragraph{Position relative to published work.}
+We do not compare our errors with those of published satellite models, because the quantities differ.
+Published height products report errors of several metres on static height (Section~\ref{sec:related}),
+whereas our gains over a type-median baseline are of the order of 0.1\,m on nine-year change.
+Two recent studies check satellite growth against repeat airborne LiDAR and agree with the scale
+problem we measure. Schwartz et al.\ find, for 10--15\,m trees, that 2020--2022 growth is captured at
+5\,km aggregation ($r^2=0.60$) but not at pixel scale ($r^2<0.1$ from 10 to 100\,m; MAE 0.82\,m at 10\,m)
+\cite{schwartz2025}. Gaber et al.\ report negative $R^2$ for every evaluated model on height increases
+alone, with a median label uncertainty of 1.1\,m in forest at 3\,m cells \cite{gaber2026}.
+Neither study reports a no-change or vegetation-type median baseline for growth, so
+we cannot say how much of their skill exceeds such a baseline. Our measured 10\,m LoD95 of 0.235\,m
+is of the same order as the road-surface residual spread of 0.17--0.23\,m reported by Gaber et al.,
+although the two statistics differ in definition and cell size.
+
+
+\paragraph{Transfer to Maine.}
+In the single Maine hold-out region, no Sonoma-trained model provided a useful forecast. The formal pass is relative to a transferred class median that is itself worse than no change on Maine; the model does not beat no change, and models without satellite predictors are significantly worse than both baselines after Holm correction. Within Maine, a regional median captures most of the signal and no fitted model improves on it. These results are consistent with a measurement-limits reading, but they come from one region, one training box, 82 spatial blocks and a protocol that ranked a transferred baseline against models trained on a different disturbance regime, so they do not show that transfer is impossible.
+
+\section{Limitations}\label{sec:limits}
+\begin{itemize}
+\item \textbf{Retrospective population.} Screening uses fire perimeters and loss maps from after the forecast
+cutoff, so results describe not-later-disturbed forest, not a prospective forecast.
+\item \textbf{Two regions only.} Transfer was tested in one hold-out region (Maine) under a protocol frozen before scoring; the Sonoma side used one study box.
+\item \textbf{Maine design caveats.} Alignment shifts were fitted per tile batch; 8\% of Maine forest cells and 44\% of Sonoma training cells fall in an ``other'' land-cover class; the ridge penalty selected the top of its frozen grid; the frozen rule compared the model against a Sonoma-selected baseline that performed worse than no change in Maine; negative bias in all transferred models may reflect fire and loss in Sonoma training changes, which we did not test.
+\item \textbf{Span ranking not reported.} Earlier span-ranking results did not reproduce on rerun and are excluded.
+\item \textbf{Gains below the noise floor.} The 0.121\,m screened-forest gain and the 0.062\,m all-forest gain
+are smaller than the 10\,m LoD95 of 0.235\,m, so cell-level improvements cannot be separated from
+measurement error; only aggregate differences are interpretable.
+\item \textbf{Exploratory satellite results.} The satellite-model comparison used 10 to 21 spatial blocks
+and a region-holdout design added after the first results; it is not confirmatory.
+\item \textbf{Literature coverage.} The review is not a systematic search of Scopus or Web of Science. We read
+about 18 sources in full or in part; work exists that we have not seen, so statements that no study
+reports a given baseline apply only to the sources read.
+\item \textbf{Sensor and season differences} between the two LiDAR epochs bias change estimates
+\cite{heiskanen2024,penanhoat2026}; Schwartz et al.\ note the same for leaf-off airborne scans
+against leaf-on imagery \cite{schwartz2025}.
+\end{itemize}
+
+
 \section{Conclusion}
 A type-specific or pooled broad-group median height increment improves
 the retrospectively screened 2013--2022 p95 comparison over no change.
@@ -269,12 +402,11 @@ Independent scientific
 review of the post hoc curve rule and validation of persistent-forest
 selection remain open before broader claims are made.
 The pre-specified ridge and LightGBM residual models fail their
-loss-off improvement gate. These comparisons do not support replacing
+loss-off improvement gate. In a zero-shot test in Central Maine, Sonoma-trained models did not beat assuming no change, although the best one beat a Sonoma-trained class median by 0.201 m; within Maine a regional median beat no change and no fitted model beat it. These comparisons do not support replacing
 the median prior with either fitted residual model.
 
 \section*{AI Assistance Disclosure}
-AI assistance was used for project planning, code drafting, and manuscript
-support. The authors must verify the final manuscript, claims, results,
+AI assistance (Anthropic Claude) was used for project planning, code drafting, analysis scripts, literature screening and manuscript drafting. Protocol decisions were delegated to the AI by the project lead and were fixed in committed documents before scoring. The authors must verify the final manuscript, claims, results,
 and citations under the target venue's policy.
 
 \begin{thebibliography}{99}
@@ -289,7 +421,21 @@ and citations under the target venue's policy.
 \bibitem{jumbo2022} Jumbo and Moghaddass (2022).
 \href{https://doi.org/10.1016/j.apenergy.2022.119234}{doi:10.1016/j.apenergy.2022.119234}.
 \bibitem{jaramillo2022} Jaramillo-Leon and Leite (2022).
-\href{https://doi.org/10.1007/s40313-020-00606-8}{doi:10.1007/s40313-020-00606-8}.
+\href{https://doi.org/10.1007/s40313-021-00827-5}{doi:10.1007/s40313-021-00827-5}.
+\bibitem{pauls2025} Pauls et al. (2025). arXiv:2501.19328.
+\bibitem{formspot2025} FORMSpoT (2025). arXiv:2512.17021.
+\bibitem{threasure2025} THREASURE-Net (2025). arXiv:2512.11524.
+\bibitem{favrichon2025} Favrichon et al. (2024). \href{https://doi.org/10.3389/frsen.2024.1459524}{doi:10.3389/frsen.2024.1459524}.
+\bibitem{turubanova2023} Turubanova et al. (2023). Remote Sens. Environ. 298:113797.
+\bibitem{su2025} Su et al. (2025). Earth Syst. Sci. Data preprint essd-2025-378 (verify publication status).
+\bibitem{schwartz2025} Schwartz et al. (2025). \href{https://doi.org/10.1016/j.rse.2025.114959}{doi:10.1016/j.rse.2025.114959}.
+\bibitem{gaber2026} Gaber et al. (2026). arXiv:2607.00638.
+\bibitem{jaczewska2025} Jaczewska et al. (2025). \href{https://doi.org/10.3390/s25216606}{doi:10.3390/s25216606}.
+\bibitem{heiskanen2024} Heiskanen et al. (2024). ISPRS Ann. X-3-2024:179--185.
+\bibitem{penanhoat2026} Penanhoat and Huo (2026). ISPRS Arch. XLIX-B3-2026.
+\bibitem{pellissier2024} Pellissier-Tanon et al. (2024). \href{https://doi.org/10.3389/frsen.2024.1432577}{doi:10.3389/frsen.2024.1432577}.
+\bibitem{delame2026} de Lame et al. (2026). Int. J. Appl. Earth Obs. Geoinf. 153.
+\bibitem{ploton2020} Ploton et al. (2020). \href{https://doi.org/10.1038/s41467-020-18321-y}{doi:10.1038/s41467-020-18321-y}.
 \bibitem{cecsource} California Energy Commission transmission-line layer.
 \href{https://socogis.sonomacounty.ca.gov/map/rest/services/OWTSPublic/California_Electric_Transmission_Lines/MapServer/0}{Sonoma County service}.
 \bibitem{sonomaveg} Sonoma County, 2013 vegetation map.
