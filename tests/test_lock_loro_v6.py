@@ -41,7 +41,7 @@ YEARS = {"sonoma": 8.96, "maine": 7.997, "illinois": 8.05, "delmarva": 8.9}
 
 def test_delmarva_never_trains_and_equal_weights_sum_to_one_per_region(tmp_path):
     lock = L.run(tables(), YEARS, tmp_path)
-    for fold, v in lock["folds"].items():
+    for v in lock["folds"].values():
         assert "delmarva" not in v["training_regions"]
     tr = L.training_table(tables(), YEARS, L.TRAIN_REGIONS)
     assert np.allclose(tr.groupby("region")["w_equal"].sum(), 1.0)
