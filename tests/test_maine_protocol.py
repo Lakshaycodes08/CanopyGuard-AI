@@ -73,6 +73,20 @@ def test_tampered_predictions_refused(tmp_path):
         )
 
 
+def test_committed_lock_hash_mismatch_refused(tmp_path):
+    son = synth(3000, 7, 1.0, C.SONOMA_YEARS)
+    mai = synth(3000, 8, 1.0, C.MAINE_YEARS)
+    lock_predict.run(
+        son.drop(columns="_g"), mai.drop(columns=["target_change_m", "_g"]), tmp_path
+    )
+    with pytest.raises(RuntimeError):
+        score.score(
+            tmp_path,
+            mai.assign(change_m=0.0)[["tile_id", "x", "y", "change_m"]],
+            expected_sha256="0" * 64,
+        )
+
+
 def test_label_columns_rejected(tmp_path):
     son = synth(2000, 9, 1.0, C.SONOMA_YEARS)
     mai = synth(2000, 10, 1.0, C.MAINE_YEARS)

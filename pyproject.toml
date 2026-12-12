@@ -61,3 +61,6 @@ pythonpath = ["src"]
 "scripts/check_text_hygiene.py" = ["E402", "I001"]
 "notebooks/*.ipynb" = ["E402", "E501"]
 "scripts/maine_protocol/*.py" = ["E501", "SIM115", "B905", "E731", "B007"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["canopyguard"]

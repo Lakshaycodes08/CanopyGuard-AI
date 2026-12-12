@@ -41,7 +41,7 @@ def nlcd_code(x, y, epsg):
             r = requests.get(url, timeout=300)
             if r.status_code < 500:
                 break
-        except requests.ConnectionError:
+        except (requests.ConnectionError, requests.Timeout):
             pass
         time.sleep(min(20 * (attempt + 1), 60))
     r.raise_for_status()

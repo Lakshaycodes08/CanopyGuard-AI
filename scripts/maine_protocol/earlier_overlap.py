@@ -6,10 +6,10 @@ import json
 import sys
 
 import numpy as np
-from canopyguard.evaluation.sierra_metadata import select_dispersed_tiles
 from shapely.geometry import box
 
 from canopyguard.config import load_config
+from canopyguard.evaluation.sierra_metadata import select_dispersed_tiles
 
 BB = (-70.158, 44.403, -68.263, 45.37)
 CRS = "EPSG:32619"

@@ -7,9 +7,10 @@ import json
 import runpy
 import sys
 
-import canopyguard.evaluation.sierra_metadata as M
 import numpy as np
 from shapely import wkt
+
+import canopyguard.evaluation.sierra_metadata as M
 
 W = "C:/dev/maine_work"
 lo, hi = int(sys.argv[1]), int(sys.argv[2])
