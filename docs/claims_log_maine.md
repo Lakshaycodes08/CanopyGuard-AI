@@ -44,3 +44,17 @@ Other open items: Sonoma numbers in earlier sections come from committed reports
 | Hansen-clean Maine subset | vs no change +0.110 m [0.054, 0.170]; vs class median +0.127 m |
 | Bias LGBM B | -0.895 m |
 Status: one run, post hoc, chosen after the primary result; does not replace the primary verdict.
+
+## Confirmatory test, protocol v2 (reports/maine_protocol/maine_confirmatory_v2_results.json and maine_confirmatory_v2_secondary_results.json; protocol docs/protocols/maine_confirmatory_v2.md; lock predictions sha256 7c9a4895...3512; scored once on the owner's go)
+| Claim | Value |
+|---|---|
+| Sample | 150 fresh tiles (admitted ranks 101-250); 7,206 locked forest cells; 7,128 with valid change; 117 five-km blocks; Hansen-clean subset 6,573 cells |
+| MAE (m): no change / class median / global median / ridge A / LGBM A / ridge B / LGBM B | 1.922 / 1.935 / 1.928 / 2.034 / 2.154 / 1.964 / 1.837 |
+| Primary: LGBM B vs no change | +0.085 m [0.049, 0.123], frozen label WEAK (below 0.10 m margin) |
+| Hansen-clean subset | +0.094 m [0.058, 0.132], WEAK |
+| LGBM B vs class median | +0.099 m [0.061, 0.138] |
+| Holm | LGBM B vs no change and vs class median significant (adj p 0.0016) in both populations; ridge B vs no change -0.043 m [-0.092, +0.008] not significant; both set-A models significantly worse |
+| Bias (prediction minus observation, m) | no change -0.27; LGBM B -0.18; hansen-clean no change -0.77 |
+| T2 within-sample buffered CV MAE (m, secondary) | no change 1.922; global median 1.714; in-region class median 1.729; ridge A 1.784; LGBM A 1.885; ridge B 1.807; LGBM B 1.784 |
+| In-region class median vs no change | +0.192 m [0.081, 0.300]; no model beats it |
+Status: confirmatory, run once. Replicates the exploratory direction but not the 0.102 m size at the margin. The Maine noise floor was measured on the first 100 tiles only. Why mean growth differs from the first 100 tiles (about +0.27 m vs about +1.0 m) was not investigated.
