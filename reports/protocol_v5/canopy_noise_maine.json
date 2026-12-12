@@ -1,0 +1,66 @@
+{
+ "region": "maine",
+ "tiles_available": 320,
+ "tiles_used": 60,
+ "seed": 42,
+ "epochs": {
+  "A": {
+   "project": "ME_ME_MA_QL2_L1_2015",
+   "scan_angle_15": {
+    "n_cells": 716,
+    "tiles_with_two_or_more_lines": 45,
+    "mean_difference_m": -0.09181141693648154,
+    "sd_difference_m": 1.0099419682124013,
+    "robust_sd_m": 0.7066365841211185
+   },
+   "all_angles": {
+    "n_cells": 1414,
+    "tiles_with_two_or_more_lines": 53,
+    "mean_difference_m": -0.04049953343092763,
+    "sd_difference_m": 0.8527687070193655,
+    "robust_sd_m": 0.5871703654604271
+   }
+  },
+  "B": {
+   "project": "ME_MidCentral_1_B23",
+   "scan_angle_15": {
+    "n_cells": 278,
+    "tiles_with_two_or_more_lines": 5,
+    "mean_difference_m": -0.28978053342162025,
+    "sd_difference_m": 0.5073969857071352,
+    "robust_sd_m": 0.1365928901344615
+   },
+   "all_angles": {
+    "n_cells": 251,
+    "tiles_with_two_or_more_lines": 12,
+    "mean_difference_m": -0.24222905965575312,
+    "sd_difference_m": 0.954155126761565,
+    "robust_sd_m": 0.39802257075947595
+   }
+  }
+ },
+ "scan_angle_15": {
+  "conservative": {
+   "between_epoch_sd_m": 1.1302364709481931,
+   "lod95_m": 2.2152634830584583,
+   "noise_only_mae_m": 0.9019287038166581
+  },
+  "central": {
+   "between_epoch_sd_m": 0.7991978729518197,
+   "lod95_m": 1.5664278309855666,
+   "noise_only_mae_m": 0.6377599026155522
+  }
+ },
+ "all_angles": {
+  "conservative": {
+   "between_epoch_sd_m": 1.2796978055763237,
+   "lod95_m": 2.5082076989295943,
+   "noise_only_mae_m": 1.0211988488499064
+  },
+  "central": {
+   "between_epoch_sd_m": 0.9048829961925625,
+   "lod95_m": 1.7735706725374225,
+   "noise_only_mae_m": 0.7220966309616649
+  }
+ }
+}
