@@ -58,3 +58,20 @@ Status: one run, post hoc, chosen after the primary result; does not replace the
 | T2 within-sample buffered CV MAE (m, secondary) | no change 1.922; global median 1.714; in-region class median 1.729; ridge A 1.784; LGBM A 1.885; ridge B 1.807; LGBM B 1.784 |
 | In-region class median vs no change | +0.192 m [0.081, 0.300]; no model beats it |
 Status: confirmatory, run once. Replicates the exploratory direction but not the 0.102 m size at the margin. The Maine noise floor was measured on the first 100 tiles only. Why mean growth differs from the first 100 tiles (about +0.27 m vs about +1.0 m) was not investigated.
+
+## Second region, protocol v3 Illinois (reports/maine_protocol/illinois_v3_results.json and illinois_v3_secondary_results.json; protocol docs/protocols/illinois_confirmatory_v3.md with amendments v3-1 and v3-2; lock v3b predictions sha256 59d849cb...a2d89; scored once)
+| Claim | Value |
+|---|---|
+| Sample | 150 tiles, 2,734 locked cells, 2,733 scored, 84 blocks; NLCD 41 80.2%, 90 8.4%, 43 3.0%, other 8.3%; Hansen-clean 98.8% |
+| MAE (m): no change / class median / global / ridge A / LGBM A / ridge B / LGBM B / LGBM B L1 / LGBM B no terrain | 2.738 / 2.768 / 2.748 / 3.021 / 3.645 / 2.906 / 2.864 / 2.673 / 2.797 |
+| H1: LGBM B vs no change | -0.125 m [-0.180, -0.069], FAIL (Hansen-clean -0.128 [-0.182, -0.071], FAIL) |
+| Holm family (7, adj p 0.0014 each) | LGBM B vs class median -0.095; ridge B -0.168, ridge A -0.283, LGBM A -0.907 vs no change; H2 L1 vs no change +0.066 [0.032, 0.102]; H2 vs LGBM B +0.191 [0.153, 0.227] |
+| Terrain-free (descriptive, unadjusted) | vs no change -0.058 [-0.111, -0.006]; vs LGBM B +0.067 [0.051, 0.082] |
+| Bias (m, prediction minus truth) | truth mean +2.02, median +2.11; no change -2.02; LGBM B -2.28; L1 -1.97; no terrain -2.19 |
+| T2 within-sample CV MAE (m) | no change 2.738; in-region class median 1.941; LGBM B 1.798; LGBM A 1.807; ridge B 1.834; ridge A 1.870 |
+| Noise floor on 150 tiles (LiDAR only) | open-ground 30 m LoD95 0.0175 m; SNR 8.88 undisturbed, 5.41 all-canopy |
+Status: confirmatory, run once, pre-specified. H1 FAIL; H2 is a secondary result and does not replace it. The gate that selected this region had shown the sign and size of regional growth (about +2.0 m), disclosed.
+
+## Citation checks, 2026-12-12 (title, authors, venue read from the publisher, USGS or arXiv pages)
+- Mongus et al. 2021 (Remote Sens. 13(24):5159, seven authors), Lang et al. 2023 (Nat. Ecol. Evol. 7:1778-1789), Pauls et al. 2026 (ECHOSAT, arXiv 2602.21421v2, ten authors), Pauls et al. 2025 (arXiv 2501.19328, preprint, no venue on the page): full author lists and titles added. Homer et al. 2015 (Photogramm. Eng. Remote Sens. 81:345-354) and Hansen et al. 2013 (Science 342:850-853): confirmed from USGS publication pages. Landsat and 3DEP are cited as data products, not papers.
+- Still abstract-only or title-only: Chen 2022, Jumbo 2022, Jaczewska 2025, Heiskanen 2024, Penanhoat 2026, Pellissier-Tanon 2024, de Lame 2026, Favrichon 2025 (see above). A human check against the full texts remains before submission.
