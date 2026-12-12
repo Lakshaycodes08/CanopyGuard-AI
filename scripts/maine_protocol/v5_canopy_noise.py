@@ -72,15 +72,23 @@ def set_cells(points, keep, box):
     inside = (
         (pts["x"] >= xmin) & (pts["x"] < xmax) & (pts["y"] >= ymin) & (pts["y"] < ymax)
     )
-    chm = _rasterize_epoch(pts, box)["chm"]
+    surface = _rasterize_epoch(pts, box)
+    chm = surface["chm"]
     # 250 m tiles hold 8 whole 30 m cells per side; crop the same 5 m edge as the pipeline
     h = cells.block_reduce(chm[5:-5, 5:-5], 30, "mean")
+    ground = surface["dtm"][5:-5, 5:-5][: h.shape[0] * 30, : h.shape[1] * 30]
+    relief = (
+        ground.reshape(h.shape[0], 30, h.shape[1], 30)
+        .transpose(0, 2, 1, 3)
+        .reshape(h.shape[0], h.shape[1], -1)
+        .std(-1)
+    )
     n = h.shape[0]
     x, y = pts["x"][inside] - (xmin + 5), (ymax - 5) - pts["y"][inside]
     col, row = np.floor(x / 30).astype(int), np.floor(y / 30).astype(int)
     ok = (col >= 0) & (col < n) & (row >= 0) & (row < n)
     dens = np.bincount(row[ok] * n + col[ok], minlength=n * n).reshape(n, n) / 900.0
-    return h, dens
+    return h, dens, relief
 
 
 def tile_differences(points, box, max_angle):
@@ -89,15 +97,15 @@ def tile_differences(points, box, max_angle):
         usable &= np.abs(points["scan_angle_deg"]) <= max_angle
     lines = np.unique(points["source_id"][usable])
     if lines.size < 2:
-        return np.empty(0), int(lines.size)
+        return np.empty((0, 4)), int(lines.size)
     first = usable & np.isin(points["source_id"], lines[0::2])
     second = usable & np.isin(points["source_id"], lines[1::2])
     if (points["cls"][first] == 2).sum() < 16 or (
         points["cls"][second] == 2
     ).sum() < 16:
-        return np.empty(0), int(lines.size)
-    h1, d1 = set_cells(points, first, box)
-    h2, d2 = set_cells(points, second, box)
+        return np.empty((0, 4)), int(lines.size)
+    h1, d1, relief = set_cells(points, first, box)
+    h2, d2, _ = set_cells(points, second, box)
     good = (
         (d1 >= MIN_DENSITY)
         & (d2 >= MIN_DENSITY)
@@ -105,7 +113,11 @@ def tile_differences(points, box, max_angle):
         & np.isfinite(h2)
         & ((h1 + h2) / 2 >= MIN_HEIGHT)
     )
-    return (h1 - h2)[good], int(lines.size)
+    # per cell: difference, density of the sparser set, mean height, ground relief
+    rows = np.column_stack(
+        [(h1 - h2)[good], np.minimum(d1, d2)[good], ((h1 + h2) / 2)[good], relief[good]]
+    )
+    return rows, int(lines.size)
 
 
 def main(region, out_path):
@@ -140,13 +152,17 @@ def main(region, out_path):
         entry = {}
         for name, angle in (("scan_angle_15", 15.0), ("all_angles", None)):
             diffs, two_lines = [], 0
-            for pts, box in zip(raw, boxes):
+            for tile, (pts, box) in enumerate(zip(raw, boxes, strict=True)):
                 if pts["z"].size == 0:
                     continue
                 d, n_lines = tile_differences(pts, box, angle)
                 two_lines += n_lines >= 2
-                diffs.append(d)
-            d = np.concatenate(diffs) if diffs else np.empty(0)
+                diffs.append(np.column_stack([d, np.full(len(d), tile)]))
+            table = np.concatenate(diffs) if diffs else np.empty((0, 5))
+            np.save(
+                f"{out_path}.{epoch}.{name}.cells.npy", table
+            )  # difference, density, height, relief, tile
+            d = table[:, 0]
             entry[name] = {
                 "n_cells": int(d.size),
                 "tiles_with_two_or_more_lines": int(two_lines),
