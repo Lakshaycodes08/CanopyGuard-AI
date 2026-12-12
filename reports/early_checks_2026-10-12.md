@@ -55,11 +55,10 @@ baselines. See `reports/literature_review.md` and `reports/claims_log.md`.
 
 ## Shared project context
 
-Claude's project help says the project name and description are not available to
-Claude in project chats. To make the LiDAR-change goal available to teammate
+The AI assistant's project help says the project name and description are not available to
+the assistant in project chats. To make the LiDAR-change goal available to teammate
 agents, place the project-description paragraph above in both the visible
-project description and the Project instructions or knowledge. Source:
-https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects
+project description and the Project instructions or knowledge. Source: the assistant vendor's project help page.
 
 GitHub handoffs: Satvik https://github.com/Lakshaycodes08/CanopyGuard-AI/issues/6;
 Rehaan https://github.com/Lakshaycodes08/CanopyGuard-AI/issues/7;

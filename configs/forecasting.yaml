@@ -104,18 +104,18 @@ stage1_growth_model:
     open_verification_items: [Eucalyptus camaldulensis Jepson height; check whether above 55 m]
     source_review_confirmed: true
     reviewer_spot_check:
-      reviewer: Claude Opus 5
+      reviewer: AI code reviewer
       reviewer_type: ai
-      session: https://claude.ai/code/session_01E86qLp2sVy4PU2mBmrPa3E
+      session: session record removed
       review_window_utc: 2026-10-15T09:54:00Z/2026-10-15T10:04:00Z
       commit: 32b94cefc8e6530ed4fe65c751f10b96e77319e0
       scope: A-rule implementation and held-out-fold leakage checks
       independence_limit: reviewer proposed the A rule
       human_review: pending
     reviewer_spot_check_followup:
-      reviewer: Claude Opus 5
+      reviewer: AI code reviewer
       reviewer_type: ai
-      session: https://claude.ai/code/session_01E86qLp2sVy4PU2mBmrPa3E
+      session: session record removed
       review_window_utc: 2026-10-15T10:20:00Z/2026-10-15T10:51:00Z
       commit: 57c94acabd4aa1162191bf7471361eab116896a3
       scope: >-
