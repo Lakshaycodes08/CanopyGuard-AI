@@ -1,15 +1,18 @@
 """Illinois v3: keep the first 150 admitted tiles in draw order, build epoch-A predictors and the SEALED change.
 Predictors go to il/predictors/, epoch-B change only to il/sealed/. Nothing here reads the sealed file."""
+
 import json
 from pathlib import Path
 
+import build_maine_cells as B
 import numpy as np
 import pandas as pd
 
-import build_maine_cells as B
-
 W = Path("C:/dev/maine_work/il")
-npz = sorted((W / "tiles").glob("tiles_il_b*_s2028_n3000.npz"), key=lambda p: int(p.name.split("_b")[1].split("_")[0]))
+npz = sorted(
+    (W / "tiles").glob("tiles_il_b*_s2028_n3000.npz"),
+    key=lambda p: int(p.name.split("_b")[1].split("_")[0]),
+)
 order = [str(i) for p in npz for i in np.load(p, allow_pickle=True)["ids"]]
 nums = [int(t.split("_")[-1]) for t in order]
 assert nums == sorted(nums) and len(set(order)) == len(order)
@@ -26,6 +29,15 @@ for k, p in enumerate(npz):
     d = W / f"part_{k}"
     B.main(str(p), d / "pred", d / "sealed", str(ex))
     parts.append(d)
-(W / "predictors").mkdir(exist_ok=True); (W / "sealed").mkdir(exist_ok=True)
-pd.concat([pd.read_parquet(d / "pred/maine_epochA_predictors_noLandsat.parquet") for d in parts], ignore_index=True).to_parquet(W / "predictors/il_epochA_predictors_noLandsat.parquet")
-pd.concat([pd.read_csv(d / "sealed/maine_sealed_truth.csv") for d in parts], ignore_index=True).to_csv(W / "sealed/il_sealed_truth.csv", index=False)
+(W / "predictors").mkdir(exist_ok=True)
+(W / "sealed").mkdir(exist_ok=True)
+pd.concat(
+    [
+        pd.read_parquet(d / "pred/maine_epochA_predictors_noLandsat.parquet")
+        for d in parts
+    ],
+    ignore_index=True,
+).to_parquet(W / "predictors/il_epochA_predictors_noLandsat.parquet")
+pd.concat(
+    [pd.read_csv(d / "sealed/maine_sealed_truth.csv") for d in parts], ignore_index=True
+).to_csv(W / "sealed/il_sealed_truth.csv", index=False)
