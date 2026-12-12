@@ -1,0 +1,19 @@
+{
+ "open_ground_sd_30m_m": 0.05,
+ "open_ground_nmad_30m_m": 0.0297,
+ "forest_change_sd_30m_m": 1.9702,
+ "noise_only_oracle_mae_m": 0.039894228040143274,
+ "noise_variance_share_of_forest_change": 0.0006440496954515696,
+ "mae_zero_shot": {
+  "B0_nochange": 1.7623752378475401,
+  "B1_class_median": 2.037148540289659,
+  "lgbm_B": 1.8358338624149675
+ },
+ "mae_within_maine_cv": {
+  "B0": 1.7623752378475401,
+  "B3_inregion_class_median": 1.2797472687327403,
+  "ridge_B": 1.2909878021812724
+ },
+ "noise_floor_share_of_best_cv_mae": 0.03117352075277193,
+ "caveat": "open-ground noise only; canopy-specific measurement error (point-density and sensor differences over canopy) was not measured and could be larger"
+}

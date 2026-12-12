@@ -1,0 +1,60 @@
+# Claims log: every Maine number in paper/main.tex and where it comes from
+
+Source files (branch maine-holdout-inputs, copied here): reports/maine_protocol/maine_protocol_v1_results.json (R), maine_secondary_v1_results.json (S), maine_lock_v2.json (lock). Figures: scripts/maine_protocol/make_figures.py. Noise floor (30 m LoD95 0.058 m, bias 0.016 m, SNR 4.75 and 2.82) comes from reports/maine_protocol/noise_floor_final100.json (checked: 30 m open-ground LoD95 0.0582 m on 692 cells, bias 0.0163 m, SNR 4.748 undisturbed and 2.821 all canopy, median all-canopy growth 1.1593 m, 8.003 yr).
+
+| Claim in text | Value | Source |
+|---|---|---|
+| Cells, blocks (primary) | 4,777 cells, 82 blocks | R populations.primary_unscreened.n_cells, n_blocks |
+| Locked cells | 4,847 | lock n_cells |
+| Zero-shot MAE no change / class median / global / ridge A / LGBM A / ridge B / LGBM B (m) | 1.762 / 2.037 / 2.010 / 2.275 / 2.349 / 1.968 / 1.836 | R ...mae |
+| Primary comparison LGBM B vs class median | +0.201 m [0.113, 0.289], PASS | R ...primary_comparison |
+| Hansen-clean version | +0.220 m [0.123, 0.315] | R secondary_hansen_clean.primary_comparison |
+| LGBM B vs no change | -0.074 m [-0.161, +0.010]; Holm p 0.114 | R pairwise; S holm |
+| Set A models vs baselines | significantly negative, Holm p 0.0016 | S holm |
+| Bias range | -1.0 (no change) to -1.8 m | R ...bias |
+| Maine median growth 1.16 m | noise_floor_final100.json gate.median_growth_all_30m_m = 1.1593 | repo |
+| Within-Maine MAE: no change 1.762, global 1.293, class median 1.280, ridge A 1.312, ridge B 1.291, LGBM A 1.476, LGBM B 1.443 | S t2.mae |
+| Local class median vs no change | +0.483 m [0.327, 0.635] | S t2.improvement.B3...B0 |
+| Ridge B / LGBM B vs local median | -0.011 [-0.075, 0.050] / -0.164 [-0.245, -0.081] | S t2.improvement |
+| "Other" NLCD share | 8% of 4,847 Maine; 44% of 61,293 Sonoma forest cells | reports/maine_protocol/nlcd_other_class_counts.txt (regenerated from the tables, no truth) |
+
+Citation checks (2026-12-11, all 16 literature entries). Status codes: FT = claim confirmed from full text; ABS = metadata and abstract only; UNREACH = full text unreachable (fetch rate limit), numbers carried from the earlier review and NOT re-verified.
+- Chen 2022: ABS/Crossref title only; text claims only the title-level content. Jumbo 2022: Crossref title only. Su 2025: ESSD preprint page; not accepted after discussion; cited as unreviewed preprint.
+- Pauls 2025 (arXiv 2501.19328): FT, MAE 4.76 m for 2020 against GEDI (static height); no change validation.
+- Schwartz 2025 FORMSpoT (arXiv 2512.17021): FT, MAE 3.85 m vs NFI plots, ALS validation at 19 sites with a 5 m height-loss threshold; authors corrected to Schwartz et al.
+- Kalinicheva 2025 THREASURE-Net (arXiv 2512.11524): FT, quote 'Without multi-year validation data, the results cannot be evaluated' (Sect. 4.1.2, about the growth analysis); authors corrected.
+- Gaber 2026 (arXiv 2607.00638): FT (updated 2026-12-12). The project lead supplied the PDF and it was read in full: Table 2 best test RMSE 5.25 m, MAE 3.70 m, R2 0.55; negative R2 on height increases alone for all 12 models (best -0.73); median label uncertainty in forest 1.1 m at 3 m cells; road-surface residual 0.17-0.23 m; 592/262/269 tile split. Re-check page and table numbers once more against the final manuscript text.
+- Schwartz 2025 RSE 330:114959 (growth from satellite): FT (updated 2026-12-12). The PDF was supplied by the project lead and read in full: one site (Vosges), 2020-2022 growth, MAE 0.82 m at 10 m with r2 below 0.1, MAE 0.25 m at 10 km, r2 0.60 at 5 km, authors state growth is captured for aggregated areas not at pixel level.
+- Favrichon 2025: ABS; year corrected to 2025; the earlier claim about excluding increases under 2 m was dropped as unverified.
+- Turubanova 2023: Crossref title confirmed. Jaczewska 2025: ABS, r=0.6 for 216 stands confirmed; bias and RMSE figures dropped as unverified.
+- Heiskanen 2024: ABS; point-density differences bias change estimates and coarser cells reduce it (confirmed); 'sensor' differences claim removed.
+- Penanhoat and Huo 2026: ABS; title corrected; the 1.28 m six-year increment and the epoch-bias claim were NOT found and were removed; text now cites median growth about 0.17 to 0.27 m per year.
+- Pellissier-Tanon 2024: ABS, growth curves from NFI plus satellite (confirmed). de Lame 2026: ABS; volume 153, article 105570; the claim 'never checked against remeasured plots' was not confirmed and was removed.
+- Ploton 2020: confirmed from the PMC full text: R2 0.53 under random 10-fold and 0.14 under spatial 44-fold CV (central African biomass).
+Other open items: Sonoma numbers in earlier sections come from committed reports on main and were not re-run; the Scopus or Web of Science search is the owner's. The manuscript compiles (10 pages).
+
+## Exploratory, post hoc: fire-free Sonoma training (reports/maine_protocol/maine_exploratory_fire_free_results.json, lock maine_lock_exploratory_fire_free.json, plan docs/protocols/exploratory_fire_free_plan.md, predictions sha256 f3febc4f...5160, committed before scoring)
+| Claim | Value |
+|---|---|
+| Sonoma training cells kept | 47,952 of 61,293 (Hansen-clean only; no fire-perimeter column in the table) |
+| Selection | LightGBM set B; primary baseline no change |
+| Maine MAE (m): no change / class median / LGBM B / ridge B / ridge A / LGBM A | 1.762 / 1.777 / 1.660 / 1.834 / 1.935 / 2.084 |
+| LGBM B vs no change | +0.102 m [0.050, 0.160], frozen label WEAK |
+| LGBM B vs class median | +0.117 m [0.064, 0.172] |
+| Hansen-clean Maine subset | vs no change +0.110 m [0.054, 0.170]; vs class median +0.127 m |
+| Bias LGBM B | -0.895 m |
+Status: one run, post hoc, chosen after the primary result; does not replace the primary verdict.
+
+## Confirmatory test, protocol v2 (reports/maine_protocol/maine_confirmatory_v2_results.json and maine_confirmatory_v2_secondary_results.json; protocol docs/protocols/maine_confirmatory_v2.md; lock predictions sha256 7c9a4895...3512; scored once on the owner's go)
+| Claim | Value |
+|---|---|
+| Sample | 150 fresh tiles (admitted ranks 101-250); 7,206 locked forest cells; 7,128 with valid change; 117 five-km blocks; Hansen-clean subset 6,573 cells |
+| MAE (m): no change / class median / global median / ridge A / LGBM A / ridge B / LGBM B | 1.922 / 1.935 / 1.928 / 2.034 / 2.154 / 1.964 / 1.837 |
+| Primary: LGBM B vs no change | +0.085 m [0.049, 0.123], frozen label WEAK (below 0.10 m margin) |
+| Hansen-clean subset | +0.094 m [0.058, 0.132], WEAK |
+| LGBM B vs class median | +0.099 m [0.061, 0.138] |
+| Holm | LGBM B vs no change and vs class median significant (adj p 0.0016) in both populations; ridge B vs no change -0.043 m [-0.092, +0.008] not significant; both set-A models significantly worse |
+| Bias (prediction minus observation, m) | no change -0.27; LGBM B -0.18; hansen-clean no change -0.77 |
+| T2 within-sample buffered CV MAE (m, secondary) | no change 1.922; global median 1.714; in-region class median 1.729; ridge A 1.784; LGBM A 1.885; ridge B 1.807; LGBM B 1.784 |
+| In-region class median vs no change | +0.192 m [0.081, 0.300]; no model beats it |
+Status: confirmatory, run once. Replicates the exploratory direction but not the 0.102 m size at the margin. The Maine noise floor was measured on the first 100 tiles only. Why mean growth differs from the first 100 tiles (about +0.27 m vs about +1.0 m) was not investigated.
