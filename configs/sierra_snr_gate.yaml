@@ -1,0 +1,74 @@
+seed: 42
+target_crs: "EPSG:32610"
+wesmg_query_url: "https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/24/query"
+
+primary_pair:
+  name: "Sierra_Plumas_2018_to_2022"
+  project_a: "CA_NoCAL_Wildfires_PlumasNF_B2_2018"
+  project_b: "CA_SierraNevada_6_2022"
+  overlap_bbox_wgs84: [-120.989, 39.590, -120.065, 40.056]
+  clean_core_bbox_wgs84: [-120.74, 39.595, -120.35, 39.84]
+
+contrast_pair:
+  name: "Sierra_Plumas_B1_2018_to_Sierra4_2022"
+  project_a: "CA_NoCAL_Wildfires_PlumasNF_B1_2018"
+  project_b: "CA_SierraNevada_4_2022"
+
+backup_pairs_ge6yr:
+  - name: "LakeCounty_2015_to_NorthCoastRanges_2023"
+    project_a: "CA_LakeCounty_2015"
+    project_b: "CA_NorthCoastRanges_2_B23"
+  - name: "SanBernardino_2013_to_EMRI_2021"
+    project_a: "CA_SanBernardinoCo_AreaB_2013"
+    project_b: "CA_SanBern_EMRI_2_2021"
+  - name: "LosAngeles_2016_to_B23"
+    project_a: "CA_LosAngeles_2016"
+    project_b: "CA_LosAngeles_1_B23"
+
+sampling:
+  tile_size_m: 250.0
+  tile_buffer_m: 20.0
+  n_non_row: 12
+  n_near_row: 4
+  non_row_min_dist_m: 100.0
+  near_row_max_dist_m: 60.0
+  fire_buffer_m: 200.0
+  fire_year_min: 2017
+  fire_year_max: 2023
+  min_tile_spacing_m: 1000.0
+  max_ept_depth: 11
+  max_workers: 20
+
+filtering:
+  max_abs_scan_angle_deg: 15.0
+  drop_classes: [7, 9, 12, 18]
+  min_density_pts_m2: 2.0
+  min_valid_fraction: 0.70
+  edge_crop_m: 5
+  scales_m: [1.0, 10.0, 30.0, 90.0]
+  min_block_valid_fraction: 0.5
+  canopy_min_height_m: 2.0
+  canopy_min_share: 0.50
+  closed_canopy_share: 0.70
+  open_ground_max_height_m: 1.0
+  loss_limit_m: 3.0
+
+snr_gate:
+  min_snr_multiple: 1.5
+  sonoma_truth4_reference:
+    lod95_10m_m: 0.515
+    lod95_30m_m: 0.411
+    lod95_90m_m: 0.221
+    signed_bias_30m_m: -0.154
+    signed_bias_90m_m: -0.117
+  output_json: "reports/phase2_sierra_snr_gate.json"
+
+sonoma_transfer_inventory:
+  regions_to_check: ["west", "east"]
+  documented_label_counts:
+    study_10m_cells: 1478103
+    west_10m_cells: 923611
+    east_10m_cells: 965770
+    study_90m_blocks: 18539
+    west_90m_blocks: 11377
+    east_90m_blocks: 11919
