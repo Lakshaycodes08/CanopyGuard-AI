@@ -408,6 +408,12 @@ Maine & L4 class medians & $-0.338$ & $-0.093$ & 0.098 & 0.196 & 0.250 \\
 \label{tab:calibration}
 \end{table}
 
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/fig_v4_curve.pdf}
+\caption{Improvement over no change in mean absolute error by number of calibration blocks $K$ (points: mean over 100 draws; bars: 95\% block-bootstrap interval; dashed line: 0.10\,m margin). Source: \texttt{reports/protocol\_v4}.}
+\end{figure}
+
 The primary decision, L2 against no change at $K=10$, is \textbf{PASS} in Illinois (0.679~m, 0.391 to 0.947~m) and \textbf{WEAK} in Maine (0.253~m, 0.078 to 0.425~m). The 95\% lower bound of L2 first exceeds 0.10~m at $K=5$ in Illinois and at $K=20$ in Maine; for the local median alone it does so at $K=5$ in Illinois and at no tested $K$ in Maine. At $K=10$, and after Holm correction, neither L2 nor L3 is distinguishably better than the local median in either region (L2 over L1: 0.013~m in Illinois and 0.034~m in Maine; adjusted $p=0.28$ and $0.08$), and class medians are worse than a single median. A single draw of ten blocks can still be worse than no change (L2 improvement ranged from $-0.13$ to 0.88~m in Illinois and from $-0.32$ to 0.33~m in Maine).
 
 \paragraph{What this does and does not show.}

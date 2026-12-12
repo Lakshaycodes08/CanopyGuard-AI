@@ -1,6 +1,6 @@
 \documentclass[9pt,twocolumn]{article}
 \usepackage[a4paper,margin=1.5cm,columnsep=0.6cm]{geometry}
-\usepackage{times,amsmath,booktabs,hyperref}
+\usepackage{times,amsmath,booktabs,hyperref,graphicx}
 \usepackage[labelfont=bf,font=footnotesize]{caption}
 \setlength{\parskip}{0pt}\setlength{\parindent}{1em}
 \renewcommand{\abstractname}{Abstract}
@@ -45,6 +45,8 @@ Maine & 2.111 & 2.038 & 1.971 & 1.893 & 1.859 & 1.855 & 2.013 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figs/fig_v4_curve.pdf}\caption{Gain over no change by number of calibration blocks (95\% intervals; dashed: 0.10\,m margin).}\label{fig:curve}\end{figure}
 
 \textbf{Measurement noise.} On Maine tiles the open-ground 30\,m limit of detection was 0.058\,m, which would explain about 3\% of the best Maine MAE; a canopy-referenced floor from Sonoma (0.411\,m) puts it near 13\%. Neither measures canopy error in the test regions directly. Most error is real variation the predictors do not capture.
 
