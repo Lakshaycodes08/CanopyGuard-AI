@@ -93,7 +93,7 @@ def test_posthoc_rule_allows_reviewed_literature_exceedance_but_requires_source(
 
 def test_fit_permission_requires_review_provenance_and_keeps_human_status_distinct():
     review = {
-        "reviewer": "Claude Opus 5",
+        "reviewer": "AI code reviewer",
         "reviewer_type": "ai",
         "session": "session-id",
         "review_window_utc": "2026-10-15T09:54:00Z/2026-10-15T10:04:00Z",
