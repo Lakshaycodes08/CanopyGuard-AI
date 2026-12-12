@@ -100,6 +100,17 @@ def _decode_laz_points(raw: bytes, transformer: Any) -> dict[str, NDArray[Any]]:
         if "gps_time" in dims
         else np.full_like(z, np.nan)
     )
+    # Flight line id and flags without the overlap bit, used only by the flight-line noise measurement.
+    source_id = (
+        np.asarray(las.point_source_id, dtype=np.int32)
+        if "point_source_id" in dims
+        else np.zeros(z.shape, dtype=np.int32)
+    )
+    flags_keep_overlap = np.ones(z.shape, dtype=bool)
+    for name in ("synthetic", "withheld"):
+        if name in dims:
+            flags_keep_overlap &= np.asarray(getattr(las, name)) == 0
+
     x_utm, y_utm = transformer.transform(x_raw, y_raw)
     return {
         "x": np.asarray(x_utm, dtype=np.float64),
@@ -109,6 +120,8 @@ def _decode_laz_points(raw: bytes, transformer: Any) -> dict[str, NDArray[Any]]:
         "scan_angle_deg": sa,
         "flags_ok": flags_ok,
         "gps_time": gps,
+        "source_id": source_id,
+        "flags_keep_overlap": flags_keep_overlap,
     }
 
 
@@ -206,7 +219,17 @@ def stream_tiles_from_project(
             session.close()
 
     merged: list[dict[str, NDArray[Any]]] = []
-    keys = ("x", "y", "z", "cls", "scan_angle_deg", "flags_ok", "gps_time")
+    keys = (
+        "x",
+        "y",
+        "z",
+        "cls",
+        "scan_angle_deg",
+        "flags_ok",
+        "gps_time",
+        "source_id",
+        "flags_keep_overlap",
+    )
     for bkt in buckets:
         if not bkt:
             merged.append({k: np.empty(0, dtype=np.float64) for k in keys})

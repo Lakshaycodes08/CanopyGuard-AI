@@ -1,0 +1,39 @@
+{
+ "maine": {
+  "blocks_per_sample": {
+   "v1": 90,
+   "v2": 112,
+   "v4": 65
+  },
+  "shared": {
+   "v1_v2": {
+    "blocks": 46,
+    "share_of_v1": 0.5111111111111111,
+    "share_of_v2": 0.4107142857142857
+   },
+   "v1_v4": {
+    "blocks": 26,
+    "share_of_v1": 0.28888888888888886,
+    "share_of_v4": 0.4
+   },
+   "v2_v4": {
+    "blocks": 35,
+    "share_of_v2": 0.3125,
+    "share_of_v4": 0.5384615384615384
+   }
+  }
+ },
+ "illinois": {
+  "blocks_per_sample": {
+   "v3": 81,
+   "v4": 78
+  },
+  "shared": {
+   "v3_v4": {
+    "blocks": 52,
+    "share_of_v3": 0.6419753086419753,
+    "share_of_v4": 0.6666666666666666
+   }
+  }
+ }
+}
