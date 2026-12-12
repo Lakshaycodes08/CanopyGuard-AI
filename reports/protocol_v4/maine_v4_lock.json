@@ -1,0 +1,20 @@
+{
+ "baseline_years": 7.997,
+ "n_cells": 3535,
+ "n_sonoma_training_cells": 47952,
+ "predictions_sha256": "b3fc00722c1d63750579c65fe80afc45e5ac74b6a33dc607d7a3caca28be89a9",
+ "protocol": "docs/protocols/local_calibration_v4.md",
+ "region": "Central Maine",
+ "selection_on_sonoma_only": {
+  "cv_mae": {
+   "B0": 0.14949096063668235,
+   "B1": 0.1497564345807906,
+   "lgbm_B": 0.14339740716081625,
+   "lgbm_B_l1": 0.13767149865997294,
+   "ridge_B": 0.14997082140030227
+  },
+  "primary_baseline": "B0_nochange",
+  "primary_model": "lgbm",
+  "ridge_alpha": 1000.0
+ }
+}
