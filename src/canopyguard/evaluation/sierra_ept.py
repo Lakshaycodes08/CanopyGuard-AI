@@ -100,7 +100,7 @@ def _decode_laz_points(raw: bytes, transformer: Any) -> dict[str, NDArray[Any]]:
         if "gps_time" in dims
         else np.full_like(z, np.nan)
     )
-    # Flight line id and flags without the overlap bit, used only by the flight-line noise measurement.
+    # Flight line id and flags without the overlap bit, for the flight-line noise check.
     source_id = (
         np.asarray(las.point_source_id, dtype=np.int32)
         if "point_source_id" in dims
