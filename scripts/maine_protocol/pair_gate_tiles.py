@@ -6,6 +6,9 @@ import sys
 from datetime import UTC, datetime
 
 import numpy as np
+from shapely.geometry import box
+
+from canopyguard.config import load_config
 from canopyguard.evaluation.sierra_ept import (
     density_match_and_grid_chm,
     filter_lidar_points,
@@ -21,9 +24,6 @@ from canopyguard.evaluation.sierra_snr_metrics import (
     crop_edge_border,
     evaluate_sierra_snr_gate,
 )
-from shapely.geometry import box
-
-from canopyguard.config import load_config
 from canopyguard.lidar.coreg import align_pooled, apply_horizontal_shift, apply_shift
 from canopyguard.utils import set_seeds
 

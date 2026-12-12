@@ -4,13 +4,13 @@ import json
 from pathlib import Path
 
 import numpy as np
+
+from canopyguard.config import load_config
 from canopyguard.evaluation.sierra_snr_metrics import (
     clean_json,
     compute_scale_snr_table,
     evaluate_sierra_snr_gate,
 )
-
-from canopyguard.config import load_config
 
 W = Path("C:/dev/maine_work/il")
 order = json.load(open(W / "admitted_tile_order.json"))
