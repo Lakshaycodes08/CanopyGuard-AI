@@ -40,3 +40,6 @@ All pre-specified comparisons, including FAIL and UNDERPOWERED. A failure would 
 - The regional median change (+2.0 m) is larger than Maine's, so the no-change error is larger and the models' bias will differ; this is not predictable in advance and no direction is hypothesised beyond H1.
 - Sonoma training is the study box only; Sonoma and Illinois differ strongly in climate and species.
 - Per-batch alignment, one region, one draw.
+
+## Amendment v3-1 (2026-12-12, before any Illinois tile is built or locked): terrain from a buffered DTM
+An audit found that tile-local terrain (slope, aspect, TPI computed inside a 250 m tile) is inconsistent with Sonoma's continuous-grid terrain on border cells (28 of 64 cells per tile). For Illinois, terrain features are computed from a DTM buffered beyond the tile and then cropped, as for Sonoma. Nothing else changes. The Maine results keep the tile-local terrain and are reported with this limitation. As a pre-specified sensitivity on Illinois only, the H1 model is also refit without the three terrain features (slope, northness, eastness, tpi), trained on the same Sonoma cells; it is secondary and descriptive.
