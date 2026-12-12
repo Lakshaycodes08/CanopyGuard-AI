@@ -172,6 +172,51 @@ From each yearly series we take the mean of the last five years and the least-sq
 Landsat~7 scenes after 2003 carry scan-line gaps, which the yearly median mitigates but does not remove. Hansen Global Forest Change (version 1.11) loss year is sampled at nine points per cell,
 and a cell is ``loss-free'' when none of them is flagged in the post-cutoff window; this screen is a labelled sensitivity only and never a predictor.
 
+\subsection{Search for additional repeat-LiDAR test regions}
+\label{sec:region-search}
+
+\paragraph{Candidate pool.}
+We enumerated survey pairs in the public USGS 3DEP point-cloud store (the \texttt{usgs-lidar-public} EPT bucket) whose median collection dates are 7 to 13 years apart. The scan returned 384 pairs, 361 of them within that interval. We kept pairs whose bounding boxes overlap by at least 300~km$^2$ (328 pairs) and excluded pairs involving ten states that are not predominantly forested (NE, CO, AZ, HI, UT, WY, OK, KS, AK, NV), leaving 307 pairs built from 111 distinct first surveys. This pool is defined by bounding boxes, which in this store routinely exceed the real flight footprint: for the 33 pairs where we reconstructed footprints from the EPT hierarchy (octree cells to depth 7), the footprint intersection was a median 25\% of the bounding-box overlap (interquartile range 13--45\%), and cell-level footprints still contain unflown ground.
+
+\paragraph{What we tested.}
+We tested 52 pairs, not all 307. Twelve were chosen by judgement from the pair list to span forest types and seasons; 40 were taken in a fixed order of decreasing bounding-box overlap among the untested first surveys, with one best partner per first survey. The remaining pairs (about 60 distinct first surveys) were not tested, so every proportion below describes the tested subset, not the store.
+
+\paragraph{Gate.}
+Each pair was run through the noise gate of the study (configuration \texttt{sierra\_snr\_gate.yaml}, unchanged): 40 random $250$~m tiles drawn inside the intersection of the two footprints with a fixed seed (42) before any outcome was inspected; a tile is admitted only if both surveys give at least $2$ points\,m$^{-2}$ after filtering and at least 70\% valid cells; ground registration is solved on the pooled tiles; the gate then requires a signal-to-noise ratio of at least 1.5 against the forest $\mathrm{LoD}_{95}$ floor and a non-inverted growth sign. A pair needs at least 3 admitted tiles to be assessed. Every seed-42 run with 3 or more admitted tiles was repeated with the same seed (31 repeats) and returned identical admitted tiles and identical gate output. No LiDAR-derived value was used to choose tiles or pairs, and nothing was scored against any model.
+
+\paragraph{Additional criterion (added after the first results).}
+The gate's own verdict is computed on an ``undisturbed'' subset that is selected on the outcome (cells that did not lose height), and so can pass a region whose all-canopy growth is below the noise floor. We therefore report a \emph{clean pass} only when the gate passes \emph{and} the all-canopy 30~m signal-to-noise ratio is at least 1.5 with a positive median. This criterion was introduced after seeing the Placer County and Missouri Cape Girardeau cases and only makes passing harder.
+
+\paragraph{Outcome.}
+Of the 52 pairs tested (Table~\ref{tab:region-search}), 5 are clean passes, 11 fail because the canopy shows net loss or no growth over the interval (harvest, storm damage, conversion), 4 have positive growth below the 30~m noise floor (three of these formally pass the gate only through the outcome-selected subset), 2 are undecided, 22 cannot be assessed because fewer than three tiles were admitted, 7 have no usable footprint overlap, and 1 could not be run in the available memory. Among the 22 pairs with too few admitted tiles, the rejected tiles split into 317 failing the 2 points\,m$^{-2}$ minimum in the older survey or the newer one, 197 with no point data in at least one survey, and 6 for other reasons; the older 2011--2015 surveys outside the northeastern states are mostly sparse or patchy.
+
+\begin{table}[t]
+\caption{Outcome of the repeat-LiDAR pair search (52 pairs tested; not all pairs in the store).}
+\label{tab:region-search}
+\begin{tabular}{lr}
+\hline
+Outcome & Pairs \\
+\hline
+Clean pass (gate pass and all-canopy 30~m SNR $\ge 1.5$) & 5 \\
+Fail: net canopy loss or no growth & 11 \\
+Fail: growth below the 30~m noise floor & 4 \\
+Undecided (all-canopy SNR above 1.5, formal failure on an empty 90~m statistic) & 2 \\
+Cannot assess (fewer than 3 admitted tiles) & 22 \\
+No usable footprint overlap & 7 \\
+Not run (memory limit) & 1 \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{The five clean passes and what they are.}
+South-central Maine (2013 vs 2022) shares the forest region of the Maine test and is not independent of it. Illinois Pike and Scott counties (2015 vs 2023, both leaf-off, 8.05 years) passed on all four seeds with a pooled median of $+2.01$~m and SNR 4.9 over 115 tiles. The Maryland Eastern Shore (34 pooled tiles, $+3.8$~m in 8.9 years) and Delaware (pooled, $+3.3$~m in 9 years) lie on the same Delmarva coastal plain and are one region, with growth rates that suggest managed pine or young regrowth; we did not verify cover type. Missouri Stoddard (pooled 89 tiles, $+2.7$~m in 10 years) passes, but two other first-survey products over the same southeast Missouri area disagree (one gives a seed-42 median of $-0.1$~m, the other a pooled all-canopy SNR of only 1.2), so we treat it as unstable. Cover type was not verified for any non-Maine pair because the land-cover products were not reachable from the analysis environment.
+
+\paragraph{Cautions on reading the tally.}
+(i) Pooling over extra seeds (11, 12, 13) was decided after seeing a seed-42 result for each pooled pair; it was applied to pairs that cleared the 30~m all-canopy threshold but failed the gate on an empty 90~m statistic, and for Illinois Pike/Scott and Maryland Eastern Shore all four seeds passed on their own. (ii) The repository gate code raises an error for tiles that contain no valid block at some scale; our wrapper dropped such tiles before pooling (counts are in the released files; 0 for Illinois, 2 of 76 for Delaware, 1 of 40 for one failed Alabama pair). (iii) Interval is the difference of median collection dates and flights within a survey can span months. (iv) Cell-level footprints are coarse, so admitted-tile fractions understate how much of a real footprint is usable.
+
+\paragraph{What the tally supports.}
+Repeat-LiDAR pairs with an interval of about 8 years or more that pass a density and noise gate are a minority of those tested (5 of 52 clean, of which two are the Delmarva coastal plain counted once, so four distinct regions), and the usual reasons for failure are sparse early surveys, missing coverage inside the advertised bounding box, and net canopy loss over the interval. It does not support a claim about the whole store, which was not tested.
+
 \subsection{Zero-shot hold-out test in Central Maine}
 The Maine test was fixed in a written protocol and five dated amendments committed before any Maine change value was opened
 (\texttt{docs/protocols/maine\_protocol\_v1.md}; amendments 1 to 1d). Training used the Sonoma study box only. Test data were
@@ -401,6 +446,7 @@ In the single Maine hold-out region, no Sonoma-trained model provided a useful f
 cutoff, so results describe not-later-disturbed forest, not a prospective forecast.
 \item \textbf{Two regions only.} Transfer was tested in one hold-out region (Maine) under a protocol frozen before scoring; the Sonoma side used one study box.
 \item \textbf{Maine design caveats.} Alignment shifts were fitted per tile batch; 8\% of Maine forest cells and 44\% of Sonoma training cells fall in an ``other'' land-cover class; the ridge penalty selected the top of its frozen grid; the frozen rule compared the model against a Sonoma-selected baseline that performed worse than no change in Maine; negative bias in all transferred models may reflect fire and loss in Sonoma training changes; one exploratory, post hoc rerun with loss-free training cells reduced the deficit and beat no change by 0.102~m, but it was chosen after seeing the primary result. The confirmatory retest used fresh tiles from the same seeded draw and the same region, so it checks sampling noise within Maine, not transfer to a different forest region; no independent second region has been tested. The confirmatory sample differs in mean growth from the first 100 tiles, and the Maine noise floor was not remeasured on it. The 0.085~m gain is about 4\% of the no-change MAE.
+\item \textbf{Scoring and sampling details.} Cells whose epoch-B 30\,m value is missing (under 50\% valid pixels) are dropped from scoring for every model alike; epoch-A and epoch-B 30\,m means are taken over their own valid pixels; Sonoma annual rates are scaled linearly to the Maine interval (8.96 to 8.00 years); the Sonoma cross-validation used for model selection has no buffer between blocks; the Maine noise floor was measured on the first 100 tiles only; the two Maine samples differ in mean growth for an uninvestigated reason; and Sonoma training used the study box only.
 \item \textbf{Span ranking not reported.} Earlier span-ranking results did not reproduce on rerun and are excluded.
 \item \textbf{Gains below the noise floor.} The 0.121\,m screened-forest gain and the 0.062\,m all-forest gain
 are smaller than the Sonoma 10\,m LoD95 of 0.235\,m (2022--2023 repeat pair), so cell-level improvements cannot be separated from
