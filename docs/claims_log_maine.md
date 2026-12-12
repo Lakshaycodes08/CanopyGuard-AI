@@ -71,3 +71,7 @@ Status: confirmatory, run once. Replicates the exploratory direction but not the
 | T2 within-sample CV MAE (m) | no change 2.738; in-region class median 1.941; LGBM B 1.798; LGBM A 1.807; ridge B 1.834; ridge A 1.870 |
 | Noise floor on 150 tiles (LiDAR only) | open-ground 30 m LoD95 0.0175 m; SNR 8.88 undisturbed, 5.41 all-canopy |
 Status: confirmatory, run once, pre-specified. H1 FAIL; H2 is a secondary result and does not replace it. The gate that selected this region had shown the sign and size of regional growth (about +2.0 m), disclosed.
+
+## Citation checks, 2026-12-12 (title, authors, venue read from the publisher, USGS or arXiv pages)
+- Mongus et al. 2021 (Remote Sens. 13(24):5159, seven authors), Lang et al. 2023 (Nat. Ecol. Evol. 7:1778-1789), Pauls et al. 2026 (ECHOSAT, arXiv 2602.21421v2, ten authors), Pauls et al. 2025 (arXiv 2501.19328, preprint, no venue on the page): full author lists and titles added. Homer et al. 2015 (Photogramm. Eng. Remote Sens. 81:345-354) and Hansen et al. 2013 (Science 342:850-853): confirmed from USGS publication pages. Landsat and 3DEP are cited as data products, not papers.
+- Still abstract-only or title-only: Chen 2022, Jumbo 2022, Jaczewska 2025, Heiskanen 2024, Penanhoat 2026, Pellissier-Tanon 2024, de Lame 2026, Favrichon 2025 (see above). A human check against the full texts remains before submission.

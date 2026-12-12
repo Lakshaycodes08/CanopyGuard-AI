@@ -163,13 +163,13 @@ comparisons quantify an objective mismatch, not added feature skill.
 \subsection{Predictors and external data (both regions)}\label{sec:predictors}
 All predictors use information available before the first LiDAR epoch. Height-based predictors (epoch-A mean and 95th-percentile height
 of the canopy height model, canopy cover above 2~m) and terrain (elevation, slope, aspect as sine and cosine, topographic position index
-from the epoch-A terrain model) are computed on 30~m cells; the Sonoma values are aggregated from the 10~m label cells and the Maine values from
-the 1~m surface models. Land cover is the National Land Cover Database 2011 class (deciduous, evergreen, mixed forest or woody wetland, with all other
-classes pooled as ``other''), taken from the MRLC web coverage service. Landsat predictors use Collection~2 Level-2 surface reflectance from Landsat~5 and~7 only
+from the epoch-A terrain model) are computed on 30~m cells; the Sonoma values are aggregated from the 10~m label cells and the Maine and Illinois values from
+the 1~m surface models built from public USGS 3DEP point clouds \cite{usgs3dep}. Land cover is the National Land Cover Database 2011 class \cite{homer2015} (deciduous, evergreen, mixed forest or woody wetland, with all other
+classes pooled as ``other''), taken from the MRLC web coverage service. Landsat predictors use Collection~2 Level-2 surface reflectance \cite{landsat} from Landsat~5 and~7 only
 (Landsat~8 is excluded so that the sensor is the same in both regions), June to September scenes with scene cloud cover below 60\%, masked for fill, cloud, cloud shadow, dilated cloud and snow
-with the quality band, and combined into one per-pixel median per year over the twelve calendar years before the epoch-A flight year (Maine 2003--2014, Sonoma 2001--2012).
+with the quality band, and combined into one per-pixel median per year over the twelve calendar years before the epoch-A flight year (Maine and Illinois 2003--2014, Sonoma 2001--2012).
 From each yearly series we take the mean of the last five years and the least-squares slope per year over all available years (at least three) of NDVI, the normalised burn ratio and shortwave-infrared reflectance, sampled at the cell centre.
-Landsat~7 scenes after 2003 carry scan-line gaps, which the yearly median mitigates but does not remove. Hansen Global Forest Change (version 1.11) loss year is sampled at nine points per cell,
+Landsat~7 scenes after 2003 carry scan-line gaps, which the yearly median mitigates but does not remove. Hansen Global Forest Change \cite{hansen2013} (version 1.11) loss year is sampled at nine points per cell,
 and a cell is ``loss-free'' when none of them is flagged in the post-cutoff window; this screen is a labelled sensitivity only and never a predictor.
 
 \subsection{Search for additional repeat-LiDAR test regions}
@@ -494,19 +494,19 @@ AI assistance (Anthropic Claude) was used for project planning, code drafting, a
 and citations under the target venue's policy.
 
 \begin{thebibliography}{99}
-\bibitem{mongus2021} Mongus et al. (2021).
+\bibitem{mongus2021} Mongus, Brumen, {\v Z}laus, Kohek, Toma{\v z}i{\v c}, Kerin and Kolmani{\v c} (2021). A complete environmental intelligence system for LiDAR-based vegetation management in power-line corridors. Remote Sens. 13(24):5159.
 \href{https://doi.org/10.3390/rs13245159}{doi:10.3390/rs13245159}.
 \bibitem{chen2022} Chen, Lin and Liao (2022). Early detection of tree encroachment in high voltage powerline corridor using growth model and UAV-borne LiDAR. Int. J. Appl. Earth Obs. Geoinf. 108:102740.
 \href{https://doi.org/10.1016/j.jag.2022.102740}{doi:10.1016/j.jag.2022.102740}.
-\bibitem{lang2023} Lang et al. (2023).
+\bibitem{lang2023} Lang, Jetz, Schindler and Wegner (2023). A high-resolution canopy height model of the Earth. Nat. Ecol. Evol. 7:1778--1789.
 \href{https://doi.org/10.1038/s41559-023-02206-6}{doi:10.1038/s41559-023-02206-6}.
-\bibitem{pauls2026} Pauls et al. (2026).
+\bibitem{pauls2026} Pauls, Schr{\"o}dter, Ligensa, Schwartz, Turan, Zimmer, Saatchi, Pokutta, Ciais and Gieseke (2026). ECHOSAT: estimating canopy height over space and time. arXiv:2602.21421 (preprint).
 \href{https://doi.org/10.48550/arXiv.2602.21421}{doi:10.48550/arXiv.2602.21421}.
 \bibitem{jumbo2022} Jumbo and Moghaddass (2022). Resource optimization and image processing for vegetation management programs in power distribution networks. Appl. Energy 319:119234.
 \href{https://doi.org/10.1016/j.apenergy.2022.119234}{doi:10.1016/j.apenergy.2022.119234}.
 \bibitem{jaramillo2022} Jaramillo-Leon and Leite (2022).
 \href{https://doi.org/10.1007/s40313-021-00827-5}{doi:10.1007/s40313-021-00827-5}.
-\bibitem{pauls2025} Pauls et al. (2025). arXiv:2501.19328.
+\bibitem{pauls2025} Pauls, Zimmer, Turan, Saatchi, Ciais, Pokutta and Gieseke (2025). Capturing temporal dynamics in large-scale canopy tree height estimation. arXiv:2501.19328 (preprint).
 \bibitem{formspot2025} Schwartz et al. (2025). FORMSpoT: a decade of tree-level, country-scale forest monitoring. arXiv:2512.17021.
 \bibitem{threasure2025} Kalinicheva et al. (2025). Super-resolved canopy height mapping from Sentinel-2 time series using airborne LiDAR HD reference data across metropolitan France (THREASURE-Net). arXiv:2512.11524.
 \bibitem{favrichon2025} Favrichon et al. (2025). Monitoring changes of forest height in California. Front. Remote Sens. 5:1459524. \href{https://doi.org/10.3389/frsen.2024.1459524}{doi:10.3389/frsen.2024.1459524}.
@@ -533,6 +533,10 @@ and citations under the target venue's policy.
 \bibitem{usgsdem} U.S. Geological Survey. 2012 3DEP 1/3 arc-second
 digital elevation model, n39w123 tile.
 \href{https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/historical/n39w123/USGS_13_n39w123_20120801.tif}{Source data}.
+\bibitem{hansen2013} Hansen et al. (2013). High-resolution global maps of 21st-century forest cover change. Science 342:850--853. Versions used: GFC-2024-v1.12 in the earlier Sonoma analyses and GFC-2023-v1.11 in the transfer tests.
+\bibitem{homer2015} Homer et al. (2015). Completion of the 2011 National Land Cover Database for the conterminous United States, representing a decade of land cover change information. Photogramm. Eng. Remote Sens. 81:345--354.
+\bibitem{usgs3dep} U.S. Geological Survey. 3D Elevation Program (3DEP) airborne LiDAR point clouds, public EPT store (\texttt{usgs-lidar-public}); projects named in the protocols.
+\bibitem{landsat} U.S. Geological Survey. Landsat 5 and Landsat 7 Collection 2 Level-2 surface reflectance.
 \bibitem{mccune2002} McCune and Keon (2002). Equations for potential
 annual direct incident radiation and heat load.
 \href{https://sites.science.oregonstate.edu/~mccuneb/JVSreprint13.603-606.pdf}{Author-hosted paper}.
