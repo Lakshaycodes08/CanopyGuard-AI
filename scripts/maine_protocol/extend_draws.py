@@ -23,7 +23,6 @@ def admitted():
     return sorted(ids, key=lambda t: int(t.split("_")[-1]))
 
 
-
 lo = 1200
 while any(
     not (W / "tiles" / f"gate_me_b{b}_s2027_n2000.json").exists()
