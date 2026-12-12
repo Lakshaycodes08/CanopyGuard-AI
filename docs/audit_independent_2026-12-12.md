@@ -40,7 +40,7 @@ Write "frozen and hashed" only with this table's honesty, and deposit everything
 
 **M3. The "fresh" Maine samples are not independent samples of the region.** v1, v2 and v4 come from one seeded draw (ranks 1 to 100, 101 to 250, 251 to 323) over one footprint; their 5 km blocks can overlap and the overlap was never counted. The same holds in Illinois. Replication on fresh tiles tests sampling noise, which the paper says; the 117-block and 68-block counts should not be read as independent evidence. Quantify the overlap from tile coordinates.
 
-**M4. A path of decisions made after looking.** Order: Maine v1 scored; fire-free variant (post hoc) scored on the same tiles; v2 on fresh tiles; Illinois; M2 chosen because it beat no change in Illinois as a secondary; v4. The v4 protocol text says no truth from earlier tests was used to choose a parameter, yet its Q2 exists because of the Illinois secondary. Reword that sentence. There is no multiplicity control across protocols. Because the headline is negative or WEAK, this works against the claims, but the paper should state the count of tests looked at (at least 12 pre-specified or secondary decisions across 6 scorings).
+**M4. A path of decisions made after looking.** Order: Maine v1 scored; fire-free variant (post hoc) scored on the same tiles; v2 on fresh tiles; Illinois; M2 chosen because it beat no change in Illinois as a secondary; v4. The v4 protocol text says no truth from earlier tests was used to choose a parameter, yet its Q2 exists because of the Illinois secondary. Reword that sentence. There is no multiplicity control across protocols. Because the headline is negative or WEAK, this works against the claims, but the paper should state the count of tests looked at.
 
 **M5. The manuscript and repository still name an AI tool in places the project rule forbids.** configs/forecasting.yaml (lines 107 to 118), tests/test_growth_screen.py:96, reports/growth_curve_check_2013-2022.json, .md and the preflight json, docs claims_log lines 86 to 87, reports/early_checks_2026-10-12.md, PROJECT_STATUS.md (a branch name), and several old commit messages. The one disclosure inside the manuscript is deliberate and kept. These are earlier reviewer-provenance records and hashes may depend on them; I changed none of them. Needs the owner's decision.
 
@@ -52,7 +52,7 @@ Write "frozen and hashed" only with this table's honesty, and deposit everything
 - paper/main.pdf and paper/igarss/igarss.pdf were not rebuilt after the text fixes in the PR.
 - The v4 result files carry no predictions-hash field; the scoring code checks it, so the files could carry it as well.
 - The v4 amendment states the tile-draw ran from a local copy of the gate modules.
-- The abstract is about 450 words; a journal will want 250 or fewer.
+- The abstract is long for most journals.
 - Illinois tile ranks 151 to 207 of the v3 order were built but never scored, and v4 uses ranks 151 to 300; the prefix of the v3 order is identical in the v4 order (checked), so nothing was reused or skipped.
 
 ## Questions in the brief, answered
