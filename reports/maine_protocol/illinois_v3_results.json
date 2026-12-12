@@ -1,0 +1,168 @@
+{
+ "populations": {
+  "primary_unscreened": {
+   "bias": {
+    "B0_nochange": -2.021729490092792,
+    "B1_class_median": -2.0712495808355653,
+    "B2_global_median": -2.036325490092792,
+    "lgbm_A": -3.270004691702744,
+    "lgbm_B": -2.280177192983388,
+    "ridge_A": -2.4490317769570438,
+    "ridge_B": -2.313311868797512
+   },
+   "mae": {
+    "B0_nochange": 2.7381928595171607,
+    "B1_class_median": 2.768359008174753,
+    "B2_global_median": 2.7479574903774604,
+    "lgbm_A": 3.645219542577241,
+    "lgbm_B": 2.863681983997658,
+    "ridge_A": 3.021048618790194,
+    "ridge_B": 2.906074750598463
+   },
+   "n_blocks": 84,
+   "n_cells": 2733,
+   "primary_comparison": {
+    "ci95": [
+     -0.17998542453949062,
+     -0.06913841416818194
+    ],
+    "decision": "FAIL",
+    "improvement_m": -0.1254891244804976
+   },
+   "secondary_pairwise_unadjusted_apply_holm_when_reporting": {
+    "lgbm_A": {
+     "B0_nochange": {
+      "ci95_hi": -0.773316952999751,
+      "ci95_lo": -1.03023732728642,
+      "improvement_m": -0.9070266830600806
+     },
+     "B1_class_median": {
+      "ci95_hi": -0.7477234501095277,
+      "ci95_lo": -0.9973014764254984,
+      "improvement_m": -0.8768605344024881
+     }
+    },
+    "lgbm_B": {
+     "B0_nochange": {
+      "ci95_hi": -0.06913841416818194,
+      "ci95_lo": -0.17998542453949062,
+      "improvement_m": -0.1254891244804976
+     },
+     "B1_class_median": {
+      "ci95_hi": -0.04132213050688065,
+      "ci95_lo": -0.14827300887987496,
+      "improvement_m": -0.09532297582290515
+     }
+    },
+    "ridge_A": {
+     "B0_nochange": {
+      "ci95_hi": -0.22797184410927637,
+      "ci95_lo": -0.33224392555813487,
+      "improvement_m": -0.2828557592730333
+     },
+     "B1_class_median": {
+      "ci95_hi": -0.20227475844465143,
+      "ci95_lo": -0.29887963387967303,
+      "improvement_m": -0.25268961061544093
+     }
+    },
+    "ridge_B": {
+     "B0_nochange": {
+      "ci95_hi": -0.11370081855032318,
+      "ci95_lo": -0.22232024744535817,
+      "improvement_m": -0.1678818910813026
+     },
+     "B1_class_median": {
+      "ci95_hi": -0.08606609081806485,
+      "ci95_lo": -0.19003117659492347,
+      "improvement_m": -0.13771574242371012
+     }
+    }
+   }
+  },
+  "secondary_hansen_clean": {
+   "bias": {
+    "B0_nochange": -2.0798700811128565,
+    "B1_class_median": -2.1294791144585403,
+    "B2_global_median": -2.094466081112857,
+    "lgbm_A": -3.3325264286489817,
+    "lgbm_B": -2.340564426796443,
+    "ridge_A": -2.5092893071224895,
+    "ridge_B": -2.3738733367630975
+   },
+   "mae": {
+    "B0_nochange": 2.7162690551168582,
+    "B1_class_median": 2.7470570993114487,
+    "B2_global_median": 2.7262324045578366,
+    "lgbm_A": 3.6398903498938866,
+    "lgbm_B": 2.8439433990239347,
+    "ridge_A": 3.004422848778659,
+    "ridge_B": 2.886204894437051
+   },
+   "n_blocks": 84,
+   "n_cells": 2699,
+   "primary_comparison": {
+    "ci95": [
+     -0.18239088388865635,
+     -0.07141051202764918
+    ],
+    "decision": "FAIL",
+    "improvement_m": -0.1276743439070767
+   },
+   "secondary_pairwise_unadjusted_apply_holm_when_reporting": {
+    "lgbm_A": {
+     "B0_nochange": {
+      "ci95_hi": -0.7904370115132061,
+      "ci95_lo": -1.047494296505711,
+      "improvement_m": -0.9236212947770287
+     },
+     "B1_class_median": {
+      "ci95_hi": -0.7643137458678858,
+      "ci95_lo": -1.0134504019719006,
+      "improvement_m": -0.8928332505824378
+     }
+    },
+    "lgbm_B": {
+     "B0_nochange": {
+      "ci95_hi": -0.07141051202764918,
+      "ci95_lo": -0.18239088388865635,
+      "improvement_m": -0.1276743439070767
+     },
+     "B1_class_median": {
+      "ci95_hi": -0.04283682339092053,
+      "ci95_lo": -0.15019929578240107,
+      "improvement_m": -0.09688629971248602
+     }
+    },
+    "ridge_A": {
+     "B0_nochange": {
+      "ci95_hi": -0.23267475762702847,
+      "ci95_lo": -0.3380552251919153,
+      "improvement_m": -0.2881537936618007
+     },
+     "B1_class_median": {
+      "ci95_hi": -0.20651012385623665,
+      "ci95_lo": -0.30372108323636626,
+      "improvement_m": -0.25736574946721
+     }
+    },
+    "ridge_B": {
+     "B0_nochange": {
+      "ci95_hi": -0.11537373457541511,
+      "ci95_lo": -0.2245370177140226,
+      "improvement_m": -0.16993583932019266
+     },
+     "B1_class_median": {
+      "ci95_hi": -0.08719937619328866,
+      "ci95_lo": -0.1918302587730765,
+      "improvement_m": -0.139147795125602
+     }
+    }
+   }
+  }
+ },
+ "predictions_sha256": "59d849cbf5c8479c76deb0a3b2385f05a5e157e6ca9eadb2509658168d2a2d89",
+ "primary_baseline": "B0_nochange",
+ "primary_model": "lgbm_B",
+ "protocol": "docs/protocols/illinois_confirmatory_v3.md"
+}

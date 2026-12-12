@@ -38,11 +38,17 @@ def decide(lo, point, n_blocks, delta=C.DELTA_M):
     return "FAIL"
 
 
-def score(out_dir, truth: pd.DataFrame):
+def score(out_dir, truth: pd.DataFrame, expected_sha256=None):
+    """expected_sha256: the hash recorded in the committed lock record. If given, the
+    stored lock must carry it, so a lock rewritten beside the predictions is caught."""
     out = Path(out_dir)
     import json
 
     lock = json.loads((out / "maine_lock.json").read_text())
+    if expected_sha256 is not None and lock["predictions_sha256"] != expected_sha256:
+        raise RuntimeError(
+            "stored lock differs from the committed lock hash; refusing to score"
+        )
     if C.sha256_file(out / "maine_predictions.csv") != lock["predictions_sha256"]:
         raise RuntimeError(
             "predictions file does not match the lock; refusing to score"
