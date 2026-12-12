@@ -1,15 +1,20 @@
 """Aggregate 1 m rasters to 30 m cells. Predictors use epoch A only; the target is built separately."""
+
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-
 from common import CELL_PX
 
 
 def block_reduce(a, f, stat="mean", min_valid=0.5):
     r, c = a.shape[0] // f, a.shape[1] // f
-    t = a[: r * f, : c * f].reshape(r, f, c, f).transpose(0, 2, 1, 3).reshape(r, c, f * f)
+    t = (
+        a[: r * f, : c * f]
+        .reshape(r, f, c, f)
+        .transpose(0, 2, 1, 3)
+        .reshape(r, c, f * f)
+    )
     n = np.isfinite(t).sum(-1)
     with np.errstate(all="ignore"):
         if stat == "mean":
@@ -35,9 +40,25 @@ def predictors_epoch_a(chm_a, dtm_a, f=CELL_PX):
     slope = np.degrees(np.arctan(np.hypot(gx, gy)))
     aspect = np.arctan2(-gx, gy)
     pad = np.pad(elev, 1, mode="edge")
-    nb = sum(pad[i:i + elev.shape[0], j:j + elev.shape[1]] for i in range(3) for j in range(3) if (i, j) != (1, 1)) / 8.0
-    return {"start_h": start_h, "start_p95": p95, "canopy_fraction": cover, "elevation": elev,
-            "slope_deg": slope, "northness": np.cos(aspect), "eastness": np.sin(aspect), "tpi": elev - nb}
+    nb = (
+        sum(
+            pad[i : i + elev.shape[0], j : j + elev.shape[1]]
+            for i in range(3)
+            for j in range(3)
+            if (i, j) != (1, 1)
+        )
+        / 8.0
+    )
+    return {
+        "start_h": start_h,
+        "start_p95": p95,
+        "canopy_fraction": cover,
+        "elevation": elev,
+        "slope_deg": slope,
+        "northness": np.cos(aspect),
+        "eastness": np.sin(aspect),
+        "tpi": elev - nb,
+    }
 
 
 def target_change(chm_a, chm_b, f=CELL_PX):
@@ -45,7 +66,9 @@ def target_change(chm_a, chm_b, f=CELL_PX):
     return block_reduce(chm_b, f, "mean") - block_reduce(chm_a, f, "mean")
 
 
-def to_frame(grids: dict, origin_x: float, origin_y_top: float, f=CELL_PX, res=1.0, tile_id="t"):
+def to_frame(
+    grids: dict, origin_x: float, origin_y_top: float, f=CELL_PX, res=1.0, tile_id="t"
+):
     names = list(grids)
     rows, cols = grids[names[0]].shape
     rr, cc = np.meshgrid(np.arange(rows), np.arange(cols), indexing="ij")

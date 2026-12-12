@@ -5,14 +5,14 @@ protocol: the primary comparator is no change (B0), the primary model is lgbm_B,
 
 usage: score_v2.py lock_dir sealed_truth.csv
 """
+
 from __future__ import annotations
 
 import sys
 from pathlib import Path
 
-import pandas as pd
-
 import common as C
+import pandas as pd
 import score as S
 
 MIN_BLOCKS_V2 = 60
@@ -21,10 +21,16 @@ MIN_BLOCKS_V2 = 60
 def run(lock_dir, truth: pd.DataFrame):
     res = S.score(lock_dir, truth)
     if res["primary_model"] != "lgbm_B" or res["primary_baseline"] != "B0_nochange":
-        raise RuntimeError("lock does not select lgbm_B against B0; v2 protocol is not satisfied")
+        raise RuntimeError(
+            "lock does not select lgbm_B against B0; v2 protocol is not satisfied"
+        )
     for pop in res["populations"].values():
         pc = pop["primary_comparison"]
-        pc["decision"] = S.decide(pc["ci95"][0], pc["improvement_m"], pop["n_blocks"] if pop["n_blocks"] >= MIN_BLOCKS_V2 else 0)
+        pc["decision"] = S.decide(
+            pc["ci95"][0],
+            pc["improvement_m"],
+            pop["n_blocks"] if pop["n_blocks"] >= MIN_BLOCKS_V2 else 0,
+        )
     C.dump_json(res, Path(lock_dir) / "maine_confirmatory_v2_results.json")
     return res
 

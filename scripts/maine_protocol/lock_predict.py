@@ -4,20 +4,21 @@ usage: lock_predict.py sonoma_table.parquet maine_predictors.parquet out_dir
 sonoma_table needs: x, y, SET_B columns, target_change_m (Sonoma change in metres over its interval).
 maine_predictors needs: x, y, tile_id, SET_B columns, hansen_clean (bool) and NO label-like columns.
 """
+
 from __future__ import annotations
 
 import sys
 from pathlib import Path
 
+import common as C
+import modelling as M
 import numpy as np
 import pandas as pd
 
-import common as C
-import modelling as M
-
 
 def run(sonoma: pd.DataFrame, maine: pd.DataFrame, out_dir):
-    out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
     C.assert_no_label_columns([c for c in maine.columns if c not in ("hansen_clean",)])
     need = set(C.SET_B) | {"x", "y", "tile_id", "hansen_clean"}
     if need - set(maine.columns):
@@ -41,12 +42,17 @@ def run(sonoma: pd.DataFrame, maine: pd.DataFrame, out_dir):
     preds["primary_baseline"] = sel["primary_baseline"]
     p = out / "maine_predictions.csv"
     preds.to_csv(p, index=False, float_format="%.6f")
-    lock = {"predictions_sha256": C.sha256_file(p), "n_cells": int(len(preds)),
-            "selection_on_sonoma_only": sel, "protocol": "docs/protocols/maine_protocol_v1.md"}
+    lock = {
+        "predictions_sha256": C.sha256_file(p),
+        "n_cells": int(len(preds)),
+        "selection_on_sonoma_only": sel,
+        "protocol": "docs/protocols/maine_protocol_v1.md",
+    }
     C.dump_json(lock, out / "maine_lock.json")
     return lock
 
 
 if __name__ == "__main__":
-    s = pd.read_parquet(sys.argv[1]); m = pd.read_parquet(sys.argv[2])
+    s = pd.read_parquet(sys.argv[1])
+    m = pd.read_parquet(sys.argv[2])
     print(run(s, m, sys.argv[3]))
