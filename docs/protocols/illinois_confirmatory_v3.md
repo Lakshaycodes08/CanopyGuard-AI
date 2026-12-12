@@ -1,6 +1,6 @@
 # Protocol v3: second held-out region, Illinois (Pike and Scott counties). Frozen 2026-12-12 on commit, before any Illinois tile is drawn for testing, built or scored.
 
-Status: FROZEN on commit. Decided by the project's controller (Claude) under the project owner's standing instruction of 2026-12-12 ("yes go on for the second region if it makes our paper stronger"). The owner's explicit "score v3" is still required before the sealed Illinois change values are opened.
+Status: FROZEN on commit. Decided under the project owner's standing instruction of 2026-12-12 ("yes go on for the second region if it makes our paper stronger"). The owner's explicit "score v3" is still required before the sealed Illinois change values are opened.
 
 ## Why this region
 Maine was the only test region, so every result could be a Maine property. Illinois is a different forest region (Midwestern hardwood and cropland mosaic) found in a metadata and noise-floor search of 12 repeat-LiDAR pairs plus a wider queue, with no model scored. Nothing outside New England other than this pair cleared the noise gate on an all-canopy basis in that search.

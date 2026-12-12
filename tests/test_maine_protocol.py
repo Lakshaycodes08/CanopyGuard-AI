@@ -70,3 +70,19 @@ def test_cells_epoch_a_only():
     g = cells.predictors_epoch_a(chm_a, dtm)
     assert g["start_h"].shape == (3, 3) and set(g) == {"start_h", "start_p95", "canopy_fraction", "elevation", "slope_deg", "northness", "eastness", "tpi"}
     C.assert_no_label_columns(list(g))
+
+
+def test_other_nlcd_class_is_separate():
+    import modelling as M
+    df = pd.DataFrame({f"nlcd_{c}": 0.0 for c in C.NLCD_CLASSES}, index=range(4))
+    df.loc[0, "nlcd_41"] = 1.0; df.loc[1, "nlcd_90"] = 1.0
+    assert M.nlcd_class(df).tolist() == [41, 90, 0, 0]
+    y = np.array([1.0, 2.0, 5.0, 7.0])
+    assert M.ClassMedian().fit(df, y).predict(df).tolist() == [1.0, 2.0, 6.0, 6.0]
+
+
+def test_v2_underpowered_below_60_blocks():
+    import score_v2
+    assert score.decide(0.2, 0.3, 0 if 59 < score_v2.MIN_BLOCKS_V2 else 59) == "UNDERPOWERED"
+    assert score.decide(0.2, 0.3, 60) == "PASS"
+
