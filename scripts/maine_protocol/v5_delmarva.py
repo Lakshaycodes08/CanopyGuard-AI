@@ -89,6 +89,9 @@ def baseline_years():
 def lock_step():
     full = pd.read_parquet(W / "predictors/md_epochA_predictors.parquet")
     rebuilt, check = T.buffered_terrain(full, "delmarva")
+    # the tile table other protocols lock on: predictor columns only, buffered terrain, no truth
+    C.assert_no_label_columns([c for c in rebuilt.columns if c != "hansen_clean"])
+    rebuilt.to_parquet(W / "predictors/md_epochA_predictors_buffered.parquet")
     d = rebuilt[rebuilt["start_h"] >= C.FOREST_MIN_H_M].reset_index(drop=True)
     C.assert_no_label_columns([c for c in d.columns if c != "hansen_clean"])
     s = pd.read_parquet(W.parent / "sonoma_30m_table.parquet")
