@@ -1,0 +1,62 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,booktabs,graphicx,cite}
+\hyphenation{LiDAR}
+\title{Pre-Specified Zero-Shot Transfer of Canopy-Height Change Models from California to Maine and Illinois, and the Value of Local Calibration Data}
+\author{\IEEEauthorblockN{[Author list to be confirmed by the project lead]}
+\IEEEauthorblockA{[Affiliations to be confirmed]}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Models of 30\,m canopy-height change are usually validated in the region where they were trained. We trained ridge and LightGBM models on repeat airborne LiDAR in Sonoma County, California, and tested them without refitting in Central Maine and in Pike and Scott counties, Illinois, under protocols frozen and hashed before scoring, against a no-change baseline and with block-bootstrap intervals. In the first Maine sample no Sonoma-trained model beat no change, and a squared-error LightGBM was worse than no change in Illinois ($-0.125$\,m, interval $-0.180$ to $-0.069$\,m). On fresh tiles, the same model trained on absolute error beat no change by 0.14\,m (Maine) and 0.07\,m (Illinois), but neither lower bound (0.077 and 0.037\,m) cleared the 0.10\,m margin. Errors were dominated by a regional growth offset, up to about 2\,m (Illinois and the first Maine sample). Adding a local offset to the absolute-error Sonoma model brought the interval's lower bound above 0.10\,m from 5 (Illinois) and 20 (Maine) calibration blocks in the average over random block draws, but individual draws of 5 blocks were worse than no change by up to 0.46\,m (Illinois) and 1.13\,m (Maine); the Sonoma model added at most a few centimetres beyond the local median, which alone did not clear the margin in Maine at any tested number of blocks. Direct flight-line repeatability measurements put canopy measurement noise alone at roughly a third to a half of the best zero-shot errors, so part of the limit is measurement, not only predictability. Zero-shot transfer is weak, and local calibration helps on average but depends on which blocks are measured.
+\end{abstract}
+\begin{IEEEkeywords}canopy height change, airborne LiDAR, spatial transfer, pre-registration, forest monitoring\end{IEEEkeywords}
+
+\section{Introduction}
+Satellite-based forest-height and growth maps are validated against airborne LiDAR mostly inside the training region or on a single site. Schwartz et al.\ report that yearly growth is captured only after aggregation to coarse areas, not at pixel level~\cite{schwartz2025}, and Gaber et al.\ find negative $R^2$ on height increases alone and a median label uncertainty of 1.1\,m at 3\,m cells~\cite{gaber2026}. Neither compares against a no-change baseline. Spatial leakage is a known cause of optimistic results~\cite{ploton2020}. We ask a narrower, testable question: when a model trained on repeat LiDAR in one region is applied unchanged to another, does it beat assuming no change, and what repairs it when it does not? These are spatial transfer tests, not temporal forecasts.
+
+\section{Data and Method}
+\textbf{Training.} 61,293 forest cells (30\,m, mean height $\ge5$\,m) in a Sonoma County study box, from USGS 3DEP LiDAR~\cite{usgs3dep} for 2013 and 2022; the 47,952 cells without Hansen forest loss~\cite{hansen2013} were used for the final model. Predictors: first-epoch height, 95th-percentile height, canopy fraction, terrain, NLCD class~\cite{homer2015} (set A), plus Landsat 5/7~\cite{landsat} means and trends over 12 pre-survey years (set B). Targets: change in mean height, per cell, 8 to 9 years apart.
+
+\textbf{Test regions.} Central Maine (May 2015 vs May 2023) and Pike and Scott counties, Illinois (Nov 2015 vs Dec 2023), chosen from a search of 52 repeat-LiDAR pairs by a noise gate on ground and open surfaces. Maine was selected after the gate had shown positive canopy change, so the region choice is outcome-aware; no model was scored before the protocols were frozen. Tiles are 250\,m, drawn with fixed seeds, with epoch-B change sealed until predictions were hashed (SHA-256).
+
+\textbf{Scoring.} Mean absolute error (MAE) of the change, compared with no change (B0) as a paired improvement with a 5\,km spatial-block bootstrap (10,000 draws); PASS if the lower bound exceeds 0.10\,m, WEAK if above 0, FAIL otherwise; fewer than 60 blocks is UNDERPOWERED. Secondary comparisons use Holm correction.
+
+\textbf{Local calibration (protocol v4).} For $K\in\{2,5,10,20,40\}$ random 5\,km calibration blocks (100 draws), cells within 1\,km were removed from the test; predictors were the local median (L1), the Sonoma L1-objective model plus the local median residual (L2), the same for the squared-error model (L3), and a local class median (L4). The primary test was L2 against B0 at $K=10$. A block here holds only the cells of the sampled tiles inside it (about 35 cells in Illinois, 51 in Maine on average), and calibration requires measured change from the same region. A test block is dropped if any of its cells lies within 1\,km of a calibration cell, and draws are seeded by $(42,K)$.
+
+\section{Results}
+\textbf{Zero-shot, first Maine sample.} On 4,777 cells in 82 blocks no model beat no change (MAE 1.762\,m); the best, LightGBM with Landsat history, was 0.074\,m worse (interval $-0.161$ to $0.010$\,m). The frozen rule returned PASS only because the pre-chosen comparator, a Sonoma class median, was worse than no change (2.037\,m). All models under-predicted growth by 1.1 to 1.8\,m. Refit inside Maine, a regional median beat no change by 0.48\,m and no fitted model beat it. Training without Sonoma cells with detected Hansen forest loss, a post hoc choice, gave a 0.102\,m gain.
+
+\textbf{Confirmatory Maine and Illinois.} A frozen retest on 150 fresh Maine tiles (7,128 cells, 117 blocks) gave 0.085\,m (0.049 to 0.123\,m), WEAK. The same locked model in Illinois (2,733 cells, 84 blocks) was worse than no change by 0.125\,m (FAIL; MAE 2.864 vs 2.738\,m). Observed growth was about +2\,m and every transferred model under-predicted it. The absolute-error variant, specified before scoring, gained 0.066\,m (0.032 to 0.102\,m).
+
+\textbf{Fresh tiles and local calibration (Table~\ref{tab:v4}).} The absolute-error model (M2) beat no change zero-shot in both regions (Illinois 0.072\,m, 0.037 to 0.107\,m; Maine 0.140\,m, 0.077 to 0.204\,m), WEAK in both; the squared-error model failed in Illinois ($-0.088$\,m). With ten calibration blocks, L2 beat no change by 0.679\,m (0.391 to 0.947\,m, PASS) in Illinois and 0.253\,m (0.078 to 0.425\,m, WEAK) in Maine. The lower bound of L2 exceeded 0.10\,m from 5 blocks in Illinois and 20 in Maine (the local median alone did so from 5 blocks in Illinois and at no tested $K$ in Maine); with two calibration blocks, Maine calibration was worse than no change (L1 clearly, L2 with an interval including zero). A local median alone (L1) gave most of the gain; adding the Sonoma model changed MAE by about 0.04\,m at most at $K=10$ and was not significant after Holm correction. Class-specific medians were worse than a single local median. The gain depends on which blocks are drawn: the standard deviation across draws at $K=10$ was 0.15\,m (Illinois) and 0.10\,m (Maine).
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Fresh tiles, MAE (m) at $K=10$. Illinois: 2,814 cells, 80 blocks. Maine: 3,497 cells, 68 blocks.}\label{tab:v4}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & B0 & M1 & M2 & L1 & L2 & L3 & L4 \\
+\midrule
+Illinois & 2.693 & 2.781 & 2.621 & 2.027 & 2.014 & 1.983 & 2.059 \\
+Maine & 2.111 & 2.038 & 1.971 & 1.893 & 1.859 & 1.855 & 2.013 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figs/fig_v4_curve.pdf}\caption{Gain over no change by number of calibration blocks (95\% intervals; dashed: 0.10\,m margin).}\label{fig:curve}\end{figure}
+
+\textbf{Measurement noise.} Noise was first estimated from open ground (30\,m limit of detection 0.058\,m in Maine, about 3\% of the best Maine MAE) and from a Sonoma canopy value (0.411\,m, about 13\%); neither measured canopy error in the test regions. We then measured it directly from flight-line repeatability within each survey. Noise-only error would give an MAE of roughly 0.6 to 0.8\,m in Maine and 0.9 to 1.3\,m in Illinois, about a third to a half of the best zero-shot errors. The figures cover within-survey noise only, rest on a thin set of overlapping Maine 2023 cells, have heavy-tailed spread, and the Gaussian conversion overstates it; between-epoch sensor and season differences are unmeasured. We therefore do not claim that the remaining error is real variation: part of it is measurement.
+
+\section{Discussion and Limitations}
+The consistent finding is a regional growth offset that Sonoma-trained models do not capture; its size varies, from about $-2$\,m in Illinois and $-1.1$ to $-1.8$\,m on the first Maine sample to only $-0.18$\,m for the loss-free model on the second Maine sample. Zero-shot gains were small: only models trained without disturbed Sonoma cells beat no change, in Maine (squared error, 0.085 and 0.073\,m on two fresh samples) and, for the absolute-error variant, in both regions, and none had a lower bound above the pre-set 0.10\,m margin. Local calibration is effective but needs repeat LiDAR in the target region, so it is not a satellite-only forecast. Limitations: two regions, an eastern mixed forest (Maine, about 37\% mixed and 25\% evergreen cover on the v4 tiles) and a midwestern deciduous one (Illinois, about 80\% deciduous); one Sonoma training box; Maine fresh sample of 73 tiles (68 blocks) instead of 150 planned; tile-local terrain features affect 28 of 64 cells per tile (the slope and position differences were measured on Sonoma, 2.5$^\circ$ and 3.3\,m at the border, but the effect on results was not); region choice outcome-aware; leaf-off versus leaf-on and sensor differences between epochs were not modelled. All protocols, hashes, and results files are in the project repository. AI assistance (Anthropic Claude) was used for planning, code drafting, analysis scripts and drafting; the authors verified the content.
+
+\begin{thebibliography}{9}
+\bibitem{schwartz2025} M.~Schwartz et al., ``Retrieving yearly forest growth from satellite data: a deep learning based approach,'' \emph{Remote Sens. Environ.} 330:114959, 2025.
+\bibitem{gaber2026} Gaber et al., ``Uncertainty-aware tree height change regression,'' arXiv:2607.00638, 2026.
+\bibitem{ploton2020} P.~Ploton et al., ``Spatial validation reveals poor predictive performance of large-scale ecological mapping models,'' \emph{Nat. Commun.} 11:4540, 2020.
+\bibitem{hansen2013} M.~Hansen et al., ``High-resolution global maps of 21st-century forest cover change,'' \emph{Science} 342:850--853, 2013.
+\bibitem{homer2015} C.~Homer et al., ``Completion of the 2011 National Land Cover Database,'' \emph{Photogramm. Eng. Remote Sens.} 81:345--354, 2015.
+\bibitem{usgs3dep} U.S. Geological Survey, 3D Elevation Program airborne LiDAR point clouds.
+\bibitem{landsat} U.S. Geological Survey, Landsat 5/7 Collection 2 Level-2 surface reflectance.
+\end{thebibliography}
+\end{document}
