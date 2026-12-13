@@ -64,3 +64,12 @@ def test_v6_region_reports_primary_and_holm_family():
 def test_scoring_needs_the_explicit_flag():
     with pytest.raises(SystemExit):
         S.main(["v6"])
+
+
+def test_v7_join_needs_every_cell_but_allows_empty_values():
+    d, truth = frame()
+    truth.loc[:199, "truth"] = np.nan
+    pred = S.keyed(d)
+    assert len(S.join_every_cell(pred, truth)) == 600
+    with pytest.raises(RuntimeError):
+        S.join_every_cell(pred, truth.iloc[1:])

@@ -76,6 +76,14 @@ def join_truth(pred, truth):
     return d.reset_index(drop=True)
 
 
+def join_every_cell(pred, truth):
+    """Protocol v7 amendment 2: every locked cell must match; empty values drop out."""
+    d = pred.merge(truth, on=KEY, how="left", validate="one_to_one", indicator=True)
+    if (d["_merge"] != "both").any():
+        raise RuntimeError("a locked cell has no truth row; check the join")
+    return d.drop(columns="_merge").dropna(subset=["truth"]).reset_index(drop=True)
+
+
 def compare(d, base, model):
     """Improvement in mean absolute error of column model over column base."""
     e_base = np.abs(d["truth"] - d[base]).to_numpy()
@@ -270,7 +278,7 @@ def score_v7():
     pred = read_locked(W / "v7/lock/predictions.csv", lock["predictions_sha256"])
     parts = pd.read_csv(W / "v7/sealed/sc_sealed_truth.csv", dtype={"tile_id": str})
     truth = keyed(parts).rename(columns={"change_m": "truth"})[[*KEY, "truth"]]
-    return v6_region(join_truth(keyed(pred), truth))
+    return v6_region(join_every_cell(keyed(pred), truth))
 
 
 def check_hashes():
