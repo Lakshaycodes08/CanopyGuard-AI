@@ -9,8 +9,8 @@ current-height-first and random allocation.
 
 The project is built as a reproducible research pipeline, not an application. Each stage reads files from disk and writes documented outputs that can be rerun independently.
 
-New to the project, remote sensing, or machine learning? Start with
-[`docs/PROJECT_FROM_SCRATCH.md`](docs/PROJECT_FROM_SCRATCH.md).
+New to the project? Start with [`docs/START_HERE.md`](docs/START_HERE.md): the question, the results and where
+everything is. The description and pipeline below are the original corridor plan, kept for background.
 
 ## Research goal
 

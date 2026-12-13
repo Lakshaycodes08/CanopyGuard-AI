@@ -2,14 +2,17 @@
 
 import json
 import subprocess
+import sys
 import time
 from pathlib import Path
 
 import numpy as np
 
+REPO = Path(__file__).resolve().parents[2].as_posix()
+
 W = Path("C:/dev/maine_work")
 overlap = set(json.load(open(W / "exclude_overlap_2000.json")))
-PY = "C:/dev/CanopyGuard-maine/.venv/Scripts/python.exe"
+PY = sys.executable
 
 
 def admitted():
@@ -41,10 +44,10 @@ while len(admitted()) < 250 and lo < 2000:
                 [PY, str(W / "batch_gate_run.py"), str(b), str(b + 100)],
                 stdout=log,
                 stderr=subprocess.STDOUT,
-                cwd="C:/dev/CanopyGuard-maine",
+                cwd=REPO,
                 env={
                     **__import__("os").environ,
-                    "PYTHONPATH": "C:/dev/CanopyGuard-maine/src",
+                    "PYTHONPATH": f"{REPO}/src",
                 },
             )
         )
