@@ -77,3 +77,7 @@ Thumbs.db
 .idea/
 .vscode/
 rehaanNotes/
+
+# Local copies of work data and the deposit; see docs/FOLDERS.md
+/data_archive/
+/deposit/
