@@ -38,7 +38,7 @@ increment? The study uses 2013 airborne LiDAR and vegetation mapping at the
 forecast cutoff and reserves 2022 LiDAR for the outcome. Its contribution is a spatially blocked comparison of growth priors and
 pre-cutoff predictors against simple baselines, scored against an explicit
 measurement noise floor, with negative results reported, followed by a
-zero-shot transfer test in a second region under a protocol frozen before scoring.
+transfer tests in three further regions, each under a protocol frozen before scoring.
 
 \section{Related Work}\label{sec:related}
 
@@ -212,7 +212,7 @@ Not run (memory limit) & 1 \\
 \end{table}
 
 \paragraph{The five clean passes and what they are.}
-South-central Maine (2013 vs 2022) shares the forest region of the Maine test and is not independent of it. Illinois Pike and Scott counties (2015 vs 2023, both leaf-off, 8.05 years) passed on all four seeds with a pooled median of $+2.01$~m and SNR 4.9 over 115 tiles. The Maryland Eastern Shore (34 pooled tiles, $+3.8$~m in 8.9 years) and Delaware (pooled, $+3.3$~m in 9 years) lie on the same Delmarva coastal plain and are one region, with growth rates that suggest managed pine or young regrowth; we did not verify cover type. Missouri Stoddard (pooled 89 tiles, $+2.7$~m in 10 years) passes, but two other first-survey products over the same southeast Missouri area disagree (one gives a seed-42 median of $-0.1$~m, the other a pooled all-canopy SNR of only 1.2), so we treat it as unstable. Cover type was not verified for any non-Maine pair because the land-cover products were not reachable from the analysis environment.
+South-central Maine (2013 vs 2022) shares the forest region of the Maine test and is not independent of it. Illinois Pike and Scott counties (2015 vs 2023, both leaf-off, 8.05 years) passed on all four seeds with a pooled median of $+2.01$~m and SNR 4.9 over 115 tiles. The Maryland Eastern Shore (34 pooled tiles, $+3.8$~m in 8.9 years) and Delaware (pooled, $+3.3$~m in 9 years) lie on the same Delmarva coastal plain and are one region, with growth rates that suggest managed pine or young regrowth; we did not verify cover type at the time of the search (Section~\ref{sec:v56-methods} gives the Delmarva land-cover shares). Missouri Stoddard (pooled 89 tiles, $+2.7$~m in 10 years) passes, but two other first-survey products over the same southeast Missouri area disagree (one gives a seed-42 median of $-0.1$~m, the other a pooled all-canopy SNR of only 1.2), so we treat it as unstable. At the time of the search, cover type was not verified for any non-Maine pair because the land-cover products were not reachable from the analysis environment.
 
 \paragraph{Cautions on reading the tally.}
 (i) Pooling over extra seeds (11, 12, 13) was decided after seeing a seed-42 result for each pooled pair; it was applied to pairs that cleared the 30~m all-canopy threshold but failed the gate on an empty 90~m statistic, and for Illinois Pike/Scott and Maryland Eastern Shore all four seeds passed on their own. (ii) The repository gate code raises an error for tiles that contain no valid block at some scale; our wrapper dropped such tiles before pooling (counts are in the released files; 0 for Illinois, 2 of 76 for Delaware, 1 of 40 for one failed Alabama pair). (iii) Interval is the difference of median collection dates and flights within a survey can span months. (iv) Cell-level footprints are coarse, so admitted-tile fractions understate how much of a real footprint is usable.
