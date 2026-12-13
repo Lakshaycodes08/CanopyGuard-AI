@@ -5,8 +5,11 @@
 \usepackage{hyperref}
 \usepackage{graphicx}
 \title{Simple Growth Priors Versus Forecast Models for Canopy-Height Change: A Spatially Blocked Test in Sonoma County and Pre-Specified Transfer Tests in Central Maine, Illinois and Delmarva}
-\author{Lakshay Rawat, Priyal Anand, Rehaan Delmotra, Satvik Bhat\\
-Netaji Subhas University of Technology, New Delhi, India}
+\author{Lakshay Rawat\textsuperscript{a}, Priyal Anand\textsuperscript{a}, Rehaan Delmotra\textsuperscript{a}, Satvik Bhat\textsuperscript{a},\\
+Pankaj Khurana\textsuperscript{b}, Sushama Nagpal\textsuperscript{c}\\[1ex]
+\small \textsuperscript{a}Netaji Subhas University of Technology, New Delhi, India\\
+\small \textsuperscript{b}Department of Biological Sciences and Engineering, Netaji Subhas University of Technology, New Delhi, India\\
+\small \textsuperscript{c}Department of Computer Science and Engineering, Netaji Subhas University of Technology, New Delhi, India}
 \date{}
 
 \begin{document}
@@ -618,10 +621,6 @@ the median prior with either fitted residual model.
 In a third region, Delmarva, the Sonoma-trained models failed, while a model trained on the three other regions beat no change by 0.351~m in the one confirmatory fold, still under-predicting growth by about 2.2~m.
 
 \paragraph{Fresh-tile and local-calibration test.} On fresh tiles in both regions the absolute-error variant beat no change zero-shot but only weakly (WEAK in both). Calibrating on a few locally labelled blocks (each holding only the cells of the sampled tiles that fall in it, about 35 to 51 cells on average, and requiring measured change from the same region) reduced the error on average over random block draws (PASS in Illinois, WEAK in Maine at $K=10$), but single draws of five blocks were worse than no change by up to 0.46\,m (Illinois) and 1.13\,m (Maine), and Maine's interval at $K=20$ only just clears the margin (lower bound 0.1004\,m). A plain local median gave nearly the same point estimates as the Sonoma model with a local offset, although in Maine only the latter cleared the margin, and only from 20 blocks. The practical reading is that regional growth level, not the Sonoma-learned structure, drives accuracy, and that the Sonoma-trained model contributes little beyond a local median.
-
-\section*{Acknowledgements}
-% Placeholder: whether and how to thank Dr. Pankaj Khurana and Dr. Sushama Nagpal is for the authors to decide.
-[To be completed: Dr. Pankaj Khurana and Dr. Sushama Nagpal.]
 
 \section*{AI Assistance Disclosure}
 AI assistance (Anthropic Claude) was used for project planning, code drafting, analysis scripts, literature screening and manuscript drafting. Protocol decisions were delegated to the AI by the project lead and were fixed in committed documents before scoring; the owner approved the single scoring run for protocols v5 and v6. The authors must verify the final manuscript, claims, results,
