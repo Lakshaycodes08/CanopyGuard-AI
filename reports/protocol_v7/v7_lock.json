@@ -1,0 +1,20 @@
+{
+ "baseline_years": 8.806979999999998,
+ "n_blocks": 71,
+ "n_cells": 7284,
+ "n_tiles": 149,
+ "n_train_cells": 73152,
+ "nlcd_shares": {
+  "41": 0.3609280615046678,
+  "42": 0.20785282811641956,
+  "43": 0.3414332784184514,
+  "90": 0.0005491488193300384
+ },
+ "predictions_sha256": "56d33a93edc6e5514a782fd0b850490a010382c7b1b34be0b592cff96ae349fb",
+ "protocol": "docs/protocols/fourth_region_v7.md",
+ "region": "Oconee County, South Carolina",
+ "terrain_check": {
+  "max_tile_difference_m": 0.4524134980580916,
+  "mean_abs_core_elevation_difference_m": 0.003599855908782924
+ }
+}
