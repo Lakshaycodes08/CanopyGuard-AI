@@ -4,7 +4,7 @@ Every prediction file must match the hash committed under reports/ before its tr
 already exists is never overwritten, so each part is scored once.
 
 usage: score_locked.py check
-       score_locked.py partA|delmarva|v6 --go-scoring
+       score_locked.py partA|delmarva|v6|v7 --go-scoring
 
 "check" verifies every prediction file against its committed hash and reads no truth.
 """
@@ -264,6 +264,15 @@ def score_v6():
     return out
 
 
+def score_v7():
+    """Protocol v7: same primary rule and Holm family as a v6 fold."""
+    lock = committed("protocol_v7/v7_lock.json")
+    pred = read_locked(W / "v7/lock/predictions.csv", lock["predictions_sha256"])
+    parts = pd.read_csv(W / "v7/sealed/sc_sealed_truth.csv", dtype={"tile_id": str})
+    truth = keyed(parts).rename(columns={"change_m": "truth"})[[*KEY, "truth"]]
+    return v6_region(join_truth(keyed(pred), truth))
+
+
 def check_hashes():
     """Verify every prediction file that will be scored. Reads no truth."""
     for name, info in committed("protocol_v5/partA_lock.json")["samples"].items():
@@ -279,7 +288,12 @@ def check_hashes():
         print("ok v6", region, len(v6_predictions(v6, region)))
 
 
-PARTS = {"partA": score_part_a, "delmarva": score_delmarva, "v6": score_v6}
+PARTS = {
+    "partA": score_part_a,
+    "delmarva": score_delmarva,
+    "v6": score_v6,
+    "v7": score_v7,
+}
 
 
 def main(argv):
