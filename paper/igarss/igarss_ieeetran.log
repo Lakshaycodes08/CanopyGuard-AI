@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.13)  13 DEC 2026 05:55
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.13)  13 DEC 2026 05:56
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -238,20 +238,20 @@ File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
 (./igarss_ieeetran.aux)
 \openout1 = `igarss_ieeetran.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 7.
-LaTeX Font Info:    ... okay on input line 7.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 7.
-LaTeX Font Info:    ... okay on input line 7.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 7.
-LaTeX Font Info:    ... okay on input line 7.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 7.
-LaTeX Font Info:    ... okay on input line 7.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 7.
-LaTeX Font Info:    ... okay on input line 7.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 7.
-LaTeX Font Info:    ... okay on input line 7.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 7.
-LaTeX Font Info:    ... okay on input line 7.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 8.
+LaTeX Font Info:    ... okay on input line 8.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 8.
+LaTeX Font Info:    ... okay on input line 8.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 8.
+LaTeX Font Info:    ... okay on input line 8.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 8.
+LaTeX Font Info:    ... okay on input line 8.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 8.
+LaTeX Font Info:    ... okay on input line 8.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 8.
+LaTeX Font Info:    ... okay on input line 8.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 8.
+LaTeX Font Info:    ... okay on input line 8.
 
 -- Lines per column: 56 (exact).
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
@@ -276,6 +276,20 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
+Overfull \hbox (12.7299pt too wide) in paragraph at lines 9--9
+ [] 
+ []
+
+
+Overfull \hbox (12.7299pt too wide) in paragraph at lines 9--9
+ [] 
+ []
+
+
+Overfull \hbox (12.7299pt too wide) in paragraph at lines 9--9
+ [] 
+ []
+
 [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-
 dist/fonts/enc/dvips/base/8r.enc}
 
@@ -284,10 +298,10 @@ dist/fonts/enc/dvips/base/8r.enc}
 <../figs/fig_v4_curve.pdf, id=16, 520.34402pt x 202.356pt>
 File: ../figs/fig_v4_curve.pdf Graphic file (type pdf)
 <use ../figs/fig_v4_curve.pdf>
-Package pdftex.def Info: ../figs/fig_v4_curve.pdf  used on input line 48.
+Package pdftex.def Info: ../figs/fig_v4_curve.pdf  used on input line 49.
 (pdftex.def)             Requested size: 252.0pt x 98.0005pt.
  [2 <../figs/fig_v4_curve.pdf>]
-Underfull \hbox (badness 3579) in paragraph at lines 75--76
+Underfull \hbox (badness 3579) in paragraph at lines 76--77
 []\OT1/ptm/m/n/8 Gaber et al., ``Uncertainty-aware tree height change re-gres-s
 ion,''
  []
@@ -331,7 +345,7 @@ nts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pf
 b></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/
 texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on igarss_ieeetran.pdf (3 pages, 162040 bytes).
+Output written on igarss_ieeetran.pdf (3 pages, 162216 bytes).
 PDF statistics:
  135 PDF objects out of 1000 (max. 8388607)
  57 compressed objects within 1 object stream
