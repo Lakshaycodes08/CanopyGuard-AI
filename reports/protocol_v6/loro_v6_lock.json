@@ -1,0 +1,124 @@
+{
+ "amendments": [
+  1,
+  2
+ ],
+ "folds": {
+  "delmarva": {
+   "n_heldout_cells": 4337,
+   "n_train_cells": 68901,
+   "predictions_sha256": "d9cc2ea3930f140e2aaa106e3400e283a62f89a94a8bf760a47da8d3d7a87c4a",
+   "training_cell_keys_sha256": "60441f9b24dfb2bc2bf359bcaa8e95d4ef7a23114425ed7ff6eae2a2152dac26",
+   "training_regions": [
+    "sonoma",
+    "maine",
+    "illinois"
+   ],
+   "years_all": {
+    "delmarva": 8.92662,
+    "illinois": 8.05,
+    "maine": 7.997,
+    "sonoma": 8.96
+   },
+   "years_heldout": 8.92662
+  },
+  "illinois": {
+   "n_heldout_cells": 5547,
+   "n_train_cells": 63354,
+   "predictions_sha256": "376dafd98f3bf1be37adb60e4e137a317328f0e6399ff6e09e9976e1ab9c1619",
+   "training_cell_keys_sha256": "0937827f606d4f72900a2ad29d33f7c059198dcb0b18357417156f761048d09f",
+   "training_regions": [
+    "sonoma",
+    "maine"
+   ],
+   "years_all": {
+    "delmarva": 8.92662,
+    "illinois": 8.05,
+    "maine": 7.997,
+    "sonoma": 8.96
+   },
+   "years_heldout": 8.05
+  },
+  "maine": {
+   "n_heldout_cells": 15402,
+   "n_train_cells": 53499,
+   "predictions_sha256": "1c0ada44c3250872d24784e67822f067ed970194903134ad0041c7b07929bdba",
+   "training_cell_keys_sha256": "d1d8dd42a2f46c31ed285fd4e070506f0d77f923d1ad484f1b09968bc8888358",
+   "training_regions": [
+    "sonoma",
+    "illinois"
+   ],
+   "years_all": {
+    "delmarva": 8.92662,
+    "illinois": 8.05,
+    "maine": 7.997,
+    "sonoma": 8.96
+   },
+   "years_heldout": 7.997
+  },
+  "sonoma": {
+   "n_heldout_cells": 47952,
+   "n_train_cells": 20949,
+   "predictions_sha256": "5cab3e923371aae3e4f459a53ec7409a1259831f8b0eccee1e1cf08305e7bbae",
+   "training_cell_keys_sha256": "1cea2c54644d77733966bb05effb9a16e5a421430b561aedf25016209d6d81c3",
+   "training_regions": [
+    "maine",
+    "illinois"
+   ],
+   "years_all": {
+    "delmarva": 8.92662,
+    "illinois": 8.05,
+    "maine": 7.997,
+    "sonoma": 8.96
+   },
+   "years_heldout": 8.96
+  }
+ },
+ "protocol": "docs/protocols/leave_one_region_out_v6.md",
+ "s2_note": "Amendment 2: the S2 column in the v6 prediction files is not used.",
+ "s2_sources": {
+  "delmarva": [
+   {
+    "column": "lgbm_B_l1",
+    "file": "md/lock/predictions.csv",
+    "sha256": "b95d4409656f96d7a3457d7d4d73bd8052781809b4efb9cac13321eb0096ee36"
+   }
+  ],
+  "illinois": [
+   {
+    "column": "lgbm_B_l1_bt",
+    "file": "v5/partA/illinois_v3/predictions.csv",
+    "sha256": "3e3470e3adf803f94b8a112b945cb14e30b7cfc75df5ea787b1036a8c42c7690"
+   },
+   {
+    "column": "lgbm_B_l1_bt",
+    "file": "v5/partA/illinois_v4/predictions.csv",
+    "sha256": "8683c4f3eacd73d595752f5cc45faa9796893571d070153f8e3bd7f928d1eabc"
+   }
+  ],
+  "maine": [
+   {
+    "column": "lgbm_B_l1_bt",
+    "file": "v5/partA/maine_v1/predictions.csv",
+    "sha256": "f1735f33992f44ed738139c6da32cac6275f445374148defb6c15fb34a1cab5b"
+   },
+   {
+    "column": "lgbm_B_l1_bt",
+    "file": "v5/partA/maine_v2/predictions.csv",
+    "sha256": "45210b78aea2467b8397c08c36ff0ccb29954ffd2914b6b8195128a6d78ead07"
+   },
+   {
+    "column": "lgbm_B_l1_bt",
+    "file": "v5/partA/maine_v4/predictions.csv",
+    "sha256": "e1316aa0e3e275570bbbb23d6b5120059ea8d24034576f8a018c195938e7f850"
+   }
+  ]
+ },
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ]
+}
