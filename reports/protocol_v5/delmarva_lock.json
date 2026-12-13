@@ -1,0 +1,15 @@
+{
+ "baseline_years": 8.92662,
+ "n_blocks": 61,
+ "n_cells": 4337,
+ "n_sonoma_training_cells": 47952,
+ "n_tiles": 128,
+ "predictions_sha256": "b95d4409656f96d7a3457d7d4d73bd8052781809b4efb9cac13321eb0096ee36",
+ "protocol": "docs/protocols/strengthening_v5.md",
+ "region": "Delmarva",
+ "terrain": "buffered grid, as protocol v5 part A",
+ "terrain_check": {
+  "max_tile_difference_m": 0.04454255698959321,
+  "mean_abs_core_elevation_difference_m": 0.002065999246774562
+ }
+}
