@@ -1,0 +1,119 @@
+[
+ {
+  "rank": 1,
+  "a": "NY_Region2Lot1-FEMA_2012",
+  "b": "NY_HudsonRiverRegion_1_2020",
+  "overlap": 166,
+  "forest_share": 0.5325,
+  "wetland_share": 0.1,
+  "density_tile_share": 0.0,
+  "tiles": 40,
+  "result": "fails density"
+ },
+ {
+  "rank": 2,
+  "a": "GA_Effingham_Screven_Bulloch_2010",
+  "b": "GA_Statewide_B6_2018",
+  "overlap": 127,
+  "forest_share": 0.28,
+  "wetland_share": 0.3425,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 3,
+  "a": "VA_NRCS-Lot2_2011",
+  "b": "VA_NShenandoah_1_2020",
+  "overlap": 123,
+  "forest_share": 0.44,
+  "wetland_share": 0.0,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 4,
+  "a": "GA_Bibb_Jasper_Jones_Monroe_2010",
+  "b": "GA_Central_5_2018",
+  "overlap": 116,
+  "forest_share": 0.65,
+  "wetland_share": 0.0675,
+  "density_tile_share": 0.275,
+  "tiles": 40,
+  "result": "fails density"
+ },
+ {
+  "rank": 5,
+  "a": "GA_Charlton_Brantley_Camden_2010",
+  "b": "GA_Statewide_12_2018",
+  "overlap": 106,
+  "forest_share": 0.41,
+  "wetland_share": 0.275,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 6,
+  "a": "GA_Wayne_Long_McIntosh_2010",
+  "b": "GA_Statewide_B5_2018",
+  "overlap": 97,
+  "forest_share": 0.47,
+  "wetland_share": 0.3325,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 7,
+  "a": "SC_BerkeleyCo_2009",
+  "b": "SC_Berkeley_2016",
+  "overlap": 93,
+  "forest_share": 0.375,
+  "wetland_share": 0.3275,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 8,
+  "a": "SC_AndersonCo_2011",
+  "b": "SC_SavannahPeeDee_2_2019",
+  "overlap": 86,
+  "forest_share": 0.54,
+  "wetland_share": 0.015,
+  "density_tile_share": 0.07142857142857142,
+  "tiles": 14,
+  "result": "fails density"
+ },
+ {
+  "rank": 9,
+  "a": "MI_DickinsonCo-NRCS_2012",
+  "b": "MI_FEMA_Dickinson_Iron_Menominee_2019",
+  "overlap": 84,
+  "forest_share": 0.4875,
+  "wetland_share": 0.375,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 10,
+  "a": "SC_Kershaw_2010",
+  "b": "SC_SavannahPeeDee_5_2019",
+  "overlap": 76,
+  "forest_share": 0.4725,
+  "wetland_share": 0.11,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 11,
+  "a": "SC_LexingtonCo_2010",
+  "b": "SC_SavannahPeeDee_5_2019",
+  "overlap": 76,
+  "forest_share": 0.2525,
+  "wetland_share": 0.155,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 12,
+  "a": "SC_OconeeCo_2011",
+  "b": "SC_SavannahPeeDee_1_2019",
+  "overlap": 76,
+  "forest_share": 0.68,
+  "wetland_share": 0.0075,
+  "density_tile_share": 0.625,
+  "tiles": 40,
+  "result": "pass",
+  "epsg": 32617
+ }
+]
