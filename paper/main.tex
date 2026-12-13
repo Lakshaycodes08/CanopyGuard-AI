@@ -29,8 +29,9 @@ Maine result that moves from weak to above the margin. The results do not suppor
 \end{abstract}
 
 \section{Introduction}
-Vegetation management near transmission lines motivates forecasts of canopy
-change, but this study has not measured conductor clearance or produced
+Ineffective vegetation management was a major cause of the August 2003 North American blackout, and the North
+American Electric Reliability Corporation has since set a reliability standard for it \cite{gugel2018}. This
+motivates forecasts of canopy change, but this study has not measured conductor clearance or produced
 validated span rankings. The immediate question is narrower: does a simple
 vegetation-map-class increment improve a 2013-to-2022 height forecast over
 assuming no change, and does a height-dependent growth curve improve on that
@@ -38,7 +39,7 @@ increment? The study uses 2013 airborne LiDAR and vegetation mapping at the
 forecast cutoff and reserves 2022 LiDAR for the outcome. Its contribution is a spatially blocked comparison of growth priors and
 pre-cutoff predictors against simple baselines, scored against an explicit
 measurement noise floor, with negative results reported, followed by a
-zero-shot transfer test in a second region under a protocol frozen before scoring.
+transfer tests in three further regions, each under a protocol frozen before scoring.
 
 \section{Related Work}\label{sec:related}
 
@@ -58,7 +59,9 @@ Direct validation exists but is recent and narrow. Schwartz et al.\ (FORMS-T) co
 Two-epoch airborne scanning recovers stand increments only moderately well: over 2013--2022 in northern Poland the agreement with inventory increments for 216 stands was $r=0.6$ \cite{jaczewska2025}. Differences in point density between epochs can bias canopy-height change estimates, and coarser cells reduce that bias \cite{heiskanen2024}. In mature Norway spruce, repeated scanning gave median height growth of roughly 0.17 to 0.27\,m per year across drought phases \cite{penanhoat2026}. This is the context for the noise floor we measure (10\,m LoD95 0.235\,m).
 
 \paragraph{Satellite growth without repeat-LiDAR validation.}
-In the Laurentides Wildlife Reserve, stand growth was derived from a Theil--Sen slope of GEDI heights; about 55\% of stands fell between 0 and 1~m per year, 39\% had negative slopes, and the authors state that the estimates were not validated against repeat airborne LiDAR and describe them as general trends \cite{parra2023}. A study of the conterminous United States reports that satellite biomass estimates miss growth in mature forests that repeat LiDAR and inventories record, and detect losses more readily than gains \cite{ma2026}. Our transferred models also under-predicted regional growth in Illinois and Delmarva, although we did not test forest age. Work on powerline corridors has combined tree growth models with UAV LiDAR \cite{chen2022}. Whether LiDAR canopy height models can resolve a single year of growth has itself been examined \cite{goulden2016}.
+In the Laurentides Wildlife Reserve, stand growth was derived from a Theil--Sen slope of GEDI heights; about 55\% of stands fell between 0 and 1~m per year, 39\% had negative slopes, and the authors state that the estimates were not validated against repeat airborne LiDAR and describe them as general trends \cite{parra2023}. A study of the conterminous United States reports that satellite biomass estimates miss growth in mature forests that repeat LiDAR and inventories record, and detect losses more readily than gains \cite{ma2026}. Our transferred models also under-predicted regional growth in Illinois and Delmarva, although we did not test forest age. Work on powerline corridors has combined tree growth models with UAV LiDAR \cite{chen2022}. The uncertainty of LiDAR canopy height models has been measured with overlapping flight lines at three NEON
+sites, to test whether it allows annual growth to be detected; the authors report that this is generally
+achievable except on plots with little canopy \cite{goulden2017}.
 
 \paragraph{Space-for-time growth models and spatial validation.}
 Height--age curves from inventory and satellite maps are used to describe growth \cite{pellissier2024}; de Lame et al.\ derive growth from harmonised multi-source canopy-height time series in the Belgian Ardenne and model it as a function of initial height \cite{delame2026}. Random cross-validation inflates skill for spatially structured ecological maps: for African forest biomass, $R^2$ fell from 0.53 under random folds to 0.14 under spatial folds \cite{ploton2020}. We therefore use blocked evaluation throughout.
@@ -116,8 +119,7 @@ For each training fold, the stage-one prior is the median observed p95
 increment for the cell's 2013 Sonoma map class. Classes with fewer than
 500 training cells use their broad forest group. The no-change baseline
 predicts the 2013 p95 height. The Chapman--Richards curve is a sensitivity
-comparison only. Its height parameter $A$ is the maximum of a cited
-typical-upper height and the training-fold 99.5th percentile of paired
+comparison only. Its height parameter $A$ is the maximum of a typical-upper height taken from species reviews \cite{feis,powo} and the training-fold 99.5th percentile of paired
 p95 heights. This rule was chosen \emph{after} literature-only ceilings
 showed exceedances. It is an empirical map-class cutoff, not a biological
 asymptote. The 2022 heights of a held-out fold do not set that fold's $A$.
@@ -212,7 +214,7 @@ Not run (memory limit) & 1 \\
 \end{table}
 
 \paragraph{The five clean passes and what they are.}
-South-central Maine (2013 vs 2022) shares the forest region of the Maine test and is not independent of it. Illinois Pike and Scott counties (2015 vs 2023, both leaf-off, 8.05 years) passed on all four seeds with a pooled median of $+2.01$~m and SNR 4.9 over 115 tiles. The Maryland Eastern Shore (34 pooled tiles, $+3.8$~m in 8.9 years) and Delaware (pooled, $+3.3$~m in 9 years) lie on the same Delmarva coastal plain and are one region, with growth rates that suggest managed pine or young regrowth; we did not verify cover type. Missouri Stoddard (pooled 89 tiles, $+2.7$~m in 10 years) passes, but two other first-survey products over the same southeast Missouri area disagree (one gives a seed-42 median of $-0.1$~m, the other a pooled all-canopy SNR of only 1.2), so we treat it as unstable. Cover type was not verified for any non-Maine pair because the land-cover products were not reachable from the analysis environment.
+South-central Maine (2013 vs 2022) shares the forest region of the Maine test and is not independent of it. Illinois Pike and Scott counties (2015 vs 2023, both leaf-off, 8.05 years) passed on all four seeds with a pooled median of $+2.01$~m and SNR 4.9 over 115 tiles. The Maryland Eastern Shore (34 pooled tiles, $+3.8$~m in 8.9 years) and Delaware (pooled, $+3.3$~m in 9 years) lie on the same Delmarva coastal plain and are one region, with growth rates that suggest managed pine or young regrowth; we did not verify cover type at the time of the search (Section~\ref{sec:v56-methods} gives the Delmarva land-cover shares). Missouri Stoddard (pooled 89 tiles, $+2.7$~m in 10 years) passes, but two other first-survey products over the same southeast Missouri area disagree (one gives a seed-42 median of $-0.1$~m, the other a pooled all-canopy SNR of only 1.2), so we treat it as unstable. At the time of the search, cover type was not verified for any non-Maine pair because the land-cover products were not reachable from the analysis environment.
 
 \paragraph{Cautions on reading the tally.}
 (i) Pooling over extra seeds (11, 12, 13) was decided after seeing a seed-42 result for each pooled pair; it was applied to pairs that cleared the 30~m all-canopy threshold but failed the gate on an empty 90~m statistic, and for Illinois Pike/Scott and Maryland Eastern Shore all four seeds passed on their own. (ii) The repository gate code raises an error for tiles that contain no valid block at some scale; our wrapper dropped such tiles before pooling (counts are in the released files; 0 for Illinois, 2 of 76 for Delaware, 1 of 40 for one failed Alabama pair). (iii) Interval is the difference of median collection dates and flights within a survey can span months. (iv) Cell-level footprints are coarse, so admitted-tile fractions understate how much of a real footprint is usable.
@@ -532,14 +534,12 @@ maxima. Sonoma map
 polygons may contain mixed species; whether this or LiDAR outliers
 explains tall empirical cutoffs is unverified. The 27 m
 \emph{Acer macrophyllum} value is a champion-tree exception to the
-otherwise typical-upper rule. The Jepson height entry for
-\emph{Eucalyptus camaldulensis} still needs human verification.
+otherwise typical-upper rule. The 55~m ceiling of the eucalyptus class comes from \emph{Eucalyptus globulus} \cite{feis}; neither the 45~m figure
+for \emph{E. camaldulensis} \cite{powo} nor its stem height below 25~m in California \cite{jepson} affects it.
 
 The persistent-forest visual audit is incomplete. The LiDAR-loss-on
 population is retrospectively selected and cannot represent an
-operational forecast-time filter. ECHOSAT bands 1--7 map to
-2018--2024, as confirmed by the corresponding author (J. Pauls,
-personal communication, Oct. 2026). The maps were predicted jointly
+operational forecast-time filter. The ECHOSAT maps cover the seven years 2018--2024 \cite{pauls2026}. They were predicted jointly
 using imagery through 2024, so ECHOSAT remains a retrospective
 benchmark and supplies no 2013 predictor.
 Whole-block bootstrap intervals hold fitted fold models fixed and
@@ -600,8 +600,8 @@ are smaller than the Sonoma 10\,m LoD95 of 0.235\,m (2022--2023 repeat pair), so
 measurement error; only aggregate differences are interpretable.
 \item \textbf{Exploratory satellite results.} The satellite-model comparison used 10 to 21 spatial blocks
 and a region-holdout design added after the first results; it is not confirmatory.
-\item \textbf{Literature coverage.} The review is not a systematic search of Scopus or Web of Science. We read
-about 18 sources in full or in part; work exists that we have not seen, so statements that no study
+\item \textbf{Literature coverage.} The review is not a systematic search of Scopus or Web of Science. We read about 19 sources in full or in part, a few more as abstracts only, and screened titles from OpenAlex,
+Semantic Scholar and Lens searches; work exists that we have not seen, so statements that no study
 reports a given baseline apply only to the sources read.
 \item \textbf{Sensor and season differences} between the two LiDAR epochs can bias change estimates; point-density differences between epochs are one documented source \cite{heiskanen2024}; Schwartz et al.\ note the same for leaf-off airborne scans
 against leaf-on imagery \cite{schwartz2025}.
@@ -656,8 +656,11 @@ and citations under the target venue's policy.
 \bibitem{ploton2020} Ploton et al. (2020). Spatial validation reveals poor predictive performance of large-scale ecological mapping models. Nat. Commun. 11:4540. \href{https://doi.org/10.1038/s41467-020-18321-y}{doi:10.1038/s41467-020-18321-y}.
 \bibitem{parra2023} Parra and Simard (2023). Evaluation of tree-growth rate in the Laurentides Wildlife Reserve using GEDI and airborne-LiDAR data. Remote Sens. 15(22):5352. \href{https://doi.org/10.3390/rs15225352}{doi:10.3390/rs15225352}.
 \bibitem{ma2026} Ma, Hurtt, Tang, Hao, Ciais, Pan et al. (2026). Widespread carbon accumulation in mature forests remains underestimated by satellite observations. Nat. Ecol. Evol. 10:1864--1872. \href{https://doi.org/10.1038/s41559-026-03151-w}{doi:10.1038/s41559-026-03151-w}.
-% TODO: confirm the exact title, authors, pages and DOI against IEEE Xplore; Crossref search did not return this record.
-\bibitem{goulden2016} Goulden et al. (2016). [Title to be confirmed: uncertainty of LiDAR canopy height models and detection of inter-annual growth at NEON sites.] IEEE International Geoscience and Remote Sensing Symposium (IGARSS) 2016.
+\bibitem{goulden2017} Goulden, Hass and Leisso (2017). Uncertainty in lidar derived canopy height models in three unique forest ecosystems. IEEE International Geoscience and Remote Sensing Symposium (IGARSS), 2848--2850. \href{https://doi.org/10.1109/igarss.2017.8127592}{doi:10.1109/igarss.2017.8127592}.
+\bibitem{gugel2018} Gugel, Ekisheva, Lauby and Tafreshi (2018). Vegetation-related outages on transmission lines in North America. IEEE Power and Energy Society General Meeting (PESGM), 1--5. \href{https://doi.org/10.1109/pesgm.2018.8586462}{doi:10.1109/pesgm.2018.8586462}.
+\bibitem{feis} U.S. Department of Agriculture, Forest Service. Fire Effects Information System species reviews. \href{https://research.fs.usda.gov/feis/species-reviews/eucglo}{Eucalyptus globulus}; the pages used for each species, with excerpts, are listed in the project's claims log.
+\bibitem{powo} Royal Botanic Gardens, Kew. Plants of the World Online: \href{https://powo.science.kew.org/taxon/urn\%3Alsid\%3Aipni.org\%3Anames\%3A592777-1/general-information}{Eucalyptus camaldulensis}.
+\bibitem{jepson} Ritter (2012). \emph{Eucalyptus camaldulensis}, in Jepson Flora Project (eds.), Jepson eFlora. \href{https://herbariadb.berkeley.edu/eflora/eflora_display.php?tid=25257}{Taxon page}, accessed 12 December 2026.
 \bibitem{cecsource} California Energy Commission transmission-line layer.
 \href{https://socogis.sonomacounty.ca.gov/map/rest/services/OWTSPublic/California_Electric_Transmission_Lines/MapServer/0}{Sonoma County service}.
 \bibitem{sonomaveg} Sonoma County, 2013 vegetation map.

@@ -94,3 +94,11 @@ Source: reports/protocol_v5/canopy_noise_maine.json, canopy_noise_illinois.json,
 | Terrain sensitivity | reports/protocol_v5/partA_vs_original.json |
 | Pooled training table, objective, weighting, offset and seed diagnostics | reports/protocol_v6/loro_v6_results.json |
 | Delmarva growth seen before scoring (+3.8 m, 8.9 years) | region search gate, reports/second_region |
+
+## Sources added 2026-12-13
+
+| Claim | Source | Checked |
+|---|---|---|
+| Vegetation management and the 2003 blackout; NERC standard | doi:10.1109/pesgm.2018.8586462 | abstract (OpenAlex) |
+| CHM uncertainty and annual growth at NEON sites | doi:10.1109/igarss.2017.8127592 | abstract (OpenAlex) |
+| ECHOSAT covers 2018 to 2024 | arXiv:2602.21421 | paper text |
