@@ -88,7 +88,9 @@ def against_nochange(d, model):
     d = d.assign(zero=0.0)
     r = compare(d, "zero", model)
     n_blocks = int(d["block_5km"].nunique())
-    r["decision"] = decide(r["ci95_lo"], r["improvement_m"], n_blocks if n_blocks >= MIN_BLOCKS else 0)
+    r["decision"] = decide(
+        r["ci95_lo"], r["improvement_m"], n_blocks if n_blocks >= MIN_BLOCKS else 0
+    )
     r["mae_m"] = float(np.abs(d["truth"] - d[model]).mean())
     r["bias_m"] = float((d[model] - d["truth"]).mean())
     r["n_cells"], r["n_blocks"] = int(len(d)), n_blocks
@@ -108,7 +110,9 @@ def score_part_a():
     out = {}
     for name, info in hashes.items():
         path = W / "v5/partA" / name / "predictions.csv"
-        d = join_truth(read_locked(path, info["predictions_sha256"]), read_truth([name]))
+        d = join_truth(
+            read_locked(path, info["predictions_sha256"]), read_truth([name])
+        )
         out[name] = {}
         for kind in ("bt", "nt"):
             m1, m2 = f"lgbm_B_{kind}", f"lgbm_B_l1_{kind}"
@@ -124,13 +128,19 @@ def score_part_a():
 def score_delmarva():
     lock = committed("protocol_v5/delmarva_lock.json")
     path = W / "md/lock/predictions.csv"
-    d = join_truth(read_locked(path, lock["predictions_sha256"]), read_truth(["delmarva"]))
+    d = join_truth(
+        read_locked(path, lock["predictions_sha256"]), read_truth(["delmarva"])
+    )
     table = "md/predictors/md_epochA_predictors_buffered.parquet"
     return {
         "Q2_M2_vs_B0": against_nochange(d, "lgbm_B_l1"),
         "M1_vs_B0": against_nochange(d, "lgbm_B"),
-        "terrain_free": {m: against_nochange(d, m) for m in ("lgbm_B_nt", "lgbm_B_l1_nt")},
-        "Q1_learning_curve": V5.run_region(calibration_table(d, table, "lgbm_B", "lgbm_B_l1")),
+        "terrain_free": {
+            m: against_nochange(d, m) for m in ("lgbm_B_nt", "lgbm_B_l1_nt")
+        },
+        "Q1_learning_curve": V5.run_region(
+            calibration_table(d, table, "lgbm_B", "lgbm_B_l1")
+        ),
     }
 
 
@@ -153,7 +163,9 @@ def v6_region(d):
     d = d.assign(zero=0.0)
     if "S2" not in d:  # the Sonoma fold has no Sonoma-only comparator
         del pairs["P2_vs_S2"]
-    err = {m: np.abs(d["truth"] - d[m]).to_numpy() for pair in pairs.values() for m in pair}
+    err = {
+        m: np.abs(d["truth"] - d[m]).to_numpy() for pair in pairs.values() for m in pair
+    }
     blocks = d["block_5km"].to_numpy()
     rows = {k: compare(d, base, model) for k, (base, model) in pairs.items()}
     p = [V4.boot_p(err[base], err[model], blocks) for base, model in pairs.values()]
@@ -175,22 +187,30 @@ def v6_region(d):
         },
         "diagnostic_uses_truth": {
             "regional_median_offset_m": offset,
-            "mae_after_offset_m": float(np.abs(d["truth"] - d["P2_equal"] - offset).mean()),
+            "mae_after_offset_m": float(
+                np.abs(d["truth"] - d["P2_equal"] - offset).mean()
+            ),
         },
     }
 
 
 def seed_spread(region, locked):
     """Spread of P2 over the five seeds, retrained from the locked tables. No held-out truth is used."""
-    tables = {r: pd.read_parquet(W / "v6_loro/tables" / f"{r}.parquet") for r in L.ALL_REGIONS}
+    tables = {
+        r: pd.read_parquet(W / "v6_loro/tables" / f"{r}.parquet") for r in L.ALL_REGIONS
+    }
     years = committed("protocol_v6/loro_v6_counts.json")["years"]
     held = tables[region]
     held = held[held["start_h"] >= C.FOREST_MIN_H_M].reset_index(drop=True)
-    train = L.training_table(tables, years, tuple(r for r in L.TRAIN_REGIONS if r != region))
+    train = L.training_table(
+        tables, years, tuple(r for r in L.TRAIN_REGIONS if r != region)
+    )
     preds = []
     for seed in L.SEEDS:
         model = L.lgb.LGBMRegressor(**L._params("l1", seed))
-        model.fit(train[C.SET_B], train["target_per_year"], sample_weight=train["w_equal"])
+        model.fit(
+            train[C.SET_B], train["target_per_year"], sample_weight=train["w_equal"]
+        )
         preds.append(model.predict(held[C.SET_B]) * years[region])
     preds = np.array(preds)
     return {
@@ -230,10 +250,14 @@ def score_v6():
     out = {}
     for region in L.ALL_REGIONS:
         pred = v6_predictions(lock, region)
-        truth = sonoma_truth() if region == "sonoma" else read_truth(REGION_SAMPLES[region])
+        truth = (
+            sonoma_truth() if region == "sonoma" else read_truth(REGION_SAMPLES[region])
+        )
         out[region] = v6_region(join_truth(pred, truth))
         out[region]["label"] = (
-            "confirmatory" if region == "delmarva" else "pre-specified, truth already open"
+            "confirmatory"
+            if region == "delmarva"
+            else "pre-specified, truth already open"
         )
         out[region]["seed_spread_P2"] = seed_spread(region, pred["P2_equal"].to_numpy())
         out[region]["measurement_noise"] = noise_budget(region)
@@ -243,7 +267,9 @@ def score_v6():
 def check_hashes():
     """Verify every prediction file that will be scored. Reads no truth."""
     for name, info in committed("protocol_v5/partA_lock.json")["samples"].items():
-        read_locked(W / "v5/partA" / name / "predictions.csv", info["predictions_sha256"])
+        read_locked(
+            W / "v5/partA" / name / "predictions.csv", info["predictions_sha256"]
+        )
         print("ok partA", name)
     lock = committed("protocol_v5/delmarva_lock.json")
     read_locked(W / "md/lock/predictions.csv", lock["predictions_sha256"])
