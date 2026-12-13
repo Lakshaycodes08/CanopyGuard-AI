@@ -17,7 +17,7 @@ from shapely.geometry import Point, box
 from shapely.ops import transform, unary_union
 
 from canopyguard.config import load_config
-from canopyguard.evaluation import ept_nodes
+from canopyguard.lidar import ept_nodes
 from canopyguard.evaluation.sierra_ept import filter_lidar_points, make_pooled_fetcher, stream_tiles_from_project
 from canopyguard.evaluation.sierra_metadata import select_dispersed_tiles
 
