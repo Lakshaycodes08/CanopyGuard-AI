@@ -1,0 +1,80 @@
+{
+ "n_sonoma_training_cells": 47952,
+ "samples": {
+  "illinois_v3": {
+   "base_lock_sha256": "59d849cbf5c8479c76deb0a3b2385f05a5e157e6ca9eadb2509658168d2a2d89",
+   "interior_max_abs_terrain_diff": {
+    "eastness": 1.6832587479420624e-07,
+    "northness": 1.2064131638123143e-07,
+    "slope_deg": 4.67085603617079e-06,
+    "tpi": 2.86102294921875e-05
+   },
+   "max_abs_diff_refit_vs_locked_lgbm_B": 4.996891022068795e-07,
+   "max_tile_difference_m": 0.00692146063507737,
+   "mean_abs_bt_minus_locked": 0.02660274385431907,
+   "mean_abs_core_elevation_difference_m": 0.0008763282407030252,
+   "n_cells": 2734,
+   "predictions_sha256": "3e3470e3adf803f94b8a112b945cb14e30b7cfc75df5ea787b1036a8c42c7690"
+  },
+  "illinois_v4": {
+   "base_lock_sha256": "a2d5ebf9fa4b917e8f6295fc9f365984b9ea0f91105e1a8ee42eeea25abcc121",
+   "interior_max_abs_terrain_diff": {
+    "eastness": 1.3122784775498886e-07,
+    "northness": 1.3860861913794764e-07,
+    "slope_deg": 3.095975440459142e-06,
+    "tpi": 3.0517578125e-05
+   },
+   "max_abs_diff_refit_vs_locked_lgbm_B": 4.995399043306037e-07,
+   "max_tile_difference_m": 0.2938142164128683,
+   "mean_abs_bt_minus_locked": 0.024364947919268517,
+   "mean_abs_core_elevation_difference_m": 0.002785365011535947,
+   "n_cells": 2814,
+   "predictions_sha256": "8683c4f3eacd73d595752f5cc45faa9796893571d070153f8e3bd7f928d1eabc"
+  },
+  "maine_v1": {
+   "base_lock_sha256": "571f76e739d5f1ca1eabaa4622b8c7cbcf8eec9075b718223e47cffef6bb4436",
+   "interior_max_abs_terrain_diff": {
+    "eastness": 1.4631825717703606e-07,
+    "northness": 1.4266609538182706e-07,
+    "slope_deg": 3.240969203233135e-06,
+    "tpi": 5.340576171875e-05
+   },
+   "max_abs_diff_refit_vs_locked_lgbm_B": 4.074898123811176,
+   "max_tile_difference_m": 0.2782093992564465,
+   "mean_abs_bt_minus_locked": 0.35730250983203216,
+   "mean_abs_core_elevation_difference_m": 0.010211452664772781,
+   "n_cells": 4847,
+   "predictions_sha256": "f1735f33992f44ed738139c6da32cac6275f445374148defb6c15fb34a1cab5b"
+  },
+  "maine_v2": {
+   "base_lock_sha256": "7c9a489578615bdb2bf523b3f827f0fa8aa41137ec0a163439a08f84a1373512",
+   "interior_max_abs_terrain_diff": {
+    "eastness": 1.7020017628599504e-07,
+    "northness": 1.5292694333091106e-07,
+    "slope_deg": 4.1461234907558264e-06,
+    "tpi": 5.340576171875e-05
+   },
+   "max_abs_diff_refit_vs_locked_lgbm_B": 4.999481436618325e-07,
+   "max_tile_difference_m": 1.168859727948453,
+   "mean_abs_bt_minus_locked": 0.019101434528086412,
+   "mean_abs_core_elevation_difference_m": 0.019672666284545615,
+   "n_cells": 7206,
+   "predictions_sha256": "45210b78aea2467b8397c08c36ff0ccb29954ffd2914b6b8195128a6d78ead07"
+  },
+  "maine_v4": {
+   "base_lock_sha256": "b3fc00722c1d63750579c65fe80afc45e5ac74b6a33dc607d7a3caca28be89a9",
+   "interior_max_abs_terrain_diff": {
+    "eastness": 1.6303295435893261e-07,
+    "northness": 1.368431866710651e-07,
+    "slope_deg": 6.01095740648816e-06,
+    "tpi": 4.57763671875e-05
+   },
+   "max_abs_diff_refit_vs_locked_lgbm_B": 4.999563131269369e-07,
+   "max_tile_difference_m": 0.8975932872086938,
+   "mean_abs_bt_minus_locked": 0.019567614676839915,
+   "mean_abs_core_elevation_difference_m": 0.016029736573830992,
+   "n_cells": 3535,
+   "predictions_sha256": "e1316aa0e3e275570bbbb23d6b5120059ea8d24034576f8a018c195938e7f850"
+  }
+ }
+}
