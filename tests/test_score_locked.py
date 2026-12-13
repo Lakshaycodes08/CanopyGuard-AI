@@ -5,16 +5,27 @@ import numpy as np
 import pandas as pd
 import pytest
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts" / "maine_protocol"))
+sys.path.insert(
+    0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts" / "maine_protocol")
+)
 import common as C  # noqa: E402
 import score_locked as S  # noqa: E402
 
 
 def frame(n=800):
     rng = np.random.default_rng(0)
-    d = pd.DataFrame({"x": np.arange(n) * 30.0, "y": 0.0, "block_5km": np.arange(n) // 8})
+    d = pd.DataFrame(
+        {"x": np.arange(n) * 30.0, "y": 0.0, "block_5km": np.arange(n) // 8}
+    )
     d["tile_id"] = "t"
-    truth = pd.DataFrame({"tile_id": d["tile_id"], "kx": d["x"], "ky": d["y"], "truth": rng.normal(2.0, 0.3, n)})
+    truth = pd.DataFrame(
+        {
+            "tile_id": d["tile_id"],
+            "kx": d["x"],
+            "ky": d["y"],
+            "truth": rng.normal(2.0, 0.3, n),
+        }
+    )
     for m in ("P2_equal", "P1_equal", "P2_cells", "S2"):
         d[m] = 2.0 if m == "P2_equal" else 0.0
     return d, truth
@@ -42,7 +53,10 @@ def test_v6_region_reports_primary_and_holm_family():
     r = S.v6_region(S.join_truth(d, truth))
     assert r["primary_P2_vs_B0"]["decision"] == "PASS"
     assert set(r["secondary_holm"]) == {
-        "P2_vs_S2", "P2_vs_P1", "equal_vs_unweighted", "P1_vs_B0"
+        "P2_vs_S2",
+        "P2_vs_P1",
+        "equal_vs_unweighted",
+        "P1_vs_B0",
     }
     assert r["secondary_holm"]["P1_vs_B0"]["improvement_m"] == 0.0
 
