@@ -83,3 +83,14 @@ Source: reports/protocol_v4/illinois_v4_results.json and maine_v4_results.json (
 ## Measured canopy noise (protocol v5 part B)
 
 Source: reports/protocol_v5/canopy_noise_maine.json, canopy_noise_illinois.json, noise_extras_maine.json, noise_extras_illinois.json. Between-epoch 30 m canopy noise from flight-line repeatability (15 degree scan-angle limit): Maine central spread 0.80 m, LoD95 1.57 m, noise-only MAE 0.64 m (normal) and 0.57 m (resampled); conservative 1.13 m, 2.22 m, 0.90 m and 0.81 m. Illinois central 1.27 m, 2.49 m, 1.01 m and 0.92 m; conservative 1.80 m, 3.52 m, 1.43 m and 1.30 m. Shares of the best zero-shot model MAE (1.84 m Maine, 2.67 m Illinois) are computed in the paper table from the resampled values. The earlier "3 percent" (open ground) and "13 percent" (Sonoma reference) statements are superseded.
+
+## Protocols v5 and v6 (added 2026-12-13)
+
+| Claim in paper/main.tex | Source |
+|---|---|
+| Delmarva zero-shot failures, calibration table, L2 against L1 | reports/protocol_v5/delmarva_results.json |
+| Delmarva cell, tile and block counts | reports/protocol_v5/delmarva_lock.json, delmarva_results.json |
+| Delmarva NLCD shares | reports/protocol_v5/README.md |
+| Terrain sensitivity | reports/protocol_v5/partA_vs_original.json |
+| Pooled training table, objective, weighting, offset and seed diagnostics | reports/protocol_v6/loro_v6_results.json |
+| Delmarva growth seen before scoring (+3.8 m, 8.9 years) | region search gate, reports/second_region |
