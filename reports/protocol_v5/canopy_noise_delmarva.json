@@ -1,0 +1,55 @@
+{
+ "region": "delmarva",
+ "tiles_available": 128,
+ "tiles_used": 60,
+ "seed": 42,
+ "epochs": {
+  "A": {
+   "project": "MD_NRCS-LiDAR_2012",
+   "scan_angle_15": {
+    "n_cells": 0,
+    "tiles_with_two_or_more_lines": 0,
+    "mean_difference_m": null,
+    "sd_difference_m": null,
+    "robust_sd_m": null
+   },
+   "all_angles": {
+    "n_cells": 52,
+    "tiles_with_two_or_more_lines": 25,
+    "mean_difference_m": 0.15659781767036973,
+    "sd_difference_m": 3.847722597161285,
+    "robust_sd_m": 2.674365346530628
+   }
+  },
+  "B": {
+   "project": "MD_Southeast_1_2019",
+   "scan_angle_15": {
+    "n_cells": 0,
+    "tiles_with_two_or_more_lines": 0,
+    "mean_difference_m": null,
+    "sd_difference_m": null,
+    "robust_sd_m": null
+   },
+   "all_angles": {
+    "n_cells": 43,
+    "tiles_with_two_or_more_lines": 21,
+    "mean_difference_m": -0.3283045137169133,
+    "sd_difference_m": 3.1024192291516473,
+    "robust_sd_m": 1.5254297822966192
+   }
+  }
+ },
+ "scan_angle_15": null,
+ "all_angles": {
+  "conservative": {
+   "between_epoch_sd_m": 4.942668738456532,
+   "lod95_m": 9.687630727374803,
+   "noise_only_mae_m": 3.9442496532883125
+  },
+  "central": {
+   "between_epoch_sd_m": 3.4949945821213713,
+   "lod95_m": 6.850189380957888,
+   "noise_only_mae_m": 2.7890056765328546
+  }
+ }
+}
