@@ -1,0 +1,86 @@
+{
+ "build_script_sha256": "8232b05aac2c4d24c7a6414f789f09db4b4c052e52a3da8829e0fa26e6a98054",
+ "regions": {
+  "delmarva": {
+   "cells": 4337
+  },
+  "illinois": {
+   "blocks_5km_per_sample": {
+    "illinois_v3": 81,
+    "illinois_v4": 78
+   },
+   "blocks_5km_shared": {
+    "illinois_v3__illinois_v4": 52
+   },
+   "blocks_5km_union": 107,
+   "cells": 5547,
+   "cells_before_dedup": 5547,
+   "duplicate_cells_removed": 0,
+   "partly_overlapping_cell_pairs_kept": 0
+  },
+  "maine": {
+   "blocks_5km_per_sample": {
+    "maine_v1": 90,
+    "maine_v2": 112,
+    "maine_v4": 65
+   },
+   "blocks_5km_shared": {
+    "maine_v1__maine_v2": 46,
+    "maine_v1__maine_v4": 26,
+    "maine_v2__maine_v4": 35
+   },
+   "blocks_5km_union": 174,
+   "cells": 15402,
+   "cells_before_dedup": 15402,
+   "duplicate_cells_removed": 0,
+   "partly_overlapping_cell_pairs_kept": 0
+  },
+  "sonoma": {
+   "cells": 47952
+  }
+ },
+ "samples": {
+  "illinois_v3": {
+   "forest_cells": 2734,
+   "max_tile_difference_m": 0.00692146063507737,
+   "mean_abs_core_elevation_difference_m": 0.0008763282407030252,
+   "without_truth": 1
+  },
+  "illinois_v4": {
+   "forest_cells": 2814,
+   "max_tile_difference_m": 0.2938142164128683,
+   "mean_abs_core_elevation_difference_m": 0.002785365011535947,
+   "without_truth": 0
+  },
+  "maine_v1": {
+   "forest_cells": 4847,
+   "max_tile_difference_m": 0.2782093992564465,
+   "mean_abs_core_elevation_difference_m": 0.010211452664772781,
+   "without_truth": 70
+  },
+  "maine_v2": {
+   "forest_cells": 7206,
+   "max_tile_difference_m": 1.168859727948453,
+   "mean_abs_core_elevation_difference_m": 0.019672666284545615,
+   "without_truth": 78
+  },
+  "maine_v4": {
+   "forest_cells": 3535,
+   "max_tile_difference_m": 0.8975932872086938,
+   "mean_abs_core_elevation_difference_m": 0.016029736573830992,
+   "without_truth": 38
+  }
+ },
+ "table_sha256": {
+  "delmarva": "936ae6a478b75f40ffdc3477023a512489688f8d3f1d6454b489666368af4ff5",
+  "illinois": "1c8cca4516b1f9160acd7488b4a4c1158d6fe20974456acee706444aaea876b7",
+  "maine": "7e5eeb3cb337082d378f393cef214caed888bab5f242efd22fd1a70c8ec3acbb",
+  "sonoma": "d6c763f2a18dd1b0d16fd61b3e5e1dddfa51923c68b21292f7bd883ca298f276"
+ },
+ "years": {
+  "delmarva": 8.92662,
+  "illinois": 8.05,
+  "maine": 7.997,
+  "sonoma": 8.96
+ }
+}
