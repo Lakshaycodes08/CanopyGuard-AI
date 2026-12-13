@@ -1,0 +1,274 @@
+{
+ "scan_angle_15": {
+  "A": {
+   "n_cells": 770,
+   "n_tiles": 47,
+   "mean_abs_difference_m": 0.6312208524967435,
+   "empirical_noise_mae_central_m": 0.4463405452268008,
+   "gaussian_noise_mae_central_m": 0.7012711166514819,
+   "share_abs_over_1m": 0.12987012987012986,
+   "share_abs_over_2m": 0.08051948051948052,
+   "share_of_variance_from_5_worst_tiles": 0.7659177462116331,
+   "by_point_density_per_m2": {
+    "2_to_4": {
+     "n": 1,
+     "sd_m": null,
+     "mean_abs_m": 0.013608301063108286
+    },
+    "4_to_8": {
+     "n": 367,
+     "sd_m": 1.2808799295461923,
+     "mean_abs_m": 0.6724678282984652
+    },
+    "8_up": {
+     "n": 402,
+     "sd_m": 1.2094621852746001,
+     "mean_abs_m": 0.5951013809350565
+    }
+   },
+   "by_mean_canopy_height_m": {
+    "5_to_10": {
+     "n": 359,
+     "sd_m": 0.72582849125032,
+     "mean_abs_m": 0.3921370461579298
+    },
+    "10_to_15": {
+     "n": 285,
+     "sd_m": 1.5337386292307247,
+     "mean_abs_m": 0.8371496468366976
+    },
+    "15_up": {
+     "n": 126,
+     "sd_m": 1.6086469924214184,
+     "mean_abs_m": 0.8466286309788638
+    }
+   },
+   "by_ground_relief_sd_m": {
+    "0_to_1": {
+     "n": 235,
+     "sd_m": 0.9508533618283515,
+     "mean_abs_m": 0.46935765672692686
+    },
+    "1_to_3": {
+     "n": 500,
+     "sd_m": 1.3261636602967382,
+     "mean_abs_m": 0.6819020789053045
+    },
+    "3_up": {
+     "n": 35,
+     "sd_m": 1.6651576324563924,
+     "mean_abs_m": 0.9939990754003544
+    }
+   }
+  },
+  "B": {
+   "n_cells": 409,
+   "n_tiles": 26,
+   "mean_abs_difference_m": 1.0087253557714368,
+   "empirical_noise_mae_central_m": 0.7132765394207956,
+   "gaussian_noise_mae_central_m": 0.7329266401330554,
+   "share_abs_over_1m": 0.4083129584352078,
+   "share_abs_over_2m": 0.11246943765281174,
+   "share_of_variance_from_5_worst_tiles": 0.5246350084966441,
+   "by_point_density_per_m2": {
+    "2_to_4": {
+     "n": 348,
+     "sd_m": 1.343120847015548,
+     "mean_abs_m": 1.0404930266227699
+    },
+    "4_to_8": {
+     "n": 56,
+     "sd_m": 0.8219280603439894,
+     "mean_abs_m": 0.7935484737905684
+    },
+    "8_up": {
+     "n": 5,
+     "sd_m": 1.6091364949423566,
+     "mean_abs_m": 1.2076765427043792
+    }
+   },
+   "by_mean_canopy_height_m": {
+    "5_to_10": {
+     "n": 115,
+     "sd_m": 0.9962072537451704,
+     "mean_abs_m": 0.7902473802252858
+    },
+    "10_to_15": {
+     "n": 177,
+     "sd_m": 1.2815433211780531,
+     "mean_abs_m": 1.0113337339968056
+    },
+    "15_up": {
+     "n": 117,
+     "sd_m": 1.5668749316682193,
+     "mean_abs_m": 1.219522656984403
+    }
+   },
+   "by_ground_relief_sd_m": {
+    "0_to_1": {
+     "n": 110,
+     "sd_m": 1.1750937652606117,
+     "mean_abs_m": 0.9035707581376303
+    },
+    "1_to_3": {
+     "n": 260,
+     "sd_m": 1.3469593567389033,
+     "mean_abs_m": 1.0346063310029505
+    },
+    "3_up": {
+     "n": 39,
+     "sd_m": 1.3228164146671093,
+     "mean_abs_m": 1.1327754116566955
+    }
+   }
+  },
+  "between_epochs_central": {
+   "resampled_noise_mae_m": 0.9176092139559673,
+   "quadrature_of_mean_abs_m": 0.841417437424174,
+   "gaussian_noise_mae_m": 1.014377956614962,
+   "empirical_95th_percentile_abs_m": 2.697970307571516
+  },
+  "between_epochs_conservative": {
+   "resampled_noise_mae_m": 1.2976953953350443,
+   "quadrature_of_mean_abs_m": 1.189943951622482,
+   "gaussian_noise_mae_m": 1.4345470636171864,
+   "empirical_95th_percentile_abs_m": 3.8155061998475484
+  }
+ },
+ "all_angles": {
+  "A": {
+   "n_cells": 988,
+   "n_tiles": 54,
+   "mean_abs_difference_m": 0.6521910798677357,
+   "empirical_noise_mae_central_m": 0.4611687352038531,
+   "gaussian_noise_mae_central_m": 0.6984266870918683,
+   "share_abs_over_1m": 0.13157894736842105,
+   "share_abs_over_2m": 0.09210526315789473,
+   "share_of_variance_from_5_worst_tiles": 0.6892582735218795,
+   "by_point_density_per_m2": {
+    "2_to_4": {
+     "n": 1,
+     "sd_m": null,
+     "mean_abs_m": 0.013859638430918864
+    },
+    "4_to_8": {
+     "n": 405,
+     "sd_m": 1.0668210312470188,
+     "mean_abs_m": 0.5335343508015719
+    },
+    "8_up": {
+     "n": 582,
+     "sd_m": 1.3457519335656816,
+     "mean_abs_m": 0.7358582735330851
+    }
+   },
+   "by_mean_canopy_height_m": {
+    "5_to_10": {
+     "n": 423,
+     "sd_m": 0.6696234734715156,
+     "mean_abs_m": 0.3563864203163938
+    },
+    "10_to_15": {
+     "n": 374,
+     "sd_m": 1.5232478003477348,
+     "mean_abs_m": 0.869668315019833
+    },
+    "15_up": {
+     "n": 191,
+     "sd_m": 1.483583256148258,
+     "mean_abs_m": 0.8814522581050831
+    }
+   },
+   "by_ground_relief_sd_m": {
+    "0_to_1": {
+     "n": 311,
+     "sd_m": 1.041219120536732,
+     "mean_abs_m": 0.5852329974562286
+    },
+    "1_to_3": {
+     "n": 631,
+     "sd_m": 1.2977796069320349,
+     "mean_abs_m": 0.6669059817389517
+    },
+    "3_up": {
+     "n": 46,
+     "sd_m": 1.5769914462161596,
+     "mean_abs_m": 0.9030358744164666
+    }
+   }
+  },
+  "B": {
+   "n_cells": 428,
+   "n_tiles": 28,
+   "mean_abs_difference_m": 1.0389409025854823,
+   "empirical_noise_mae_central_m": 0.7346421574702668,
+   "gaussian_noise_mae_central_m": 0.7517493281356445,
+   "share_abs_over_1m": 0.42289719626168226,
+   "share_abs_over_2m": 0.12383177570093458,
+   "share_of_variance_from_5_worst_tiles": 0.4957901619200072,
+   "by_point_density_per_m2": {
+    "2_to_4": {
+     "n": 365,
+     "sd_m": 1.3690864014019857,
+     "mean_abs_m": 1.0656541684229321
+    },
+    "4_to_8": {
+     "n": 57,
+     "sd_m": 0.8181821101464817,
+     "mean_abs_m": 0.8008768972336034
+    },
+    "8_up": {
+     "n": 6,
+     "sd_m": 2.1419149030239497,
+     "mean_abs_m": 1.675491948316811
+    }
+   },
+   "by_mean_canopy_height_m": {
+    "5_to_10": {
+     "n": 123,
+     "sd_m": 1.0409079318326584,
+     "mean_abs_m": 0.8301801457999031
+    },
+    "10_to_15": {
+     "n": 180,
+     "sd_m": 1.2871183781245952,
+     "mean_abs_m": 1.014572336485883
+    },
+    "15_up": {
+     "n": 125,
+     "sd_m": 1.6201366217273931,
+     "mean_abs_m": 1.2794522224459155
+    }
+   },
+   "by_ground_relief_sd_m": {
+    "0_to_1": {
+     "n": 120,
+     "sd_m": 1.1820141117474372,
+     "mean_abs_m": 0.9317517804264156
+    },
+    "1_to_3": {
+     "n": 269,
+     "sd_m": 1.3983376687559088,
+     "mean_abs_m": 1.0731418573282392
+    },
+    "3_up": {
+     "n": 39,
+     "sd_m": 1.322926105972517,
+     "mean_abs_m": 1.1328546931825685
+    }
+   }
+  },
+  "between_epochs_central": {
+   "resampled_noise_mae_m": 0.9391046443912475,
+   "quadrature_of_mean_abs_m": 0.8673959314304454,
+   "gaussian_noise_mae_m": 1.0261222586000731,
+   "empirical_95th_percentile_abs_m": 2.7382161161377936
+  },
+  "between_epochs_conservative": {
+   "resampled_noise_mae_m": 1.328094524585665,
+   "quadrature_of_mean_abs_m": 1.2266830901761792,
+   "gaussian_noise_mae_m": 1.451156014765136,
+   "empirical_95th_percentile_abs_m": 3.8724223681506498
+  }
+ }
+}
