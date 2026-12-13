@@ -2,14 +2,17 @@
 
 import os
 import subprocess
+import sys
 import time
 from pathlib import Path
 
 import numpy as np
 
+REPO = Path(__file__).resolve().parents[2].as_posix()
+
 W = Path("C:/dev/maine_work/md")
-PY = "C:/dev/CanopyGuard-maine/.venv/Scripts/python.exe"
-SCRIPT = "C:/dev/CanopyGuard-final/scripts/maine_protocol/md_batch_gate.py"
+PY = sys.executable
+SCRIPT = f"{REPO}/scripts/maine_protocol/md_batch_gate.py"
 
 
 def admitted():
@@ -22,7 +25,7 @@ def admitted():
     return sorted(ids, key=lambda t: (t[0], int(t[1].split("_")[-1])))
 
 
-env = {**os.environ, "PYTHONPATH": "C:/dev/CanopyGuard-final/src"}
+env = {**os.environ, "PYTHONPATH": f"{REPO}/src"}
 lo = 0
 while len(admitted()) < 150 and lo < 3000:
     procs = []
@@ -33,7 +36,7 @@ while len(admitted()) < 150 and lo < 3000:
                 [PY, SCRIPT, str(b), str(b + 100)],
                 stdout=log,
                 stderr=subprocess.STDOUT,
-                cwd="C:/dev/CanopyGuard-final",
+                cwd=REPO,
                 env=env,
             )
         )

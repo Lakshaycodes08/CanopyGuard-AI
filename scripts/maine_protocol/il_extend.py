@@ -2,13 +2,16 @@
 
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
 
+REPO = Path(__file__).resolve().parents[2].as_posix()
+
 W = Path("C:/dev/maine_work/il")
-PY = "C:/dev/CanopyGuard-maine/.venv/Scripts/python.exe"
-SCRIPT = "C:/dev/CanopyGuard-maine/scripts/maine_protocol/il_batch_gate.py"
+PY = sys.executable
+SCRIPT = f"{REPO}/scripts/maine_protocol/il_batch_gate.py"
 
 
 def admitted():
@@ -33,8 +36,8 @@ while len(admitted()) < 150 and lo < 1400:
                 [PY, SCRIPT, str(b), str(b + 100)],
                 stdout=log,
                 stderr=subprocess.STDOUT,
-                cwd="C:/dev/CanopyGuard-maine",
-                env={**os.environ, "PYTHONPATH": "C:/dev/CanopyGuard-maine/src"},
+                cwd=REPO,
+                env={**os.environ, "PYTHONPATH": f"{REPO}/src"},
             )
         )
     for p in procs:

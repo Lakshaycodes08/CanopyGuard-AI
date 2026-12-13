@@ -6,11 +6,14 @@ usage: il_batch_gate.py lo hi
 import json
 import runpy
 import sys
+from pathlib import Path
 
 import numpy as np
 from shapely import wkt
 
 import canopyguard.evaluation.sierra_metadata as M
+
+REPO = Path(__file__).resolve().parents[2].as_posix()
 
 W = "C:/dev/maine_work"
 lo, hi = int(sys.argv[1]), int(sys.argv[2])
@@ -48,6 +51,6 @@ sys.argv = [
     f"il_b{lo}",
 ]
 runpy.run_path(
-    "C:/dev/CanopyGuard-maine/scripts/maine_protocol/pair_gate_tiles.py",
+    f"{REPO}/scripts/maine_protocol/pair_gate_tiles.py",
     run_name="__main__",
 )

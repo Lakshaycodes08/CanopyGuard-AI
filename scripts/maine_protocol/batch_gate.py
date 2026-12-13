@@ -2,8 +2,11 @@
 
 import runpy
 import sys
+from pathlib import Path
 
 import canopyguard.evaluation.sierra_metadata as M
+
+REPO = Path(__file__).resolve().parents[2].as_posix()
 
 lo, hi = int(sys.argv[1]), int(sys.argv[2])
 orig = M.select_dispersed_tiles
@@ -20,6 +23,6 @@ sys.argv = [
     f"me_b{lo}",
 ]
 runpy.run_path(
-    "C:/dev/CanopyGuard-maine/scripts/maine_protocol/pair_gate_tiles.py",
+    f"{REPO}/scripts/maine_protocol/pair_gate_tiles.py",
     run_name="__main__",
 )
