@@ -4,7 +4,7 @@
 \usepackage{amsmath}
 \usepackage{hyperref}
 \usepackage{graphicx}
-\title{Simple Growth Priors Versus Forecast Models for Canopy-Height Change: A Spatially Blocked Test in Sonoma County and Pre-Specified Transfer Tests in Central Maine, Illinois and Delmarva}
+\title{Simple Growth Priors Versus Forecast Models for Canopy-Height Change: A Spatially Blocked Test in Sonoma County and Pre-Specified Transfer Tests in Central Maine, Illinois, Delmarva and South Carolina}
 \author{Lakshay Rawat\textsuperscript{a}, Priyal Anand\textsuperscript{a}, Rehaan Delmotra\textsuperscript{a}, Satvik Bhat\textsuperscript{a},\\
 Pankaj Khurana\textsuperscript{b}, Sushama Nagpal\textsuperscript{c}\\[1ex]
 \small \textsuperscript{a}Netaji Subhas University of Technology, New Delhi, India\\
@@ -20,9 +20,10 @@ We tested this with repeat airborne LiDAR at 30~m, using only predictors availab
 protocols fixed before scoring. Models trained in Sonoma County, California, failed or gave small gains below a pre-set
 0.10~m margin in Central Maine and Illinois. In a third region, the Delmarva coastal plain (58\% woody wetland), they
 were worse than assuming no change. A model trained on Sonoma, Maine and Illinois together improved mean absolute error
-on Delmarva by 0.351~m (95\% interval 0.250 to 0.452~m). This is the only confirmatory result for pooled training. The
-model still under-predicts Delmarva growth by about 2.2~m, and the size of that region's growth had been seen when it
-was chosen. Calibration on locally measured blocks reduced errors far more, but did no better than a local median.
+on Delmarva by 0.351~m (95\% interval 0.250 to 0.452~m). In a fourth region in South Carolina, chosen without any growth data, a model trained on all four earlier regions
+improved it by 1.122~m (0.944 to 1.325~m). These are the two confirmatory results for pooled training. The models still
+under-predict growth (by 2.2 and 1.5~m), Delmarva's growth size had been seen when it was chosen, and 15\% of the
+South Carolina cells had no measured change. Calibration on locally measured blocks reduced errors far more, but did no better than a local median.
 Measured canopy noise accounts for roughly a third to a half of the zero-shot errors in Maine and Illinois. Removing
 terrain predictors, tested after results were known, changed three results beyond our reporting threshold, including one
 Maine result that moves from weak to above the margin. The results do not support corridor clearance forecasting.
@@ -39,7 +40,7 @@ increment? The study uses 2013 airborne LiDAR and vegetation mapping at the
 forecast cutoff and reserves 2022 LiDAR for the outcome. Its contribution is a spatially blocked comparison of growth priors and
 pre-cutoff predictors against simple baselines, scored against an explicit
 measurement noise floor, with negative results reported, followed by a
-transfer tests in three further regions, each under a protocol frozen before scoring.
+transfer tests in four further regions, each under a protocol frozen before scoring.
 
 \section{Related Work}\label{sec:related}
 
@@ -249,6 +250,8 @@ A third protocol (\texttt{docs/protocols/illinois\_confirmatory\_v3.md}, with tw
 Protocol v5 (\texttt{docs/protocols/strengthening\_v5.md}) was frozen before any of its tiles was built. Part~C adds a third test region, the Delmarva coastal plain in Maryland, chosen from the region search by a rule written down before drawing tiles. The choice was outcome-aware for the size of growth: the search gate had shown about $+3.8$~m over 8.9 years. The surveys are leaf-off, early 2012 and January 2021 (8.93 years). Of 163 admitted tiles from 800 draws (seed 2029), the first 150 were kept; 128 contain forest cells, giving 4,337 locked cells, of which 4,251 have a measured change, in 61 five-kilometre blocks. By NLCD 2011 the locked cells are 58\% woody wetland, 13\% mixed, 12\% evergreen and 2\% deciduous forest, with the rest in other classes. Terrain was computed on a buffered grid. The zero-shot models and the calibration curve follow protocol v4, with one stricter rule: the primary calibration result counts as PASS only if at least 90\% of draws improve on no change. Part~A recomputes predictions for the five earlier samples with buffered terrain and with no terrain predictors. Part~B measures canopy noise (Section~\ref{sec:budget}).
 
 Protocol v6 (\texttt{docs/protocols/leave\_one\_region\_out\_v6.md}, two dated amendments) holds out Sonoma, Maine, Illinois and Delmarva in turn and trains on the other regions except Delmarva, which never enters a training set. The primary model (P2) is the absolute-error LightGBM on set B with equal total weight per region, averaged over five seeds; hyperparameters are those of the earlier locked models. Comparators are no change and the Sonoma-only model (S2). Maine and Illinois truth was already open when v6 was written, so only the Delmarva fold is confirmatory; its predictions were hashed and committed before Delmarva truth was read. Decision rule, margin (0.10~m), block bootstrap and the 60-block minimum are unchanged.
+
+Protocol v7 (\texttt{docs/protocols/fourth\_region\_v7.md}, two amendments) adds a second confirmatory region. It was frozen before any candidate was looked at. Untested survey pairs were screened in a fixed order on land cover (at least 50\% forest classes, at most 15\% woody wetland) and point density only, with no surface model, height or change computed. The twelfth candidate, Oconee County, South Carolina (surveys March 2011 and January 2020, 8.81 years), passed. Of 202 admitted tiles from 400 draws (seed 2031) the first 150 were kept; 149 contain forest, giving 7,284 locked cells in 71 blocks (NLCD: 36\% deciduous, 21\% evergreen, 34\% mixed forest, under 0.1\% woody wetland). The models of protocol v6 were trained on Sonoma, Maine, Illinois and Delmarva, the last with its by then opened truth. No growth statistic was computed during the build, and predictions were hashed and pushed before the truth was read.
 
 \section{Results}
 \begin{table}[ht]
@@ -521,6 +524,11 @@ Sonoma & truth open & $-0.485$ [$-0.630$, $-0.332$] & UNDERPOWERED & not defined
 
 On Delmarva the absolute-error objective was better than squared error by 0.673~m and equal region weights were better than unweighted pooling by 0.215~m (both Holm-adjusted $p<0.01$). Two diagnostics use held-out truth or retraining and are not methods: removing each region's own median error would lower the MAE from 3.18 to 2.16~m on Delmarva, so much of the remaining error there is a regional offset; and predictions from the five seeds differ by a mean standard deviation of 0.09 to 0.14~m. The design cannot separate how much of the pooled gain is a higher predicted growth level and how much is better ranking within a region. Measured noise-only MAE is 0.57 to 0.81~m for Maine and 0.92 to 1.30~m for Illinois (Table~\ref{tab:noise}); on Delmarva the flight-line measurement was inconclusive. No 30~m cell qualified under the 15$^\circ$ scan-angle limit, and without that limit only 52 and 43 cells did for the two surveys, with a standard deviation of 3.8 and 3.1~m. Taken at face value these would put noise-only MAE near 2.8~m, close to the model error, but the sample is too small and drawn from swath edges, so we do not use it as an error budget.
 
+\subsection{A second confirmatory region: South Carolina (protocol v7)}\label{sec:v7}
+The pooled model improved on no change by 1.122~m (95\% interval 0.944 to 1.325~m): \textbf{PASS}. Its MAE was 2.51~m against 3.64~m, over 6,212 cells in 71 blocks. The Sonoma-only model did no better than no change (MAE 3.64~m); pooling improved on it by 1.129~m (0.949 to 1.335~m). The absolute-error objective beat squared error by 0.598~m and equal region weights beat unweighted pooling by 0.098~m (all Holm-adjusted $p<0.001$). The pooled model still under-predicted growth by 1.54~m on average. A diagnostic that uses the truth puts the MAE at 1.98~m if the region's median error were removed.
+
+Two points qualify this result. First, 1,072 of the 7,284 locked cells (14.7\%) have no measured change, far more than elsewhere: the 2020 survey leaves many 1~m pixels empty (30\% in the admitted tiles, against 20\% on Delmarva). Cells without a value may differ from the rest. Second, the first scoring run stopped, before computing any score, on a guard in the code that requires measured change for 90\% of predicted cells. A count of matches and missing values showed that every cell matched; the guard was replaced by that exact-match requirement in a dated amendment before the single scoring run. Margin, models, predictions and decision rule were unchanged.
+
 \subsection{Terrain sensitivity (protocol v5, part A)}\label{sec:terrain}
 Recomputing terrain on a buffered grid changed no decision label and no point estimate by more than 0.002~m, so the registered results stand. Removing the four terrain predictors altogether, a post hoc column because truth was already open, triggered the pre-set reporting rule (a changed label or a move above 0.05~m) in three cases: Illinois v3 squared-error zero-shot, $-0.125$ to $-0.058$~m (FAIL both); Illinois v4 absolute-error zero-shot, $+0.072$ to $+0.125$~m (WEAK both); and Maine v4 absolute-error zero-shot, $+0.140$ (WEAK) to $+0.174$~m (0.103 to 0.246~m, above the pass bar). The last does not replace the registered WEAK. The Maine first-sample row is compared with the loss-free lock (amendment 1 to v5).
 
@@ -579,7 +587,10 @@ In the single Maine hold-out region, no Sonoma-trained model gave a useful predi
 
 
 \paragraph{Pooled training.}
-Training on several regions changed the outcome in the one region that could still be confirmed: the Sonoma-only model failed on Delmarva and the pooled model passed. The gain is modest against the error that remains, about 10\% of the no-change MAE, and the pooled model still misses most of the regional growth offset. With a few locally measured blocks the error falls far more, but a local median does as well there, so repeat LiDAR in the target region remains the stronger route to a useful estimate.
+Training on several regions changed the outcome in both regions that could still be confirmed: the Sonoma-only model
+failed on Delmarva and did no better than no change in South Carolina, and the pooled model passed in both. The gain
+is about 10\% of the no-change MAE on Delmarva and 31\% in South Carolina, and the pooled model still under-predicts
+growth in both. With a few locally measured blocks the error falls far more, but a local median does as well there, so repeat LiDAR in the target region remains the stronger route to a useful estimate.
 
 \section{Limitations}\label{sec:limits}
 \begin{itemize}
@@ -593,7 +604,7 @@ cutoff, so results describe not-later-disturbed forest, not a prospective foreca
 \item \textbf{Scoring and sampling details.} Cells whose epoch-B 30\,m value is missing (under 50\% valid pixels) are dropped from scoring for every model alike; epoch-A and epoch-B 30\,m means are taken over their own valid pixels; Sonoma annual rates are scaled linearly to the Maine interval (8.96 to 8.00 years); the Sonoma cross-validation used for model selection has no buffer between blocks; the Maine noise floor was measured on the first 100 tiles only; the two Maine samples differ in mean growth for an uninvestigated reason; and Sonoma training used the study box only.
 \item \textbf{The Maine test is a spatial transfer test, not a temporal forecast.} The Maine first survey (2015) precedes the end of the Sonoma training interval (2022), so test timestamps do not follow training timestamps. The fire-free training variant also chooses Sonoma training cells using loss observed after the Sonoma cutoff, which is legitimate curation of a training set but cannot be done at prediction time.
 \item \textbf{Terrain.} The registered Maine results used slope, aspect and topographic position computed inside each 250~m tile, so border cells differ from the continuous-grid terrain of the Sonoma training data. Recomputing on a buffered grid changed no result materially (Section~\ref{sec:terrain}). Removing terrain altogether did: it moved two Illinois zero-shot estimates by more than 0.05~m and took one Maine zero-shot result from WEAK across the pass bar, so zero-shot results of this size are sensitive to which predictors are included.
-\item \textbf{Delmarva and pooled training.} One confirmatory region and 61 blocks, one above the minimum of 60. The region is mostly woody wetland (58\%), not the upland forest of the other regions. The size of its growth had been seen when it was chosen. The pooled model under-predicts that growth by about 2.2~m. 86 of the 4,337 locked cells have no measured change. Canopy noise could not be measured reliably there, and the few usable cells suggest it may be large. Maine, Illinois and Sonoma folds use truth that was open before v6 was written. 186 Maine cells and one Illinois cell without measured change are in no v6 table.
+\item \textbf{Delmarva and pooled training.} Two confirmatory regions, both in the eastern United States. Delmarva has 61 blocks, one above the minimum of 60. The region is mostly woody wetland (58\%), not the upland forest of the other regions. The size of its growth had been seen when it was chosen. The pooled model under-predicts that growth by about 2.2~m. 86 of the 4,337 locked cells have no measured change, as do 1,072 of 7,284 (14.7\%) in South Carolina, where those cells may differ from the rest. Canopy noise could not be measured reliably there, and the few usable cells suggest it may be large. Maine, Illinois and Sonoma folds use truth that was open before v6 was written. 186 Maine cells and one Illinois cell without measured change are in no v6 table.
 \item \textbf{Span ranking not reported.} Earlier span-ranking results did not reproduce on rerun and are excluded.
 \item \textbf{Gains below the noise floor.} The 0.121\,m screened-forest gain and the 0.062\,m all-forest gain
 are smaller than the Sonoma 10\,m LoD95 of 0.235\,m (2022--2023 repeat pair), so cell-level improvements cannot be separated from
@@ -619,7 +630,9 @@ selection remain open before broader claims are made.
 The pre-specified ridge and LightGBM residual models fail their
 loss-off improvement gate. In a zero-shot test in Central Maine, Sonoma-trained models did not beat assuming no change, although the best one beat a Sonoma-trained class median by 0.201 m; within Maine a regional median beat no change and no fitted model beat it. A confirmatory retest on 150 fresh Maine tiles found that a model trained without loss-affected Sonoma cells beat no change by 0.085 m (interval 0.049 to 0.123 m), a small effect below the 0.10 m margin (WEAK). The same locked model failed in a second region, Illinois, where it was worse than no change by 0.125 m (FAIL), so the evidence does not support transfer of Sonoma-trained models, and locally fitted medians were better in both regions. These comparisons do not support replacing
 the median prior with either fitted residual model.
-In a third region, Delmarva, the Sonoma-trained models failed, while a model trained on the three other regions beat no change by 0.351~m in the one confirmatory fold, still under-predicting growth by about 2.2~m.
+In a third region, Delmarva, the Sonoma-trained models failed, while a model trained on the three other regions beat no change by 0.351~m in the first confirmatory test, still under-predicting growth by about 2.2~m. In a second, South Carolina, chosen
+without growth data, a model trained on four regions beat no change by 1.122~m, still under-predicting by 1.5~m and
+with 15\% of cells unmeasured.
 
 \paragraph{Fresh-tile and local-calibration test.} On fresh tiles in both regions the absolute-error variant beat no change zero-shot but only weakly (WEAK in both). Calibrating on a few locally labelled blocks (each holding only the cells of the sampled tiles that fall in it, about 35 to 51 cells on average, and requiring measured change from the same region) reduced the error on average over random block draws (PASS in Illinois, WEAK in Maine at $K=10$), but single draws of five blocks were worse than no change by up to 0.46\,m (Illinois) and 1.13\,m (Maine), and Maine's interval at $K=20$ only just clears the margin (lower bound 0.1004\,m). A plain local median gave nearly the same point estimates as the Sonoma model with a local offset, although in Maine only the latter cleared the margin, and only from 20 blocks. The practical reading is that regional growth level, not the Sonoma-learned structure, drives accuracy, and that the Sonoma-trained model contributes little beyond a local median.
 

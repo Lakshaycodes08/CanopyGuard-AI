@@ -69,6 +69,9 @@ def predictions(work, out):
         name = f"loro_v6_predictions_{region}.csv"
         copy(work / "v6_loro" / name, out / name, fold["predictions_sha256"])
 
+    sc = committed("protocol_v7/v7_lock.json")["predictions_sha256"]
+    copy(work / "v7/lock/predictions.csv", out / "v7_south_carolina.csv", sc)
+
 
 def tables(work, out):
     hashes = committed("protocol_v6/loro_v6_counts.json")["table_sha256"]
@@ -86,7 +89,7 @@ README = """# CanopyGuard-AI data deposit (not yet uploaded)
   in reports/ when this folder was built.
 - tables/: the four protocol v6 cell tables. Sonoma, Maine and Illinois carry
   measured height change. Delmarva has predictors only.
-- reports/: lock records with hashes, tile orders, results.
+- reports/: lock records with hashes, tile orders, results (v7 is South Carolina).
 - protocols/: the frozen protocol texts and amendments.
 - code/: scoring and build scripts and the canopyguard package. Paths in the
   scripts point at the project laptop.
@@ -111,6 +114,7 @@ def main(work_dir, out_dir):
         ("reports/protocol_v4", "reports/protocol_v4"),
         ("reports/protocol_v5", "reports/protocol_v5"),
         ("reports/protocol_v6", "reports/protocol_v6"),
+        ("reports/protocol_v7", "reports/protocol_v7"),
         ("docs/protocols", "protocols"),
         ("scripts/maine_protocol", "code/maine_protocol"),
         ("src/canopyguard", "code/canopyguard"),

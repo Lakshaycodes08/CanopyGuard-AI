@@ -102,3 +102,4 @@ Source: reports/protocol_v5/canopy_noise_maine.json, canopy_noise_illinois.json,
 | Vegetation management and the 2003 blackout; NERC standard | doi:10.1109/pesgm.2018.8586462 | abstract (OpenAlex) |
 | CHM uncertainty and annual growth at NEON sites | doi:10.1109/igarss.2017.8127592 | abstract (OpenAlex) |
 | ECHOSAT covers 2018 to 2024 | arXiv:2602.21421 | paper text |
+| South Carolina (v7) numbers in main.tex and the IGARSS draft | reports/protocol_v7/v7_results.json, v7_lock.json, screen_log.json | scored once |
