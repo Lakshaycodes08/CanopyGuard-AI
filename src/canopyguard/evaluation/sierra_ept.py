@@ -61,7 +61,8 @@ def make_pooled_fetcher(
 def gps_time_to_iso_and_doy(gps_seconds: float) -> tuple[str, int]:
     """Convert Adjusted Standard GPS seconds (USGS 3DEP) to UTC ISO date and DOY."""
     val = float(gps_seconds)
-    if val < 1e7:
+    # Adjusted time is negative for flights before 2011-09-14; 0 to 1e7 is week time.
+    if 0 <= val < 1e7 or val <= -ADJUSTED_GPS_OFFSET_S:
         raise ValueError(f"Expected Adjusted/Standard GPS seconds, got {val}")
     total_s = val + ADJUSTED_GPS_OFFSET_S if val < 1e9 else val
     dt = GPS_EPOCH + timedelta(seconds=total_s - GPS_LEAP_SECONDS)
