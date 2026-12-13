@@ -1,0 +1,66 @@
+{
+ "region": "illinois",
+ "tiles_available": 238,
+ "tiles_used": 60,
+ "seed": 42,
+ "epochs": {
+  "A": {
+   "project": "USGS_LPC_IL_Pike_ScottCo_2015_LAS_2017",
+   "scan_angle_15": {
+    "n_cells": 770,
+    "tiles_with_two_or_more_lines": 60,
+    "mean_difference_m": -0.1304587390117796,
+    "sd_difference_m": 1.2427908822920433,
+    "robust_sd_m": 0.4187358226585584
+   },
+   "all_angles": {
+    "n_cells": 988,
+    "tiles_with_two_or_more_lines": 60,
+    "mean_difference_m": -0.29946919435777347,
+    "sd_difference_m": 1.2377499914895114,
+    "robust_sd_m": 0.43441625177980625
+   }
+  },
+  "B": {
+   "project": "IL_10CoNRCS_2_D23",
+   "scan_angle_15": {
+    "n_cells": 409,
+    "tiles_with_two_or_more_lines": 38,
+    "mean_difference_m": -0.06821794856976895,
+    "sd_difference_m": 1.2988907201763307,
+    "robust_sd_m": 1.190792009247945
+   },
+   "all_angles": {
+    "n_cells": 428,
+    "tiles_with_two_or_more_lines": 38,
+    "mean_difference_m": -0.1264952612224813,
+    "sd_difference_m": 1.3322482397923443,
+    "robust_sd_m": 1.18872783013919
+   }
+  }
+ },
+ "scan_angle_15": {
+  "conservative": {
+   "between_epoch_sd_m": 1.7976780245829402,
+   "lod95_m": 3.523448928182563,
+   "noise_only_mae_m": 1.4345470636171864
+  },
+  "central": {
+   "between_epoch_sd_m": 1.271150321572634,
+   "lod95_m": 2.491454630282363,
+   "noise_only_mae_m": 1.014377956614962
+  }
+ },
+ "all_angles": {
+  "conservative": {
+   "between_epoch_sd_m": 1.818491246572852,
+   "lod95_m": 3.56424284328279,
+   "noise_only_mae_m": 1.451156014765136
+  },
+  "central": {
+   "between_epoch_sd_m": 1.2858674919800417,
+   "lod95_m": 2.5203002842808817,
+   "noise_only_mae_m": 1.0261222586000733
+  }
+ }
+}
