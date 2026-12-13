@@ -2,9 +2,9 @@
 
 Text: docs/protocols/strengthening_v5.md and amendment 1.
 
-- Part A (buffered terrain): partA_lock.json, hashes for five samples. Not scored.
+- Part A (buffered terrain): partA_lock.json, partA_results.json, partA_vs_original.json.
 - Part B (measured canopy noise): canopy_noise_*.json and noise_extras_*.json.
-- Part C (Delmarva): delmarva_lock.json and delmarva_admitted_tile_order.json (first 150 of 163 admitted tiles, draw order). Not scored.
+- Part C (Delmarva): delmarva_lock.json and delmarva_admitted_tile_order.json (first 150 of 163 admitted tiles, draw order), delmarva_results.json. Summary: results.md.
 - block_overlap.json: 5 km block overlap between protocol samples.
 
 Delmarva build note: hansen_clean marks no Hansen loss from 2013 to 2021, the year after the first survey to the year of the second, as for the earlier regions. The v5 text does not fix these years.
