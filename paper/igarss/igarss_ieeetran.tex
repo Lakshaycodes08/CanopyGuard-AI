@@ -55,8 +55,9 @@ Maine & 2.111 & 2.038 & 1.971 & 1.893 & 1.859 & 1.855 & 2.013 \\
 \textbf{Pooled training and the third region (Table~\ref{tab:v6}).} In Delmarva the Sonoma-only absolute-error model was worse than no change ($-0.219$\,m, $-0.298$ to $-0.137$; FAIL). The pooled model beat no change by 0.351\,m (0.250 to 0.452; PASS) and the Sonoma-only model by 0.571\,m. In Illinois (truth already open) pooling gained 0.588\,m (PASS) and in Maine 0.182\,m (0.047 to 0.318; WEAK), with no clear difference from the Sonoma-only model in Maine. In Sonoma, held out of the pooled training, the pooled model was worse than no change by 0.485\,m, but with only 24 blocks the test is underpowered and gives no verdict. The pooled model still under-predicted Delmarva growth by 2.2\,m on average. With ten local blocks the calibrated model gained 1.315\,m in Delmarva (PASS) but was not distinguishable from a plain local median (0.056\,m, interval $-0.018$ to 0.131).
 
 \begin{table}[t]
-\centering\footnotesize
-\caption{Leave-one-region-out (v6): gain over no change (m), pooled model (v6; South Carolina v7), 95\% interval.}\label{tab:v6}
+\centering\scriptsize
+\caption{Leave-one-region-out (v6): gain over no change (m), pooled model (v6; South Carolina v7), 95\% interval. Sonoma has 24 blocks.}\label{tab:v6}
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{llr}
 \toprule
 Held out & Status & Gain \\
@@ -65,7 +66,7 @@ Delmarva & confirmatory & 0.351 [0.250, 0.452] PASS \\
 Illinois & truth open & 0.588 [0.478, 0.701] PASS \\
 Maine & truth open & 0.182 [0.047, 0.318] WEAK \\
 South Carolina (v7) & confirmatory & 1.122 [0.944, 1.325] PASS \\
-Sonoma & truth open & $-$0.485 [$-$0.630, $-$0.332] UNDERPOWERED (24 blocks) \\
+Sonoma & truth open & $-$0.485 [$-$0.630, $-$0.332] UNDERPOWERED \\
 \bottomrule
 \end{tabular}
 \end{table}
