@@ -89,19 +89,18 @@ Sonoma & truth open & $-$0.485 [$-$0.630, $-$0.332] UNDERPOWERED \\
 The consistent finding is a regional growth offset that Sonoma-trained models do not capture; its size varies, from about $-2$\,m in Illinois and $-1.1$ to $-1.8$\,m on the first Maine sample to only $-0.18$\,m for the loss-free model on the second Maine sample. Zero-shot gains were small: only models trained without disturbed Sonoma cells beat no change, in Maine (squared error, 0.085 and 0.073\,m on two fresh samples) and, for the absolute-error variant, in both regions, and none had a lower bound above the pre-set 0.10\,m margin. Local calibration is effective but needs repeat LiDAR in the target region, so it is not a satellite-only forecast. Limitations: the flight-line noise check was inconclusive in Delmarva (no cell had two usable flight lines under the 15$^\circ$ scan-angle limit, and only 52 and 43 cells did without it, at swath edges), so Delmarva noise is unmeasured and may be a large share of its 3.18\,m model error, which does not affect the pass because model and no-change are scored on the same data; four test regions, of which Delmarva and South Carolina are confirmatory tests of pooled training;  an eastern mixed forest (Maine, about 37\% mixed and 25\% evergreen cover on the v4 tiles) and a midwestern deciduous one (Illinois, about 80\% deciduous); one Sonoma training box; Maine fresh sample of 73 tiles (68 blocks) instead of 150 planned; tile-local terrain features affect 28 of 64 cells per tile (a buffered-terrain re-run changed nothing by more than 0.002\,m, but removing terrain moved Maine v4 from WEAK to PASS); region choice outcome-aware; leaf-off versus leaf-on and sensor differences between epochs were not modelled. \section*{Data and Code Availability}
 All protocols, hashes and results files are in the project repository: \todo{repository URL and whether it is public at submission; no permanent archive such as Zenodo has been made}. The LiDAR data are public USGS 3DEP point clouds.
 
-\section*{AI Assistance}
-AI assistance (Anthropic Claude) was used for planning, code drafting, analysis scripts and drafting of this manuscript; the authors remain responsible for the content. \todo{confirm wording against the IGARSS/IEEE AI-use policy, and that all co-authors have reviewed the manuscript}
-
 \section*{Acknowledgment}
-\todo{funding, grant numbers and acknowledgements, if any; none have been supplied}
+\todo{funding, grant numbers and other acknowledgements, if any; none have been supplied}
+
+\emph{AI-use disclosure.} Anthropic Claude was used to draft the text of every section of this paper, to write the analysis and figure code, and to plan the protocols. The authors remain responsible for the content. \todo{authors to state the level of human rewriting and review, and confirm that all co-authors have read the manuscript}
 
 \begin{thebibliography}{9}
-\bibitem{schwartz2025} M.~Schwartz et al., ``Retrieving yearly forest growth from satellite data: a deep learning based approach,'' \emph{Remote Sens. Environ.} 330:114959, 2025. \todo{check full author list and article number}
+\bibitem{schwartz2025} M.~Schwartz et al., ``Retrieving yearly forest growth from satellite data: a deep learning based approach,'' \emph{Remote Sens. Environ.}, vol.~330, Art.~114959, Dec. 2025, doi:10.1016/j.rse.2025.114959.
 \bibitem{gaber2026} M.~Brandt, M.~Gaber, D.~Gominski, J.~C.~Revenga, S.~Oehmcke and \todo{sixth author, not confirmed}, ``Uncertainty-aware tree height change regression,'' arXiv:2607.00638, 2026. \todo{title and arXiv number could not be re-checked; arXiv was unreachable}
 \bibitem{ploton2020} P.~Ploton et al., ``Spatial validation reveals poor predictive performance of large-scale ecological mapping models,'' \emph{Nat. Commun.} 11:4540, 2020.
 \bibitem{hansen2013} M.~Hansen et al., ``High-resolution global maps of 21st-century forest cover change,'' \emph{Science} 342:850--853, 2013.
 \bibitem{homer2015} C.~Homer et al., ``Completion of the 2011 National Land Cover Database,'' \emph{Photogramm. Eng. Remote Sens.} 81:345--354, 2015.
-\bibitem{usgs3dep} U.S. Geological Survey, 3D Elevation Program airborne LiDAR point clouds. \todo{URL and access date}
-\bibitem{landsat} U.S. Geological Survey, Landsat 5/7 Collection 2 Level-2 surface reflectance. \todo{URL and access date}
+\bibitem{usgs3dep} U.S. Geological Survey, ``3D Elevation Program (3DEP) lidar point clouds.'' [Online]. Available: https://www.usgs.gov/core-science-systems/ngp/3dep (page checked Dec. 15, 2026; \todo{dates on which the point clouds were downloaded})
+\bibitem{landsat} U.S. Geological Survey, Earth Resources Observation and Science Center, ``Landsat 4--5 TM and Landsat 7 ETM+ Collection 2 Level-2 science products,'' 2020, doi:10.5066/P9IAXOVV and doi:10.5066/P9C7I13B.
 \end{thebibliography}
 \end{document}

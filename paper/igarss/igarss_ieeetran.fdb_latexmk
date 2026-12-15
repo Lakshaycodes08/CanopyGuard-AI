@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1797353333.74683 "igarss_ieeetran.tex" "igarss_ieeetran.pdf" "igarss_ieeetran" 1797353334.03342 0
-  "../figs/fig_transfer_pooled.pdf" 1797353300.91071 15530 40fa4aa61abbdbb174baa895bb80c668 ""
+["pdflatex"] 1797353575.25806 "igarss_ieeetran.tex" "igarss_ieeetran.pdf" "igarss_ieeetran" 1797353575.50877 0
+  "../figs/fig_transfer_pooled.pdf" 1797353575.13072 15530 40fa4aa61abbdbb174baa895bb80c668 ""
   "../figs/fig_v4_curve.pdf" 1797352920.75701 17852 d7093155651a49ece6c5699f5994707b ""
   "/etc/texmf/web2c/texmf.cnf" 1797353218.45624 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
@@ -71,8 +71,8 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1797353222.26671 165012 f177baa1c39a3ebd62c3096a43521a0d ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1797353233 6830990 822f7dd715524bf19b2ac772a85205cc ""
-  "igarss_ieeetran.aux" 1797353333.98671 2075 c105495cbbd3892c1bf412d29be76c7a "pdflatex"
-  "igarss_ieeetran.tex" 1797353333.65662 19056 75a877e5bd68e9cdfffb1659269be12a ""
+  "igarss_ieeetran.aux" 1797353575.46272 2075 c105495cbbd3892c1bf412d29be76c7a "pdflatex"
+  "igarss_ieeetran.tex" 1797353575.17098 19320 e1ed2823ed397a389db77ad7920e2338 ""
   (generated)
   "igarss_ieeetran.aux"
   "igarss_ieeetran.log"
