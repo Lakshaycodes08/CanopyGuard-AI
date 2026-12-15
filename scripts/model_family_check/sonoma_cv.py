@@ -45,9 +45,17 @@ def catboost_pred(Xtr, ytr, Xte, seed, native_cat=True):
     from catboost import CatBoostRegressor
 
     kw = dict(
-        iterations=300, learning_rate=0.05, depth=4, loss_function="MAE",
-        subsample=0.8, bootstrap_type="Bernoulli", rsm=0.8, min_data_in_leaf=200,
-        random_seed=seed, verbose=0, thread_count=-1,
+        iterations=300,
+        learning_rate=0.05,
+        depth=4,
+        loss_function="MAE",
+        subsample=0.8,
+        bootstrap_type="Bernoulli",
+        rsm=0.8,
+        min_data_in_leaf=200,
+        random_seed=seed,
+        verbose=0,
+        thread_count=-1,
     )
     if native_cat:
         a, b = _with_class(Xtr), _with_class(Xte)
@@ -68,8 +76,11 @@ def mlp_pred(Xtr, ytr, Xte, seed):
     torch.manual_seed(seed)
     torch.set_num_threads(4)
     net = torch.nn.Sequential(
-        torch.nn.Linear(a.shape[1], 64), torch.nn.ReLU(),
-        torch.nn.Linear(64, 64), torch.nn.ReLU(), torch.nn.Linear(64, 1),
+        torch.nn.Linear(a.shape[1], 64),
+        torch.nn.ReLU(),
+        torch.nn.Linear(64, 64),
+        torch.nn.ReLU(),
+        torch.nn.Linear(64, 1),
     )
     opt = torch.optim.AdamW(net.parameters(), lr=1e-3, weight_decay=1e-4)
     xa = torch.tensor(a, dtype=torch.float32)
@@ -98,9 +109,7 @@ def seed_avg_cv(df, y, folds, fn):
     pred = np.zeros(len(df))
     for k in np.unique(folds):
         tr, te = folds != k, folds == k
-        pred[te] = np.mean(
-            [fn(df[tr], y[tr], df[te], s) for s in SEEDS], axis=0
-        )
+        pred[te] = np.mean([fn(df[tr], y[tr], df[te], s) for s in SEEDS], axis=0)
     return pred
 
 
@@ -145,17 +154,27 @@ def main(table, out_dir):
         print(name, float(errs[name].mean()), flush=True)
     mae = block_boot(errs, blocks, np.random.default_rng(C.SEED))
     res = {
-        "n_cells": int(len(d)), "n_blocks": int(np.unique(blocks).size),
-        "mae_m": {n: {"point": float(errs[n].mean()), "ci95": ci(mae[n])} for n in errs},
-        "mean_bias_m": bias, "paired": {},
+        "n_cells": int(len(d)),
+        "n_blocks": int(np.unique(blocks).size),
+        "mae_m": {
+            n: {"point": float(errs[n].mean()), "ci95": ci(mae[n])} for n in errs
+        },
+        "mean_bias_m": bias,
+        "paired": {},
     }
-    pairs = [("catboost_native_cat", "lightgbm"), ("catboost_onehot", "lightgbm"),
-             ("mlp", "lightgbm"), ("lightgbm", "class_median"),
-             ("lightgbm", "no_change")]
+    pairs = [
+        ("catboost_native_cat", "lightgbm"),
+        ("catboost_onehot", "lightgbm"),
+        ("mlp", "lightgbm"),
+        ("lightgbm", "class_median"),
+        ("lightgbm", "no_change"),
+    ]
     for a, b in pairs:
         diff = mae[a] - mae[b]
         res["paired"][f"{a}_minus_{b}"] = {
-            "point": float(errs[a].mean() - errs[b].mean()), "ci95": ci(diff)}
+            "point": float(errs[a].mean() - errs[b].mean()),
+            "ci95": ci(diff),
+        }
     (out / "sonoma_cv_results.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1))
 
