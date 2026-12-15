@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Model error at 30, 60 and 90 m cells (post-hoc sensitivity analysis, Maine and Illinois).
 
 Re-aggregates the existing 30 m cell tables (predictors and measured change) into 60 and 90 m cells and repeats
@@ -21,7 +22,9 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "maine_protocol"))
+sys.path.insert(
+    0, str(Path(__file__).resolve().parents[2] / "scripts" / "maine_protocol")
+)
 import common as C  # noqa: E402
 import modelling as M  # noqa: E402
 
@@ -99,11 +102,19 @@ def block_boot(err_diff, blocks, rng):
 def summarise(df, y, pred, pred_cm, blocks, rng):
     e0, em, ec = np.abs(y), np.abs(pred - y), np.abs(pred_cm - y)
     out = {"n_cells": int(len(y)), "n_blocks": int(np.unique(blocks).size)}
-    for name, a, b in (("model_vs_nochange", e0, em), ("classmedian_vs_nochange", e0, ec), ("model_vs_classmedian", ec, em)):
+    for name, a, b in (
+        ("model_vs_nochange", e0, em),
+        ("classmedian_vs_nochange", e0, ec),
+        ("model_vs_classmedian", ec, em),
+    ):
         d = a - b
         out[name + "_gain_m"] = float(d.mean())
         out[name + "_ci95"] = block_boot(d, blocks, rng)
-    out["mae_nochange_m"], out["mae_model_m"], out["mae_classmedian_m"] = float(e0.mean()), float(em.mean()), float(ec.mean())
+    out["mae_nochange_m"], out["mae_model_m"], out["mae_classmedian_m"] = (
+        float(e0.mean()),
+        float(em.mean()),
+        float(ec.mean()),
+    )
     out["sd_target_m"] = float(y.std())
     out["mean_target_m"] = float(y.mean())
     return out
@@ -113,7 +124,9 @@ def run_region(table, region, rng):
     df = add_groups(table[table["start_h"] >= C.FOREST_MIN_H_M])
     b30 = C.assign_blocks(df["x"], df["y"], C.MAINE_BLOCK_M)
     df["block30"] = b30
-    fold_of = dict(zip(np.unique(b30), C.systematic_folds(np.unique(b30), 5), strict=True))
+    fold_of = dict(
+        zip(np.unique(b30), C.systematic_folds(np.unique(b30), 5), strict=True)
+    )
     res = {"n_30m_cells": int(len(df)), "sizes": {}}
     sets = {30: (df, np.ones(len(df), bool))}
     for f in (2, 3):
@@ -123,22 +136,49 @@ def run_region(table, region, rng):
     for size, (d, keep) in sets.items():
         blocks = d["block30"].to_numpy()
         folds = np.array([fold_of[b] for b in blocks])
-        for tag, p in (("fixed_min_child_200", base), ("min_child_scaled", {**base, "min_child_samples": max(10, int(200 / (size / 30) ** 2))})):
+        for tag, p in (
+            ("fixed_min_child_200", base),
+            (
+                "min_child_scaled",
+                {**base, "min_child_samples": max(10, int(200 / (size / 30) ** 2))},
+            ),
+        ):
             pred, pcm = cv(d, folds, {**p, "objective": "l1"})
-            res["sizes"].setdefault(str(size), {})[tag] = summarise(d, d["target_change_m"].to_numpy(), pred, pcm, blocks, rng)
+            res["sizes"].setdefault(str(size), {})[tag] = summarise(
+                d, d["target_change_m"].to_numpy(), pred, pcm, blocks, rng
+            )
         if size > 30:  # the 30 m cells on the same ground, under the same folds
             sub = df[keep].reset_index(drop=True)
             blocks = sub["block30"].to_numpy()
             folds = np.array([fold_of[b] for b in blocks])
             # each 30 m model is trained on all 30 m cells outside the test fold, then scored only on the matched cells
-            full_pred, full_cm = cv(df, np.array([fold_of[b] for b in df["block30"]]), {**base, "objective": "l1"})
+            full_pred, full_cm = cv(
+                df,
+                np.array([fold_of[b] for b in df["block30"]]),
+                {**base, "objective": "l1"},
+            )
             y = df["target_change_m"].to_numpy()
             k = np.flatnonzero(keep.to_numpy())
-            res["sizes"][str(size)]["matched_30m_cells"] = summarise(sub, y[k], full_pred[k], full_cm[k], df["block30"].to_numpy()[k], rng)
+            res["sizes"][str(size)]["matched_30m_cells"] = summarise(
+                sub, y[k], full_pred[k], full_cm[k], df["block30"].to_numpy()[k], rng
+            )
             # control: the 30 m model with its training set cut to the size the coarse model sees
             cap = int(len(d) * (4 / 5))
-            capped_pred, capped_cm = cv(df, np.array([fold_of[b] for b in df["block30"]]), {**base, "objective": "l1"}, train_cap=cap, rng=np.random.default_rng(7))
-            res["sizes"][str(size)]["matched_30m_cells_training_capped"] = summarise(sub, y[k], capped_pred[k], capped_cm[k], df["block30"].to_numpy()[k], rng) | {"training_cells_per_fold": cap}
+            capped_pred, capped_cm = cv(
+                df,
+                np.array([fold_of[b] for b in df["block30"]]),
+                {**base, "objective": "l1"},
+                train_cap=cap,
+                rng=np.random.default_rng(7),
+            )
+            res["sizes"][str(size)]["matched_30m_cells_training_capped"] = summarise(
+                sub,
+                y[k],
+                capped_pred[k],
+                capped_cm[k],
+                df["block30"].to_numpy()[k],
+                rng,
+            ) | {"training_cells_per_fold": cap}
     return res
 
 
@@ -148,7 +188,11 @@ def main(tables_dir, out_path):
     for region in ("maine", "illinois"):
         t = pd.read_parquet(Path(tables_dir) / f"{region}.parquet")
         out[region] = run_region(t, region, rng)
-        print(region, json.dumps(out[region]["sizes"]["30"]["fixed_min_child_200"]), flush=True)
+        print(
+            region,
+            json.dumps(out[region]["sizes"]["30"]["fixed_min_child_200"]),
+            flush=True,
+        )
     Path(out_path).write_text(json.dumps(out, indent=1))
 
 

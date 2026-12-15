@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Per-cell height metrics in both surveys on the deposit table's own 30 m grid (post-hoc sensitivity analysis).
 
 For a seeded sample of tiles in Maine or Illinois, the points of each survey (pipeline filters: quality flags, noise
@@ -21,6 +22,7 @@ from pyproj import Transformer
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 import noise_by_cell_size as N  # noqa: E402
+
 from canopyguard.evaluation.sierra_ept import (  # noqa: E402
     DEFAULT_DROP_CLASSES,
     _rasterize_epoch,
@@ -47,7 +49,11 @@ def clusters(table):
 
 def cell_metrics(pts, box, cells_xy):
     """Metrics for the listed 30 m cell centres inside box (box edges lie on cell edges)."""
-    usable = pts["flags_ok"] & ~np.isin(pts["cls"], DEFAULT_DROP_CLASSES) & (np.abs(pts["scan_angle_deg"]) <= 15.0)
+    usable = (
+        pts["flags_ok"]
+        & ~np.isin(pts["cls"], DEFAULT_DROP_CLASSES)
+        & (np.abs(pts["scan_angle_deg"]) <= 15.0)
+    )
     sub = {k: v[usable] for k, v in pts.items()}
     surf = _rasterize_epoch(N.thin_ground(sub), box)
     xmin, ymin, xmax, ymax = box
@@ -56,7 +62,9 @@ def cell_metrics(pts, box, cells_xy):
     row = np.clip(np.floor(ymax - sub["y"]).astype(int), 0, ny - 1)
     hag = sub["z"] - surf["dtm"][row, col]
     chm = surf["chm"]
-    out = np.full((len(cells_xy), 6), np.nan)  # mean_chm, p95, p99, max, n_veg_returns, density
+    out = np.full(
+        (len(cells_xy), 6), np.nan
+    )  # mean_chm, p95, p99, max, n_veg_returns, density
     ci = ((cells_xy[:, 0] - xmin) // 30).astype(int)
     ri = ((ymax - cells_xy[:, 1]) // 30).astype(int)
     stride = nx // 30 + 1
@@ -81,14 +89,23 @@ def cell_metrics(pts, box, cells_xy):
 
 def main(region, tables_dir, out_path, n_tiles=150):
     r = N.REGIONS[region]
-    table = pd.read_parquet(Path(tables_dir) / f"{region}.parquet").reset_index(drop=True)
+    table = pd.read_parquet(Path(tables_dir) / f"{region}.parquet").reset_index(
+        drop=True
+    )
     cl = clusters(table)
-    pick = np.random.default_rng(N.SEED).choice(len(cl), min(n_tiles, len(cl)), replace=False)
+    pick = np.random.default_rng(N.SEED).choice(
+        len(cl), min(n_tiles, len(cl)), replace=False
+    )
     to_wgs = Transformer.from_crs(r["crs"], "EPSG:4326", always_xy=True)
     boxes, members = [], []
     for i in sorted(pick):
         g = table.loc[cl[i], ["x", "y"]]
-        box = (g["x"].min() - 15, g["y"].min() - 15, g["x"].max() + 15, g["y"].max() + 15)
+        box = (
+            g["x"].min() - 15,
+            g["y"].min() - 15,
+            g["x"].max() + 15,
+            g["y"].max() + 15,
+        )
         boxes.append(box)
         members.append(cl[i])
     frames = []
@@ -98,25 +115,45 @@ def main(region, tables_dir, out_path, n_tiles=150):
             chunk = boxes[s : s + N.BATCH]
             utm = [(b[0] - PAD, b[1] - PAD, b[2] + PAD, b[3] + PAD) for b in chunk]
             ll = [N.lonlat_box(u, to_wgs) for u in utm]
-            raw, _ = stream_tiles_from_project(project, utm, ll, r["crs"], 11, 16, fetcher_pool=pool)
+            raw, _ = stream_tiles_from_project(
+                project, utm, ll, r["crs"], 11, 16, fetcher_pool=pool
+            )
             for k, (pts, box) in enumerate(zip(raw, chunk, strict=True)):
                 rows = members[s + k]
                 if pts["z"].size == 0:
                     continue
                 xy = table.loc[rows, ["x", "y"]].to_numpy()
                 m = cell_metrics(pts, box, xy)
-                f = pd.DataFrame(m, columns=[f"{c}_{epoch}" for c in ("mean_chm", "p95", "p99", "max", "n_veg", "density")])
+                f = pd.DataFrame(
+                    m,
+                    columns=[
+                        f"{c}_{epoch}"
+                        for c in ("mean_chm", "p95", "p99", "max", "n_veg", "density")
+                    ],
+                )
                 f["row"] = rows
                 f["tile_no"] = s + k
                 frames.append((epoch, f))
-            print(region, epoch, min(s + N.BATCH, len(boxes)), "/", len(boxes), flush=True)
+            print(
+                region, epoch, min(s + N.BATCH, len(boxes)), "/", len(boxes), flush=True
+            )
         pool[0].close()
     a = pd.concat([f for e, f in frames if e == "A"])
     b = pd.concat([f for e, f in frames if e == "B"]).drop(columns="tile_no")
     out = a.merge(b, on="row", how="inner")
-    out = table.loc[out["row"], ["x", "y", "tile_id", "target_change_m"]].reset_index().merge(out, left_on="index", right_on="row").drop(columns=["index", "row"])
+    out = (
+        table.loc[out["row"], ["x", "y", "tile_id", "target_change_m"]]
+        .reset_index()
+        .merge(out, left_on="index", right_on="row")
+        .drop(columns=["index", "row"])
+    )
     out.to_parquet(out_path)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 150)
+    main(
+        sys.argv[1],
+        sys.argv[2],
+        sys.argv[3],
+        int(sys.argv[4]) if len(sys.argv) > 4 else 150,
+    )

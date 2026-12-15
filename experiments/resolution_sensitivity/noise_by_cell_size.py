@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Flight-line noise at several cell sizes, scan-angle limits and height metrics (post-hoc sensitivity analysis).
 
 Maine and Illinois only. Reads no height-change values. For each sampled location the points of each survey are
@@ -73,7 +74,12 @@ def tile_centres(table):
 
 def block_mean(a, f, min_valid=0.5):
     r, c = a.shape[0] // f, a.shape[1] // f
-    t = a[: r * f, : c * f].reshape(r, f, c, f).transpose(0, 2, 1, 3).reshape(r, c, f * f)
+    t = (
+        a[: r * f, : c * f]
+        .reshape(r, f, c, f)
+        .transpose(0, 2, 1, 3)
+        .reshape(r, c, f * f)
+    )
     n = np.isfinite(t).sum(-1)
     with np.errstate(all="ignore"):
         v = np.nanmean(t, -1)
@@ -159,7 +165,9 @@ def tile_rows(pts, box, max_angle, tile_no):
     res = []
     if MATCH:
         halves = [{k: v[s] for k, v in pts.items()} for s in sets]
-        halves = _match_local_density(halves[0], halves[1], core, np.random.default_rng(42))
+        halves = _match_local_density(
+            halves[0], halves[1], core, np.random.default_rng(42)
+        )
         sets = [np.ones(h["z"].size, bool) for h in halves]
     else:
         halves = [pts, pts]
@@ -213,7 +221,11 @@ def ground_grid(pts, box):
     ng = np.bincount(idx[g], minlength=n * n)
     order = np.argsort(idx[g], kind="stable")
     gi, gz = idx[g][order], z[g][order]
-    for a, b in zip(np.split(gi, np.flatnonzero(np.diff(gi)) + 1), np.split(gz, np.flatnonzero(np.diff(gi)) + 1), strict=True):
+    for a, b in zip(
+        np.split(gi, np.flatnonzero(np.diff(gi)) + 1),
+        np.split(gz, np.flatnonzero(np.diff(gi)) + 1),
+        strict=True,
+    ):
         if a.size >= 20:
             med[a[0]] = np.median(b)
             sd[a[0]] = b.std()
@@ -238,7 +250,9 @@ def main(region, tables_dir, out_dir, n_tiles=80):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     centres = tile_centres(pd.read_parquet(Path(tables_dir) / f"{region}.parquet"))
-    pick = np.random.default_rng(SEED).choice(len(centres), min(n_tiles, len(centres)), replace=False)
+    pick = np.random.default_rng(SEED).choice(
+        len(centres), min(n_tiles, len(centres)), replace=False
+    )
     centres = [centres[i] for i in sorted(pick)]
     to_wgs = Transformer.from_crs(r["crs"], "EPSG:4326", always_xy=True)
     boxes = [(cx - HALF, cy - HALF, cx + HALF, cy + HALF) for cx, cy in centres]
@@ -251,7 +265,9 @@ def main(region, tables_dir, out_dir, n_tiles=80):
             chunk = boxes[s : s + BATCH]
             utm = [(b[0] - PAD, b[1] - PAD, b[2] + PAD, b[3] + PAD) for b in chunk]
             ll = [lonlat_box(u, to_wgs) for u in utm]
-            raw, _ = stream_tiles_from_project(project, utm, ll, r["crs"], 11, 16, fetcher_pool=pool)
+            raw, _ = stream_tiles_from_project(
+                project, utm, ll, r["crs"], 11, 16, fetcher_pool=pool
+            )
             for k, (pts, box) in enumerate(zip(raw, chunk, strict=True)):
                 t = s + k
                 if pts["z"].size == 0:
@@ -262,16 +278,30 @@ def main(region, tables_dir, out_dir, n_tiles=80):
                     lines_seen[(epoch, a)] += n_lines >= 2
                     for f, arr in rows.items():
                         cells[(epoch, a, f)].append(arr)
-            print(region, epoch, min(s + BATCH, len(boxes)), "/", len(boxes), flush=True)
+            print(
+                region, epoch, min(s + BATCH, len(boxes)), "/", len(boxes), flush=True
+            )
         pool[0].close()
     for (e, a, f), parts in cells.items():
         arr = np.concatenate(parts) if parts else np.empty((0, 9))
         name = f"{region}_{e}_ang{'all' if a is None else int(a)}_s{f}.npy"
         np.save(out / name, arr)
-    np.savez(out / f"{region}_ground.npz", **{f"{e}_{t}": g for e in ground for t, g in ground[e].items()})
-    pd.Series({f"{e}_{'all' if a is None else int(a)}": v for (e, a), v in lines_seen.items()}).to_json(out / f"{region}_tiles_with_two_lines.json")
-    pd.DataFrame(centres, columns=["x", "y"]).to_csv(out / f"{region}_tile_centres.csv", index=False)
+    np.savez(
+        out / f"{region}_ground.npz",
+        **{f"{e}_{t}": g for e in ground for t, g in ground[e].items()},
+    )
+    pd.Series(
+        {f"{e}_{'all' if a is None else int(a)}": v for (e, a), v in lines_seen.items()}
+    ).to_json(out / f"{region}_tiles_with_two_lines.json")
+    pd.DataFrame(centres, columns=["x", "y"]).to_csv(
+        out / f"{region}_tile_centres.csv", index=False
+    )
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 80)
+    main(
+        sys.argv[1],
+        sys.argv[2],
+        sys.argv[3],
+        int(sys.argv[4]) if len(sys.argv) > 4 else 80,
+    )
