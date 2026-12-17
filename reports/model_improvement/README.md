@@ -37,3 +37,16 @@ Every difference is at least 10 times smaller than the measured canopy noise of 
 - Temporal models (1D-CNN, Transformer): the table holds a 5-year mean and a 12-year trend per cell, not the annual series. Building the series needs Landsat access that this environment blocks. With 64 independent blocks and label noise this size, a sequence model is unlikely to beat a result the MLP already ties.
 
 These need leave-one-region-out training and a newly frozen test on a fresh region, not Sonoma CV.
+
+## 3. Annual Landsat history and a 1D-CNN (Sonoma CV only)
+
+Script: `scripts/model_improvement/landsat_series_sonoma.py`. The 12 yearly June to September composites (2001 to 2012; NDVI, NBR, SWIR1) were rebuilt for the Sonoma grid with the frozen composite rules (`colab_build_sonoma_landsat.py`, run in Colab). Check: the 5-year NDVI mean recomputed from the series matches the table column on all 167,356 cells (correlation 1.0000, mean absolute difference 0.00001), so the series is the same data the study summaries came from.
+
+| Variant | MAE (m) | Minus study model |
+|---|---|---|
+| Study model (5-year mean and 12-year trend) | 1.565 | - |
+| LightGBM on the 36 raw annual values | 1.568 | +0.002 [-0.012, +0.017] |
+| LightGBM on summaries plus annual values plus spread, min, max, change | 1.563 | -0.002 [-0.011, +0.007] |
+| 1D-CNN over the series plus static inputs | 1.582 | +0.017 [-0.010, +0.042] |
+
+Giving the model the full annual history instead of two summaries does nothing measurable, and the CNN is no better than the boosted trees. The two summaries already hold what the series can offer at this sample size.
