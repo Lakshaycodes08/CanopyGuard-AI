@@ -1,8 +1,8 @@
 # Fdb version 4
-["pdflatex"] 1797440374.9215 "igarss_ieeetran.tex" "igarss_ieeetran.pdf" "igarss_ieeetran" 1797440375.24819 0
-  "../figs/fig_transfer_pooled.pdf" 1797353575.13072 15530 40fa4aa61abbdbb174baa895bb80c668 ""
-  "../figs/fig_v4_curve.pdf" 1797352920.75701 17852 d7093155651a49ece6c5699f5994707b ""
-  "/etc/texmf/web2c/texmf.cnf" 1797353218.45624 475 c0e671620eb5563b2130f56340a5fde8 ""
+["pdflatex"] 1797591925.60836 "igarss_ieeetran.tex" "igarss_ieeetran.pdf" "igarss_ieeetran" 1797591925.82889 0
+  "../figs/fig_transfer_pooled.pdf" 1797591765.05544 15530 40fa4aa61abbdbb174baa895bb80c668 ""
+  "../figs/fig_v4_curve.pdf" 1797591765.05544 17852 d7093155651a49ece6c5699f5994707b ""
+  "/etc/texmf/web2c/texmf.cnf" 1797591803.55136 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/times/ptmb7t.tfm" 1136768653 2172 fd0c924230362ff848a33632ed45dc23 ""
@@ -71,10 +71,10 @@
   "/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty" 1700082560 55487 80a65caedd3722f4c20a14a69e785d8f ""
   "/usr/share/texlive/texmf-dist/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
-  "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1797353222.26671 165012 f177baa1c39a3ebd62c3096a43521a0d ""
-  "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1797353233 6830990 822f7dd715524bf19b2ac772a85205cc ""
-  "igarss_ieeetran.aux" 1797440375.19701 2600 c071a2aba6ef7c0aac8ee7daa445e6c4 "pdflatex"
-  "igarss_ieeetran.tex" 1797440370.49554 22005 d8d2e77a286dd5e1ac7c0f29ed9819e6 ""
+  "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1797591806.51945 165012 f177baa1c39a3ebd62c3096a43521a0d ""
+  "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1797591823 6831096 6943d533bb056aee3d2324bfe281c51a ""
+  "igarss_ieeetran.aux" 1797591925.78745 2600 c071a2aba6ef7c0aac8ee7daa445e6c4 "pdflatex"
+  "igarss_ieeetran.tex" 1797591925.53771 22656 95dbb8a3bf0e21da52a5e2f48933cb82 ""
   (generated)
   "igarss_ieeetran.aux"
   "igarss_ieeetran.log"
