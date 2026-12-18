@@ -143,8 +143,8 @@ change the estimated gain; it was designed after the G3 result.
 
 \subsection{Stage-two residual comparison}
 The pre-specified target is observed p95 height change minus the
-training-fold stage-one median increment. E4 ridge (regularization
-parameter 1) and E5 LightGBM (maximum depth 4, 15 leaves, 400 trees,
+training-fold stage-one median increment. E4 ridge regression \cite{hoerl1970} (regularization
+parameter 1) and E5 LightGBM \cite{ke2017} (maximum depth 4, 15 leaves, 400 trees,
 learning rate 0.03, minimum 200 cells per leaf, feature fraction 0.6)
 use 2013 LiDAR mean, p95, and maximum height; 2013 Sonoma map class;
 and static elevation, slope, heat load, and 450 m topographic position.
@@ -234,11 +234,11 @@ set A (epoch-A mean and 95th-percentile height, canopy cover, terrain, NLCD 2011
 summer composites, 5-year means and 12-year trends of NDVI, NBR and SWIR1, ending the year before the epoch-A flight). The canopy mask based on
 satellite NDVI used in earlier Sonoma work was dropped because it had been chosen using LiDAR labels. Ridge penalty, primary model and
 primary baseline were chosen by Sonoma spatial cross-validation only. The metric was 30\,m mean absolute error; comparisons used paired
-bootstrap over 5\,km blocks (10,000 draws, seed 42) with a 0.10\,m practical margin, and fewer than 30 blocks would have been declared
+bootstrap over 5\,km blocks \cite{kunsch1989} (10,000 draws, seed 42) with a 0.10\,m practical margin, and fewer than 30 blocks would have been declared
 underpowered. Predictions were written and hashed (SHA-256 beginning \texttt{571f76e7}) before the Maine change values were opened,
 and scoring was run once. A bug that assigned cells outside four NLCD forest classes to the deciduous class was found and fixed
 before scoring (amendment 1d). A secondary, pre-specified analysis refit all models inside Maine with buffered 5-fold spatial-block
-cross-validation (5\,km blocks, 1\,km buffer). Secondary comparisons use Holm correction.
+cross-validation (5\,km blocks, 1\,km buffer). Secondary comparisons use Holm correction \cite{holm1979}.
 
 \paragraph{Confirmatory protocol (v2).}
 After the primary score and the exploratory rerun were known, a second protocol was frozen (\texttt{docs/protocols/maine\_confirmatory\_v2.md}, committed before any new tile was built). Hypothesis H1: LightGBM on predictor set B, trained only on Hansen-clean Sonoma forest cells, beats no change on fresh Maine tiles. The test sample was the next 150 admitted tiles in the same seeded draw (admitted ranks 101 to 250), disjoint from the first 100; no model, hyperparameter or comparator was reselected (Sonoma cross-validation reproduced the exploratory selection exactly). The comparator was no change; the margin was 0.10~m; the test was declared underpowered below 60 blocks. Predictions for 7,206 forest cells in 117 blocks were hashed (SHA-256 beginning \texttt{7c9a4895}) before the sealed change values were opened, and scoring was run once. The Maine noise floor reported above comes from the first 100 tiles only and was not remeasured on these 150.
@@ -374,7 +374,7 @@ Inside this sample (secondary, buffered spatial-block cross-validation, not zero
 \subsection{Second region: Illinois (protocol v3)}\label{sec:illinois}
 Of the 2,734 locked cells, 2,733 have a valid change value, in 84 five-kilometre blocks. The land cover is 80.2\% deciduous forest (NLCD 41), 8.4\% woody wetland, 3.0\% mixed forest and 8.3\% other; 98.8\% of cells have no Hansen loss. Observed change over the 8.04 years has a mean of $+2.02$~m and a median of $+2.11$~m. On the 150 tiles the open-ground 30~m limit of detection is 0.018~m and the all-canopy 30~m signal-to-noise ratio is 5.4 (LiDAR only; this ratio divides by the Sonoma canopy reference floor, not an Illinois canopy measurement, and understates canopy noise (Section~\ref{sec:budget}); the 30~m forest-canopy spread of 4.2~m is real change, not an error estimate).
 
-The 30~m mean absolute errors (m) were: no change 2.738; class median 2.768; global median 2.748; ridge (set A) 3.021; LightGBM (set A) 3.645; ridge (set B) 2.906; LightGBM (set B, the H1 model) 2.864; LightGBM (set B, L1 objective) 2.673; LightGBM (set B, no terrain) 2.797.
+The 30~m mean absolute errors (m) were: no change 2.738; class median 2.768; global median 2.748; ridge (set A) 3.021; LightGBM (set A) 3.645; ridge (set B) 2.906; LightGBM (set B, the H1 model) 2.864; LightGBM (set B, L1 objective) 2.672; LightGBM (set B, no terrain) 2.797.
 The pre-specified comparison, LightGBM (set B) against no change, gives an improvement of $-0.125$~m (95\% interval $-0.180$ to $-0.069$~m): the Sonoma-trained model is worse than predicting no change, and the frozen rule returns \textbf{FAIL}. On the Hansen-clean subset the result is the same ($-0.128$~m, $-0.182$ to $-0.071$~m, FAIL). The Maine confirmatory gain therefore did not replicate in this second region.
 Holm-adjusted over the seven fixed comparisons (all adjusted $p<0.002$): LightGBM (set B) is worse than the class median by 0.095~m; ridge (set B), ridge (set A) and LightGBM (set A) are worse than no change by 0.168, 0.283 and 0.907~m; the L1-objective variant (H2) is better than no change by 0.066~m (0.032 to 0.102~m) and better than the squared-error model by 0.191~m (0.153 to 0.227~m). H2 was specified before scoring but is a secondary result and does not alter the H1 outcome. The terrain-free variant, reported descriptively and unadjusted, is 0.067~m better than the full model but still 0.058~m worse than no change ($-0.111$ to $-0.006$~m).
 Every predictor under-predicts growth: the mean prediction error is about $-2.0$~m for no change (by construction) and $-2.0$ to $-3.3$~m for the models, against an observed mean of $+2.02$~m; the L1 variant is the least biased ($-1.97$~m).
@@ -686,7 +686,7 @@ and citations under the target venue's policy.
 \bibitem{jaramillo2022} Jaramillo-Leon and Leite (2022). Multi-objective optimization for preventive tree trimming scheduling in overhead electric power distribution networks. J. Control Autom. Electr. Syst. 33(2):550--560.
 \href{https://doi.org/10.1007/s40313-021-00827-5}{doi:10.1007/s40313-021-00827-5}.
 \bibitem{pauls2025} Pauls, Zimmer, Turan, Saatchi, Ciais, Pokutta and Gieseke (2025). Capturing temporal dynamics in large-scale canopy tree height estimation. arXiv:2501.19328 (preprint).
-\bibitem{formspot2025} Schwartz et al. (2025). FORMSpoT: a decade of tree-level, country-scale forest monitoring. arXiv:2512.17021.
+\bibitem{formspot2025} Schwartz, Fogel, Besic, Robert, Geist, Renaud, Monnet, Mosig, Vega, d'Aspremont, Landrieu and Ciais. FORMSpoT: revealing fine-scale forest disturbances from nation-wide 1.5 m forest canopy height time series. arXiv:2512.17021.
 \bibitem{threasure2025} Kalinicheva et al. (2025). Super-resolved canopy height mapping from Sentinel-2 time series using airborne LiDAR HD reference data across metropolitan France (THREASURE-Net). arXiv:2512.11524.
 \bibitem{favrichon2025} Favrichon et al. (2024). Monitoring changes of forest height in California. Front. Remote Sens. 5:1459524. \href{https://doi.org/10.3389/frsen.2024.1459524}{doi:10.3389/frsen.2024.1459524}.
 \bibitem{turubanova2023} Turubanova, Potapov, Hansen, Li, Tyukavina, Pickens, Hernandez-Serna et al. (2023). Tree canopy extent and height change in Europe, 2001--2021, quantified using Landsat data archive. Remote Sens. Environ. 298:113797. \href{https://doi.org/10.1016/j.rse.2023.113797}{doi:10.1016/j.rse.2023.113797}.
@@ -721,8 +721,12 @@ digital elevation model, n39w123 tile.
 \href{https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/historical/n39w123/USGS_13_n39w123_20120801.tif}{Source data}.
 \bibitem{hansen2013} Hansen et al. (2013). High-resolution global maps of 21st-century forest cover change. Science 342:850--853. Versions used: GFC-2024-v1.12 in the earlier Sonoma analyses and GFC-2023-v1.11 in the transfer tests.
 \bibitem{homer2015} Homer et al. (2015). Completion of the 2011 National Land Cover Database for the conterminous United States, representing a decade of land cover change information. Photogramm. Eng. Remote Sens. 81(5):345--354. doi:10.1016/S0099-1112(15)30100-2.
+\bibitem{hoerl1970} Hoerl and Kennard (1970). Ridge regression: biased estimation for nonorthogonal problems. Technometrics 12:55--67. \href{https://doi.org/10.1080/00401706.1970.10488634}{doi:10.1080/00401706.1970.10488634}.
+\bibitem{ke2017} Ke et al. (2017). LightGBM: a highly efficient gradient boosting decision tree. In Advances in Neural Information Processing Systems 30.
+\bibitem{kunsch1989} K\"unsch (1989). The jackknife and the bootstrap for general stationary observations. Ann. Statist. 17:1217--1241. \href{https://doi.org/10.1214/aos/1176347265}{doi:10.1214/aos/1176347265}.
+\bibitem{holm1979} Holm (1979). A simple sequentially rejective multiple test procedure. Scand. J. Statist. 6(2):65--70. \href{https://doi.org/10.2307/4615733}{doi:10.2307/4615733}.
 \bibitem{usgs3dep} U.S. Geological Survey. 3D Elevation Program (3DEP) airborne LiDAR point clouds, public EPT store (\texttt{usgs-lidar-public}); projects named in the protocols.
-\bibitem{landsat} U.S. Geological Survey. Landsat 5 and Landsat 7 Collection 2 Level-2 surface reflectance.
+\bibitem{landsat} U.S. Geological Survey, Earth Resources Observation and Science Center. Landsat 4--5 Thematic Mapper Level-2, Collection 2, doi:10.5066/P9IAXOVV; Landsat 7 Enhanced Thematic Mapper Plus Level-2, Collection 2, doi:10.5066/P9C7I13B.
 \bibitem{mccune2002} McCune and Keon (2002). Equations for potential
 annual direct incident radiation and heat load.
 \href{https://sites.science.oregonstate.edu/~mccuneb/JVSreprint13.603-606.pdf}{Author-hosted paper}.
