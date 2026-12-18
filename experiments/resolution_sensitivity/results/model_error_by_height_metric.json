@@ -1,0 +1,224 @@
+{
+ "maine": {
+  "n_cells": 6814,
+  "n_blocks": 115,
+  "tiles": 150,
+  "corr_recomputed_mean_change_with_table_target": 0.9407090305847494,
+  "log_density_ratio_B_over_A": {
+   "median": 1.554683656716251
+  },
+  "metrics": {
+   "mean_of_1m_model": {
+    "mean_change_m": 2.121414124437996,
+    "sd_change_m": 2.408272298266173,
+    "mae_nochange_m": 2.8731995831026724,
+    "mae_model_m": 1.4327900122610657,
+    "mae_classmedian_m": 1.461746294728161,
+    "gain_vs_nochange_m": 1.440409570841607,
+    "gain_ci95": [
+     1.2355620662063793,
+     1.6362378996373728
+    ],
+    "relative_gain": 0.5013259709881193,
+    "gain_vs_classmedian_m": 0.028956282467095463,
+    "gain_vs_classmedian_ci95": [
+     -0.022143760512966272,
+     0.08202590811609925
+    ],
+    "change_per_unit_log_density_ratio_m": 2.078375454092188,
+    "corr_with_log_density_ratio": 0.37743095533905713
+   },
+   "p95_returns": {
+    "mean_change_m": 0.49938714401297807,
+    "sd_change_m": 1.8991251533689104,
+    "mae_nochange_m": 1.3750703874075416,
+    "mae_model_m": 1.0869998351243852,
+    "mae_classmedian_m": 1.2008817101564742,
+    "gain_vs_nochange_m": 0.28807055228315653,
+    "gain_ci95": [
+     0.20409298118154143,
+     0.3710305764415059
+    ],
+    "relative_gain": 0.20949513197376302,
+    "gain_vs_classmedian_m": 0.11388187503208906,
+    "gain_vs_classmedian_ci95": [
+     0.06770960339647736,
+     0.16013404133145623
+    ],
+    "change_per_unit_log_density_ratio_m": 0.8620020807349608,
+    "corr_with_log_density_ratio": 0.19850608767557132
+   },
+   "p99_returns": {
+    "mean_change_m": 0.5635560731914406,
+    "sd_change_m": 1.9835690665686463,
+    "mae_nochange_m": 1.4355377842122112,
+    "mae_model_m": 1.1429899570814992,
+    "mae_classmedian_m": 1.222057699139114,
+    "gain_vs_nochange_m": 0.2925478271307118,
+    "gain_ci95": [
+     0.21399484411940334,
+     0.37152639489796857
+    ],
+    "relative_gain": 0.2037897088799061,
+    "gain_vs_classmedian_m": 0.07906774205761476,
+    "gain_vs_classmedian_ci95": [
+     0.03936715140781552,
+     0.11873138068318219
+    ],
+    "change_per_unit_log_density_ratio_m": 0.8499707432045777,
+    "corr_with_log_density_ratio": 0.1874026604409629
+   },
+   "max_return": {
+    "mean_change_m": 0.9439255592873715,
+    "sd_change_m": 2.162438667289962,
+    "mae_nochange_m": 1.7554944619233293,
+    "mae_model_m": 1.2672870812128763,
+    "mae_classmedian_m": 1.3046632131473077,
+    "gain_vs_nochange_m": 0.4882073807104529,
+    "gain_ci95": [
+     0.39573055545018176,
+     0.580890587195058
+    ],
+    "relative_gain": 0.2781024898110874,
+    "gain_vs_classmedian_m": 0.03737613193443109,
+    "gain_vs_classmedian_ci95": [
+     0.007200946686247556,
+     0.06755278012056928
+    ],
+    "change_per_unit_log_density_ratio_m": 1.1624979816261964,
+    "corr_with_log_density_ratio": 0.23510805614148503
+   },
+   "table_target": {
+    "mean_change_m": 0.578040154500973,
+    "sd_change_m": 2.5064804608269777,
+    "mae_nochange_m": 1.8775195681192207,
+    "mae_model_m": 1.525887935040631,
+    "mae_classmedian_m": 1.5759656778397961,
+    "gain_vs_nochange_m": 0.35163163307858986,
+    "gain_ci95": [
+     0.24443801608704402,
+     0.4606568111364714
+    ],
+    "relative_gain": 0.18728520280128524,
+    "gain_vs_classmedian_m": 0.05007774279916513,
+    "gain_vs_classmedian_ci95": [
+     -0.015256190901473773,
+     0.11652337007826921
+    ],
+    "change_per_unit_log_density_ratio_m": 1.28345663935042,
+    "corr_with_log_density_ratio": 0.22394222005534678
+   }
+  }
+ },
+ "illinois": {
+  "n_cells": 3471,
+  "n_blocks": 80,
+  "tiles": 150,
+  "corr_recomputed_mean_change_with_table_target": 0.9266021850346693,
+  "log_density_ratio_B_over_A": {
+   "median": -0.6530610799795815
+  },
+  "metrics": {
+   "mean_of_1m_model": {
+    "mean_change_m": -0.08245645770151169,
+    "sd_change_m": 2.8126280616740766,
+    "mae_nochange_m": 1.9859758829389293,
+    "mae_model_m": 1.882787841987547,
+    "mae_classmedian_m": 1.9886330343313905,
+    "gain_vs_nochange_m": 0.10318804095138233,
+    "gain_ci95": [
+     -0.01155246553359649,
+     0.21268825267786917
+    ],
+    "relative_gain": 0.05195835550564709,
+    "gain_vs_classmedian_m": 0.10584519234384328,
+    "gain_vs_classmedian_ci95": [
+     -0.00356624764659928,
+     0.23391279295714237
+    ],
+    "change_per_unit_log_density_ratio_m": 2.190292364163341,
+    "corr_with_log_density_ratio": 0.3897325665633684
+   },
+   "p95_returns": {
+    "mean_change_m": 1.147490853491493,
+    "sd_change_m": 1.6407201006568053,
+    "mae_nochange_m": 1.4655930465507967,
+    "mae_model_m": 0.9640648562110727,
+    "mae_classmedian_m": 0.9978526746503895,
+    "gain_vs_nochange_m": 0.5015281903397243,
+    "gain_ci95": [
+     0.4016410408538822,
+     0.6079736064794684
+    ],
+    "relative_gain": 0.3422015350850952,
+    "gain_vs_classmedian_m": 0.03378781843931677,
+    "gain_vs_classmedian_ci95": [
+     -0.004060219699185416,
+     0.07364367767325107
+    ],
+    "change_per_unit_log_density_ratio_m": 0.24771594079566825,
+    "corr_with_log_density_ratio": 0.07556076912689715
+   },
+   "p99_returns": {
+    "mean_change_m": 1.112651713435051,
+    "sd_change_m": 1.5241534428020749,
+    "mae_nochange_m": 1.3981613619789508,
+    "mae_model_m": 0.8960397821693475,
+    "mae_classmedian_m": 0.9022945477627778,
+    "gain_vs_nochange_m": 0.5021215798096034,
+    "gain_ci95": [
+     0.425316956501485,
+     0.5830131584209821
+    ],
+    "relative_gain": 0.3591299212409237,
+    "gain_vs_classmedian_m": 0.006254765593430301,
+    "gain_vs_classmedian_ci95": [
+     -0.01592638324900373,
+     0.03081875405453935
+    ],
+    "change_per_unit_log_density_ratio_m": 0.1996395511164166,
+    "corr_with_log_density_ratio": 0.06555333740817552
+   },
+   "max_return": {
+    "mean_change_m": 0.9164268028855993,
+    "sd_change_m": 2.0939164618143202,
+    "mae_nochange_m": 1.3492593198111147,
+    "mae_model_m": 0.9655627082467942,
+    "mae_classmedian_m": 0.9538561875821777,
+    "gain_vs_nochange_m": 0.3836966115643204,
+    "gain_ci95": [
+     0.31932395365573735,
+     0.45210300231958556
+    ],
+    "relative_gain": 0.28437573558360507,
+    "gain_vs_classmedian_m": -0.011706520664616481,
+    "gain_vs_classmedian_ci95": [
+     -0.025631778740744973,
+     0.0015000038841255436
+    ],
+    "change_per_unit_log_density_ratio_m": 0.3797019698960546,
+    "corr_with_log_density_ratio": 0.09075287933367313
+   },
+   "table_target": {
+    "mean_change_m": 1.7858713909326134,
+    "sd_change_m": 2.7002615329949244,
+    "mae_nochange_m": 2.6385793071097376,
+    "mae_model_m": 1.7988992889594762,
+    "mae_classmedian_m": 1.9385413068634112,
+    "gain_vs_nochange_m": 0.8396800181502619,
+    "gain_ci95": [
+     0.5631067232295693,
+     1.1172560993898202
+    ],
+    "relative_gain": 0.3182318666290289,
+    "gain_vs_classmedian_m": 0.13964201790393513,
+    "gain_vs_classmedian_ci95": [
+     0.030248949009150487,
+     0.26665506600545313
+    ],
+    "change_per_unit_log_density_ratio_m": 1.3102721685172583,
+    "corr_with_log_density_ratio": 0.2428469203948835
+   }
+  }
+ }
+}
