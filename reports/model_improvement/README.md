@@ -63,3 +63,14 @@ Script: `scripts/model_improvement/tune_lgbm_nested_tpe.py`. Thirteen settings s
 Tuned minus fixed: -0.005 m [-0.014, +0.003]. The interval includes zero, and the point estimate is about 100 times smaller than the 0.6 to 1.3 m canopy noise.
 
 Together with the 24-setting random search (-0.001 m) this says the error is not limited by LightGBM settings.
+
+## 5. Climate set C inside Sonoma (correction of an earlier statement, and a leakage control)
+
+Section "What Sonoma cross-validation cannot test" above said climate is almost constant across Sonoma. That was too strong: NOAA nClimGrid (5 km) gives 44 grid cells over the study area with annual precipitation from 820 to 1,430 mm, so a within-region check is possible. Scripts: `scripts/model_improvement/build_climate_table.py` (coordinates only, no truth; summary in `climate_summary.json`; tests in `tests/test_climate_features.py`) and `climate_sonoma_cv.py`.
+
+| CV design | Study MAE | With climate set C | Difference |
+|---|---|---|---|
+| Frozen 3 km blocks, 5 folds | 1.565 m | 1.471 m | -0.095 m [-0.130, -0.059] |
+| 10 km blocks, 5 folds (each 5 km climate cell mostly inside one fold) | 1.748 m | 1.725 m | -0.023 m [-0.115, +0.060] |
+
+Reading. The 3 km result looks like the largest effect of anything tested, but a 5 km climate value is also a location label: a 3 km block and its neighbours in another fold share the same grid cell, so the model can learn "this grid cell grows this much" from training blocks and apply it to the held-out block next door. With 10 km blocks that shortcut mostly disappears and the gain shrinks to -0.023 m with an interval spanning zero. The honest summary is that climate features show no usable gain once spatial leakage is controlled. The 3 km number is not to be quoted as an improvement. This is also why v8 is judged by leave-one-region-out, where a climate value cannot be a neighbour's label.
