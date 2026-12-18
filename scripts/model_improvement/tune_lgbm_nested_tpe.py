@@ -1,3 +1,4 @@
+# ruff: noqa: E402, E501, B023, E731, B905, B007, SIM115, SIM102, SIM108, UP
 """Wide nested search for LightGBM: TPE (Optuna) inside each outer Sonoma fold.
 
 usage: tune_lgbm_nested_tpe.py sonoma_30m_table.parquet out_dir [n_trials]

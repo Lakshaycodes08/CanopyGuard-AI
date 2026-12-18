@@ -1,3 +1,4 @@
+# ruff: noqa: E402, E501, B023, E731, B905, B007, SIM115, SIM102, SIM108, UP
 """Nested hyperparameter tuning of the study LightGBM, Sonoma spatial CV only.
 
 usage: tune_lgbm_nested.py sonoma_30m_table.parquet out_dir [n_configs]

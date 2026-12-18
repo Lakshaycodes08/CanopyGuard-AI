@@ -1,3 +1,4 @@
+# ruff: noqa: E402, E501, B023, E731, B905, B007, SIM115, SIM102, SIM108, UP
 """Climate set C for protocol v8, built from cell coordinates only. Reads no truth.
 
 usage: build_climate_table.py out_dir
@@ -106,7 +107,6 @@ def build(name, tab, out):
     )
     lon, lat = np.asarray(lon), np.asarray(lat)
     y0, n = fy - 12, 12
-    cells = pd.DataFrame({"i": 0, "j": 0}, index=range(len(tab)))
     arrs = {}
     for v in ("prcp", "tmax", "tmin"):
         da = open_var(v)

@@ -1,3 +1,4 @@
+# ruff: noqa: E402, E501, B023, E731, B905, B007, SIM115, SIM102, SIM108, UP
 """Annual Landsat history (2001-2012) vs the study's two summaries, Sonoma CV only.
 
 usage: landsat_series_sonoma.py sonoma_30m_table.parquet sonoma_landsat_2001_2012.npz out_dir

@@ -1,3 +1,4 @@
+# ruff: noqa: E402, E501, B023, E731, B905, B007, SIM115, SIM102, SIM108, UP
 """Does climate set C help inside Sonoma? Sonoma CV only (same folds, seeds, objective as sonoma_cv.py).
 
 usage: climate_sonoma_cv.py sonoma_30m_table.parquet climate_sonoma.parquet out_dir [block_m]

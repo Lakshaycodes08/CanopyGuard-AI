@@ -1,3 +1,4 @@
+# ruff: noqa: E402, E501, B023, E731, B905, B007, SIM115, SIM102, SIM108, UP
 """Stage A lock for protocol v8: train C0 and C1 for each held-out region, write and hash predictions.
 
 The held-out region's target column is dropped before any prediction is made, so this code cannot

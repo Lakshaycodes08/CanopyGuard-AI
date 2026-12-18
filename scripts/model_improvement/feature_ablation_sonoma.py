@@ -1,3 +1,4 @@
+# ruff: noqa: E402, E501, B023, E731, B905, B007, SIM115, SIM102, SIM108, UP
 """Sonoma-CV-only ablations: how much do Landsat history and forest-type split add?
 
 usage: feature_ablation_sonoma.py sonoma_30m_table.parquet out_dir

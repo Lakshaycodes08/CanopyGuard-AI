@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 import importlib.util
 from pathlib import Path
 
