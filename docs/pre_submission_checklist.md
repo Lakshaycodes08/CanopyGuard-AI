@@ -1,0 +1,39 @@
+# Pre-submission checklist (status 2026-12-18)
+
+This lists what was checked against a source on 2026-12-18, what rests on an earlier read, and what is still open. Nothing here was scored.
+
+## Items only the authors can fill (red [TO CONFIRM] in the IGARSS draft)
+- Author spellings and order; each student author's department.
+- Corresponding author, e-mail addresses, ORCIDs.
+- Funding and acknowledgements.
+- Repository URL and whether it is public at submission; any archive deposit (Zenodo or OSF).
+- Dates on which the 3DEP point clouds were downloaded.
+- AI-use disclosure: the system name, the level of human rewriting, and co-author review. IEEE asks that the system be named.
+- IGARSS template and any blind-review rule: only visible on the paper portal.
+
+## Numbers
+Checked against the scored record files on 2026-12-18:
+- Every two- and three-decimal figure in the manuscript results sections, against the record files for its own section (Maine v1, fire-free variant, Maine v2, Illinois v3, within-Maine refit, v4, noise, Delmarva and pooled training, South Carolina).
+- The IGARSS draft's headline figures: v4 tables and thresholds, v6 and v7 results, Maine and Illinois confirmatory results, noise ranges.
+- Cell, block and tile counts of three or more digits: all appear in the record files.
+- Land-cover shares: Delmarva (58/13/12/2), South Carolina (36/34/21 and 91% forest classes), Illinois v3 (80.2/8.4/3.0/8.3), Maine confirmatory tiles (mixed 38, evergreen 21, deciduous 25), the Maine and Sonoma "other" class shares (8% and 44%), 14.7% unmeasured cells, 30% and 20% empty pixels (amendment 2 of protocol v7).
+
+Corrected on 2026-12-18: Maine v1 LightGBM difference (-0.073, not -0.074); Illinois L1 MAE 2.672; Delmarva pooled bias -2.19; one interval bound 0.326; Maine land-cover shares (evergreen and deciduous had been swapped and attributed to tiles whose composition is not in the record); the Illinois 80% share now cites the v3 sample.
+
+Not traceable to a file in the repository, rest on earlier work:
+- Maine and Illinois v4 tile land-cover shares (the figures were removed from the text and replaced by traceable ones).
+- Footprint-overlap statistics of the region search (median 25% of the bounding-box overlap, interquartile range 13 to 45%, for 33 reconstructed footprints).
+- The Sonoma stage-one and stage-two figures of the 2013 to 2022 study were matched to their JSON records, but the label-quality and curve-fit tables were not re-derived from the raw tiles.
+
+## References
+Resolved against Crossref or the arXiv listing on 2026-12-18: all DOI-bearing manuscript entries, the four arXiv entries, Schwartz, Potapov, Lang, Tolan, Roberts, Hoerl, Kunsch, Ploton, Hansen. Homer 2015 and the two USGS Landsat Collection 2 DOIs were checked on USGS pages. Holm 1979 (Scand. J. Statist. 6(2), 65-70, doi:10.2307/4615733) was confirmed from two bibliographic sources, not from the journal page.
+
+Claims about other work, checked against the paper's own text on 2026-12-18 (full text or abstract): ECHOSAT, THREASURE-Net, Pauls et al. 2025, FORMSpoT, Gaber et al., Lang et al. (7.8 m against airborne LiDAR; the overall GEDI figure was cut off in the text extract), Ploton et al. (0.53 and 0.14 from the paper's results), Favrichon et al., Penanhoat and Huo, Heiskanen et al., Jaczewska et al., Parra and Simard, de Lame et al., Su et al., Pellissier-Tanon et al.
+
+Still resting on secondary sources or earlier reads:
+- Ma et al. 2026: confirmed only from two news pages; the paper did not load.
+- Schwartz et al. 2025 (0.82 m, 0.25 m, r2 below 0.1 and 0.60): not fetched on 2026-12-18; relies on the earlier full-text check.
+- Turubanova et al., Mongus et al., Chen et al.: titles and bibliographic details resolve, prose claims not re-read.
+- Goulden et al. 2017: only the title, pages and DOI could be confirmed; the specific claims were removed from the text.
+- The Lang et al. overall RMSE against held-out GEDI (6.0 m, "values from the preprint version").
+- Gaber et al. median label uncertainty and the road residual range: read in the arXiv full text on 2026-12-18 (arXiv version, not a journal version).
