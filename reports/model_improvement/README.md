@@ -50,3 +50,16 @@ Script: `scripts/model_improvement/landsat_series_sonoma.py`. The 12 yearly June
 | 1D-CNN over the series plus static inputs | 1.582 | +0.017 [-0.010, +0.042] |
 
 Giving the model the full annual history instead of two summaries does nothing measurable, and the CNN is no better than the boosted trees. The two summaries already hold what the series can offer at this sample size.
+
+## 4. Wide Bayesian search (TPE), nested
+
+Script: `scripts/model_improvement/tune_lgbm_nested_tpe.py`. Thirteen settings searched jointly (trees, learning rate, leaves, depth, minimum leaf size, row and column sampling, L1 and L2 penalties, minimum split gain, bin count, extra-trees, and loss: L1, Huber or L2) with 30 TPE trials per outer fold, each scored by 4-fold block CV inside the outer training set. Run once; this is the reported result. An earlier attempt with more trials was killed by a session restart before finishing and was rerun with 30 trials, with nothing else changed.
+
+| Model | MAE (m) | 95% interval |
+|---|---|---|
+| Fixed study setting | 1.565 | 1.416 to 1.738 |
+| Tuned (nested TPE) | 1.561 | 1.415 to 1.727 |
+
+Tuned minus fixed: -0.005 m [-0.014, +0.003]. The interval includes zero, and the point estimate is about 100 times smaller than the 0.6 to 1.3 m canopy noise.
+
+Together with the 24-setting random search (-0.001 m) this says the error is not limited by LightGBM settings.
