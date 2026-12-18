@@ -1,0 +1,9 @@
+% Drop-in paragraph for the limitations or sensitivity section. Numbers: reports/model_improvement/README.md, section 5.
+\paragraph{Climate covariates and spatial leakage.}
+We asked whether adding climate and water-stress covariates (mean annual precipitation, mean June--September maximum temperature, an aridity ratio and a 3-year drought anomaly, all from NOAA nClimGrid at 5~km over the 12 years before the first survey) improves the Sonoma model.
+Under the frozen 3~km block cross-validation they lowered the mean absolute error from 1.565~m to 1.471~m ($-0.095$~m, 95\% interval $-0.130$ to $-0.059$).
+We do not report this as an improvement.
+A 5~km climate value is shared by neighbouring 3~km blocks that fall in different folds, so it can act as a location label that lets the model learn from the block next door.
+With 10~km blocks, which keep each climate grid cell mostly within one fold, the error fell from 1.748~m to 1.725~m ($-0.023$~m, interval $-0.115$ to $+0.060$), indistinguishable from zero.
+We therefore treat climate covariates as untested for transfer and evaluate them only by whole-region hold-out (protocol v8, not yet frozen).
+Other changes tested under the same cross-validation, namely nested hyperparameter search (random and Bayesian), the full annual Landsat series, a one-dimensional convolutional network, per-class models, CatBoost and a multilayer perceptron, all moved the error by less than 0.06~m, against a measured canopy noise of 0.6 to 1.3~m.
