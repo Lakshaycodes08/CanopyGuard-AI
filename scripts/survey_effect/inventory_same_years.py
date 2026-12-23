@@ -32,6 +32,7 @@ SECOND = {
     "delmarva": 2021,
     "south_carolina": 2020,
     "georgia": 2020,
+    "newyork": 2022,
 }
 
 
@@ -56,6 +57,8 @@ def summary(p):
 def main(fia, folder, dest):
     fia, out = Path(fia), {}
     for r, last in SECOND.items():
+        if r == "newyork":  # done by scripts/maine_protocol/v10_inventory.py
+            continue
         states, epsg, first = I.SETUP[r]
         p = I.visits(fia, states, last)
         p = p[p["date"] - p["interval"] >= first - 1]

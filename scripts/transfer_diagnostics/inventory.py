@@ -28,6 +28,7 @@ SETUP = {
     "delmarva": (("MD", "DE", "VA"), 32618, 2012),
     "south_carolina": (("SC", "GA", "NC"), 32617, 2011),
     "georgia": (("GA", "AL"), 32616, 2010),
+    "newyork": (("NY", "MA", "CT", "VT"), 32618, 2016),
 }
 RADII_KM = (50, 100, 150)
 
