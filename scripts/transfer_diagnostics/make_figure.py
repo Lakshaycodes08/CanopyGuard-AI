@@ -159,9 +159,7 @@ def panel_level(ax, georgia):
             Line2D(
                 [], [], ls="", marker="o", color=ORANGE, mfc="white", label="Constant"
             ),
-            Line2D(
-                [], [], ls="", marker="o", color=BLUE, mfc="white", label="Pooled"
-            ),
+            Line2D([], [], ls="", marker="o", color=BLUE, mfc="white", label="Pooled"),
             Line2D([], [], ls="", marker="o", color=GREEN, label="Inventory"),
         ],
         frameon=False,
@@ -196,7 +194,13 @@ def main(states):
     panel_subsets(axes[1])
     panel_level(axes[2], georgia)
     for ax, letter in zip(axes, "abc", strict=True):
-        ax.set_title(f"({letter})", loc="left", fontsize=9.5, pad=3, x=-0.36 if letter == "c" else 0)
+        ax.set_title(
+            f"({letter})",
+            loc="left",
+            fontsize=9.5,
+            pad=3,
+            x=-0.36 if letter == "c" else 0,
+        )
     fig.savefig(REPO / "paper/figs/fig_igarss_transfer.pdf")
 
 

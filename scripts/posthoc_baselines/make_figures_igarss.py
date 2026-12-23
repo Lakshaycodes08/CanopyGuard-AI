@@ -1,6 +1,7 @@
 """Figures for the IGARSS paper, drawn from committed result files at one-column width.
 
 fig_igarss_baselines.pdf    gains over no change per held-out region: Sonoma-only, constant, pooled, own median
+fig_igarss_ladder.pdf       five-region hold-out and Georgia: constant, pooled, and the two inventory-level predictions
 fig_igarss_calibration.pdf  gain over no change against the number of local calibration blocks (protocol v4)
 
 usage: make_figures_igarss.py
@@ -19,7 +20,8 @@ import matplotlib.pyplot as plt
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "paper/figs"
-BLUE, ORANGE, GREY, DARK = "#0072B2", "#D55E00", "#6B6B6B", "#222222"
+BLUE, ORANGE, GREEN = "#0072B2", "#D55E00", "#009E73"
+GREY, DARK = "#6B6B6B", "#222222"
 plt.rcParams.update(
     {
         "font.family": "serif",
@@ -113,6 +115,77 @@ def baselines():
     return fig
 
 
+def ladder():
+    """Gains over no change when every other region trains the model; Georgia comes from the registered v9 score."""
+    inv = json.loads((REPO / "reports/transfer_diagnostics/inventory.json").read_text())
+    subsets = json.loads(
+        (REPO / "reports/transfer_diagnostics/training_subsets.json").read_text()
+    )
+    full = {q["held_out"]: q for q in subsets if q["n_regions"] == 4}
+    rows = []
+    for key, label in REGIONS:
+        mae, w = inv[key]["mae"], inv[key]["with_100km"]
+        gains = {
+            "CONST": mae["zero"] - mae["CONST"],
+            "P2": full[key]["P2_vs_zero"]["gain_m"],
+            "INV": w["INV_vs_zero"]["gain_m"],
+            "P2_INV": w["P2_INV_vs_zero"]["gain_m"],
+        }
+        rows.append((label.rstrip("*"), gains, mae["zero"] - mae["own_median"]))
+    scored = REPO / "reports/protocol_v9/v9_results.json"
+    if scored.exists():
+        r = json.loads(scored.read_text())
+        m = r["mae_m"]
+        gains = {k: m["zero"] - m[k] for k in ("CONST", "INV", "P2_INV")}
+        gains["P2"] = m["zero"] - m["P2_equal"]
+        own = m["zero"] - r["descriptive_uses_truth"]["mae_own_median_m"]
+        rows.insert(0, ("Georgia*", gains, own))
+    fig, ax = plt.subplots(figsize=(3.5, 0.42 * len(rows) + 1.05), layout="constrained")
+    n = len(rows)
+    for i, (_, gains, own) in enumerate(rows):
+        y0 = n - 1 - i
+        first = i == 0
+        for name, label, marker, color, face, dy in (
+            ("CONST", "Constant rate", "s", ORANGE, "white", 0.24),
+            ("P2", "Pooled model", "o", BLUE, "white", 0.08),
+            ("INV", "Inventory rate", "s", GREEN, GREEN, -0.08),
+            ("P2_INV", "Pooled, inventory level", "o", GREEN, GREEN, -0.24),
+        ):
+            ax.plot(
+                gains[name],
+                y0 + dy,
+                marker,
+                color=color,
+                mfc=face,
+                ms=5,
+                mew=1.2,
+                label=label if first else None,
+            )
+        ax.plot(
+            [own, own],
+            [y0 - 0.4, y0 + 0.4],
+            color=DARK,
+            lw=2.0,
+            label="Own median (uses truth)" if first else None,
+        )
+        if i:
+            ax.axhline(y0 + 0.5, color="#DDDDDD", lw=0.6, zorder=0)
+    ax.axvline(0, color=DARK, lw=0.8, zorder=0)
+    ax.set_yticks(range(n - 1, -1, -1), [r[0] for r in rows])
+    ax.tick_params(axis="y", length=0)
+    ax.set_ylim(-0.55, n - 0.45)
+    ax.set_xlabel("Gain over no change in MAE (m)")
+    fig.legend(
+        loc="outside upper center",
+        ncols=2,
+        frameon=False,
+        handlelength=1.4,
+        columnspacing=1.0,
+    )
+    fig.savefig(OUT / "fig_igarss_ladder.pdf")
+    return fig
+
+
 def calibration():
     fig, axes = plt.subplots(
         1, 2, figsize=(3.5, 2.2), sharey=True, layout="constrained"
@@ -164,4 +237,5 @@ def calibration():
 
 if __name__ == "__main__":
     baselines()
+    ladder()
     calibration()

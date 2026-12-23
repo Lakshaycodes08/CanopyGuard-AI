@@ -69,6 +69,13 @@ def gps_time_to_iso_and_doy(gps_seconds: float) -> tuple[str, int]:
     return dt.date().isoformat(), dt.timetuple().tm_yday
 
 
+def _returns(las: Any, dims: set[str], name: str, shape: Any) -> NDArray[Any]:
+    """Return counts of each point, 0 where the file does not store them."""
+    if name not in dims:
+        return np.zeros(shape, dtype=np.int16)
+    return np.asarray(getattr(las, name), dtype=np.int16)
+
+
 def _decode_laz_points(raw: bytes, transformer: Any) -> dict[str, NDArray[Any]]:
     """Decode an EPT LAZ node payload and transform coordinates to target UTM."""
     import laspy
@@ -123,6 +130,8 @@ def _decode_laz_points(raw: bytes, transformer: Any) -> dict[str, NDArray[Any]]:
         "gps_time": gps,
         "source_id": source_id,
         "flags_keep_overlap": flags_keep_overlap,
+        "return_number": _returns(las, dims, "return_number", z.shape),
+        "number_of_returns": _returns(las, dims, "number_of_returns", z.shape),
     }
 
 
@@ -230,6 +239,8 @@ def stream_tiles_from_project(
         "gps_time",
         "source_id",
         "flags_keep_overlap",
+        "return_number",
+        "number_of_returns",
     )
     for bkt in buckets:
         if not bkt:

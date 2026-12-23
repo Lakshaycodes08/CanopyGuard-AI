@@ -10,7 +10,12 @@ One text per protocol, written and hashed before the data it governs was built o
 | v3 | Zero-shot test in Illinois | illinois_confirmatory_v3.md (with build notes) | reports/maine_protocol/ (Illinois files carry an illinois_ prefix) |
 | v4 | Local calibration learning curve, Maine and Illinois | local_calibration_v4.md and amendment 1 | reports/protocol_v4/ |
 | v5 | Terrain sensitivity, measured canopy noise, third region (Delmarva) | strengthening_v5.md and amendment 1 | reports/protocol_v5/ |
-| v6 | Leave-one-region-out training | leave_one_region_out_v6.md | reports/protocol_v6/ (when it exists) |
+| v6 | Leave-one-region-out training | leave_one_region_out_v6.md and its amendments | reports/protocol_v6/ |
+| v7 | Fourth region, South Carolina | fourth_region_v7.md and its amendments | reports/protocol_v7/ |
+| v8 | Climate and region features | climate_region_features_v8.md | draft, never run on the locked regions |
+| v9 | Fifth region, Georgia: pooled model against constant growth | fifth_region_v9.md and its amendments | reports/protocol_v9/ |
+| post hoc | Why transfer works or fails on the open regions | posthoc_transfer_diagnostics.md | reports/transfer_diagnostics/ |
+| post hoc | Whether Georgia's loss is the forest or the surveys | posthoc_survey_effect.md | reports/survey_effect/ |
 
 Historical folder name: reports/maine_protocol holds the v1 to v3 material for both Maine and Illinois because it was created first; folders were not renamed so that the paper and the lock records keep pointing at the right files.
 
