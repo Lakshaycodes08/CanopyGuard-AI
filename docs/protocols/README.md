@@ -14,7 +14,7 @@ One text per protocol, written and hashed before the data it governs was built o
 | v7 | Fourth region, South Carolina | fourth_region_v7.md and its amendments | reports/protocol_v7/ |
 | v8 | Climate and region features | climate_region_features_v8.md | draft, never run on the locked regions |
 | v9 | Fifth region, Georgia: pooled model against constant growth | fifth_region_v9.md and its amendments | reports/protocol_v9/ |
-| v10 | Sixth region: tree-top label and inventory level | sixth_region_v10.md | reports/protocol_v10/ |
+| v10 | Sixth region: tree-top label and inventory level | sixth_region_v10.md and its amendments | reports/protocol_v10/ (locked, not scored) |
 | post hoc | Why transfer works or fails on the open regions | posthoc_transfer_diagnostics.md | reports/transfer_diagnostics/ |
 | post hoc | Whether Georgia's loss is the forest or the surveys | posthoc_survey_effect.md | reports/survey_effect/ |
 
