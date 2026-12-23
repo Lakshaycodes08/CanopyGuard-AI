@@ -4,6 +4,7 @@ usage: run.py WORK ARCHIVE OUT_DIR [subsets|inputs|error|tuned ...]   (default: 
 WORK holds the elevation ring of v9_lock.py sc_ring; ARCHIVE holds v6_loro/, v7/ and md/.
 """
 
+# ruff: noqa: E501
 from __future__ import annotations
 
 import itertools

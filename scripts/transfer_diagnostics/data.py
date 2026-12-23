@@ -3,6 +3,7 @@
 South Carolina needs the elevation ring written by v9_lock.py sc_ring, so that its terrain is buffered like the others.
 """
 
+# ruff: noqa: E501
 from __future__ import annotations
 
 import json

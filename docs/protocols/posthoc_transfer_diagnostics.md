@@ -14,3 +14,16 @@ Common design ("five-region hold-out"): hold out each of Sonoma, Maine, Illinois
    - LEVELLED: P2 shifted so that its median prediction in the held-out region equals CONST (uses held-out predictors, no held-out truth).
    - TUNED: LightGBM whose settings are chosen by an inner leave-one-region-out loop on the training regions only: feature set (all; without terrain and elevation; height and Landsat; height only) by leaves (3, 15) by trees (50, 300), other settings as P2, one seed inside the loop and five outside.
    The criterion is the mean over the five held-out regions of MAE divided by the no-change MAE. The best of P2, AVG, LEVELLED and TUNED by that criterion may be added to protocol v9 as one more secondary comparison, by a dated amendment, before any Georgia truth is read. The primary question of v9 does not change.
+
+## Addition (2026-12-23, before any forest inventory table was downloaded or read)
+
+7. **Can public inventory data supply the regional growth level?** The level is what a constant from other regions gets wrong. The US Forest Service inventory (FIA) remeasures field plots nationwide and is free, so a region's typical growth could be known without any laser survey there. This follows the idea of correcting a transferred map with published regional statistics, used before for crop maps (Kluger et al., 2021). Fixed definition:
+   - Plots: FIA annual-design plots whose public coordinates lie within 100 km of the region's scored cells.
+   - Visits: the latest pair of linked visits of each plot whose second visit is not later than the first LiDAR survey year, 3 to 12 years apart. So the statistic uses only information available before the forecast starts.
+   - Canopy height of a visit: basal-area-weighted mean height of live trees at least 5 inches in diameter in the open-grown, dominant and codominant crown classes. A plot with none at the second visit has height 0 (harvested or lost).
+   - Included: plots at least half forest at the first visit, with a first height of at least 5 m.
+   - INV rate: the median over plots of height change per year. INV is this rate times the LiDAR interval, for every cell.
+   - P2-INV: P2 shifted so that its median prediction in the region equals INV.
+   - Compared with no change, CONST, P2 and the region's own median, in all five open regions. Radii of 50 and 150 km are sensitivities. At least 30 plots are needed; a region with fewer is reported as not available.
+   - Whatever the outcome, INV is added to protocol v9 as a secondary comparison (INV against CONST, P2-INV against P2), computed and hashed before any Georgia truth is read.
+   - Known mismatch: field height of canopy trees is not the mean of a canopy height model, which includes gaps, and public plot coordinates are moved by up to about 1.6 km.
