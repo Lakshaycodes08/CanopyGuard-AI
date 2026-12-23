@@ -113,7 +113,7 @@ def fetch_rings():
 
 def buffered_terrain(d, name):
     """Return d with terrain columns recomputed on the buffered grid, and the core-elevation agreement."""
-    out = d.copy()
+    out = d.astype({k: "float64" for k in TERRAIN})
     diffs = []
     for tid, cx, cy, core in tiles_of(d):
         big = np.load(CACHE / f"{name}_{tid}.npy")

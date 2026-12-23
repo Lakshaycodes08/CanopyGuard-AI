@@ -1,0 +1,106 @@
+[
+ {
+  "rank": 1,
+  "a": "GA_WayneCo_2010",
+  "b": "GA_Statewide_B5_2018",
+  "overlap": 66,
+  "forest_share": 0.0,
+  "wetland_share": 0.5425,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 2,
+  "a": "AL_ColbertLauderdale_2011",
+  "b": "AL_17Co_1_2020",
+  "overlap": 64,
+  "forest_share": 0.3725,
+  "wetland_share": 0.045,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 3,
+  "a": "GA_PotatoCreek_2009",
+  "b": "GA_Central_5_2018",
+  "overlap": 62,
+  "forest_share": 0.3475,
+  "wetland_share": 0.06,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 4,
+  "a": "GA_Camden_County_2010",
+  "b": "GA_Statewide_B5_2018",
+  "overlap": 57,
+  "forest_share": 0.3025,
+  "wetland_share": 0.2475,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 5,
+  "a": "GA_McIntosh_County_2010",
+  "b": "GA_Statewide_B5_2018",
+  "overlap": 56,
+  "forest_share": 0.2925,
+  "wetland_share": 0.2625,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 6,
+  "a": "WA_KittitasCounty_2011",
+  "b": "WA_EasternCascades_1_2019",
+  "overlap": 53,
+  "forest_share": 0.005,
+  "wetland_share": 0.01,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 7,
+  "a": "SC_SaludaCo_2010",
+  "b": "SC_SavannahPeeDee_2_2019",
+  "overlap": 51,
+  "forest_share": 0.55,
+  "wetland_share": 0.02,
+  "density_tile_share": 0.2,
+  "tiles": 40,
+  "result": "fails density"
+ },
+ {
+  "rank": 8,
+  "a": "VA_LouisaCo_2012",
+  "b": "VA_NShenandoah_1_2020",
+  "overlap": 48,
+  "result": "no footprint overlap"
+ },
+ {
+  "rank": 9,
+  "a": "GA_Walton_County_2010",
+  "b": "GA_Central_1_2018",
+  "overlap": 45,
+  "forest_share": 0.4475,
+  "wetland_share": 0.07,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 10,
+  "a": "GA_Heard_County_2010",
+  "b": "GA_Central_6_2018",
+  "overlap": 41,
+  "forest_share": 0.6625,
+  "wetland_share": 0.02,
+  "density_tile_share": 0.35,
+  "tiles": 40,
+  "result": "fails density"
+ },
+ {
+  "rank": 11,
+  "a": "GA_Harris_County_2010",
+  "b": "GA_Central_2_2018",
+  "overlap": 39,
+  "forest_share": 0.7025,
+  "wetland_share": 0.0325,
+  "density_tile_share": 0.6,
+  "tiles": 40,
+  "result": "pass",
+  "epsg": 32616
+ }
+]
