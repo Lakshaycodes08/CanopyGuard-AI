@@ -8,3 +8,5 @@ Years that follow from these dates:
 - Inventory rate of the same years (H1): both visits between 2015 and 2022.
 
 For memory reasons the tiles are read in batches of 30 instead of 60. The draw order and the first 300 admitted tiles do not depend on the batch size.
+
+Correction to the expectation for H1. The protocol says that H1 "held in all five eastern regions". That was true of the point values against the earlier inventory rate. With the statistic and the interval rule of H1 and the same-years plots (`reports/survey_effect/label_distance.json`, post hoc) it would have been a PASS in Illinois, South Carolina and Georgia, and not in Delmarva (5.2 cm per year, -1.4 to 6.7) or Maine (0.2, -2.4 to 2.8). A PASS in New York is therefore possible but not expected with confidence. The rule stays as it is.

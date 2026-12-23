@@ -41,7 +41,7 @@ def forest_type(fia, state):
 def main(fia, folder, dest):
     fia, out = Path(fia), {}
     for r, (states, epsg, year) in I.SETUP.items():
-        if r == "sonoma":
+        if r in ("sonoma", "newyork"):
             continue
         p = I.visits(fia, states, year)
         kind = pd.concat([forest_type(fia, s) for s in states])

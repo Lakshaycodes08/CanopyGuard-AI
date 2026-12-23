@@ -30,7 +30,7 @@ Both visits between one year before the first LiDAR survey and the year of the s
 | Illinois | 158 | 15.2 [12.7, 18.2] | 25.4 | 15.1 | 15.4 [13.3, 18.2] | 26.4 | 15.0 |
 | Maine | 2012 | 11.0 [9.9, 11.9] | 13.4 | 8.8 | 9.3 [7.5, 10.7] | 15.1 | 9.0 |
 
-Mean distance over the five regions: 17 cm per year for mean height, 6 for tree tops. Without Georgia: 8.1 and 0.7. Sonoma has 20 such plots, too few. Radii of 50 and 150 km move no regional rate by more than 2.4 cm per year.
+Mean distance over the five regions: 17 cm per year for mean height, 6 for tree tops. Without Georgia: 8.1 and 0.7. With the plot rate held fixed and the cells resampled by block (`label_distance.py`), tree tops are closer by 10.2 [4.4, 13.4] in Illinois, 14.2 [8.0, 17.4] in South Carolina and 25.6 [22.4, 28.7] in Georgia; Delmarva 5.2 [-1.4, 6.7] is not certain and Maine 0.2 [-2.4, 2.8] is a tie. Sonoma has 20 such plots, too few. Radii of 50 and 150 km move no regional rate by more than 2.4 cm per year.
 
 ### Plots by forest type, visits before the first survey (added after the plan)
 
@@ -53,6 +53,7 @@ Changes by land cover, with and without mapped forest loss, are in `effect.json`
 | South Carolina (688 cells) | 22% | 8% | 3.1 | 4.8 |
 | Delmarva (41 cells) | 16% | 19% | 1.4 | 2.1 |
 | Illinois (1459 cells) | 17% | 14% | 2.0 | 1.2 |
+| Maine (508 cells) | 11% | 3% | 1.4 | 2.4 |
 
 Using first returns only does not remove the Georgia drop, so it does not come from how a pulse is split into returns. These surfaces skip the pipeline's alignment step and differ from the scored label by 0.3 to 0.6 m per cell on average.
 
