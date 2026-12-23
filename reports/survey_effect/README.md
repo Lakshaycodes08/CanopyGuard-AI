@@ -3,7 +3,7 @@
 Post hoc. Plan: `docs/protocols/posthoc_survey_effect.md`, written after the Georgia score and before the other regions were looked at. The registered v9 verdicts (both FAIL) do not change. Scripts: `scripts/survey_effect/`. Intervals are 95% percentiles of a 5 km block bootstrap (10,000 draws, seed 42).
 
 ## Short answer
-In Georgia the mean canopy height fell while the tree tops barely moved and nearby field plots show growth. The second survey reached the ground through leafless hardwood crowns much more often than the first. A label taken at the tree tops agrees better with the national forest inventory in all five eastern regions. With that label no pooled model reliably beats one constant growth rate.
+In Georgia the mean canopy height fell while the tree tops barely moved and nearby field plots show growth. The second survey reached the ground through leafless hardwood crowns much more often than the first. A label taken at the tree tops matches field plots of the same years within about 2 cm per year in four of five eastern regions; mean height is 2 to 14 cm per year too high there. With that label no pooled model reliably beats one constant growth rate.
 
 ## 1. Annual change by label, against the inventory
 Median over scored cells, cm per year. Inventory: plots within 100 km, last visit before the first LiDAR survey.
@@ -19,7 +19,20 @@ Median over scored cells, cm per year. Inventory: plots within 100 km, last visi
 
 Mean distance to the inventory rate over the five eastern regions: 19 cm per year for mean height, 8 cm per year for tree tops. Sonoma goes the other way: both labels are far below the inventory rate there.
 
-By forest type (this split was added after the plan):
+### Plots measured in the same years (not in the plan)
+Both visits between one year before the first LiDAR survey and the year of the second, within 100 km (`inventory_same_years.py`). These rates use the forecast period, so they serve to judge the labels and never enter a model.
+
+| region | plots | field growth | mean height | tree tops | hardwood plots | deciduous, mean height | deciduous, tree tops |
+|---|---|---|---|---|---|---|---|
+| Georgia | 1163 | 30.1 [27.7, 32.3] | -24.0 | 1.3 | 22.7 [20.2, 25.9] | -45.0 | -10.0 |
+| South Carolina | 1316 | 19.9 [17.8, 21.4] | 34.3 | 19.9 | 14.7 [13.1, 17.3] | 34.9 | 17.0 |
+| Delmarva | 266 | 25.4 [18.9, 34.0] | 31.1 | 25.9 | 13.7 [5.7, 22.6] | 29.2 | 22.1 |
+| Illinois | 158 | 15.2 [12.7, 18.2] | 25.4 | 15.1 | 15.4 [13.3, 18.2] | 26.4 | 15.0 |
+| Maine | 2012 | 11.0 [9.9, 11.9] | 13.4 | 8.8 | 9.3 [7.5, 10.7] | 15.1 | 9.0 |
+
+Mean distance over the five regions: 17 cm per year for mean height, 6 for tree tops. Without Georgia: 8.1 and 0.7. Sonoma has 20 such plots, too few. Radii of 50 and 150 km move no regional rate by more than 2.4 cm per year.
+
+### Plots by forest type, visits before the first survey (added after the plan)
 
 | region | hardwood plots | deciduous cells, mean height | deciduous cells, tree tops | softwood plots |
 |---|---|---|---|---|
@@ -39,6 +52,7 @@ Changes by land cover, with and without mapped forest loss, are in `effect.json`
 | Georgia (1061 cells) | 2% | 39% | -5.1 | -5.9 |
 | South Carolina (688 cells) | 22% | 8% | 3.1 | 4.8 |
 | Delmarva (41 cells) | 16% | 19% | 1.4 | 2.1 |
+| Illinois (1459 cells) | 17% | 14% | 2.0 | 1.2 |
 
 Using first returns only does not remove the Georgia drop, so it does not come from how a pulse is split into returns. These surfaces skip the pipeline's alignment step and differ from the scored label by 0.3 to 0.6 m per cell on average.
 

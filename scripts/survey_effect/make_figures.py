@@ -76,19 +76,25 @@ def panel_map(ax, states):
 
 
 def panel_rates(ax):
+    same = load("inventory_same_years.json")
     for r, v in load("effect.json").items():
-        x = 100 * v["inventory_rate_m_per_year"]
+        plots = same[r]["all"]
+        if "rate_m_per_year" not in plots:  # too few plots in Sonoma
+            continue
+        x = 100 * plots["rate_m_per_year"]
+        lo, hi = (100 * c for c in plots["ci95"])
         mean, top = (100 * v[k]["median"] for k in ("rate_mean", "rate_p95"))
-        ax.plot([x, x], [mean, top], color=GREY, lw=0.9, zorder=1)
+        ax.plot([x, x], [mean, top], color="#BBBBBB", lw=0.9, zorder=1)
+        ax.plot([lo, hi], [top, top], color=BLUE, lw=0.9, zorder=2)
         ax.plot(
             x, mean, REGIONS[r][1], color=ORANGE, mfc="white", ms=6, mew=1.3, zorder=2
         )
         ax.plot(x, top, REGIONS[r][1], color=BLUE, ms=6, zorder=3)
     ax.plot([0, 38], [0, 38], color=GREY, lw=0.8, ls="--", zorder=0)
     ax.axhline(0, color=DARK, lw=0.6, zorder=0)
-    ax.set_xlim(0, 26)
+    ax.set_xlim(0, 38)
     ax.set_ylim(-28, 38)
-    ax.set_xlabel("Inventory growth (cm yr$^{-1}$)")
+    ax.set_xlabel("Field plot growth (cm yr$^{-1}$)")
     ax.set_ylabel("LiDAR change (cm yr$^{-1}$)")
     ax.legend(
         handles=[

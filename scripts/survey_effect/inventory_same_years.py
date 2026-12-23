@@ -66,8 +66,10 @@ def main(fia, folder, dest):
         px, py = Transformer.from_crs(4326, epsg, always_xy=True).transform(
             p["LON"].to_numpy(), p["LAT"].to_numpy()
         )
-        p = p[cKDTree(d.to_numpy()).query(np.c_[px, py])[0] <= 100_000]
-        out[r] = {"all": summary(p)}
+        km = cKDTree(d.to_numpy()).query(np.c_[px, py])[0] / 1000
+        out[r] = {f"all_{k}km": summary(p[km <= k]) for k in (50, 150)}
+        p = p[km <= 100]
+        out[r]["all"] = summary(p)
         for name, (lo, hi) in K.TYPES.items():
             out[r][name] = summary(p[(p["type"] >= lo) & (p["type"] < hi)])
         print(r, json.dumps(out[r]), flush=True)

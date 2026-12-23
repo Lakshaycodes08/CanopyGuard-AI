@@ -1,5 +1,21 @@
 {
  "sonoma": {
+  "all_50km": {
+   "n_plots": 8
+  },
+  "all_150km": {
+   "n_plots": 36,
+   "rate_m_per_year": 0.10256294614201847,
+   "ci95": [
+    -0.008939253259391926,
+    0.16915779700265246
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.08333333333333333,
+   "median_visit_years": [
+    2016.5416666666667,
+    2021.875
+   ]
+  },
   "all": {
    "n_plots": 20
   },
@@ -14,6 +30,32 @@
   }
  },
  "maine": {
+  "all_50km": {
+   "n_plots": 1119,
+   "rate_m_per_year": 0.1035232602985495,
+   "ci95": [
+    0.09101551354550837,
+    0.11761068712092403
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.0035746201966041107,
+   "median_visit_years": [
+    2016.5416666666667,
+    2021.5416666666667
+   ]
+  },
+  "all_150km": {
+   "n_plots": 2464,
+   "rate_m_per_year": 0.10855227650161359,
+   "ci95": [
+    0.0991796015870826,
+    0.11643472731495043
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.0036525974025974025,
+   "median_visit_years": [
+    2016.5416666666667,
+    2021.5416666666667
+   ]
+  },
   "all": {
    "n_plots": 2012,
    "rate_m_per_year": 0.11032479706958345,
@@ -68,6 +110,32 @@
   }
  },
  "illinois": {
+  "all_50km": {
+   "n_plots": 51,
+   "rate_m_per_year": 0.15483034710932517,
+   "ci95": [
+    0.13375889271315458,
+    0.18435395153637804
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.0392156862745098,
+   "median_visit_years": [
+    2015.625,
+    2022.4583333333333
+   ]
+  },
+  "all_150km": {
+   "n_plots": 291,
+   "rate_m_per_year": 0.13565847766664468,
+   "ci95": [
+    0.11638562741670128,
+    0.1548630936998105
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.013745704467353952,
+   "median_visit_years": [
+    2015.625,
+    2022.4583333333333
+   ]
+  },
   "all": {
    "n_plots": 158,
    "rate_m_per_year": 0.15172217002023605,
@@ -102,6 +170,32 @@
   }
  },
  "delmarva": {
+  "all_50km": {
+   "n_plots": 113,
+   "rate_m_per_year": 0.2699784264119125,
+   "ci95": [
+    0.18556312481329126,
+    0.374401919992388
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.02654867256637168,
+   "median_visit_years": [
+    2012.7916666666667,
+    2019.2916666666667
+   ]
+  },
+  "all_150km": {
+   "n_plots": 605,
+   "rate_m_per_year": 0.27827249977204527,
+   "ci95": [
+    0.23901165914840256,
+    0.3354884491472829
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.03305785123966942,
+   "median_visit_years": [
+    2013.5416666666667,
+    2019.2916666666667
+   ]
+  },
   "all": {
    "n_plots": 266,
    "rate_m_per_year": 0.2544383334823386,
@@ -156,6 +250,32 @@
   }
  },
  "south_carolina": {
+  "all_50km": {
+   "n_plots": 538,
+   "rate_m_per_year": 0.20120231015631695,
+   "ci95": [
+    0.1724998872311416,
+    0.2349249184861449
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.011152416356877323,
+   "median_visit_years": [
+    2012.875,
+    2018.7083333333333
+   ]
+  },
+  "all_150km": {
+   "n_plots": 2251,
+   "rate_m_per_year": 0.21157031779669855,
+   "ci95": [
+    0.2003532506436388,
+    0.2298788969376462
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.023545091070635273,
+   "median_visit_years": [
+    2012.875,
+    2018.7916666666667
+   ]
+  },
   "all": {
    "n_plots": 1316,
    "rate_m_per_year": 0.19942992987078012,
@@ -210,6 +330,32 @@
   }
  },
  "georgia": {
+  "all_50km": {
+   "n_plots": 429,
+   "rate_m_per_year": 0.30137878398320456,
+   "ci95": [
+    0.2590966610198578,
+    0.3485631786770785
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.05128205128205128,
+   "median_visit_years": [
+    2012.125,
+    2018.4583333333333
+   ]
+  },
+  "all_150km": {
+   "n_plots": 2198,
+   "rate_m_per_year": 0.30106547614885515,
+   "ci95": [
+    0.28188021556786097,
+    0.31838558508216513
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.051865332120109194,
+   "median_visit_years": [
+    2012.125,
+    2018.4583333333333
+   ]
+  },
   "all": {
    "n_plots": 1163,
    "rate_m_per_year": 0.30137878398320456,
