@@ -28,6 +28,7 @@ from canopyguard.lidar import ept_nodes
 SEED, N_POINTS, N_TILES, DEPTH = 2030, 400, 40, 7
 MIN_FOREST, MAX_WETLAND, MIN_DENSITY, MIN_TILE_SHARE = 0.50, 0.15, 2.0, 0.40
 EXCLUDED_STATES = ("CA", "ME", "IL", "MD", "DE")
+MIN_GAP, MAX_GAP = 7, 9  # years between the survey years in the names
 LINE = re.compile(r"(\S+) (\d{4}) -> (\S+) (\d{4}) overlap km (\d+) (\d+)")
 
 
@@ -49,7 +50,7 @@ def candidates(list_path, tally_path):
     rows = [
         (a, b, int(overlap))
         for a, ya, b, yb, _, overlap in rows
-        if 7 <= int(yb) - int(ya) <= 9
+        if MIN_GAP <= int(yb) - int(ya) <= MAX_GAP
         and a[:2] not in EXCLUDED_STATES
         and not any(plain(a).startswith(t) or t.startswith(plain(a)) for t in tested)
     ]

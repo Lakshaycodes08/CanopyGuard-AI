@@ -1,0 +1,36 @@
+[
+ {
+  "rank": 1,
+  "a": "GA_Bryan_County_2010",
+  "b": "GA_Statewide_B5_2018",
+  "overlap": 36,
+  "forest_share": 0.27,
+  "wetland_share": 0.245,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 2,
+  "a": "SC_WilliamsburgCo_2008",
+  "b": "SC_Berkeley_2016",
+  "overlap": 29,
+  "forest_share": 0.1175,
+  "wetland_share": 0.755,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 3,
+  "a": "SC_YorkCo_2011",
+  "b": "SC_SavannahPeeDee_2_2019",
+  "overlap": 26,
+  "result": "no footprint overlap"
+ },
+ {
+  "rank": 4,
+  "a": "TN_ShelbyCo_2012",
+  "b": "TN_WestTN_B3_2019",
+  "overlap": 22,
+  "forest_share": 0.145,
+  "wetland_share": 0.1975,
+  "result": "fails land cover"
+ }
+]
