@@ -1,0 +1,50 @@
+{
+ "baseline_years": 9.944,
+ "constant_prediction_m": 1.8676055570839067,
+ "constant_rate_m_per_year": 0.18781230461423035,
+ "inventory_prediction_m": 1.913876053900517,
+ "inventory_rate_m_per_year": 0.19246541169554676,
+ "median_P2_prediction_m": 1.8599774593762175,
+ "missing_predictor_share": 0.0004307162195422102,
+ "n_blocks": 60,
+ "n_cells": 16252,
+ "n_tiles": 300,
+ "nlcd_shares": {
+  "41": 0.40007383706620725,
+  "42": 0.38376815161210925,
+  "43": 0.0827590450406104,
+  "90": 0.04996308146689638
+ },
+ "predictions_sha256": "9059a36d2f6bb587abdc32ff62e631407ff2d0063e4aaf935aa6f1fc45bcae4c",
+ "protocol": "docs/protocols/fifth_region_v9.md with amendments 1 to 4",
+ "region": "Harris County, Georgia",
+ "sealed_truth_sha256": "c46471cb2b6501a1d0fd3df35a3039e8c3faf77e192dd98e1eff5daf72770fcc",
+ "surveys": [
+  "GA_Harris_County_2010",
+  "GA_Central_2_2018"
+ ],
+ "terrain_check_georgia": {
+  "max_tile_difference_m": 1.2389978435445332,
+  "mean_abs_core_elevation_difference_m": 0.012804407046385888
+ },
+ "terrain_check_south_carolina": {
+  "max_tile_difference_m": 0.4524465089756511,
+  "mean_abs_core_elevation_difference_m": 0.0035998087942809556
+ },
+ "training_cells": {
+  "delmarva": 4251,
+  "illinois": 5547,
+  "maine": 15402,
+  "sonoma": 47952,
+  "south_carolina": 6212
+ },
+ "training_years": {
+  "delmarva": 8.92662,
+  "illinois": 8.05,
+  "maine": 7.997,
+  "sonoma": 8.96,
+  "south_carolina": 8.806979999999998
+ },
+ "v7_refit_max_abs_difference_m": 0.015579745915137888,
+ "v7_refit_mean_abs_difference_m": 4.964314927840464e-06
+}

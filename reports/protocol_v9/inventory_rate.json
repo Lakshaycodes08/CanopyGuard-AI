@@ -1,0 +1,67 @@
+{
+ "georgia": {
+  "50km": {
+   "n_plots": 494,
+   "available": true,
+   "rate_m_per_year": 0.18474526855856335,
+   "ci95": [
+    0.15776674834663043,
+    0.20893020474426316
+   ],
+   "mean_rate_m_per_year": 0.00223404185427291,
+   "share_without_canopy_trees_at_second_visit": 0.044534412955465584,
+   "median_first_height_m": 18.49681658520061,
+   "second_visit_years": [
+    1999.0,
+    2010.0
+   ],
+   "median_interval_years": 4.9166666666667425,
+   "plots_by_state": {
+    "GA": 342,
+    "AL": 152
+   }
+  },
+  "100km": {
+   "n_plots": 1309,
+   "available": true,
+   "rate_m_per_year": 0.19246541169554676,
+   "ci95": [
+    0.17645456097440754,
+    0.21717314920092382
+   ],
+   "mean_rate_m_per_year": -0.0030769312754267584,
+   "share_without_canopy_trees_at_second_visit": 0.04201680672268908,
+   "median_first_height_m": 19.06848661397959,
+   "second_visit_years": [
+    1999.0,
+    2010.0
+   ],
+   "median_interval_years": 5.0,
+   "plots_by_state": {
+    "GA": 796,
+    "AL": 513
+   }
+  },
+  "150km": {
+   "n_plots": 2366,
+   "available": true,
+   "rate_m_per_year": 0.21260942645904435,
+   "ci95": [
+    0.19274855910590838,
+    0.2295218360114716
+   ],
+   "mean_rate_m_per_year": 0.009754934263294547,
+   "share_without_canopy_trees_at_second_visit": 0.044801352493660185,
+   "median_first_height_m": 19.178119615575717,
+   "second_visit_years": [
+    1998.0,
+    2010.0
+   ],
+   "median_interval_years": 5.0,
+   "plots_by_state": {
+    "GA": 1408,
+    "AL": 958
+   }
+  }
+ }
+}

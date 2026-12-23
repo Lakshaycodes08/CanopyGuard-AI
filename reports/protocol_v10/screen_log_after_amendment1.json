@@ -1,0 +1,25 @@
+[
+ {
+  "rank": 1,
+  "a": "AL_TriCounty_2010",
+  "b": "AL_17Co_2_2020",
+  "overlap": 119,
+  "forest_share": 0.5825,
+  "wetland_share": 0.01,
+  "density_tile_share": 0.325,
+  "tiles": 40,
+  "result": "fails density"
+ },
+ {
+  "rank": 2,
+  "a": "NY_Columbia_Rensselaer_2016",
+  "b": "NY_Hudson_1_D22",
+  "overlap": 115,
+  "forest_share": 0.5725,
+  "wetland_share": 0.075,
+  "density_tile_share": 0.875,
+  "tiles": 40,
+  "result": "pass",
+  "epsg": 32618
+ }
+]

@@ -1,5 +1,8 @@
 """Protocol v9 lock step: fit P2, HEIGHT and CONST on the five open regions, write and hash the Georgia predictions.
 
+Amendment 4 adds two columns: INV (the inventory growth rate times the interval, from reports/protocol_v9/inventory_rate.json)
+and P2_INV (P2 shifted so that its median equals INV).
+
 No truth of the Georgia region is read. Before the lock is written, two checks must hold:
 - the same code, trained on the four v7 regions, reproduces the locked v7 predictions for South Carolina;
 - the Georgia table carries no label-like column.
@@ -117,11 +120,17 @@ def lock(work, archive):
     out["P2_equal"] = L.fit_predict(train, d, "l1", "w_equal", held_years)
     out["HEIGHT"] = height_only(train, d, held_years)
     out["CONST"] = rate * held_years
+    inventory = json.loads(
+        (REPO / "reports/protocol_v9/inventory_rate.json").read_text()
+    )["georgia"]["100km"]
+    inv = inventory["rate_m_per_year"] * held_years
+    out["INV"] = inv
+    out["P2_INV"] = out["P2_equal"] - out["P2_equal"].median() + inv
     (work / "lock").mkdir(exist_ok=True)
     dest = work / "lock/predictions.csv"
     out.to_csv(dest, index=False, float_format="%.6f")
     record = {
-        "protocol": "docs/protocols/fifth_region_v9.md with amendments 1 and 2",
+        "protocol": "docs/protocols/fifth_region_v9.md with amendments 1 to 4",
         "region": "Harris County, Georgia",
         "surveys": list(G.EPT),
         "predictions_sha256": C.sha256_file(dest),
@@ -132,6 +141,9 @@ def lock(work, archive):
         "baseline_years": held_years,
         "constant_rate_m_per_year": rate,
         "constant_prediction_m": rate * held_years,
+        "inventory_rate_m_per_year": inventory["rate_m_per_year"],
+        "inventory_prediction_m": inv,
+        "median_P2_prediction_m": float(out["P2_equal"].median()),
         "training_cells": {
             k: int(v) for k, v in train["region"].value_counts().items()
         },

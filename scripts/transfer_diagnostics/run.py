@@ -82,6 +82,7 @@ def fit_predict(
             "random_state": s,
             "num_leaves": leaves,
             "n_estimators": trees,
+            "n_jobs": 1,
         }
         m = lgb.LGBMRegressor(**params)
         m.fit(train[feats], train["rate"], sample_weight=train["w"])
