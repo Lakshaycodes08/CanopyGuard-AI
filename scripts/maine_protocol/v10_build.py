@@ -22,6 +22,7 @@ G.EPT = ("NY_Columbia_Rensselaer_2016", "NY_Hudson_1_D22")
 G.CRS, G.NAME, G.TAG = "EPSG:32618", "newyork", "ny"
 G.FOOTPRINT = G.REPO / "reports/protocol_v10/v10_footprint.wkt"
 G.FIRST_SURVEY = None
+G.STEP = 30  # tiles per batch, for memory only; the draw order and the first 300 stay the same
 G.SCRIPT = __file__
 
 
