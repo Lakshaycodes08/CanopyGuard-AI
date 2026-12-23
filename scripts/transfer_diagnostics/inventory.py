@@ -154,6 +154,7 @@ def main(fia, work, archive, out_path, only=None):
             "inventory": inv,
             "observed_median_rate_m_per_year": float(np.median(y) / years[r]),
             "constant_rate_m_per_year": float(const[0] / years[r]),
+            "P2_median_rate_m_per_year": float(np.median(p2) / years[r]),
             "mae": {
                 "zero": R.mae(y, 0 * y),
                 "CONST": R.mae(y, const),

@@ -64,6 +64,7 @@
   },
   "observed_median_rate_m_per_year": -0.001814609853875171,
   "constant_rate_m_per_year": 0.2492794137086602,
+  "P2_median_rate_m_per_year": 0.16378825371990238,
   "mae": {
    "zero": 1.3394390073046738,
    "CONST": 2.727619581725479,
@@ -295,6 +296,7 @@
   },
   "observed_median_rate_m_per_year": 0.13441328623233714,
   "constant_rate_m_per_year": 0.20956170186335402,
+  "P2_median_rate_m_per_year": 0.31616591481047734,
   "mae": {
    "zero": 1.9153037544107174,
    "CONST": 1.7184306164275611,
@@ -529,6 +531,7 @@
   },
   "observed_median_rate_m_per_year": 0.2536303354037267,
   "constant_rate_m_per_year": 0.16918679886004467,
+  "P2_median_rate_m_per_year": 0.17201157468831574,
   "mae": {
    "zero": 2.7151836518714263,
    "CONST": 2.0387579113493772,
@@ -766,6 +769,7 @@
   },
   "observed_median_rate_m_per_year": 0.3109758004709509,
   "constant_rate_m_per_year": 0.1528076253153749,
+  "P2_median_rate_m_per_year": 0.06915500282969149,
   "mae": {
    "zero": 3.5320721238768518,
    "CONST": 2.6036442809129605,
@@ -1003,6 +1007,7 @@
   },
   "observed_median_rate_m_per_year": 0.3427793920276872,
   "constant_rate_m_per_year": 0.15186948482538845,
+  "P2_median_rate_m_per_year": 0.14571901595991169,
   "mae": {
    "zero": 3.63539261127468,
    "CONST": 2.710121346708258,
