@@ -43,6 +43,7 @@ SURVEYS = {
     "georgia": ("EPSG:32616", "GA_Harris_County_2010", "GA_Central_2_2018"),
 }
 N_TILES, SEED, HALF, BUFFER, PX = 40, 42, 120.0, 20.0, 30
+BATCH = 5
 
 
 def centres(table):
@@ -126,10 +127,12 @@ def region(name, table):
         (x - HALF, y - HALF, x + HALF, y + HALF)
         for x, y in zip(c["x"], c["y"], strict=True)
     ]
-    raw_a, raw_b = fetch(ept_a, crs, boxes), fetch(ept_b, crs, boxes)
     pulses, rows = [], []
     for i, (tile, box) in enumerate(zip(c.index, boxes, strict=True)):
-        pts, dtm = (raw_a[i], raw_b[i]), []
+        if i % BATCH == 0:  # a few tiles at a time, to keep dense surveys in memory
+            some = boxes[i : i + BATCH]
+            raw_a, raw_b = fetch(ept_a, crs, some), fetch(ept_b, crs, some)
+        pts, dtm = (raw_a[i % BATCH], raw_b[i % BATCH]), []
         for p in pts:
             dtm.append(_rasterize_epoch(subset(p, p["cls"] == 2), box)["dtm"])
         stats = [pulse_stats(p, d, box) for p, d in zip(pts, dtm, strict=True)]

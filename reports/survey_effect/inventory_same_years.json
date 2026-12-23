@@ -1,0 +1,266 @@
+{
+ "sonoma": {
+  "all": {
+   "n_plots": 20
+  },
+  "softwood": {
+   "n_plots": 7
+  },
+  "oak_pine": {
+   "n_plots": 0
+  },
+  "hardwood": {
+   "n_plots": 12
+  }
+ },
+ "maine": {
+  "all": {
+   "n_plots": 2012,
+   "rate_m_per_year": 0.11032479706958345,
+   "ci95": [
+    0.09942671056451603,
+    0.1189907303338096
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.0034791252485089465,
+   "median_visit_years": [
+    2016.5416666666667,
+    2021.5416666666667
+   ]
+  },
+  "softwood": {
+   "n_plots": 791,
+   "rate_m_per_year": 0.12970020865105095,
+   "ci95": [
+    0.1137342642274854,
+    0.1457423685487754
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.0,
+   "median_visit_years": [
+    2016.625,
+    2021.625
+   ]
+  },
+  "oak_pine": {
+   "n_plots": 48,
+   "rate_m_per_year": 0.07592603521076308,
+   "ci95": [
+    0.0062784301535103275,
+    0.1867652041399252
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.020833333333333332,
+   "median_visit_years": [
+    2016.2083333333333,
+    2021.0416666666665
+   ]
+  },
+  "hardwood": {
+   "n_plots": 1172,
+   "rate_m_per_year": 0.09338360807862223,
+   "ci95": [
+    0.07505427355899347,
+    0.10742425901561707
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.005119453924914676,
+   "median_visit_years": [
+    2016.4583333333333,
+    2021.5416666666667
+   ]
+  }
+ },
+ "illinois": {
+  "all": {
+   "n_plots": 158,
+   "rate_m_per_year": 0.15172217002023605,
+   "ci95": [
+    0.1267570840826313,
+    0.18181189525710545
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.02531645569620253,
+   "median_visit_years": [
+    2015.5,
+    2022.4583333333333
+   ]
+  },
+  "softwood": {
+   "n_plots": 3
+  },
+  "oak_pine": {
+   "n_plots": 5
+  },
+  "hardwood": {
+   "n_plots": 150,
+   "rate_m_per_year": 0.15364613379362813,
+   "ci95": [
+    0.132572631151693,
+    0.1823826461068656
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.02666666666666667,
+   "median_visit_years": [
+    2015.5,
+    2022.4583333333333
+   ]
+  }
+ },
+ "delmarva": {
+  "all": {
+   "n_plots": 266,
+   "rate_m_per_year": 0.2544383334823386,
+   "ci95": [
+    0.18854337794902692,
+    0.33986419122015443
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.02631578947368421,
+   "median_visit_years": [
+    2013.2083333333333,
+    2019.2916666666667
+   ]
+  },
+  "softwood": {
+   "n_plots": 88,
+   "rate_m_per_year": 0.4675614607430466,
+   "ci95": [
+    0.376736098309402,
+    0.5528867129607629
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.056818181818181816,
+   "median_visit_years": [
+    2013.3333333333335,
+    2019.3333333333335
+   ]
+  },
+  "oak_pine": {
+   "n_plots": 38,
+   "rate_m_per_year": 0.18982467098073322,
+   "ci95": [
+    0.03893219044019986,
+    0.32735337498369765
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.0,
+   "median_visit_years": [
+    2013.1666666666665,
+    2019.375
+   ]
+  },
+  "hardwood": {
+   "n_plots": 140,
+   "rate_m_per_year": 0.1365598129952545,
+   "ci95": [
+    0.05660717145265792,
+    0.2256916975990646
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.014285714285714285,
+   "median_visit_years": [
+    2013.0,
+    2019.2916666666667
+   ]
+  }
+ },
+ "south_carolina": {
+  "all": {
+   "n_plots": 1316,
+   "rate_m_per_year": 0.19942992987078012,
+   "ci95": [
+    0.17832047656909858,
+    0.21437851429963808
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.018996960486322188,
+   "median_visit_years": [
+    2012.7916666666667,
+    2018.7916666666667
+   ]
+  },
+  "softwood": {
+   "n_plots": 290,
+   "rate_m_per_year": 0.33797371212864835,
+   "ci95": [
+    0.3020161418878886,
+    0.383616477230194
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.041379310344827586,
+   "median_visit_years": [
+    2012.9166666666665,
+    2018.5416666666667
+   ]
+  },
+  "oak_pine": {
+   "n_plots": 160,
+   "rate_m_per_year": 0.23679535999343987,
+   "ci95": [
+    0.20187165697109158,
+    0.271505624386896
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.01875,
+   "median_visit_years": [
+    2013.125,
+    2018.7916666666667
+   ]
+  },
+  "hardwood": {
+   "n_plots": 864,
+   "rate_m_per_year": 0.14707063278496735,
+   "ci95": [
+    0.13064314847195424,
+    0.17296904168073612
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.011574074074074073,
+   "median_visit_years": [
+    2012.7916666666667,
+    2018.7916666666667
+   ]
+  }
+ },
+ "georgia": {
+  "all": {
+   "n_plots": 1163,
+   "rate_m_per_year": 0.30137878398320456,
+   "ci95": [
+    0.27689292035609336,
+    0.32330761816463216
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.0412725709372313,
+   "median_visit_years": [
+    2012.125,
+    2018.4583333333333
+   ]
+  },
+  "softwood": {
+   "n_plots": 536,
+   "rate_m_per_year": 0.38792743279517566,
+   "ci95": [
+    0.36572008659370747,
+    0.4287010785472578
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.06716417910447761,
+   "median_visit_years": [
+    2012.125,
+    2018.4583333333333
+   ]
+  },
+  "oak_pine": {
+   "n_plots": 139,
+   "rate_m_per_year": 0.23754926538211635,
+   "ci95": [
+    0.19316969335318623,
+    0.29246944051111384
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.02158273381294964,
+   "median_visit_years": [
+    2012.125,
+    2018.375
+   ]
+  },
+  "hardwood": {
+   "n_plots": 481,
+   "rate_m_per_year": 0.22734608979268797,
+   "ci95": [
+    0.20206049617877325,
+    0.25867959773158306
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.016632016632016633,
+   "median_visit_years": [
+    2012.125,
+    2018.5416666666667
+   ]
+  }
+ }
+}

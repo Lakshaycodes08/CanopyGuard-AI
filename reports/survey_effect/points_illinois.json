@@ -1,0 +1,56 @@
+{
+ "surveys": [
+  "USGS_LPC_IL_Pike_ScottCo_2015_LAS_2017",
+  "IL_10CoNRCS_2_D23"
+ ],
+ "n_tiles": 40,
+ "pulses": {
+  "points_per_m2_a": 10.779461805555556,
+  "first_returns_per_m2_a": 6.199105902777777,
+  "first_share_a": 0.6016051386193046,
+  "returns_per_pulse_a": 1.6589042611799671,
+  "points_per_m2_b": 5.263350694444444,
+  "first_returns_per_m2_b": 3.8030208333333335,
+  "first_share_b": 0.770260570389891,
+  "returns_per_pulse_b": 1.817668265520344
+ },
+ "cells": {
+  "all": {
+   "n": 1611,
+   "label": 2.126052,
+   "all_dmean": 2.0125070250793,
+   "all_dp95": 1.4592975905314702,
+   "all_low_a": 0.22259887005649717,
+   "all_low_b": 0.14798206278026907,
+   "first_dmean": 1.2966502760110972,
+   "first_dp95": 1.2460860660640627,
+   "first_low_a": 0.18568232662192394,
+   "first_low_b": 0.14487632508833923
+  },
+  "deciduous": {
+   "n": 1459,
+   "label": 2.092085,
+   "all_dmean": 1.9857532005141891,
+   "all_dp95": 1.4424979092851302,
+   "all_low_a": 0.2080536912751678,
+   "all_low_b": 0.13935340022296544,
+   "first_dmean": 1.230881416831643,
+   "first_dp95": 1.2122986245857668,
+   "first_low_a": 0.17260579064587972,
+   "first_low_b": 0.1352405721716515
+  },
+  "evergreen": {
+   "n": 0,
+   "label": NaN,
+   "all_dmean": NaN,
+   "all_dp95": NaN,
+   "all_low_a": NaN,
+   "all_low_b": NaN,
+   "first_dmean": NaN,
+   "first_dp95": NaN,
+   "first_low_a": NaN,
+   "first_low_b": NaN
+  }
+ },
+ "rebuilt_against_label_mean_abs_difference_m": 0.19123905611500278
+}
