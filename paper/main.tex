@@ -735,6 +735,25 @@ Nested tuning, in which the search ran inside each outer training set only, gave
 \paragraph{Growth and the survey.}
 Two passes out of three could be read as success. The checks after Georgia suggest a more careful reading. The passes came from regions where the mean-height label rose faster than the tree tops and faster than field plots, and most or all of the gain could be had from one typical growth rate. In Georgia the same label fell while plots nearby grew, and every prediction of growth was marked wrong. Our screens did not catch this: Georgia passed on land cover, density and ground elevation, and both flights were in winter. Three cheap checks would have raised the flag before any model was scored: the share of first returns that reach the ground in each survey, the change at the tree tops beside the change of the mean, and the growth of nearby inventory plots by forest type. We suggest reporting all three with any repeat-LiDAR test of canopy change.
 
+The second check needs no field data. Across the five eastern regions the gap between the two LiDAR rates had the same sign and the same order as the error of mean height against the plots (Table~\ref{tab:checks}). Five regions are few, and a real change in canopy closure also opens such a gap, so it is a warning sign and not a correction.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{The three checks in numbers, post hoc. Ground share: 1~m pixels in deciduous cells whose highest first return lies below 2~m, first and second survey (40 tiles per region). The other columns are differences of median annual rates in cm per year, over cells that have both labels, so they differ by up to 0.3 from Table~\ref{tab:rates}.}\label{tab:checks}
+\begin{tabular}{lrrr}
+\toprule
+Region & Ground share (\%) & Mean height minus tree tops & Mean height minus field plots\\
+\midrule
+South Carolina & 22 to 8 & 14.2 & 14.2\\
+Illinois & 17 to 14 & 10.3 & 10.2\\
+Delmarva & 16 to 19 & 5.2 & 5.7\\
+Maine & 11 to 3 & 4.6 & 2.4\\
+Georgia & 2 to 39 & $-25.6$ & $-54.4$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \paragraph{Pooled training.}
 Training on several regions changed the outcome in the first two confirmatory regions: the Sonoma-only model
 failed on Delmarva and did no better than no change in South Carolina, and the pooled model passed in both. The gain
