@@ -23,7 +23,7 @@ were worse than assuming no change. A model trained on Sonoma, Maine and Illinoi
 on Delmarva by 0.351~m (95\% interval 0.250 to 0.452~m). In a fourth region in South Carolina, chosen without any growth data, a model trained on all four earlier regions
 improved it by 1.122~m (0.944 to 1.325~m). These are the two confirmatory results for pooled training. The models still
 under-predict growth (by 2.2 and 1.5~m), Delmarva's growth size had been seen when it was chosen, and 15\% of the
-South Carolina cells had no measured change. Calibration on locally measured blocks reduced errors far more, but did no better than a local median.
+South Carolina cells had no measured change. Baselines added after the truth was open show that one training-median growth rate beat the pooled model in Delmarva and matched it in Maine; the covariates added 0.20 and 0.32~m only in South Carolina and Illinois. Calibration on locally measured blocks reduced errors far more, but did no better than a local median.
 Measured canopy noise, after matching point density between flight-line sets as the pipeline does, accounts for roughly a quarter to over a third of the best zero-shot errors in Maine and Illinois. Removing
 terrain predictors, tested after results were known, changed three results beyond our reporting threshold, including one
 Maine result that moves from weak to above the margin. The results do not support corridor clearance forecasting.
@@ -529,6 +529,27 @@ The pooled model improved on no change by 1.122~m (95\% interval 0.944 to 1.325~
 
 Two points qualify this result. First, 1,072 of the 7,284 locked cells (14.7\%) have no measured change, far more than elsewhere: the 2020 survey leaves many 1~m pixels empty (30\% in the admitted tiles, against 20\% on Delmarva). Cells without a value may differ from the rest. Second, the first scoring run stopped, before computing any score, on a guard in the code that requires measured change for 90\% of predicted cells. A count of matches and missing values showed that every cell matched; the guard was replaced by that exact-match requirement in a dated amendment before the single scoring run. Margin, models, predictions and decision rule were unchanged.
 
+\subsection{Post hoc baselines for pooled training}\label{sec:posthoc-baselines}
+After every region's truth had been opened and scored, we added three baselines on exactly the scored cells (\texttt{reports/posthoc\_baselines}). They were not pre-registered and change no verdict. CONST predicts one number everywhere: the median annual change of the training regions (equal weight per region) times the held-out interval. HEIGHT is the pooled LightGBM setting with first-epoch height as its only input. The regional median uses the held-out truth, so it is a ceiling, not a method. The script first reproduces every registered pooled gain to three decimals.
+
+\begin{table}[ht]
+\centering
+\caption{Post hoc: gain over no change (m) on the scored cells of each held-out region, and pooled minus constant (95\% 5~km block-bootstrap interval). Source: \texttt{reports/posthoc\_baselines/posthoc\_baselines.json}.}\label{tab:posthoc}
+\begin{tabular}{lrrrrr}
+\toprule
+Held out & Pooled & CONST & HEIGHT & Pooled $-$ CONST & Regional median\\
+\midrule
+Delmarva & 0.351 & 0.658 & 0.576 & $-0.306$ [$-0.419$, $-0.190$] & 1.312\\
+South Carolina & 1.122 & 0.925 & 0.917 & $+0.196$ [0.055, 0.353] & 1.417\\
+Illinois & 0.588 & 0.269 & 0.271 & $+0.320$ [0.245, 0.399] & 0.772\\
+Maine & 0.182 & 0.253 & 0.256 & $-0.071$ [$-0.168$, 0.030] & 0.304\\
+Sonoma & $-0.485$ & $-0.859$ & $-0.917$ & $+0.375$ [0.331, 0.415] & 0.000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A constant growth rate beat the pooled model in Delmarva and tied it in Maine; the covariates added skill over the constant only in South Carolina and Illinois (Table~\ref{tab:posthoc}). The regional median beat every model. After shifting each prediction by its own regional median residual, the pooled model beat the regional median by 0.24~m in South Carolina, about 0.05~m in Delmarva and Illinois and not at all in Maine, and its Spearman correlation with observed change was 0.23 to 0.45 in the eastern regions and $-0.01$ in Sonoma. Blocks of 3 and 10~km change no sign. Most of the pooled gain over no change is therefore the regional growth level, not the per-cell pattern, and the Delmarva PASS must not be read as evidence that the covariates transfer.
+
 \subsection{Terrain sensitivity (protocol v5, part A)}\label{sec:terrain}
 Recomputing terrain on a buffered grid changed no decision label and no point estimate by more than 0.002~m, so the registered results stand. Removing the four terrain predictors altogether, a post hoc column because truth was already open, triggered the pre-set reporting rule (a changed label or a move above 0.05~m) in three cases: Illinois v3 squared-error zero-shot, $-0.125$ to $-0.058$~m (FAIL both); Illinois v4 absolute-error zero-shot, $+0.072$ to $+0.125$~m (WEAK both); and Maine v4 absolute-error zero-shot, $+0.140$ (WEAK) to $+0.174$~m (0.103 to 0.246~m, above the pass bar). The last does not replace the registered WEAK. The Maine first-sample row is compared with the loss-free lock (amendment 1 to v5).
 
@@ -660,9 +681,9 @@ loss-off improvement gate. In a zero-shot test in Central Maine, Sonoma-trained 
 the median prior with either fitted residual model.
 In a third region, Delmarva, the Sonoma-trained models failed, while a model trained on the three other regions beat no change by 0.351~m in the first confirmatory test, still under-predicting growth by about 2.2~m. In a second, South Carolina, chosen
 without growth data, a model trained on four regions beat no change by 1.122~m, still under-predicting by 1.5~m and
-with 15\% of cells unmeasured.
+with 15\% of cells unmeasured. Post hoc baselines show that most of these gains come from the regional growth level: a single training-median growth rate did better than the pooled model in Delmarva and as well in Maine (Section~\ref{sec:posthoc-baselines}).
 
-Inside Sonoma cross-validation, tuning, a full annual Landsat history, a 1D network and other model families all fall within about 0.02~m of the study model (Section~\ref{sec:capacity}), which points to label noise, not model capacity, as the limit; this was not tested between regions.
+Inside Sonoma cross-validation, tuning, a full annual Landsat history, a 1D network and other model families all fall within about 0.02~m of the study model (Section~\ref{sec:capacity}), so model capacity is not the lever on this data; whether the remaining error is measurement noise or unmodelled regional growth cannot be separated here, and the post hoc baselines point to the regional growth level. This was not tested between regions.
 
 \paragraph{Fresh-tile and local-calibration test.} On fresh tiles in both regions the absolute-error variant beat no change zero-shot but only weakly (WEAK in both). Calibrating on a few locally labelled blocks (each holding only the cells of the sampled tiles that fall in it, about 35 to 51 cells on average, and requiring measured change from the same region) reduced the error on average over random block draws (PASS in Illinois, WEAK in Maine at $K=10$), but single draws of five blocks were worse than no change by up to 0.46\,m (Illinois) and 1.13\,m (Maine), and Maine's interval at $K=20$ only just clears the margin (lower bound 0.1004\,m). A plain local median gave nearly the same point estimates as the Sonoma model with a local offset, although in Maine only the latter cleared the margin, and only from 20 blocks. The practical reading is that regional growth level, not the Sonoma-learned structure, drives accuracy, and that the Sonoma-trained model contributes little beyond a local median.
 
