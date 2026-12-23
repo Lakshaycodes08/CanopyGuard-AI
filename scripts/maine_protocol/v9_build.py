@@ -26,11 +26,15 @@ REPO = HERE.parents[1]
 EPT = ("GA_Harris_County_2010", "GA_Central_2_2018")
 CRS, SEED, DRAWS, N_TEST, STEP = "EPSG:32616", 2032, 3000, 300, 60
 NAME = "georgia"
+# amendment 3: the first survey stores seconds of the week, without a date. USGS metadata gives
+# 28 January to 19 March 2010 as the flight period; its midpoint is used.
+FIRST_SURVEY = ("2010-02-22", 53)
 
 
 def batch(work, lo, hi):
     from shapely import wkt
 
+    import canopyguard.evaluation.sierra_ept as E
     import canopyguard.evaluation.sierra_metadata as M
     import canopyguard.evaluation.sierra_snr_metrics as S
 
@@ -41,6 +45,12 @@ def batch(work, lo, hi):
         return original(footprint, *a, **k)[lo:hi]
 
     M.select_dispersed_tiles = draw
+    dated = E.gps_time_to_iso_and_doy
+
+    def date(seconds):
+        return FIRST_SURVEY if 0 <= seconds < 604800 else dated(seconds)
+
+    E.gps_time_to_iso_and_doy = date
     # outcome-blind: the gate table and verdict are never computed
     S.compute_scale_snr_table = lambda *a, **k: None
     S.evaluate_sierra_snr_gate = lambda *a, **k: None
