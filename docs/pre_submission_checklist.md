@@ -1,15 +1,32 @@
-# Pre-submission checklist (status 2026-12-18)
+# Pre-submission checklist (status 2026-12-24)
+
+The IGARSS 2027 paper is due on 11 January 2027.
+
+## Only the authors can fill these (red in the IGARSS draft)
+- [ ] Author spellings and order; department of each student author.
+- [ ] Corresponding author, e-mail addresses, ORCIDs.
+- [ ] Funding and acknowledgements, or "none".
+- [ ] AI-use disclosure: IEEE asks for the name of the system, where it was used and how much. State how the text was reviewed.
+- [ ] Rough download date of the Sonoma LiDAR.
+- [ ] Every co-author has read the paper and agrees to the submission.
+
+## Settled since 18 December
+- Repository address and the access dates of the five eastern regions are in the paper.
+- Template: the public paper kit asks for IEEEtran conference style on A4, four pages with references not counted. The draft follows it. The kit says nothing about anonymous review.
+- Both tables and the figures quoted in the results section of the IGARSS draft were compared with the result files in reports/protocol_v9, reports/posthoc_baselines and reports/survey_effect on 24 December. One rounding slip was corrected (mean change in Sonoma, -0.45 m).
+- New references (Begliomini 2026, Boudras 2026, Wasser 2013 and the survey-effect papers) were checked on Crossref or arXiv. Boudras 2026 was read in full.
+- Exact-phrase web searches of five sentences found no match outside this repository. This is a spot check, not a similarity report.
+
+## Open
+- [ ] New York (protocol v10) is locked. If it is scored, both papers need the result, pass or fail.
+- [ ] Optional archive deposit (Zenodo or OSF) of predictions and truth files.
+- [ ] The IGARSS text fills exactly four pages. After any edit, check that the acknowledgment is still on page 4.
+
+---
+
+# Earlier check (2026-12-18)
 
 This lists what was checked against a source on 2026-12-18, what rests on an earlier read, and what is still open. Nothing here was scored.
-
-## Items only the authors can fill (red [TO CONFIRM] in the IGARSS draft)
-- Author spellings and order; each student author's department.
-- Corresponding author, e-mail addresses, ORCIDs.
-- Funding and acknowledgements.
-- Repository URL and whether it is public at submission; any archive deposit (Zenodo or OSF).
-- Dates on which the 3DEP point clouds were downloaded.
-- AI-use disclosure: the system name, the level of human rewriting, and co-author review. IEEE asks that the system be named.
-- IGARSS template and any blind-review rule: only visible on the paper portal.
 
 ## Numbers
 Checked against the scored record files on 2026-12-18:

@@ -1,7 +1,9 @@
 # reports
 
 - maine_protocol/: locks, tile orders, results and noise floors for protocols v1 to v3 (Maine and Illinois).
-- protocol_v4/, protocol_v5/ (and protocol_v6/ later): one folder per protocol, each with lock files, admitted tile orders and result JSONs.
+- protocol_v4/ to protocol_v7/, protocol_v9/ and protocol_v10/: one folder per protocol, each with lock files, admitted tile orders and, once scored, result JSONs. v8 was never run. v10 is locked and not scored.
+- survey_effect/: post hoc check of the surveys behind the labels.
+- posthoc_baselines/, transfer_diagnostics/, model_improvement/, model_family_check/: other exploratory checks.
 - second_region/: repeat-LiDAR region search outputs (gate files, footprints, tile centres, tally).
 - claims_log.md and docs/claims_log_maine.md: where each number in the paper comes from.
 - Older single-file reports at this level (growth curve checks, label quality, LiDAR coverage, and similar) belong to the earlier Sonoma study and are kept as they were.

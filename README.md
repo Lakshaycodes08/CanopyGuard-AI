@@ -2,64 +2,49 @@
 
 [![CI](https://github.com/Lakshaycodes08/CanopyGuard-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Lakshaycodes08/CanopyGuard-AI/actions/workflows/ci.yml)
 
-CanopyGuard-AI forecasts, from an airborne LiDAR survey at t0 and open data
-available up to t0, which transmission-corridor spans will carry vegetation
-within clearance distance by t0 + k years, and ranks spans against cyclic,
-current-height-first and random allocation.
+Code, protocols and results for **"Is It Growth or the Survey? Cross-Region Tests of Canopy Height Change with Repeat Airborne LiDAR"**.
 
-The project is built as a reproducible research pipeline, not an application. Each stage reads files from disk and writes documented outputs that can be rerun independently.
+Models of canopy height change are usually tested in the region they were trained in. We train on repeat airborne LiDAR from some regions of the United States and test in others, against two simple guesses: nothing changed, and every stand grew at one typical rate. Protocols are fixed and predictions are hashed before a confirmatory region is scored, and each region is scored once.
 
-New to the project? Start with [`docs/START_HERE.md`](docs/START_HERE.md): the question, the results and where
-everything is. The description and pipeline below are the original corridor plan, kept for background.
+## What we found
 
-## Research goal
+| Region | Surveys | Pooled model against no change (m) | Verdict |
+|---|---|---|---|
+| Georgia, Harris County (confirmatory) | 2010, 2020 | -0.993 (-1.125 to -0.857) | FAIL |
+| South Carolina, Oconee County (confirmatory) | 2011, 2020 | 1.122 (0.944 to 1.325) | PASS |
+| Delmarva, Maryland (confirmatory) | 2012, 2021 | 0.351 (0.250 to 0.452) | PASS |
+| Illinois, Pike and Scott Counties | 2015, 2023 | 0.588 (0.478 to 0.701) | PASS |
+| Central Maine | 2015, 2023 | 0.182 (0.047 to 0.318) | WEAK |
+| Sonoma County, California | 2013, 2022 | -0.485 (-0.630 to -0.332) | UNDERPOWERED |
 
-The goal is a defensible journal paper. The research question, hypotheses,
-baselines, and evaluation rules are in
-[`reports/research_design.md`](reports/research_design.md) and are revised as
-evidence accumulates. The current manuscript direction is:
+Positive numbers mean a lower mean absolute error than assuming no change. Brackets are 95% intervals from resampling 5 km blocks. The truth in the last three regions was already open when these tests were written.
 
-> Span-level forecasting of vegetation encroachment on transmission corridors from airborne LiDAR and open earth-observation data, ranked against operational allocation baselines.
+- The Georgia loss comes from the surveys. Mean canopy height fell there while field plots nearby grew by about 30 cm a year, because the second survey saw deeper into leafless crowns.
+- Growth measured at the tree tops is closer to field plots of the same years, reliably so in Illinois, South Carolina and Georgia. Delmarva is uncertain and Maine is a tie.
+- With the tree-top label, no pooled model reliably beat one constant growth rate.
+- A sixth test region in New York is locked and has not been scored ([`reports/protocol_v10`](reports/protocol_v10/README.md)).
 
-## Data roles
+The survey analysis was done after the Georgia score and is marked as post hoc everywhere.
 
-- Sonoma County 2013, 2022 and 2023 airborne LiDAR: label source and
-  label-quality truth. The 2022 and 2023 pair is one year apart and measures
-  the detection noise floor.
-- Landsat 5/7/8 history to the forecast cutoff: as-of temporal predictors.
-- USGS 3DEP: terrain predictors and site quality.
-- LANDFIRE / Sonoma vegetation map: vegetation type stratification.
-- TerraClimate: climate normals and climatic water deficit.
-- CAL FIRE FRAP, MTBS: disturbance history before the cutoff.
-- GEDI: independent cross-check, not a training target.
-- OpenStreetMap power lines, cross-checked against California Energy
-  Commission transmission lines: span construction and voltage.
+## Where things are
 
-No source dated after its forecast cutoff enters a feature for that cutoff.
-`tests/test_truth_isolation.py` fails the build if a feature or model module
-imports the LiDAR package or references a truth path at or after its own
-epoch.
+| What | Where |
+|---|---|
+| Four-page paper and full manuscript | [`paper/igarss/`](paper/igarss), [`paper/main.tex`](paper/main.tex) |
+| Protocols and dated amendments | [`docs/protocols/`](docs/protocols/README.md) |
+| Hashes and results, one folder per protocol | [`reports/`](reports/README.md) |
+| Survey analysis | [`reports/survey_effect/`](reports/survey_effect/README.md), `scripts/survey_effect/` |
+| Build, lock and scoring code | `scripts/maine_protocol/` |
+| Short history of the project | [`docs/START_HERE.md`](docs/START_HERE.md) |
+| The original power-line plan | [`docs/corridor_plan.md`](docs/corridor_plan.md) |
 
-## Pipeline
+## Data
 
-```text
-LiDAR epochs -> matched CHMs -> co-registration -> label-quality noise floor
-LiDAR t0 structure + terrain + Landsat history + climate + fire + veg type
-                                        -> as-of feature store (per cutoff)
-feature store -> disturbance hazard head + conditional growth head
-              -> product benchmark
-              -> corridor spans -> span ranking -> output table and map
-```
+All inputs are public: USGS 3DEP and Sonoma County LiDAR, Landsat Collection 2, NLCD 2011, Hansen forest loss, and the USDA Forest Inventory and Analysis database.
 
-Every arrow is a file under `data/interim` or `data/processed`. Root data directories are present in git with `.gitkeep` files, but real data is ignored by git and should be tracked with DVC.
+The cell-level predictions and truth files are not in this repository; a public archive is planned. Their SHA-256 hashes are in the lock file of each protocol, so a copy can be checked against what was committed before scoring.
 
-## Dependency strategy
-
-`environment.yml` is the canonical dependency source and is what CI installs
-from. Use conda because the geospatial stack relies on compiled packages.
-
-A plain virtual environment also works for day-to-day development, since
-every dependency in `pyproject.toml` ships a wheel and needs no compiler:
+## Setup
 
 ```bash
 uv venv --python 3.11 --seed
@@ -68,105 +53,16 @@ uv pip install -e ".[dev]"
 make check
 ```
 
-`python -m venv` and `pip` work identically if uv is not installed. Keep
-`pyproject.toml` a subset of `environment.yml`, not an independent source: a
-dependency belongs in `environment.yml` first.
+`environment.yml` is the canonical dependency list and is what CI installs from. The model scripts also need the `models` extra (SciPy, scikit-learn, LightGBM). `python -m pytest` runs offline.
 
-Optional extras: `.[models]` adds SciPy, scikit-learn and LightGBM for the
-modelling stage. LightGBM needs an OpenMP runtime on macOS, so install that
-extra only when the modelling stage begins.
-
-`environment-lidar.yml` is separate and carries PDAL and GDAL. It is used
-only for the step that turns LiDAR point clouds into canopy height rasters.
-That step reads USGS 3DEP cloud-optimised point clouds over HTTPS by bounding
-box, so no point-cloud file is downloaded, and it normally runs on a hosted
-notebook rather than a laptop. Its outputs are small rasters consumed by the
-working environment.
+To score or check a locked region, point the script at its work folder:
 
 ```bash
-uv venv --python 3.11 --seed
-source .venv/bin/activate
-uv pip install -e ".[dev]"
-python -m pytest
+python scripts/maine_protocol/v10_score.py <work folder> check
 ```
 
-Do not add a second dependency source unless there is a concrete reason. A local `.venv` may exist on one machine for temporary execution, but it is ignored and is not the project setup path.
+This compares the files with the committed hashes and computes no score.
 
-## Checks
+## License
 
-```bash
-source .venv/bin/activate
-make check
-npm audit
-```
-
-On Windows without Make, `scripts/check.ps1` runs the same steps.
-
-The confirmed study area is northern Sonoma County. The first DVC stage records
-the Sentinel-2 tile-10SEH catalogue manifest. Processing is scoped to a
-corridor buffer plus a stratified tile sample, roughly 64 km2, and every
-required result runs on CPU.
-
-## DVC
-
-DVC is initialized in this repository. The remote is intentionally not
-configured yet because the NSUT storage target and scheduler details are
-pending. The access checklist and capacity estimate are in
-[`reports/hpc_readiness.md`](reports/hpc_readiness.md).
-
-After choosing storage, configure it with a command such as:
-
-```bash
-dvc remote add -d storage <remote-url>
-```
-
-Do not commit raw data. Use DVC for large data and model artifacts.
-
-## Project-local skills and Node files
-
-Two project-local paper skills are intentionally tracked under `.agents/skills`:
-
-- `research-paper-writer`
-- `firecrawl-research-papers`
-
-`package.json` and `package-lock.json` are present only to anchor `npm audit` to this repository. CanopyGuard-AI is still a Python research project and has no Node runtime dependency. `node_modules/` is ignored and must not be committed.
-
-Use the tracked skills for paper structure and literature discovery. Do not add tools that hide AI assistance, bypass a publisher policy, strip required provenance, or make authorship misleading. AI assistance must be disclosed according to the target venue policy.
-
-## Text hygiene
-
-Project prose should stay plain ASCII unless a technical term requires otherwise. Avoid em dashes, smart quotes, invisible Unicode, emoji, and decorative characters. This rule exists to keep code, CSVs, diffs, and manuscript files clean and reproducible. It must not be used as a provenance-removal or disclosure-evasion workflow.
-
-Run:
-
-```bash
-python scripts/check_text_hygiene.py
-```
-
-
-## Teammate setup
-
-New contributors should follow `CONTRIBUTING.md`. The short version is:
-
-```bash
-git clone https://github.com/Lakshaycodes08/CanopyGuard-AI.git
-cd CanopyGuard-AI
-uv venv --python 3.11 --seed
-source .venv/bin/activate
-uv pip install -e ".[dev]"
-make check
-```
-
-The expected empty data folders are tracked with `.gitkeep` files, so a fresh clone includes `data/raw`, `data/interim`, and `data/processed`.
-
-## Repository layout
-
-```text
-configs/                 YAML settings
-data/                    ignored data workspace with tracked placeholders
-src/canopyguard/         Python package
-scripts/                 thin command-line entrypoints
-tests/                   fast offline tests
-reports/                 claims log and figures
-paper/                   manuscript files
-```
+MIT, see [`LICENSE`](LICENSE).
