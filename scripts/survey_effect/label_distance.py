@@ -5,7 +5,7 @@ Post hoc; the same statistic and code as question H1 of protocol v10, applied to
 usage: label_distance.py CELLS_DIR OUT.json
 """
 
-# ruff: noqa: E402
+# ruff: noqa: E402, E501
 from __future__ import annotations
 
 import json
