@@ -34,18 +34,30 @@ crediting or blaming the model. The results do not support corridor clearance fo
 \end{abstract}
 
 \section{Introduction}
-Ineffective vegetation management was a major cause of the August 2003 North American blackout, and the North
-American Electric Reliability Corporation has since set a reliability standard for it \cite{gugel2018}. This
-motivates forecasts of canopy change, but this study has not measured conductor clearance or produced
-validated span rankings. The immediate question is narrower: does a simple
-vegetation-map-class increment improve a 2013-to-2022 height forecast over
-assuming no change, and does a height-dependent growth curve improve on that
-increment? The study uses 2013 airborne LiDAR and vegetation mapping at the
-forecast cutoff and reserves 2022 LiDAR for the outcome. Its contribution is a spatially blocked comparison of growth priors and
-pre-cutoff predictors against simple baselines, scored against an explicit
-measurement noise floor, with negative results reported, followed by a
-set of transfer tests in five further regions, each under a protocol frozen before scoring, and by a check of
-whether the change in the labels comes from the forest or from the two LiDAR surveys.
+Trees near power lines are one reason to forecast canopy height. Poor vegetation management was a major cause of the
+August 2003 blackout in North America, and a reliability standard for it now exists \cite{gugel2018}. A forecast is only
+of use to a utility or a forester if it works where no repeat measurement exists, and if it beats what anyone could guess
+without a model: that nothing changes, or that all stands grow at one typical rate. Studies of canopy change seldom report
+either comparison, and they usually test inside the region that supplied the training data.
+
+This paper asks three questions.
+\begin{enumerate}
+\item Does a model trained on repeat airborne LiDAR in one region predict canopy-height change in another better than no change?
+\item Does training on several regions help, and is the gain more than one constant growth rate would give?
+\item When a test fails or passes, does the result describe the forest, or the two LiDAR surveys behind the label?
+\end{enumerate}
+
+We began in Sonoma County, California, with a comparison of growth priors and predictors for 2013 to 2022 under spatially
+blocked evaluation and a measured noise floor. We then moved to Maine, Illinois, the Delmarva coastal plain, South Carolina
+and Georgia. Each transfer test ran under a protocol frozen before scoring, and in the last three regions the change data stayed sealed until
+the predictions were locked and their hashes published. The third question was not planned. It came from the failure in Georgia, and everything
+under it is post hoc.
+
+The contributions are: (i) transfer tests in five regions, with the failures reported beside the passes; (ii) constant growth and
+the forest inventory rate as baselines for canopy change, against which much of the apparent skill disappears; (iii) evidence from
+raw pulses and field plots of the same years that differences between surveys can exceed ten years of growth in mean canopy height,
+and a tree-top label that is less exposed to them; and (iv) a set of negative results on tuning, longer satellite series, climate and model families that
+show where further modelling effort did not pay. We have not measured conductor clearance and make no claim about it.
 
 \section{Related Work}\label{sec:related}
 
@@ -430,7 +442,7 @@ Maine & L4 class medians & $-0.338$ & $-0.093$ & 0.098 & 0.196 & 0.250 \\
 \caption{Improvement over no change in mean absolute error by number of calibration blocks $K$ (points: mean over 100 draws; bars: 95\% block-bootstrap interval; dashed line: 0.10\,m margin). Source: \texttt{reports/protocol\_v4}.}
 \end{figure}
 
-The primary decision, L2 against no change at $K=10$, is \textbf{PASS} in Illinois (0.679~m, 0.391 to 0.947~m) and \textbf{WEAK} in Maine (0.253~m, 0.078 to 0.425~m). The 95\% lower bound of L2 first exceeds 0.10~m at $K=5$ in Illinois and at $K=20$ in Maine; for the local median alone it does so at $K=5$ in Illinois and at no tested $K$ in Maine. At $K=10$, and after Holm correction, neither L2 nor L3 is distinguishably better than the local median in either region (L2 over L1: 0.013~m in Illinois and 0.034~m in Maine; adjusted $p=0.28$ and $0.08$), and class medians are worse than a single median. A single draw of ten blocks can still be worse than no change (L2 improvement ranged from $-0.13$ to 0.88~m in Illinois and from $-0.32$ to 0.33~m in Maine).
+The primary decision, L2 against no change at $K=10$, is \textbf{PASS} in Illinois (0.679~m, 0.391 to 0.947~m) and \textbf{WEAK} in Maine (0.253~m, 0.078 to 0.425~m). The 95\% lower bound of L2 first exceeds 0.10~m at $K=5$ in Illinois and at $K=20$ in Maine; for the local median alone it does so at $K=5$ in Illinois and at no tested $K$ in Maine. At $K=10$, and after Holm correction, neither L2 nor L3 is distinguishably better than the local median in either region (L2 over L1: 0.013~m in Illinois and 0.034~m in Maine; adjusted $p=0.28$ and $0.08$), and class medians are worse than a single median. A single draw of ten blocks can still be worse than no change (L2 improvement ranged from $-0.13$ to 0.88~m in Illinois and from $-0.32$ to 0.33~m in Maine), and single draws of five blocks lost by up to 0.46~m in Illinois and 1.13~m in Maine. Maine's lower bound at $K=20$ only just clears the margin (0.1004~m).
 
 \paragraph{What this does and does not show.}
 Calibration uses measured change from the tested region, so it is not a zero-shot forecast and needs repeat LiDAR or equivalent local measurements. A ``block'' here holds only the cells of the sampled tiles that fall in it (about 35 cells in Illinois and 51 in Maine on average), not a fully surveyed 25~km$^2$. Most of the gain comes from knowing the local typical change; the satellite model adds little to it.
@@ -720,6 +732,34 @@ Small neural network (MLP), one fixed setting & 1.563 & $-0.002$ [$-0.023$, $+0.
 Nested tuning, in which the search ran inside each outer training set only, gave no gain, and all outer folds preferred the L1 loss. Giving the model the full 2001--2012 annual Landsat series instead of two summaries changed error by at most 0.002~m, and a 1D network over that series was no better than boosted trees. (The series was rebuilt with the frozen composite rules and reproduces the table's 5-year NDVI mean on all 167,356 cells.) The only effect clearly different from zero is the Landsat summary itself, worth about 5~cm. CatBoost and the MLP were run at one untuned setting each. Every gap is at least ten times smaller than the measured canopy noise of 0.5 to 0.95~m (Table~\ref{tab:noise}), so none counts as an improvement. This is a negative result with a limit: it does not test climate, drought or region-aware features, which are nearly constant inside one 14 by 38~km area and need leave-one-region-out training on regions whose truth is already open. The reading we support is that, inside Sonoma, error is not limited by the model family or its settings; we do not claim it holds between regions.
 
 \section{Discussion}
+\paragraph{Growth and the survey.}
+Two passes out of three could be read as success. The checks after Georgia suggest a more careful reading. The passes came from regions where the mean-height label rose faster than the tree tops and faster than field plots, and most or all of the gain could be had from one typical growth rate. In Georgia the same label fell while plots nearby grew, and every prediction of growth was marked wrong. Our screens did not catch this: Georgia passed on land cover, density and ground elevation, and both flights were in winter. Three cheap checks would have raised the flag before any model was scored: the share of first returns that reach the ground in each survey, the change at the tree tops beside the change of the mean, and the growth of nearby inventory plots by forest type. We suggest reporting all three with any repeat-LiDAR test of canopy change.
+
+\paragraph{Pooled training.}
+Training on several regions changed the outcome in the first two confirmatory regions: the Sonoma-only model
+failed on Delmarva and did no better than no change in South Carolina, and the pooled model passed in both. The gain
+is about 10\% of the no-change MAE on Delmarva and 31\% in South Carolina, and the pooled model still under-predicts
+growth in both. The third confirmatory region, Georgia, reversed the picture (Section~\ref{sec:v9}). With a few locally measured blocks the error falls far more, but a local median does as well there, so repeat LiDAR in the target region remains the stronger route to a useful estimate.
+
+\paragraph{Transfer to Maine.}
+In the single Maine hold-out region, no Sonoma-trained model gave a useful prediction of canopy change. The formal pass is relative to a transferred class median that is itself worse than no change on Maine; the model does not beat no change, and models without satellite predictors are significantly worse than both baselines after Holm correction. Within Maine, a regional median captures most of the signal and no fitted model improves on it. These results indicate a limit on accuracy at 30~m that is partly measurement and partly predictability: measured canopy noise alone, with point density matched, would give an MAE of about 0.5 to 0.7~m in Maine, roughly a quarter to over a third of the best zero-shot error (Section~\ref{sec:budget}), and the rest is variation in growth and disturbance that our predictors do not capture. A confirmatory retest on 150 fresh tiles with the loss-free-trained model gave a small, statistically distinguishable gain over no change (0.085~m, interval 0.049 to 0.123~m) that does not reach the pre-set 0.10~m margin (WEAK). We therefore describe the loss-free variant as a modest, replicated improvement over no change, not as a useful predictor: a median fitted locally still did better than the transferred model. A second region did not confirm it: the same locked model was worse than no change in Illinois by 0.125~m (FAIL), with every transferred predictor under-predicting growth by about 2~m, and a median refit inside Illinois removed most of the error. We therefore cannot claim that Sonoma-trained models transfer to other forests; the Maine gain is better read as small, region-specific and not reproducible. The primary results come from one training box, 82 spatial blocks (Maine) and a protocol that ranked a transferred baseline against models trained on a different disturbance regime, so they do not show that transfer is impossible.
+
+\paragraph{Position relative to published work.}
+We do not compare our errors with those of published satellite models, because the quantities differ.
+Published height products report errors of several metres on static height (Section~\ref{sec:related}),
+whereas our gains over a type-median baseline are of the order of 0.1\,m on nine-year change.
+Two recent studies check satellite growth against repeat airborne LiDAR and agree with the scale
+problem we measure. Schwartz et al.\ find, for 10--15\,m trees, that 2020--2022 growth is captured at
+5\,km aggregation ($r^2=0.60$) but not at pixel scale ($r^2<0.1$ from 10 to 100\,m; MAE 0.82\,m at 10\,m)
+\cite{schwartz2025}. Gaber et al.\ report negative $R^2$ for every evaluated model on height increases
+alone, with a median label uncertainty of 1.1\,m in forest at 3\,m cells \cite{gaber2026}.
+Neither study reports a no-change or vegetation-type median baseline for growth, so
+we cannot say how much of their skill exceeds such a baseline. Our Sonoma noise floor, a 10\,m LoD95 of 0.235\,m measured on the 2022--2023 repeat pair in the Sonoma study box,
+is of the same order as the road-surface residual spread of 0.17--0.23\,m reported by Gaber et al.,
+although the two statistics differ in definition and cell size.
+
+
+\paragraph{Priors and residual models in Sonoma.}
 The measured contribution is a map-class median increment that improves
 on no change in the retrospectively screened forest population. The
 post hoc all-forest comparison does not show a reliable gain at the
@@ -754,34 +794,6 @@ The stage-two analysis plan appears before the fit in local Git
 history, but its commits were first pushed together after the fit;
 there is no independent server timestamp for the plan before fitting.
 
-\paragraph{Position relative to published work.}
-We do not compare our errors with those of published satellite models, because the quantities differ.
-Published height products report errors of several metres on static height (Section~\ref{sec:related}),
-whereas our gains over a type-median baseline are of the order of 0.1\,m on nine-year change.
-Two recent studies check satellite growth against repeat airborne LiDAR and agree with the scale
-problem we measure. Schwartz et al.\ find, for 10--15\,m trees, that 2020--2022 growth is captured at
-5\,km aggregation ($r^2=0.60$) but not at pixel scale ($r^2<0.1$ from 10 to 100\,m; MAE 0.82\,m at 10\,m)
-\cite{schwartz2025}. Gaber et al.\ report negative $R^2$ for every evaluated model on height increases
-alone, with a median label uncertainty of 1.1\,m in forest at 3\,m cells \cite{gaber2026}.
-Neither study reports a no-change or vegetation-type median baseline for growth, so
-we cannot say how much of their skill exceeds such a baseline. Our Sonoma noise floor, a 10\,m LoD95 of 0.235\,m measured on the 2022--2023 repeat pair in the Sonoma study box,
-is of the same order as the road-surface residual spread of 0.17--0.23\,m reported by Gaber et al.,
-although the two statistics differ in definition and cell size.
-
-
-\paragraph{Transfer to Maine.}
-In the single Maine hold-out region, no Sonoma-trained model gave a useful prediction of canopy change. The formal pass is relative to a transferred class median that is itself worse than no change on Maine; the model does not beat no change, and models without satellite predictors are significantly worse than both baselines after Holm correction. Within Maine, a regional median captures most of the signal and no fitted model improves on it. These results indicate a limit on accuracy at 30~m that is partly measurement and partly predictability: measured canopy noise alone, with point density matched, would give an MAE of about 0.5 to 0.7~m in Maine, roughly a quarter to over a third of the best zero-shot error (Section~\ref{sec:budget}), and the rest is variation in growth and disturbance that our predictors do not capture. A confirmatory retest on 150 fresh tiles with the loss-free-trained model gave a small, statistically distinguishable gain over no change (0.085~m, interval 0.049 to 0.123~m) that does not reach the pre-set 0.10~m margin (WEAK). We therefore describe the loss-free variant as a modest, replicated improvement over no change, not as a useful predictor: a median fitted locally still did better than the transferred model. A second region did not confirm it: the same locked model was worse than no change in Illinois by 0.125~m (FAIL), with every transferred predictor under-predicting growth by about 2~m, and a median refit inside Illinois removed most of the error. We therefore cannot claim that Sonoma-trained models transfer to other forests; the Maine gain is better read as small, region-specific and not reproducible. The primary results come from one training box, 82 spatial blocks (Maine) and a protocol that ranked a transferred baseline against models trained on a different disturbance regime, so they do not show that transfer is impossible.
-
-
-\paragraph{Pooled training.}
-Training on several regions changed the outcome in the first two confirmatory regions: the Sonoma-only model
-failed on Delmarva and did no better than no change in South Carolina, and the pooled model passed in both. The gain
-is about 10\% of the no-change MAE on Delmarva and 31\% in South Carolina, and the pooled model still under-predicts
-growth in both. The third confirmatory region, Georgia, reversed the picture (Section~\ref{sec:v9}). With a few locally measured blocks the error falls far more, but a local median does as well there, so repeat LiDAR in the target region remains the stronger route to a useful estimate.
-
-\paragraph{Growth and the survey.}
-Two passes out of three could be read as success. The checks after Georgia suggest a more careful reading. The passes came from regions where the mean-height label rose faster than the tree tops and faster than field plots, and most or all of the gain could be had from one typical growth rate. In Georgia the same label fell while plots nearby grew, and every prediction of growth was marked wrong. Our screens did not catch this: Georgia passed on land cover, density and ground elevation, and both flights were in winter. Three cheap checks would have raised the flag before any model was scored: the share of first returns that reach the ground in each survey, the change at the tree tops beside the change of the mean, and the growth of nearby inventory plots by forest type. We suggest reporting all three with any repeat-LiDAR test of canopy change.
-
 \section{Limitations}\label{sec:limits}
 \begin{itemize}
 \item \textbf{The survey check is post hoc.} It was planned after the Georgia score, and the tree-top label and the inventory level were chosen with all truth open. They need a region nobody has looked at. The 95th percentile still carries part of the effect in Georgia, and the cause of the difference between the surveys is not identified. The inventory measures dominant trees on displaced plots over a wider area, so its agreement with a label is a check on size and not a calibration.
@@ -813,25 +825,26 @@ against leaf-on imagery \cite{schwartz2025}.
 
 
 \section{Conclusion}
-A type-specific or pooled broad-group median height increment improves
-the retrospectively screened 2013--2022 p95 comparison over no change.
-The post hoc all-forest gain is smaller and uncertain at 2 km and 5 km.
-Height-dependent Chapman--Richards curves add no measurable benefit.
-Independent scientific
-review of the post hoc curve rule and validation of persistent-forest
-selection remain open before broader claims are made.
-The pre-specified ridge and LightGBM residual models fail their
-loss-off improvement gate. In a zero-shot test in Central Maine, Sonoma-trained models did not beat assuming no change, although the best one beat a Sonoma-trained class median by 0.201 m; within Maine a regional median beat no change and no fitted model beat it. A confirmatory retest on 150 fresh Maine tiles found that a model trained without loss-affected Sonoma cells beat no change by 0.085 m (interval 0.049 to 0.123 m), a small effect below the 0.10 m margin (WEAK). The same locked model failed in a second region, Illinois, where it was worse than no change by 0.125 m (FAIL), so the evidence does not support transfer of Sonoma-trained models, and locally fitted medians were better in both regions. These comparisons do not support replacing
-the median prior with either fitted residual model.
-In a third region, Delmarva, the Sonoma-trained models failed, while a model trained on the three other regions beat no change by 0.351~m in the first confirmatory test, still under-predicting growth by about 2.2~m. In a second, South Carolina, chosen
-without growth data, a model trained on four regions beat no change by 1.122~m, still under-predicting by 1.5~m and
-with 15\% of cells unmeasured. Post hoc baselines show that most or all of both gains could be had from a constant: a single training-median growth rate did better than the pooled model in Delmarva and as well in Maine (Section~\ref{sec:posthoc-baselines}).
+\textbf{One training region was not enough.} Inside Sonoma County a map-class median improved on no change in the screened
+population, and neither growth curves nor residual models added to it. Outside, no Sonoma-trained model gave a dependable gain: the best result on
+fresh Maine tiles was 0.085~m (0.049 to 0.123~m, WEAK), and the same locked model lost 0.125~m in Illinois (FAIL). The absolute-error variant
+gave WEAK gains in both regions and failed in Delmarva.
 
-In a third confirmatory region, Harris County in Georgia, the pooled model failed both registered tests. It did no better than the constant and was worse than no change by 0.993~m. The loss of height it was scored against came mostly from the surveys: tree tops barely moved, field plots nearby grew, and the second survey reached the ground through leafless crowns far more often. A label taken at the tree tops matched field plots of the same years in four of five eastern regions, and with it no pooled model reliably beat a constant growth rate. Before a model of canopy change is credited or blamed, the survey pair behind its labels should be checked.
+\textbf{Several training regions helped, but mostly by supplying a typical growth rate.} The pooled model beat no change by 0.351~m in Delmarva and
+1.122~m in South Carolina, and lost by 0.993~m in Georgia. It under-predicted growth by about 2.2 and 1.5~m where it passed, and in South Carolina
+15\% of the cells had no measured change. A single constant rate did better in Delmarva and as well in Maine and Georgia
+(Sections~\ref{sec:posthoc-baselines} and~\ref{sec:v9}).
 
-Inside Sonoma cross-validation, tuning, a full annual Landsat history, a 1D network and other model families all fall within about 0.02~m of the study model (Section~\ref{sec:capacity}), so model capacity is not the lever on this data; whether the remaining error is measurement noise or unmodelled regional growth cannot be separated here, and the post hoc baselines point to both the regional growth level and unexplained variation within regions. This was not tested between regions.
+\textbf{The label measured the surveys as well as the trees.} In Georgia the second survey reached the ground through leafless crowns far more often than the
+first, so mean height fell while tree tops barely moved and nearby plots grew. In four of five eastern regions
+change at the tree tops matched field plots of the same years. With that label no pooled model reliably beat a constant rate. This part is post hoc and
+needs a region nobody has looked at.
 
-\paragraph{Fresh-tile and local-calibration test.} On fresh tiles in both regions the absolute-error variant beat no change zero-shot but only weakly (WEAK in both). Calibrating on a few locally labelled blocks (each holding only the cells of the sampled tiles that fall in it, about 35 to 51 cells on average, and requiring measured change from the same region) reduced the error on average over random block draws (PASS in Illinois, WEAK in Maine at $K=10$), but single draws of five blocks were worse than no change by up to 0.46\,m (Illinois) and 1.13\,m (Maine), and Maine's interval at $K=20$ only just clears the margin (lower bound 0.1004\,m). A plain local median gave nearly the same point estimates as the Sonoma model with a local offset, although in Maine only the latter cleared the margin, and only from 20 blocks. The practical reading is that the Sonoma-trained model contributes little beyond a local median.
+\textbf{What would help next.} Tuning, annual Landsat series, a 1D network and other model families all fell within about 0.02~m of the study model
+inside Sonoma (Section~\ref{sec:capacity}); this was not tested between regions. Ten local blocks of repeat LiDAR reduced the error far more, but a plain local median did
+nearly as well, and single draws of five blocks could be worse than no change by up to 0.46~m in Illinois and 1.13~m in Maine
+(Section~\ref{sec:calibration}). Public inventory plots improved the growth level in four of six regions at no such cost. Before a model of canopy change is credited or blamed, the survey
+pair behind its labels should be checked.
 
 \section*{AI Assistance Disclosure}
 AI assistance (Anthropic Claude) was used for project planning, code drafting, analysis scripts, literature screening and manuscript drafting. Protocol decisions were delegated to the AI by the project lead and were fixed in committed documents before scoring; the owner approved the single scoring run for protocols v5 and v6. The authors must verify the final manuscript, claims, results,
