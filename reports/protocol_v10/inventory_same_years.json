@@ -1,0 +1,62 @@
+{
+ "newyork": {
+  "all_50km": {
+   "n_plots": 77,
+   "rate_m_per_year": 0.17427476050965923,
+   "ci95": [
+    0.1400351132344747,
+    0.20820252482047433
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.012987012987012988,
+   "median_visit_years": [
+    2015.375,
+    2022.375
+   ]
+  },
+  "all_150km": {
+   "n_plots": 299,
+   "rate_m_per_year": 0.1779018641365292,
+   "ci95": [
+    0.15498893546147074,
+    0.20100941923097815
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.016722408026755852,
+   "median_visit_years": [
+    2015.5416666666667,
+    2022.5416666666667
+   ]
+  },
+  "all": {
+   "n_plots": 192,
+   "rate_m_per_year": 0.18185053746831106,
+   "ci95": [
+    0.16210472899461287,
+    0.2113691264410541
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.010416666666666666,
+   "median_visit_years": [
+    2015.4583333333333,
+    2022.4583333333333
+   ]
+  },
+  "softwood": {
+   "n_plots": 18
+  },
+  "oak_pine": {
+   "n_plots": 8
+  },
+  "hardwood": {
+   "n_plots": 165,
+   "rate_m_per_year": 0.1779018641365292,
+   "ci95": [
+    0.15315852636527885,
+    0.20992935437210858
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.006060606060606061,
+   "median_visit_years": [
+    2015.4583333333333,
+    2022.4583333333333
+   ]
+  }
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "baseline_years": 6.82452,
+ "constants_m": {
+  "CONST": 0.8346582634279132,
+  "CONST_mean": 1.0012396372458734,
+  "CONST_mean_noGA": 1.2808551615428572,
+  "CONST_noGA": 0.9140642858576774
+ },
+ "inventory_prediction_m": 0.3625432759939944,
+ "inventory_rate_m_per_year": 0.053123630085924634,
+ "inventory_same_years": {
+  "all": {
+   "ci95": [
+    0.16210472899461287,
+    0.2113691264410541
+   ],
+   "median_visit_years": [
+    2015.4583333333333,
+    2022.4583333333333
+   ],
+   "n_plots": 192,
+   "rate_m_per_year": 0.18185053746831106,
+   "share_without_canopy_trees_at_second_visit": 0.010416666666666666
+  },
+  "all_150km": {
+   "ci95": [
+    0.15498893546147074,
+    0.20100941923097815
+   ],
+   "median_visit_years": [
+    2015.5416666666667,
+    2022.5416666666667
+   ],
+   "n_plots": 299,
+   "rate_m_per_year": 0.1779018641365292,
+   "share_without_canopy_trees_at_second_visit": 0.016722408026755852
+  },
+  "all_50km": {
+   "ci95": [
+    0.1400351132344747,
+    0.20820252482047433
+   ],
+   "median_visit_years": [
+    2015.375,
+    2022.375
+   ],
+   "n_plots": 77,
+   "rate_m_per_year": 0.17427476050965923,
+   "share_without_canopy_trees_at_second_visit": 0.012987012987012988
+  },
+  "hardwood": {
+   "ci95": [
+    0.15315852636527885,
+    0.20992935437210858
+   ],
+   "median_visit_years": [
+    2015.4583333333333,
+    2022.4583333333333
+   ],
+   "n_plots": 165,
+   "rate_m_per_year": 0.1779018641365292,
+   "share_without_canopy_trees_at_second_visit": 0.006060606060606061
+  },
+  "oak_pine": {
+   "n_plots": 8
+  },
+  "softwood": {
+   "n_plots": 18
+  }
+ },
+ "median_predictions_m": {
+  "P2": 0.7569457378637104,
+  "P2_INV": 0.3625432759939944,
+  "P2_INV_mean": 0.3625432759939944,
+  "P2_INV_mean_noGA": 0.3625432759939944,
+  "P2_INV_noGA": 0.36254327599399433,
+  "P2_mean": 1.2969601604937648,
+  "P2_mean_noGA": 1.3182206518236914,
+  "P2_noGA": 0.7980562109900999
+ },
+ "missing_predictor_share": 0.00024303305249513934,
+ "n_blocks": 96,
+ "n_cells": 12344,
+ "n_tiles": 291,
+ "nlcd_shares": {
+  "41": 0.6096889176928062,
+  "42": 0.05832793259883344,
+  "43": 0.1730395333765392,
+  "90": 0.07760855476344783
+ },
+ "predictions_sha256": "a3467757b73ed558bc52c19e88f2053b27175634a31709614793bd3f3f48140e",
+ "protocol": "docs/protocols/sixth_region_v10.md with its amendments",
+ "refit_difference_georgia_m": {
+  "mean": 0.0,
+  "p95": 0.0
+ },
+ "region": "Columbia and Rensselaer Counties, New York",
+ "sealed_truth_sha256": "ce185d81b6313b62cec6881e37fbfcfecd2adf5c11185e3124cc5783287a7163",
+ "surveys": [
+  "NY_Columbia_Rensselaer_2016",
+  "NY_Hudson_1_D22"
+ ],
+ "terrain_check": {
+  "max_tile_difference_m": 0.21111253864190171,
+  "mean_abs_core_elevation_difference_m": 0.004089301974403584
+ },
+ "training_cells": {
+  "delmarva": 4243,
+  "georgia": 15723,
+  "illinois": 5545,
+  "maine": 15387,
+  "sonoma": 47952,
+  "south_carolina": 6126
+ },
+ "training_years": {
+  "delmarva": 8.92662,
+  "georgia": 9.944,
+  "illinois": 8.05,
+  "maine": 7.997,
+  "sonoma": 8.96,
+  "south_carolina": 8.806979999999998
+ }
+}

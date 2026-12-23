@@ -1,0 +1,73 @@
+{
+ "newyork": {
+  "50km": {
+   "n_plots": 480,
+   "available": true,
+   "rate_m_per_year": 0.06377754265330615,
+   "ci95": [
+    0.04254471796877445,
+    0.08899252340984112
+   ],
+   "mean_rate_m_per_year": 0.024898425915729477,
+   "share_without_canopy_trees_at_second_visit": 0.008333333333333333,
+   "median_first_height_m": 21.311568376487685,
+   "second_visit_years": [
+    2008.0,
+    2016.0
+   ],
+   "median_interval_years": 4.9166666666667425,
+   "plots_by_state": {
+    "NY": 275,
+    "MA": 110,
+    "CT": 54,
+    "VT": 41
+   }
+  },
+  "100km": {
+   "n_plots": 1242,
+   "available": true,
+   "rate_m_per_year": 0.053123630085924634,
+   "ci95": [
+    0.03389797479208065,
+    0.06628511903859506
+   ],
+   "mean_rate_m_per_year": 0.014565545779409021,
+   "share_without_canopy_trees_at_second_visit": 0.007246376811594203,
+   "median_first_height_m": 21.488582403325935,
+   "second_visit_years": [
+    2008.0,
+    2016.0
+   ],
+   "median_interval_years": 5.0,
+   "plots_by_state": {
+    "NY": 683,
+    "MA": 214,
+    "VT": 186,
+    "CT": 159
+   }
+  },
+  "150km": {
+   "n_plots": 2061,
+   "available": true,
+   "rate_m_per_year": 0.05313515276951503,
+   "ci95": [
+    0.036432356576280925,
+    0.06405688893250072
+   ],
+   "mean_rate_m_per_year": 0.0112364780527157,
+   "share_without_canopy_trees_at_second_visit": 0.0077632217370208634,
+   "median_first_height_m": 21.19668467508254,
+   "second_visit_years": [
+    2008.0,
+    2016.0
+   ],
+   "median_interval_years": 5.0,
+   "plots_by_state": {
+    "NY": 1171,
+    "VT": 330,
+    "MA": 298,
+    "CT": 262
+   }
+  }
+ }
+}
