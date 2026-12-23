@@ -43,3 +43,13 @@ Still resting on secondary sources or earlier reads:
 - New references resolved on Crossref on 2026-12-23: Yu et al. 2004 (doi:10.1016/j.rse.2004.02.001), Naesset and Gobakken 2005 (doi:10.1016/j.rse.2005.04.001), Meyer and Pebesma 2021 (doi:10.1111/2041-210X.13650); Lang et al. 2023 author list (Lang, Jetz, Schindler, Wegner).
 - IGARSS bibliography is now in citation order and in one IEEE style.
 - Noise paragraph corrected: independent errors add in quadrature, and independent noise falls by 50% at 60 m and 67% at 90 m.
+
+### IGARSS 2027 format, checked against the public paper kit on 2026-12-23
+- Source: https://2027.ieeeigarss.org/papers/paper_kit.php and its LaTeX template (IEEEtran, conference, A4). The draft now uses the same class and options.
+- Limits: 800 words minimum, 4 pages maximum including figures; references are not counted. The draft is 4 pages with references.
+- Title: bold, all capitals, no math, no uncommon acronyms. Type: 10 to 12 pt, captions included. The official template itself sets captions at 8 pt; the draft follows the stricter written rule for captions and the table, and the template for the reference list.
+- No page numbers. Author order must match the submission form exactly.
+- Evaluation criteria: topic relevance; originality; methodology and research design; evaluation of results and conclusion; reference to previous work; correct use of English.
+- The kit and the submission page say nothing about anonymous review.
+- Deadline 11 January 2027, 23:59 AoE. If accepted: register by 30 April 2027 and present the paper.
+- IGARSS follows the IEEE rule on disclosing AI-generated content, so the disclosure stays.

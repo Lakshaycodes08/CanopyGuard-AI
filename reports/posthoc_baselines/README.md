@@ -35,8 +35,9 @@ Sonoma -0.485, South Carolina 1.122 m).
 | Sonoma | -0.485 | -0.859 | +0.375 [0.331, 0.415] | 0.000 |
 
 Gains over no change in metres. A single growth rate beats the pooled model in Delmarva and ties it
-in Maine; the covariates add skill over that constant in Illinois and South Carolina. In every region
-the error is dominated by the regional growth level. Block size (3, 5, 10 km) changes no sign; the one
+in Maine; the covariates add skill over that constant in Illinois and South Carolina. The regional
+growth level is one part of the error, not all of it: with the region's own median the MAE is still
+1.34 to 2.22 m, which is variation within regions that the pooled model barely explains. Block size (3, 5, 10 km) changes no sign; the one
 lower bound that crosses zero is Maine P2 against no change at 10 km (-0.011).
 
 Note: for Delmarva the S2 column of the v6 prediction file gives -0.215 m against no change, while the

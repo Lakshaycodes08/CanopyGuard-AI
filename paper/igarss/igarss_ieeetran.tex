@@ -1,87 +1,115 @@
-\documentclass[conference]{IEEEtran}
+% Class and options follow the official IGARSS 2027 LaTeX template (paper kit, 2027.ieeeigarss.org).
+\documentclass[conference,a4paper]{IEEEtran}
+\IEEEoverridecommandlockouts
 \usepackage{amsmath,booktabs,graphicx,cite,xcolor}
 % Visible placeholder for any fact not yet verified. Search the source for \todo.
 \newcommand{\todo}[1]{\textbf{\textcolor{red}{[TO CONFIRM: #1]}}}
 \hyphenation{LiDAR}
-\title{Beating No Change Is Not Enough: Pre-Specified Cross-Region Tests of Canopy-Height Change Models Against Repeat Airborne LiDAR}
+% The paper kit asks for 10 pt or larger everywhere, captions included; the class default is 8 pt.
+\usepackage{etoolbox}
+\makeatletter
+\pretocmd{\@makecaption}{\let\footnotesize\normalsize\let\scshape\normalfont}{}{}
+\makeatother
+\title{\textbf{\uppercase{Beyond No Change: Cross-Region\\Tests of Canopy Height Change\\Models with Airborne LiDAR}}}
 \author{\IEEEauthorblockN{Lakshay Rawat, Priyal Anand, Rehaan Delmotra,\\Satvik Bhat, Pankaj Khurana and Sushama Nagpal}
 \IEEEauthorblockA{Netaji Subhas University of Technology, New Delhi, India\\
 \todo{author spellings and order; department of each student author}\\
-Department of Biological Sciences and Engineering (P.\,Khurana); Department of Computer Science and Engineering (S.\,Nagpal)\\
+Department of Biological Sciences and Engineering (P.\,Khurana)\\ Department of Computer Science and Engineering (S.\,Nagpal)\\
 \todo{corresponding author, e-mail addresses and ORCIDs; none have been supplied}}}
 \begin{document}
 \maketitle
 \begin{abstract}
-Canopy-height change models are rarely tested outside the region they were trained in, and rarely against simple baselines. We trained gradient-boosted models on repeat airborne LiDAR from Sonoma County, California, and applied them without refitting in Maine, Illinois, coastal Maryland (Delmarva) and South Carolina, under protocols frozen and hashed before scoring, with 5\,km spatial block-bootstrap intervals. Trained on Sonoma alone, models gained at most 0.16\,m over assuming no change and were worse than no change in Delmarva ($-0.22$\,m). Models pooled over several regions beat no change in both regions held out before their truth was opened: by 0.35\,m (95\% interval 0.25 to 0.45) in Delmarva and 1.12\,m (0.94 to 1.33) in South Carolina. Baselines computed afterwards qualify this: one training-median growth rate applied everywhere beat the pooled model in Delmarva by 0.31\,m and matched it in Maine, while the per-cell covariates added 0.20 and 0.32\,m in South Carolina and Illinois. The held-out region's own median growth would beat every model, and a few locally measured blocks recover much of it. The main obstacle to transfer is the regional growth level, not the per-cell pattern or model capacity.
+Canopy height change models are rarely tested outside the region they were trained in, and rarely against simple baselines. We ask whether they beat assuming no change, and whether they beat assuming one typical growth rate. We trained gradient-boosted models on repeat airborne LiDAR from Sonoma County, California, and tested them without refitting in Maine, Illinois, Delmarva (Maryland) and South Carolina, under protocols frozen and hashed before scoring, with spatial block-bootstrap intervals. Trained on Sonoma alone, models gained at most 0.16\,m in mean absolute error over no change and were worse than no change in Delmarva ($-0.22$\,m). Models pooled over several regions beat no change in both confirmatory regions, by 0.35\,m (95\% interval 0.25 to 0.45) in Delmarva and 1.12\,m (0.94 to 1.33) in South Carolina. Baselines added afterwards qualify this. One growth rate, the median of the training regions, beat the pooled model by 0.31\,m in Delmarva and matched it in Maine; the pooled model was better by 0.20\,m in South Carolina and 0.32\,m in Illinois. Knowing a region's own median growth would have beaten every model, yet would still leave errors of 1.3 to 2.2\,m. Beating no change is therefore weak evidence of transfer, and constant-growth baselines should be reported beside it.
 \end{abstract}
-\begin{IEEEkeywords}canopy height change, airborne LiDAR, spatial transfer, baselines, pre-registration\end{IEEEkeywords}
+\begin{IEEEkeywords}canopy height, change prediction, airborne LiDAR, spatial transfer, baselines\end{IEEEkeywords}
 
 \section{Introduction}
 Forest-height and growth maps are usually validated against airborne LiDAR inside the training region. A forester or a utility asks something different: if a model trained where repeat LiDAR exists is applied unchanged elsewhere, does it beat assuming that nothing grew, and does it beat assuming that everything grew at a typical rate?
 
 We answer with tests fixed before scoring. Contributions: (i) zero-shot tests of single-region models in four regions; (ii) two confirmatory tests of models pooled over several regions; (iii) post hoc baselines, clearly separated from the registered tests, that split the pooled gain into a regional growth level and a per-cell pattern; (iv) a local-calibration experiment and a direct canopy-noise measurement that bound what the remaining error can be attributed to; (v) a record of every deviation and exclusion. These are spatial transfer tests, not temporal forecasts.
 
-\section{Related Work}
 Repeat airborne LiDAR has long been used to measure forest growth directly~\cite{yu2004,naesset2005}. Satellite canopy-height maps now exist at national and global scale~\cite{potapov2021,lang2023,tolan2024}, but change is harder: Schwartz et al.\ recover yearly growth only after aggregating to coarse areas~\cite{schwartz2025}, and Gaber et al.\ report negative $R^2$ on height increases and a median label uncertainty of 1.1\,m at 3\,m cells~\cite{gaber2026}. Neither reports a no-change baseline for growth. Random hold-outs overstate accuracy when data are spatially correlated~\cite{roberts2017,ploton2020}, and predictions outside the training feature space can fail~\cite{meyer2021}; we therefore hold out whole regions. We found no study that scores satellite-driven change models in held-out regions against no-change and constant-growth baselines, but our search was not exhaustive.
 
 \section{Data and Methods}
-\textbf{Labels and predictors.} Change labels are differences in mean canopy height of 30\,m forest cells (first-epoch mean height $\ge5$\,m) between two USGS 3DEP surveys~\cite{usgs3dep} 8 to 9 years apart (Table~\ref{tab:main}). Predictors are first-epoch mean and 95th-percentile height, canopy fraction, elevation, slope, aspect, topographic position and NLCD 2011 forest class~\cite{homer2015}, plus means and trends of Landsat 5/7~\cite{landsat} NDVI, NBR and SWIR1 over 12 pre-survey years. The Sonoma box (2013 to 2022) holds 61,293 forest cells; the 47,952 without Hansen forest loss~\cite{hansen2013} trained the Sonoma-only models. That filter was chosen after the first Maine sample had been seen and was frozen for every later protocol.
+\subsection{Labels and predictors}
+Change labels are differences in mean canopy height of 30\,m forest cells (first-epoch mean height $\ge5$\,m) between two USGS 3DEP surveys~\cite{usgs3dep} 8 to 9 years apart (Table~\ref{tab:main}). Predictors are first-epoch mean and 95th-percentile height, canopy fraction, elevation, slope, aspect, topographic position and NLCD 2011 forest class~\cite{homer2015}, plus means and trends of Landsat 5/7~\cite{landsat} NDVI, NBR and SWIR1 over 12 pre-survey years. The Sonoma box (2013 to 2022) holds 61,293 forest cells; the 47,952 without Hansen forest loss~\cite{hansen2013} trained the Sonoma-only models. That filter was chosen after the first Maine sample had been seen and was frozen for every later protocol.
 
-\textbf{Models.} LightGBM~\cite{ke2017} (300 trees, learning rate 0.05, 15 leaves, at least 200 cells per leaf, 0.8 row and column subsampling), trained on change per year with squared or absolute error, five seeds averaged; ridge regression~\cite{hoerl1970} was a registered comparator. Pooled models train on every other labelled region with equal total weight per region: Delmarva trained no model in the leave-one-region-out folds, and the South Carolina model used all four earlier regions (73,152 cells).
+\subsection{Models}
+LightGBM~\cite{ke2017} (300 trees, learning rate 0.05, 15 leaves, at least 200 cells per leaf, 0.8 row and column subsampling), trained with squared or absolute error; ridge regression~\cite{hoerl1970} was a registered comparator. Pooled models predict change per year with absolute error, average five seeds and train on every other labelled region with equal total weight per region: Delmarva trained no model in the leave-one-region-out folds, and the South Carolina model used all four earlier regions (73,152 cells).
 
-\textbf{Regions and sealing.} Maine and Illinois came from a search of 52 repeat-LiDAR pairs by a noise gate on ground and open surfaces; Maine was chosen after that gate had shown positive canopy change, so its choice is outcome-aware. Delmarva was drawn under a protocol frozen before any tile was built, but its overall growth had been seen in the gate. South Carolina was the first pair of an ordered list to pass screens on forest cover and point density, with no height or change computed. Tiles are 250\,m, drawn with fixed seeds, and each region's change was sealed until predictions were hashed (SHA-256). 3DEP project identifiers, acquisition dates and all code are in the repository protocols.
+\subsection{Regions and sealing}
+Maine and Illinois came from a search of 52 repeat-LiDAR pairs by a noise gate on ground and open surfaces; Maine was chosen after that gate had shown positive canopy change, so its choice is outcome-aware. Delmarva was drawn under a protocol frozen before any tile was built, but its overall growth had been seen in the gate. South Carolina was the first pair of an ordered list to pass screens on forest cover and point density, with no height or change computed. Tiles are 250\,m, drawn with fixed seeds, and each region's change was sealed until predictions were hashed (SHA-256). 3DEP project identifiers, acquisition dates and all code are in the repository protocols.
 
-\textbf{Scoring.} With $y_i$ the observed change of cell $i$, $\hat y_i$ the prediction and $n$ cells, the score is
+\subsection{Scoring}
+With $y_i$ the observed change of cell $i$, $\hat y_i$ the prediction and $n$ cells, the score is
 \begin{equation}
 \Delta=\frac{1}{n}\sum_{i=1}^{n}|y_i|-\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat y_i|,
 \end{equation}
 the mean absolute error (MAE) of no change minus that of the model. Intervals are 95\% percentiles of a paired cluster bootstrap over 5\,km grid blocks~\cite{kunsch1989} (10,000 draws, seed 42). PASS: lower bound above 0.10\,m, a practical margin (about 1.2\,cm per year) fixed before any scoring by judgment; WEAK: lower bound above 0 or point above 0.10\,m; FAIL otherwise; UNDERPOWERED below 60 blocks. Secondary comparisons use Holm correction~\cite{holm1979}.
 
-\textbf{Local calibration.} For $K\in\{2,5,10,20,40\}$ random 5\,km calibration blocks (100 draws per $K$), test blocks within 1\,km were dropped, and we compared the local median, the Sonoma model plus its local median residual, and a local class median. The primary test was the calibrated model at $K=10$.
+\subsection{Local calibration}
+For $K\in\{2,5,10,20,40\}$ random 5\,km calibration blocks (100 draws per $K$), test blocks within 1\,km were dropped, and we compared the local median, the Sonoma model plus its local median residual, and a local class median. The primary test was the calibrated model at $K=10$.
 
-\textbf{Post hoc baselines.} After all truth was open we added, on the scored cells: a constant growth rate (equal-weighted median annual change of the training regions times the interval), a height-only LightGBM with the pooled model's settings, and the held-out region's own median change, which uses the truth and is a ceiling, not a method. These are not registered and change no verdict.
+\subsection{Post hoc baselines}
+After all truth was open we added, on the scored cells: a constant growth rate (equal-weighted median annual change of the training regions times the interval), a height-only LightGBM with the pooled model's settings, and the held-out region's own median change, which uses the truth and is a ceiling, not a method. These are not registered and change no verdict.
 
 \begin{table*}[t]
-\centering\scriptsize
-\caption{Pooled training, one row per held-out region: gain over no change (m) on the scored cells, 95\% block-bootstrap interval. Constant, pooled minus constant and own median are post hoc. Own median uses the held-out truth. Mean $y$: mean observed change; B0: no change. The Sonoma-only model is the locked comparator on the same cells.}\label{tab:main}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lllrrrrrrr}
+\centering\normalsize
+\caption{One row per held-out region. All gains are reductions in MAE (m) relative to no change on the scored cells, except ``Pooled vs constant'', which is the gain of the pooled model over the constant. Brackets: 95\% block-bootstrap intervals. Asterisk: confirmatory region; in the others the truth was already open. $\bar{y}$: mean observed change. Constant and own median are post hoc; the own median uses held-out truth. UNDER.: underpowered.}\label{tab:main}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrcccr@{}}
 \toprule
-Held out & Surveys & Status & Cells/blocks & Mean $y$ & B0 MAE & Sonoma-only & Pooled (verdict) & Pooled $-$ constant & Own median\\
+Region & Cells & $\bar{y}$ & No-change & Sonoma & Constant & Pooled & Registered & Pooled vs & Own\\
+(surveys) & (blocks) & (m) & MAE (m) & only & growth & model & verdict & constant & median\\
 \midrule
-Delmarva & 2012, 2021 & confirmatory & 4,251 / 61 & $+2.66$ & 3.53 & $-0.219$ & 0.351 [0.250, 0.452] PASS & $-0.306$ [$-0.419$, $-0.190$] & 1.312\\
-South Carolina & 2011, 2020 & confirmatory & 6,212 / 71 & $+2.99$ & 3.64 & $-0.007$ & 1.122 [0.944, 1.325] PASS & $+0.196$ [0.055, 0.353] & 1.417\\
-Illinois & 2015, 2023 & truth open & 5,547 / 108 & $+1.89$ & 2.72 & 0.069 & 0.588 [0.478, 0.701] PASS & $+0.320$ [0.245, 0.399] & 0.772\\
-Maine & 2015, 2023 & truth open & 15,402 / 176 & $+0.52$ & 1.92 & 0.155 & 0.182 [0.047, 0.318] WEAK & $-0.071$ [$-0.168$, 0.030] & 0.304\\
-Sonoma & 2013, 2022 & truth open & 47,952 / 24 & $-0.46$ & 1.34 & --- & $-0.485$ [$-0.630$, $-0.332$] & $+0.375$ [0.331, 0.415] & 0.000\\
+Delmarva* & 4,251 & 2.66 & 3.53 & $-0.219$ & 0.658 & 0.351 & PASS & $-0.306$ & 1.312\\
+(2012, 2021) & (61) & & & & & [0.250, 0.452] & & [$-0.419$, $-0.190$] &\\[2pt]
+South Carolina* & 6,212 & 2.99 & 3.64 & $-0.007$ & 0.925 & 1.122 & PASS & 0.196 & 1.417\\
+(2011, 2020) & (71) & & & & & [0.944, 1.325] & & [0.055, 0.353] &\\[2pt]
+Illinois & 5,547 & 1.89 & 2.72 & 0.069 & 0.269 & 0.588 & PASS & 0.320 & 0.772\\
+(2015, 2023) & (108) & & & & & [0.478, 0.701] & & [0.245, 0.399] &\\[2pt]
+Maine & 15,402 & 0.52 & 1.92 & 0.155 & 0.253 & 0.182 & WEAK & $-0.071$ & 0.304\\
+(2015, 2023) & (176) & & & & & [0.047, 0.318] & & [$-0.168$, 0.030] &\\[2pt]
+Sonoma & 47,952 & $-0.46$ & 1.34 & --- & $-0.859$ & $-0.485$ & UNDER. & 0.375 & 0.000\\
+(2013, 2022) & (24) & & & & & [$-0.630$, $-0.332$] & & [0.331, 0.415] &\\[2pt]
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \section{Results}
-\textbf{Single-region training.} On the first Maine sample (4,777 cells, 82 blocks) no Sonoma model beat no change (MAE 1.762\,m; best $-0.073$\,m, interval $-0.161$ to 0.010). The registered verdict was PASS only because the registered comparator, a Sonoma class median, was itself worse than no change (2.037\,m); we report this sample as no gain. A frozen retest on a second Maine sample (150 tiles, 7,128 cells, 117 blocks) gave 0.085\,m (0.049 to 0.123; WEAK). In Illinois (2,733 cells, 84 blocks) the same model was worse than no change by 0.125\,m (FAIL); its absolute-error variant gained 0.066\,m (0.032 to 0.102). On a third set of fresh tiles the absolute-error model gained 0.072\,m in Illinois and 0.140\,m in Maine (WEAK in both). In Delmarva the Sonoma-only model was worse than no change ($-0.219$\,m, $-0.298$ to $-0.137$; FAIL), and in South Carolina it did no better ($-0.007$\,m). Every transferred model under-predicted growth.
+\subsection{Single-region training}
+On the first Maine sample (4,777 cells, 82 blocks) no Sonoma model beat no change (MAE 1.762\,m; best $-0.073$\,m, interval $-0.161$ to 0.010). The registered verdict was PASS only because the registered comparator, a Sonoma class median, was itself worse than no change (2.037\,m); we report this sample as no gain. A frozen retest on a second Maine sample (150 tiles, 7,128 cells, 117 blocks) gave 0.085\,m (0.049 to 0.123; WEAK). In Illinois (2,733 cells, 84 blocks) the same model was worse than no change by 0.125\,m (FAIL); its absolute-error variant gained 0.066\,m (0.032 to 0.102). On a third set of fresh tiles the absolute-error model gained 0.072\,m in Illinois and 0.140\,m in Maine (WEAK in both). In Delmarva the Sonoma-only model was worse than no change ($-0.219$\,m, $-0.298$ to $-0.137$; FAIL), and in South Carolina it did no better ($-0.007$\,m). Every transferred model under-predicted growth.
 
-\textbf{Pooled training (Table~\ref{tab:main}).} Pooled models passed in both confirmatory regions, by 0.351\,m in Delmarva and 1.122\,m in South Carolina (MAE 3.18 and 2.51\,m), and beat the Sonoma-only model there by 0.571 and 1.129\,m. Both still under-predicted growth, by 2.19 and 1.54\,m on average. Illinois and Maine, whose truth was already open, gave 0.588\,m (PASS) and 0.182\,m (WEAK). In Sonoma, which saw a median change of $-0.02$\,m, the pooled model was worse than no change by 0.485\,m; with 24 blocks this is underpowered under our rule, but its interval excludes zero, so it is a clear negative result in a region where trees did not grow on balance. Each region was scored once.
+\subsection{Pooled training}
+Pooled models passed in both confirmatory regions, by 0.351\,m in Delmarva and 1.122\,m in South Carolina (MAE 3.18 and 2.51\,m), and beat the Sonoma-only model there by 0.571 and 1.129\,m. Both still under-predicted growth, by 2.19 and 1.54\,m on average. Illinois and Maine, whose truth was already open, gave 0.588\,m (PASS) and 0.182\,m (WEAK). In Sonoma, which saw a median change of $-0.02$\,m, the pooled model was worse than no change by 0.485\,m; with 24 blocks this is underpowered under our rule, but its interval excludes zero, so it is a clear negative result in a region where trees did not grow on balance. Each registered test was scored once.
 
-\textbf{Post hoc: level versus pattern.} A single training-median growth rate did better than the pooled model in Delmarva (pooled minus constant $-0.306$\,m) and as well in Maine, where the height-only model was also as good. Only in South Carolina and Illinois did the covariates add skill over the constant (0.196 and 0.320\,m). The held-out region's own median would have gained more than any model everywhere (Table~\ref{tab:main}). After shifting each prediction by its regional median residual, the pooled model beat the own median by 0.24\,m in South Carolina, about 0.05\,m in Delmarva and Illinois and not at all in Maine; its Spearman correlation with observed change was 0.23 to 0.45 in the eastern regions and $-0.01$ in Sonoma. Repeating the comparisons with 3 and 10\,km blocks changed no sign.
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figs/fig_igarss_baselines.pdf}\caption{Gain over no change by held-out region, with 95\% block-bootstrap intervals. Asterisks: confirmatory regions. The constant and own median are post hoc. Dashed: 0.10\,m margin.}\label{fig:base}\end{figure}
 
-\textbf{Local calibration (Fig.~\ref{fig:curve}).} With ten local blocks the calibrated model beat no change by 0.679\,m (0.391 to 0.947; PASS) in Illinois and 0.253\,m (0.078 to 0.425; WEAK) in Maine. The local median alone gave most of this; adding the Sonoma model changed MAE by at most 0.04\,m and was not significant after Holm correction. Single draws were risky: with five blocks some were worse than no change by up to 1.1\,m (Maine), and the draw-to-draw standard deviation at $K=10$ was 0.15\,m (Illinois) and 0.10\,m (Maine). In Delmarva, calibration with ten blocks gained 1.315\,m but was not distinguishable from a local median (difference 0.056\,m, $-0.018$ to 0.131).
+\subsection{Post hoc: level versus pattern}
+A single training-median growth rate did better than the pooled model in Delmarva (gain of pooled over constant $-0.306$\,m; Fig.~\ref{fig:base}) and as well in Maine, where the height-only model was also as good. Only in South Carolina and Illinois did the covariates add skill over the constant (0.196 and 0.320\,m). The held-out region's own median would have gained more than any model everywhere (Table~\ref{tab:main}), but it still leaves an MAE of 1.34 to 2.22\,m, which is variation within regions that no predictor here explains. After shifting each prediction by its regional median residual, the pooled model beat the own median by 0.24\,m in South Carolina, about 0.05\,m in Delmarva and Illinois and not at all in Maine; its Spearman correlation with observed change was 0.23 to 0.45 in the eastern regions and $-0.01$ in Sonoma. Repeating the comparisons with 3 and 10\,km blocks changed no sign, although with 10\,km blocks the Maine gain over no change was no longer distinguishable from zero ($-0.011$ to 0.379).
 
-\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figs/fig_v4_curve.pdf}\caption{Gain over no change by number of local calibration blocks, fresh tiles in Illinois and Maine (95\% intervals over draws; dashed: 0.10\,m margin).}\label{fig:curve}\end{figure}
+\subsection{Local calibration}
+With ten local blocks the calibrated model beat no change by 0.679\,m (0.391 to 0.947; PASS) in Illinois and 0.253\,m (0.078 to 0.425; WEAK) in Maine. The local median alone gave most of this; adding the Sonoma model changed MAE by at most 0.04\,m and was not significant after Holm correction. Single draws were risky: with five blocks some were worse than no change by up to 1.1\,m (Maine), and the draw-to-draw standard deviation at $K=10$ was 0.15\,m (Illinois) and 0.10\,m (Maine). In Delmarva, calibration with ten blocks gained 1.315\,m but was not distinguishable from a local median (difference 0.056\,m, $-0.018$ to 0.131).
 
-\textbf{Measurement noise.} From flight-line repeatability within each survey, with point density matched as in the pipeline, noise alone would give a change MAE of about 0.5 to 0.7\,m in Maine and 0.7 to 0.95\,m in Illinois. Independent errors add in quadrature, so if the error shapes are similar, removing this noise would lower the best zero-shot MAEs (1.97 and 2.62\,m) by only about 0.07 to 0.18\,m. Between-epoch sensor and season effects are not measured, Delmarva had too few overlapping cells to measure, and the Maine estimate rests on few cells. At 60 and 90\,m cells the noise fell by 19 to 27\%, against 50 and 67\% for independent noise, so part of it is spatially correlated.
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figs/fig_igarss_calibration.pdf}\caption{Gain over no change by number of local calibration blocks on fresh tiles. Errors are averaged over 100 calibration draws; bars are 95\% block-bootstrap intervals. Dashed: 0.10\,m margin.}\label{fig:curve}\end{figure}
 
-\textbf{Sensitivity.} Buffered terrain changed no estimate by more than 0.002\,m. Removing terrain features moved one registered result across a threshold (Maine, fresh tiles, 0.140 to 0.174\,m, WEAK to PASS; post hoc). In South Carolina 1,072 of 7,284 cells (14.7\%) had no measured change because of empty pixels in the 2020 survey; a first scoring run stopped on a 90\% coverage guard in the code before any score, and a dated amendment replaced it with an every-cell-must-match rule before the single scoring run. In Delmarva 86 of 4,337 cells had no measured change.
+\subsection{Measurement noise}
+From flight-line repeatability within each survey, with point density matched as in the pipeline, noise alone would give a change MAE of about 0.5 to 0.7\,m in Maine and 0.7 to 0.95\,m in Illinois. Independent errors add in quadrature, so if the error shapes are similar, removing this noise would lower the best zero-shot MAEs (1.97 and 2.62\,m) by only about 0.07 to 0.18\,m. Between-epoch sensor and season effects are not measured, Delmarva had too few overlapping cells to measure, and the Maine estimate rests on few cells. At 60 and 90\,m cells the noise fell by 19 to 27\%, against 50 and 67\% for independent noise, so part of it is spatially correlated.
+
+\subsection{Sensitivity}
+Buffered terrain changed no estimate by more than 0.002\,m. Removing terrain features moved one registered result across a threshold (Maine, fresh tiles, 0.140 to 0.174\,m, WEAK to PASS; post hoc). In South Carolina 1,072 of 7,284 cells (14.7\%) had no measured change because of empty pixels in the 2020 survey; a first scoring run stopped on a 90\% coverage guard in the code before any score, and a dated amendment replaced it with an every-cell-must-match rule before the single scoring run. In Delmarva 86 of 4,337 cells had no measured change.
 
 \section{Discussion and Limitations}
-Beating no change was the registered test, and pooled training passed it twice. The post hoc baselines show why that is not enough: most of the gain comes from predicting that forests grow, and the eastern regions differ mainly in how much. Where the covariates did help, in South Carolina and Illinois, they added 0.2 to 0.3\,m beyond a constant; in Delmarva, 58\% woody wetland by NLCD, they hurt. The constant itself under-predicted growth by 1.6 to 1.8\,m in the confirmatory regions, and the own-median ceiling shows that knowing a region's growth level is worth more than any per-cell model we fitted. A few local LiDAR blocks supply that level, which makes local calibration effective but no longer satellite-only.
+Beating no change was the registered test, and pooled training passed it twice. The post hoc baselines show why that is not enough. In both confirmatory regions most or all of the gain could be had by assuming that forests grow at one typical rate. The covariates added 0.2 to 0.3\,m beyond that in South Carolina and Illinois, and made predictions worse in Delmarva, which is 58\% woody wetland by NLCD.
 
-Model capacity is not the bottleneck on this evidence. On Sonoma cross-validation (61,293 cells, 3\,km blocks), a nested search over 13 hyperparameters (30 trials per outer fold) gave 1.561 against 1.565\,m (difference $-0.005$\,m, $-0.014$ to 0.003), a 12-year annual Landsat series in place of two summaries changed MAE by at most 0.002\,m, a 1D convolutional network was worse (1.582\,m), and per-class models, CatBoost and a small neural network all fell within 0.02\,m. These are within one region, so they do not test region-aware or climate features.
+Two separate problems remain. The first is the regional growth level: the constant under-predicted mean growth by 1.6 to 1.8\,m in the confirmatory regions, and replacing it with the region's own median removes more error than any model did. A few local LiDAR blocks recover much of that level, which makes local calibration effective but no longer satellite-only. The second is variation within a region: even with the level known, the pooled model explains little of it, and most of the error stays.
+
+Tuning did not help within the training region. On Sonoma cross-validation (61,293 cells, 3\,km blocks), a nested search over 13 hyperparameters (30 trials per outer fold) changed MAE by $-0.005$\,m ($-0.014$ to 0.003) from 1.565\,m, a 12-year annual Landsat series in place of two summaries changed it by at most 0.002\,m, a 1D convolutional network was worse (1.582\,m), and per-class models, CatBoost and a small neural network all fell within 0.02\,m. This does not test region-aware or climate features.
 
 Limitations: two confirmatory regions, not a sample of forests, and intervals that describe spatial resampling within a region, not variation between regions; Maine and Delmarva chosen with outcome information; one Sonoma training box; Delmarva at 61 blocks, one above the minimum; South Carolina's 14.7\% unscored cells may differ from the rest; leaf-on versus leaf-off epochs (Illinois is leaf-off in both) and sensor differences were not modelled; and the baselines that change the interpretation were computed after the truth was open.
 
 \section{Conclusions}
-Single-region canopy-change models did not reliably beat assuming no change in new regions. Pooled training did, in both regions fixed in advance, but a constant growth rate matched or beat it in two of four eastern regions. Future transfer studies should report constant-growth and regional-median baselines alongside no change, and the next gains are likely to come from predicting regional growth levels, for example from climate or stand age, tested in regions not yet opened.
+Models trained in one region did not reliably beat assuming no change in new regions. Pooled training did in both confirmatory regions, but one constant growth rate matched or beat it in two of four eastern regions. Transfer studies of canopy change should therefore report constant-growth and regional-median baselines beside no change. Closing the gap needs both a way to predict regional growth levels and predictors that explain variation within regions, tested in regions not yet opened.
 
 \section*{Data and Code Availability}
 Protocols, hashes, scoring code and result files are in the project repository: \todo{repository URL and whether it is public at submission; no permanent archive such as Zenodo has been made}. The LiDAR data are public USGS 3DEP point clouds.
@@ -91,6 +119,7 @@ Protocols, hashes, scoring code and result files are in the project repository: 
 
 \emph{AI-use disclosure.} A generative AI assistant was used to draft text, write analysis and figure code, and plan the protocols. The authors remain responsible for the content. \todo{IEEE policy asks that the AI system be identified by name; authors decide the final wording, state the level of human rewriting and review, and confirm that all co-authors have read the manuscript}
 
+\small
 \begin{thebibliography}{18}
 \bibitem{yu2004} X.~Yu, J.~Hyypp\"a, H.~Kaartinen and M.~Maltamo, ``Automatic detection of harvested trees and determination of forest growth using airborne laser scanning,'' \emph{Remote Sens. Environ.}, vol.~90, pp.~451--462, 2004, doi:10.1016/j.rse.2004.02.001.
 \bibitem{naesset2005} E.~N\ae sset and T.~Gobakken, ``Estimating forest growth using canopy metrics derived from airborne laser scanner data,'' \emph{Remote Sens. Environ.}, vol.~96, pp.~453--465, 2005, doi:10.1016/j.rse.2005.04.001.
