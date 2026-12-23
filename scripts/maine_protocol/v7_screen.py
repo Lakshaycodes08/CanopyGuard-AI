@@ -133,7 +133,7 @@ def density_share(a, b, shape_wgs, epsg, sampling):
     return float(ok.mean()) if len(tiles) else 0.0, len(tiles)
 
 
-def main(list_path, tally_path, out_dir):
+def main(list_path, tally_path, out_dir, reject=None):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     pool = make_pooled_fetcher(pool_size=16, timeout_s=60.0, retries=5)
@@ -151,6 +151,8 @@ def main(list_path, tally_path, out_dir):
             )
             if shape.is_empty:
                 row["result"] = "no footprint overlap"
+            elif reject and (reason := reject(shape)):
+                row["result"] = reason
             else:
                 c = shape.representative_point()
                 epsg = utm_epsg(c.x, c.y)

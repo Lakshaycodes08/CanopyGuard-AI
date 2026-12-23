@@ -1,0 +1,34 @@
+[
+ {
+  "rank": 1,
+  "a": "NJ_SussexWarren_2008",
+  "b": "NJ_NW6Co_2017",
+  "overlap": 75,
+  "forest_share": 0.6225,
+  "wetland_share": 0.1,
+  "density_tile_share": 0.0,
+  "tiles": 40,
+  "result": "fails density"
+ },
+ {
+  "rank": 2,
+  "a": "SC_RichlandCo_2010",
+  "b": "SC_SavannahPeeDee_2_2019",
+  "overlap": 72,
+  "forest_share": 0.2775,
+  "wetland_share": 0.11,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 3,
+  "a": "SC_PickensCo_2011",
+  "b": "SC_SavannahPeeDee_1_2019",
+  "overlap": 67,
+  "forest_share": 0.6225,
+  "wetland_share": 0.01,
+  "density_tile_share": 0.475,
+  "tiles": 40,
+  "result": "pass",
+  "epsg": 32617
+ }
+]
