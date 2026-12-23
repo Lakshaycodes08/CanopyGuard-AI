@@ -1,8 +1,7 @@
 # Fdb version 4
-["pdflatex"] 1797598626.03567 "igarss_ieeetran.tex" "igarss_ieeetran.pdf" "igarss_ieeetran" 1797598626.26625 0
-  "../figs/fig_transfer_pooled.pdf" 1797591765.05544 15530 40fa4aa61abbdbb174baa895bb80c668 ""
-  "../figs/fig_v4_curve.pdf" 1797591765.05544 17852 d7093155651a49ece6c5699f5994707b ""
-  "/etc/texmf/web2c/texmf.cnf" 1797591803.55136 475 c0e671620eb5563b2130f56340a5fde8 ""
+["pdflatex"] 1798036141.4443 "igarss_ieeetran.tex" "igarss_ieeetran.pdf" "igarss_ieeetran" 1798036141.77112 0
+  "../figs/fig_v4_curve.pdf" 1797483694.70269 17852 d7093155651a49ece6c5699f5994707b ""
+  "/etc/texmf/web2c/texmf.cnf" 1798035323.29328 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/times/ptmb7t.tfm" 1136768653 2172 fd0c924230362ff848a33632ed45dc23 ""
@@ -33,7 +32,6 @@
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb" 1248133631 36094 798f80770b3b148ceedd006d487db67c ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1248133631 35752 024fb6c41858982481f6968b5fc26508 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb" 1248133631 32762 224316ccc9ad3ca0423a14971cfa7fc1 ""
-  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb" 1248133631 32726 0a1aea6fcd6468ee2cf64d891f5c43c8 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb" 1248133631 33993 9b89b85fd2d9df0482bd47194d1d3bf3 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1248133631 32569 5e5ddc8df908dea60932f3c484a54c0d ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb" 1248133631 32716 08e384dc442464e7285e891af9f45947 ""
@@ -71,10 +69,10 @@
   "/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty" 1700082560 55487 80a65caedd3722f4c20a14a69e785d8f ""
   "/usr/share/texlive/texmf-dist/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
-  "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1797591806.51945 165012 f177baa1c39a3ebd62c3096a43521a0d ""
-  "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1797591823 6831096 6943d533bb056aee3d2324bfe281c51a ""
-  "igarss_ieeetran.aux" 1797598626.2175 2600 c071a2aba6ef7c0aac8ee7daa445e6c4 "pdflatex"
-  "igarss_ieeetran.tex" 1797598598.45009 22813 cd477998081823a4dfc8a20f4caeb11a ""
+  "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1798035329.67248 165012 f177baa1c39a3ebd62c3096a43521a0d ""
+  "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1798035371 6830949 712531d985f0521ab04e599f3dd35933 ""
+  "igarss_ieeetran.aux" 1798036141.70453 2241 adaaa6728d71cd0ff6f9c252f1714075 "pdflatex"
+  "igarss_ieeetran.tex" 1798036135.96183 20437 e4000896ff7ccd78388e6e7e4a50eeae ""
   (generated)
   "igarss_ieeetran.aux"
   "igarss_ieeetran.log"

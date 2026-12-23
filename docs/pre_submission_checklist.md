@@ -37,3 +37,9 @@ Still resting on secondary sources or earlier reads:
 - Goulden et al. 2017: only the title, pages and DOI could be confirmed; the specific claims were removed from the text.
 - The Lang et al. overall RMSE against held-out GEDI (6.0 m, "values from the preprint version").
 - Gaber et al. median label uncertainty and the road residual range: read in the arXiv full text on 2026-12-18 (arXiv version, not a journal version).
+
+## Added 2026-12-23
+- Post hoc baselines for pooled training (`reports/posthoc_baselines`), computed after all truth was open and labelled post hoc in both papers. A single training-median growth rate beats the pooled model in Delmarva (-0.306 m [-0.419, -0.190]) and ties it in Maine; the covariates add skill over it only in South Carolina (+0.196) and Illinois (+0.320). The IGARSS draft was restructured around this, with one master table per held-out region.
+- New references resolved on Crossref on 2026-12-23: Yu et al. 2004 (doi:10.1016/j.rse.2004.02.001), Naesset and Gobakken 2005 (doi:10.1016/j.rse.2005.04.001), Meyer and Pebesma 2021 (doi:10.1111/2041-210X.13650); Lang et al. 2023 author list (Lang, Jetz, Schindler, Wegner).
+- IGARSS bibliography is now in citation order and in one IEEE style.
+- Noise paragraph corrected: independent errors add in quadrature, and independent noise falls by 50% at 60 m and 67% at 90 m.
