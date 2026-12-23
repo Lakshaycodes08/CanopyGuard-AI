@@ -235,7 +235,7 @@ height error alone; the span-ranking evaluation is what the claim rests on.
 
 ## 12. Not completed
 
-See the `Not completed` list in `MEMORY.md`, which is the live record.
+See the `Not completed` list in `MEMORY.md`, which stops in October 2026.
 
 ## 13. Where code goes
 
