@@ -8,7 +8,7 @@ With the tree-top label, the pooled model moved to the field-plot growth rate (P
 ## Setup
 - Label: change at the tree tops per year. Cells, 5 km blocks and the scoring rule (MAE, 10,000 block draws, seed 42) as before.
 - One region is held out at a time. Nothing from its second survey is used, not even for choosing settings.
-- Georgia and New York are doubtful survey pairs (mean-height change below tree-top change). The main average is over the five other regions, because there the label follows the field plots. All seven are reported.
+- Georgia and New York are doubtful survey pairs: mean height changed at least 10 cm per year less than the tree tops (-26 and -35). Sonoma's gap is -3 and does not count. The main average is over the five other regions, because there the label follows the field plots. All seven are reported.
 
 ## Ideas, each one a switch
 1. Training pairs: all, or without the doubtful ones. The flag uses training regions only.
@@ -26,3 +26,9 @@ Nested: for each held-out region, the switches are set to the combination with t
 The chosen procedure must beat P2-INV on the main average, win in at least four of the five regions, and have a 95% interval above zero in at least three. Otherwise the result is written as no dependable gain. The best single combination seen with all regions open is reported too, marked as picked with the answers known.
 
 If it is a real gain, the next step is a new region under a fixed protocol, scored once.
+
+## Details fixed before the first fit
+- Growth curve: weighted median of the plot rates around a cell's height, Gaussian weights with a 4 m width in height, weight 1 for the same forest type and 0.2 for the others (softwood for evergreen cells, oak-pine for mixed, hardwood for deciduous and woody wetland; other cells weigh all types alike).
+- With the growth curve as level, the model learns the growth rate minus the curve, centred per region, so that height is not counted twice.
+- Extra trees (200 trees, leaves of 50 or more) and ridge (standardised inputs, penalty 10) are fitted to rates clipped at each region's 5th and 95th percentile.
+- The search fits use at most 4,000 random cells per training region and one seed. The chosen settings are refitted on all cells with five seeds.
