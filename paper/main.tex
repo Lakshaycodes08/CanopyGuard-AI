@@ -718,6 +718,38 @@ The protocol asked for a breakdown by land cover and a look at the raw points, w
 
 New York therefore confirms the finding and limits the remedy. Survey pairs with a false loss are not a single accident: two of our six eastern pairs have one. The tree-top label reduces the error a great deal and does not remove it.
 
+\subsection{A growth curve from field plots (post hoc)}\label{sec:curve}
+With all seven regions open we looked for a model that would have done better in each of them without seeing it. The plan was written first (\texttt{docs/protocols/posthoc\_better\_model.md}). It named seven switches: which survey pairs train the model, what the target is, whether inputs are absolute or ranked inside the region, whether neighbouring cells are described, whether the growth level is one inventory rate or a curve, how strongly the learned pattern is applied, and which learner is used. The 540 combinations were compared in a nested scheme: for a held-out region the setting was the one with the lowest mean error ratio when each other sound region was held out in turn. Georgia and New York, the pairs that fail the survey check, were scored but did not take part in the choice.
+
+The model that came out has two parts. The first is a growth curve: the weighted median annual height change of inventory plots within 150~km, visited before the first LiDAR survey, as a function of plot height (Gaussian weights of 4~m) and forest type. The second is a small LightGBM (7 leaves, 100 trees) that learns the difference between a cell and its curve inside each training region; three quarters of it is added. A second round, planned after the first was read, changed the plot radius from 100 to 150~km. We ran no third.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Post hoc: seven-region hold-out with the tree-top label. Error as a share of the no-change error, and gain in m of the new model with 95\% 5~km block-bootstrap intervals. Settings were chosen without the held-out region. Georgia and New York fail the survey check; the mean is over the other five. Source: \texttt{reports/better\_model}.}\label{tab:curve}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrll}
+\toprule
+ & \multicolumn{5}{c}{Share of the no-change error} & \multicolumn{2}{c}{Gain of the new model over}\\
+\cmidrule(lr){2-6}\cmidrule(l){7-8}
+Region & CONST & P2 & P2-INV & Curve & New & no change & CONST\\
+\midrule
+New York & 1.21 & 1.20 & 1.08 & 1.07 & 1.06 & $-0.088$ [$-0.117$, $-0.059$] & $0.228$ [$0.195$, $0.262$]\\
+Georgia & 1.03 & 1.04 & 1.09 & 1.04 & 1.03 & $-0.132$ [$-0.280$, $0.018$] & $0.006$ [$-0.092$, $0.104$]\\
+\midrule
+South Carolina & 0.86 & 0.99 & 0.61 & 0.61 & 0.59 & $1.064$ [$0.880$, $1.288$] & $0.695$ [$0.525$, $0.906$]\\
+Delmarva & 0.89 & 0.97 & 0.60 & 0.67 & 0.62 & $1.284$ [$1.066$, $1.494$] & $0.899$ [$0.705$, $1.094$]\\
+Illinois & 0.86 & 1.02 & 0.88 & 0.82 & 0.81 & $0.334$ [$0.288$, $0.385$] & $0.078$ [$0.044$, $0.116$]\\
+Maine & 0.89 & 0.94 & 0.95 & 0.90 & 0.88 & $0.185$ [$0.137$, $0.235$] & $0.006$ [$-0.024$, $0.036$]\\
+Sonoma & 1.21 & 1.53 & 1.38 & 1.20 & 1.21 & $-0.281$ [$-0.357$, $-0.210$] & $0.011$ [$-0.029$, $0.049$]\\
+\midrule
+Mean of the five & 0.94 & 1.09 & 0.88 & 0.84 & 0.82 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The error fell to 0.82 of no change on average, from 0.88 for the pooled model at inventory level (Table~\ref{tab:curve}). The new model beat constant growth reliably in New York, Illinois, Delmarva and South Carolina and tied with it in the other three regions. The pooled model at inventory level lost to it in Sonoma, Maine and Georgia. Most of the gain is the curve itself (0.84). The learned part adds 0.02 on average, most of it in Delmarva. There are limits. In Sonoma and New York the model still loses to no change, in Delmarva it does not beat the pooled model at inventory level, and given the true median of each region the error would fall to 0.76, so the regional growth level remains the largest part left to win. The seven regions were open, so this is a candidate for a sealed test and not a confirmed result.
+
 \subsection{Terrain sensitivity (protocol v5, part A)}\label{sec:terrain}
 Recomputing terrain on a buffered grid changed no decision label and no point estimate by more than 0.002~m, so the registered results stand. Removing the four terrain predictors altogether, a post hoc column because truth was already open, triggered the pre-set reporting rule (a changed label or a move above 0.05~m) in three cases: Illinois v3 squared-error zero-shot, $-0.125$ to $-0.058$~m (FAIL both); Illinois v4 absolute-error zero-shot, $+0.072$ to $+0.125$~m (WEAK both); and Maine v4 absolute-error zero-shot, $+0.140$ (WEAK) to $+0.174$~m (0.103 to 0.246~m, above the pass bar). The last does not replace the registered WEAK. The Maine first-sample row is compared with the loss-free lock (amendment 1 to v5).
 
@@ -880,7 +912,7 @@ With that label the plain pooled model never reliably beat a constant rate.
 \textbf{What would help next.} Tuning, annual Landsat series, a 1D network and other model families all fell within about 0.02~m of the study model
 inside Sonoma (Section~\ref{sec:capacity}); this was not tested between regions. Ten local blocks of repeat LiDAR reduced the error far more, but a plain local median did
 nearly as well, and single draws of five blocks could be worse than no change by up to 0.46~m in Illinois and 1.13~m in Maine
-(Section~\ref{sec:calibration}). Public inventory plots improved the growth level in four of six regions at no such cost. Before a model of canopy change is credited or blamed, the survey
+(Section~\ref{sec:calibration}). Public inventory plots improved the growth level in four of six regions at no such cost, and a growth curve built from them gave the lowest error of all models we tried, post hoc (Section~\ref{sec:curve}). Before a model of canopy change is credited or blamed, the survey
 pair behind its labels should be checked.
 
 \section*{AI Assistance Disclosure}
