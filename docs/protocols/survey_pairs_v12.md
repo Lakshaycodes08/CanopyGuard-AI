@@ -34,3 +34,12 @@ Predictions of question 5 are made from the first survey and the field plots onl
 
 ## Amendment 1 (2026-12-24, before any new pair was opened)
 The check on known pairs was badly set. On 24 fresh tiles the code gave Georgia -32 and 7 cm per year (published -24 and 1) and South Carolina 27 and 21 (published 34 and 20). Two dozen tiles alone can move a rate by that much, so the check cannot tell a wrong code from a small sample. It is replaced: the code is run on 24 of the tiles that were scored before, and its two rates must lie within 5 cm per year of the rates of the same cells in the scored tables. The fresh-tile numbers above show how uncertain a single pair is here; each pair therefore gets its own interval by resampling tiles, and it is reported.
+
+## Amendment 2 (2026-12-24, before any change of a new pair was read)
+The check of amendment 1 was run on 24 scored tiles each in Georgia, New York, South Carolina and Illinois (`reports/protocol_v12/check_known.json`). It failed for the tree tops in Georgia and New York, where this code gives 7 and 11 cm per year more than the committed label, and for mean height in South Carolina, 7 cm less. The first-survey heights agree to the millimetre in three regions. The fault is in the committed labels: their second survey was moved by a fraction of a pixel with bilinear interpolation, which cuts peaks and drops pixels beside gaps. Applying that step to the new surfaces gives the committed ones back. The plan for correcting them is `docs/protocols/posthoc_label_resampling.md`.
+
+The code of this protocol does not interpolate and stays as it is. The two surveys of a pair are not shifted against each other; in the known regions the shift was 0.03 to 0.54 m, which is small against a 30 m cell. The constant growth rate is taken from the corrected labels instead of the v11 lock file, and is fixed with the other predictions before any change is read.
+
+The ground surface is now interpolated in local coordinates, which halves the run time and changes it by 3 mm on average. The eight pairs measured before that were measured again.
+
+To save time the triangulation itself is done by `startinpy` instead of scipy. On two surveys with 630,000 ground points a tile the two agree to less than 0.001 mm on average and 9 mm at worst, the latter only where two points share one position.

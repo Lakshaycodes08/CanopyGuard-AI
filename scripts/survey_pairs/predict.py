@@ -119,8 +119,8 @@ def pair(work, path, constant):
 
 def main(work, lock=LOCK):
     work = Path(work)
-    v11 = json.loads((REPO / "reports/protocol_v11/v11_lock.json").read_text())
-    constant = v11["constants_m"]["CONST"] / v11["baseline_years"]
+    clean = json.loads((REPO / "reports/label_check/rescored.json").read_text())
+    constant = clean["constant_m_per_year"]
     records, tables = {}, []
     for path in sorted((work / "survey").glob("*.json")):
         records[path.stem], t = pair(work, path, constant)

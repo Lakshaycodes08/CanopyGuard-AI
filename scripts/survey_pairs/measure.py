@@ -84,9 +84,17 @@ def tile_cells(tile, i, box):
     return d, row.to_numpy(), col.to_numpy()
 
 
+def ground_surface(p, box):
+    """1 m ground surface. Local coordinates halve the time of the triangulation."""
+    ground = P.subset(p, p["cls"] == 2)
+    ground |= {"x": ground["x"] - box[0], "y": ground["y"] - box[1]}
+    local = (0.0, 0.0, box[2] - box[0], box[3] - box[1])
+    return P._rasterize_epoch(ground, local, tin=P.fast_tin)["dtm"]
+
+
 def one_tile(tile, i, box, pts):
     """Cells of one tile with heights in both surveys, and the first returns for the echo count."""
-    dtm = [P._rasterize_epoch(P.subset(p, p["cls"] == 2), box)["dtm"] for p in pts]
+    dtm = [ground_surface(p, box) for p in pts]
     d, row, col = tile_cells(tile, i, box)
     thin = P._match_local_density(*pts, box, np.random.default_rng(D.SEED + i))
     for e, p, g in zip("ab", thin, dtm, strict=True):
