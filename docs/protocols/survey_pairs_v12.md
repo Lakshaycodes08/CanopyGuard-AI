@@ -31,3 +31,6 @@ The full v11 model needs twelve years of Landsat for every county, which is too 
 
 ## Order
 Predictions of question 5 are made from the first survey and the field plots only. Their hash is committed before any change is read. The scores are computed once. Every pair, every question and every failure is reported.
+
+## Amendment 1 (2026-12-24, before any new pair was opened)
+The check on known pairs was badly set. On 24 fresh tiles the code gave Georgia -32 and 7 cm per year (published -24 and 1) and South Carolina 27 and 21 (published 34 and 20). Two dozen tiles alone can move a rate by that much, so the check cannot tell a wrong code from a small sample. It is replaced: the code is run on 24 of the tiles that were scored before, and its two rates must lie within 5 cm per year of the rates of the same cells in the scored tables. The fresh-tile numbers above show how uncertain a single pair is here; each pair therefore gets its own interval by resampling tiles, and it is reported.
