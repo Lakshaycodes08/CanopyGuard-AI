@@ -17,6 +17,7 @@ import os
 import runpy
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -40,7 +41,10 @@ PAIRS = {
 }
 G.EPT = tuple(dict.fromkeys(s for pair in PAIRS.values() for s in pair))
 G.CRS, G.NAME, G.TAG = "EPSG:32617", "north_carolina", "nc"
-WINDOW, STEP, WORKERS = 480, 30, 3
+# windows of the draw: enough windows are read in full for the first 300 admitted tiles to be known
+WINDOWS = (0, 480, 600, 720, 840, 1200, 3000)
+STEP, WORKERS = 20, 3
+MIN_FREE_GB, PAUSE_S = 7.5, 40
 ORIGINAL_DRAW = M.select_dispersed_tiles
 
 
@@ -70,7 +74,7 @@ def joint_draw():
 
 
 def county_tiles(tiles, county, window):
-    lo, hi = window * WINDOW, (window + 1) * WINDOW
+    lo, hi = WINDOWS[window : window + 2]
     return [
         t for t in tiles if t["county"] == county and lo <= number(t["tile_id"]) < hi
     ]
@@ -112,10 +116,39 @@ def baseline_years(work):
     return float(np.mean(values))
 
 
+def free_gb():
+    text = Path("/proc/meminfo").read_text().split("MemAvailable:")[1]
+    return int(text.split()[0]) / 1e6
+
+
+def run_jobs(work, jobs):
+    """Run the batches a few at a time; a batch that dies, mostly for memory, is started again up to three times."""
+    running, tries, started = [], dict.fromkeys((n for n, _ in jobs), 0), 0.0
+    while jobs or running:
+        for name, args, p in [r for r in running if r[2].poll() is not None]:
+            running.remove((name, args, p))
+            if p.returncode:
+                tries[name] += 1
+                if tries[name] > 3:
+                    raise SystemExit(f"batch {name} failed; see its log")
+                jobs.append((name, args))
+            print(name, "exit", p.returncode, "admitted", len(admitted(work)))
+            sys.stdout.flush()
+        room = len(running) < WORKERS and free_gb() > MIN_FREE_GB
+        if jobs and room and time.time() - started > PAUSE_S:
+            name, args = jobs.pop(0)
+            cmd = [sys.executable, "-W", "ignore", __file__, str(work), "batch"]
+            with open(work / f"{name}.log", "w") as log:
+                p = subprocess.Popen(cmd + args, stdout=log, stderr=subprocess.STDOUT)
+            running.append((name, args, p))
+            started = time.time()
+        time.sleep(2)
+
+
 def draw_all(work):
     (work / "tiles").mkdir(parents=True, exist_ok=True)
     tiles = joint_draw()
-    for window in range(1 + number(tiles[-1]["tile_id"]) // WINDOW):
+    for window in range(len(WINDOWS) - 1):
         jobs = []
         for c in PAIRS:
             n = len(county_tiles(tiles, c, window))
@@ -125,20 +158,7 @@ def draw_all(work):
                 gate = work / "tiles" / f"gate_{name}_s{G.SEED}_n{G.DRAWS}.json"
                 if not gate.exists():
                     jobs.append((name, [c, str(window), str(lo), str(lo + STEP)]))
-        running = []
-        while jobs or running:
-            while jobs and len(running) < WORKERS:
-                name, args = jobs.pop(0)
-                cmd = [sys.executable, "-W", "ignore", __file__, str(work), "batch"]
-                with open(work / f"{name}.log", "w") as log:
-                    p = subprocess.Popen(
-                        cmd + args, stdout=log, stderr=subprocess.STDOUT
-                    )
-                running.append((name, p))
-            name, p = running.pop(0)
-            if p.wait():
-                raise SystemExit(f"batch {name} failed; see its log")
-            print(name, "done, admitted", len(admitted(work)), flush=True)
+        run_jobs(work, jobs)
         if len(admitted(work)) >= G.N_TEST:
             break
     print("final admitted", len(admitted(work)), flush=True)

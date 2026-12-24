@@ -53,6 +53,6 @@ def test_each_tile_goes_to_one_county_that_holds_it(tmp_path, monkeypatch):
     assert numbers == sorted(set(numbers))
     counties = {t["county"] for t in tiles}
     assert {"franklin", "nash"} <= counties
-    split = [B.county_tiles(tiles, c, w) for c in halves for w in range(7)]
+    split = [B.county_tiles(tiles, c, w) for c in halves for w in range(6)]
     held = sum(t["county"] is not None for t in tiles)
     assert sum(len(s) for s in split) == held
