@@ -19,3 +19,6 @@ It was found while checking the code of protocol v12, which does not interpolate
 - Rates by region, the comparison with field plots, the survey gap and the excess in North Carolina are computed again.
 
 Every result is reported whichever way it moves. Where the paper's explanation depended on the old label, the text follows the clean one.
+
+## Correction, same day
+The line on Sonoma above is wrong. Its label was built from the public USGS point clouds, with a recorded shift of 0.11 m, and not from county grids. It has the same flaw and was not part of this re-run.

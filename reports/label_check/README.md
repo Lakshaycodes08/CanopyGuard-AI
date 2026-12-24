@@ -40,8 +40,8 @@ Median annual change in cm (`rates.json`); gap: mean height minus tree tops.
 - The three bad pairs stay bad. The gap now separates them better: at least 29 cm per year in the bad pairs and at most 7 in the others.
 - Two statements do not survive. Tree tops do not lie within 0.5 cm of the plots in three of the four sound regions, and they are not closer than mean height in Delmarva and Maine. They are reliably closer in Illinois, South Carolina and the three bad pairs.
 
-## What could not be corrected
-Sonoma was made from county grids with the same step and cannot be read again here. Its shift is not recorded; an earlier pair of Sonoma surveys needed 0.14 m. At that size its tree-top changes would be about 0.3 to 0.5 m too low and its mean changes up to 0.5 m too high over nine years.
+## What has not been corrected
+The Sonoma label has the same flaw. It was built from the public USGS point clouds, and its recorded shift is 0.11 m. An earlier version of this file said that it came from county grids, that its shift was not recorded and that it could not be read again. That was wrong. By the artefact above, at 0.14 m, its tree-top changes are probably a few tenths of a metre too low over nine years and its mean changes too high.
 
 ## The model comparisons again
 Everything here is post hoc. Settings and predictions are those found with the old label.
