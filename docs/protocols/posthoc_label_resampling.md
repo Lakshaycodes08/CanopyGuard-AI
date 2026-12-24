@@ -22,3 +22,12 @@ Every result is reported whichever way it moves. Where the paper's explanation d
 
 ## Correction, same day
 The line on Sonoma above is wrong. Its label was built from the public USGS point clouds, with a recorded shift of 0.11 m, and not from county grids. It has the same flaw and was not part of this re-run.
+
+## Sonoma, written 2026-12-24 before its re-run
+Four tiles were read as a trial. With the old step, the point pipeline gives the committed second survey back to 2 cm or better (median over 10 m cells).
+
+- All 592 tiles that hold scored Sonoma cells are read again from `CA_NorthernCA_1_B22`, the 2022 survey, with the committed pipeline and settings. The recorded shift (0.013 m west, 0.111 m south) is applied to the points before the ground is classified and the surfaces are gridded.
+- The 2013 survey was never resampled. Its committed heights stay.
+- The choice between overlapping tiles stays as committed, so the same 47,952 cells are used. Cells that lose their value are counted and dropped.
+- Check: on every tenth tile the surface is also built without the shift and moved the old way. It must give the committed heights back.
+- The registered verdict of Sonoma (UNDERPOWERED) and all registered predictions stay. Every post hoc table that uses the Sonoma label is computed again with unchanged settings, and reported whichever way it moves.
