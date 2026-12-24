@@ -17,7 +17,7 @@ Satvik Bhat\textsuperscript{a}, Pankaj Khurana\textsuperscript{b}, Sushama Nagpa
 \maketitle
 \begin{abstract}
 Forecasts of canopy-height change are useful only if they beat simple baselines in places the model has not seen. We
-tested this with repeat airborne LiDAR at 30~m in seven regions of the United States, using only predictors available
+tested this with repeat airborne LiDAR at 30~m in eight regions of the United States, using only predictors available
 before the first survey and protocols fixed before scoring. Models trained in Sonoma County, California, failed or gave
 gains below a pre-set 0.10~m margin elsewhere. Models trained on several regions beat the assumption of no change in two
 confirmatory regions, by 0.351~m in mean absolute error on the Delmarva coastal plain (95\% interval 0.250 to 0.452~m)
@@ -27,9 +27,11 @@ failure to the label. In Georgia's hardwoods mean canopy height fell by 4.5~m in
 and field plots show growth; the second survey reached the ground through leafless crowns far more often than the
 first. A new protocol then tested a tree-top label once in a region nobody had looked at, in New York. Mean height fell there by 39~cm per year
 while field plots of the same years grew by 18. The tree tops were closer to the plots, by 35~cm per year (32 to 39), as registered, but did not show their growth, and the model lost to
-no change by 0.110~m. In the four other eastern regions change at the tree tops matched field plots of the same years to within about 2~cm per year,
+no change by 0.110~m. In Maine, Illinois, Delmarva and South Carolina change at the tree tops matched field plots of the same years to within about 2~cm per year,
 while mean height rose 2 to 14~cm per year faster. With tree tops as the label no pooled model reliably beat a constant rate, and adding Georgia to the training data turned a gain in South
-Carolina into a loss. Setting the growth level from public inventory plots helped in four of six regions. Local calibration
+Carolina into a loss. A growth curve built from public inventory plots, with a small learned correction, had the lowest error of all models tried on the seven regions open by then. We locked it and
+scored it once in North Carolina. It beat no change by 1.40~m (1.20 to 1.59) and constant growth by 0.99~m (0.83 to 1.14). That survey pair errs the other way, towards growth; with the excess over the
+field plots removed the gains are 1.10 and 0.74~m. Local calibration
 reduced errors far more, but did no better than a local median. Measured canopy noise accounts for roughly a quarter to
 over a third of the best zero-shot errors in Maine and Illinois. Tests of canopy change should check the survey pair before
 crediting or blaming the model. The results do not support corridor clearance forecasting.
@@ -53,12 +55,12 @@ We began in Sonoma County, California, with a comparison of growth priors and pr
 blocked evaluation and a measured noise floor. We then moved to Maine, Illinois, the Delmarva coastal plain, South Carolina
 and Georgia. Each transfer test ran under a protocol frozen before scoring, and in the last three of these regions the change data stayed sealed until
 the predictions were locked and their hashes published. The third question was not planned. It came from the failure in Georgia, and most of the work
-under it is post hoc. We then registered it as a test of its own and scored that once in a seventh region, in New York.
+under it is post hoc. We then registered it as a test of its own and scored that once in a seventh region, in New York. The best model found on the way was locked and scored once in an eighth, in North Carolina.
 
-The contributions are: (i) transfer tests in six regions, with the failures reported beside the passes; (ii) constant growth and
+The contributions are: (i) transfer tests in seven regions, with the failures reported beside the passes; (ii) constant growth and
 the forest inventory rate as baselines for canopy change, against which much of the apparent skill disappears; (iii) evidence from
 raw pulses and field plots of the same years that differences between surveys can exceed ten years of growth in mean canopy height, confirmed in a fresh region,
-with a tree-top label that is less exposed to them and a check that needs only the LiDAR; and (iv) a set of negative results on tuning, longer satellite series, climate and model families that
+with a tree-top label that is less exposed to them and a check that needs only the LiDAR; (iv) a growth model built on field plots that beat no change and constant growth in a sealed region; and (v) a set of negative results on tuning, longer satellite series, climate and model families that
 show where further modelling effort did not pay. We have not measured conductor clearance and make no claim about it.
 
 \section{Related Work}\label{sec:related}
@@ -649,6 +651,7 @@ Table~\ref{tab:rates} sets plots and labels side by side. In Maine, Illinois, De
 \cmidrule(lr){2-4}\cmidrule(l){5-7}
 Region & Plots & Mean & Tops & Plots & Mean & Tops\\
 \midrule
+North Carolina & 38.1 & 92.3 & 52.5 & 22.0 & 111.4 & 46.1\\
 New York & 18.2 & $-39.1$ & $-3.8$ & 17.8 & $-50.6$ & $-7.0$\\
 Georgia & 30.1 & $-24.0$ & 1.3 & 22.7 & $-45.0$ & $-10.0$\\
 South Carolina & 19.9 & 34.3 & 19.9 & 14.7 & 34.9 & 17.0\\
@@ -748,7 +751,31 @@ Mean of the five & 0.94 & 1.09 & 0.88 & 0.84 & 0.82 & & \\
 \end{tabular}
 \end{table}
 
-The error fell to 0.82 of no change on average, from 0.88 for the pooled model at inventory level (Table~\ref{tab:curve}). The new model beat constant growth reliably in New York, Illinois, Delmarva and South Carolina and tied with it in the other three regions. The pooled model at inventory level lost to it in Sonoma, Maine and Georgia. Most of the gain is the curve itself (0.84). The learned part adds 0.02 on average, most of it in Delmarva. There are limits. In Sonoma and New York the model still loses to no change, in Delmarva it does not beat the pooled model at inventory level, and given the true median of each region the error would fall to 0.76, so the regional growth level remains the largest part left to win. The seven regions were open, so this is a candidate for a sealed test and not a confirmed result.
+The error fell to 0.82 of no change on average, from 0.88 for the pooled model at inventory level (Table~\ref{tab:curve}). The new model beat constant growth reliably in New York, Illinois, Delmarva and South Carolina and tied with it in the other three regions. The pooled model at inventory level lost to it in Sonoma, Maine and Georgia. Most of the gain is the curve itself (0.84). The learned part adds 0.02 on average, most of it in Delmarva. There are limits. In Sonoma and New York the model still loses to no change, in Delmarva it does not beat the pooled model at inventory level, and given the true median of each region the error would fall to 0.76, so the regional growth level remains the largest part left to win. The seven regions were open, so this alone confirms nothing. The sealed test follows.
+
+\subsection{A registered test of the growth curve: North Carolina (protocol v11)}\label{sec:v11}
+Protocol v11 fixed the model of Section~\ref{sec:curve}, two questions and a survey check before any candidate region was screened. The ordered search went on after New York. None of the 50 pairs left in the pool passed at first; an amendment then lowered our own limit on the number of 5~km blocks a footprint must touch from 70 to 60, and Franklin County, North Carolina, passed. From tile positions alone one county would have fallen short of 60 scored blocks, so a second amendment added neighbouring counties of the same two campaigns that passed the same limits: Warren joined, Nash failed on land cover and Vance lay too far from the footprint. All five amendments were written before any height change was read. The surveys were flown in February 2014 and January 2020, 5.90~years apart. The model was trained on all seven earlier regions and locked for 8,476 cells in 82 blocks, 46\% of them evergreen. The project owner approved one score.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{North Carolina, 8,414 scored cells in 82 blocks, tree-top label. Gain in m of the new model with 95\% 5~km block-bootstrap intervals. Registered columns: questions and rules fixed before the region was chosen. Last column, post hoc: every measured change lowered by 0.85~m, the amount by which the regional tree-top growth exceeds the field plots. Source: \texttt{reports/protocol\_v11}.}\label{tab:v11}
+\begin{tabular}{llll}
+\toprule
+New model against & Gain & Decision & Gain without the excess\\
+\midrule
+No change (primary) & 1.401 [1.202, 1.594] & PASS & 1.102 [0.910, 1.291]\\
+Constant growth (primary) & 0.988 [0.832, 1.142] & PASS & 0.740 [0.592, 0.892]\\
+Pooled model & 0.752 [0.647, 0.849] & & \\
+Growth curve alone & 0.072 [0.037, 0.109] & & \\
+Pooled model at inventory level & $-0.058$ [$-0.102$, $-0.012$] & & $-0.000$ [$-0.036$, 0.037]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both primary questions passed (Table~\ref{tab:v11}). No change has a mean absolute error of 5.18~m here, constant growth 4.77~m and the new model 3.78~m. The rank correlation between predicted and measured change is 0.43. Not everything went the model's way: the older pooled model, shifted to the inventory level, was better by 0.058~m, a small but reliable difference (Holm-adjusted $p=0.011$). What the test confirms is the value of field-plot growth in a region without repeat LiDAR. It does not show that the curve is the best way to use it.
+
+The survey check had one side: a pair counts as doubtful when mean height grows at least 10~cm per year slower than the tree tops. North Carolina passed, because it errs in the other direction. Mean height rose by 92~cm per year and tree tops by 53, while 431 field plots of the same years grew by 38 (33 to 41). In deciduous cells 51\% of the 1~m canopy pixels lay below 2~m in 2014 and 7\% in 2020 (medians over cells), and mean height rose by 6.6~m in six years. The first survey missed much of the leafless canopy that the second one saw, the mirror image of Georgia. By the spacing of point times it ran at about 200~kHz from 3,200~m, and the second at about 710~kHz from 1,390~m. In the raw points of 40 random tiles the share of first-return pixels below 2~m fell from 55 to 10\% in deciduous cells and from 26 to 4\% in evergreen cells, while first returns rose from 2.4 to 11.6 per square metre, so point density is a further candidate here. The survey flown lower saw more canopy, as in Georgia and New York, but South Carolina breaks that pattern. The 99th percentile rose by 41~cm per year, close to the plots. Such a pair flatters any model that predicts growth. We therefore lowered every measured change by the regional excess of 0.85~m and compared again: the gains over no change and constant growth fell to 1.10 and 0.74~m and stayed far from zero, and the difference to the pooled model at inventory level vanished. The lower bound against constant growth is still above zero when the label is lowered by 1.75~m, twice the excess. A single shift cannot repair errors that differ from cell to cell, so this is a check on size only.
 
 \subsection{Terrain sensitivity (protocol v5, part A)}\label{sec:terrain}
 Recomputing terrain on a buffered grid changed no decision label and no point estimate by more than 0.002~m, so the registered results stand. Removing the four terrain predictors altogether, a post hoc column because truth was already open, triggered the pre-set reporting rule (a changed label or a move above 0.05~m) in three cases: Illinois v3 squared-error zero-shot, $-0.125$ to $-0.058$~m (FAIL both); Illinois v4 absolute-error zero-shot, $+0.072$ to $+0.125$~m (WEAK both); and Maine v4 absolute-error zero-shot, $+0.140$ (WEAK) to $+0.174$~m (0.103 to 0.246~m, above the pass bar). The last does not replace the registered WEAK. The Maine first-sample row is compared with the loss-free lock (amendment 1 to v5).
@@ -784,7 +811,7 @@ Nested tuning, in which the search ran inside each outer training set only, gave
 \paragraph{Growth and the survey.}
 After South Carolina the pooled models could be read as a success. Georgia, the checks that followed and New York suggest a more careful reading. The passes came from regions where the mean-height label rose faster than the tree tops and faster than field plots, and most or all of the gain could be had from one typical growth rate. In Georgia and New York the same label fell while plots nearby grew, and every prediction of growth was marked wrong. Our screens did not catch this: both pairs passed on land cover, density and ground elevation, and all flights were leaf-off. Three cheap checks would have raised the flag before any model was scored: the share of first returns that reach the ground in each survey, the change at the tree tops beside the change of the mean, and the growth of nearby inventory plots by forest type. We suggest reporting all three with any repeat-LiDAR test of canopy change.
 
-The second check needs no field data. We had written it into this paper before New York was scored, from the five eastern regions open then. New York fell in line: across all six the gap between the two LiDAR rates has the same sign and the same order as the error of mean height against the plots (Table~\ref{tab:checks}). It was negative only in the two bad pairs. Six regions are few, and a real change in canopy closure also opens such a gap, so it is a warning sign and not a correction.
+The second check needs no field data. We had written it into this paper before New York was scored, from the five eastern regions open then. New York fell in line: across the six regions scored by then the gap between the two LiDAR rates has the same sign and the same order as the error of mean height against the plots (Table~\ref{tab:checks}). It was negative in the two pairs with a false loss. North Carolina, scored later, has the largest gap of all, 40~cm per year upwards, and the largest false gain: mean height outran the plots by 54~cm per year. Our registered check looked only for negative gaps and let it through; it should look at both sides. Seven eastern regions are few, and a real change in canopy closure also opens such a gap, so it is a warning sign and not a correction.
 
 \begin{table}[ht]
 \centering
@@ -800,6 +827,7 @@ Delmarva & 16 to 19 & 5.2 & 5.7\\
 Maine & 11 to 3 & 4.6 & 2.4\\
 Georgia & 2 to 39 & $-25.6$ & $-54.4$\\
 New York & 8 to 43 & $-35.4$ & $-57.3$\\
+North Carolina & 55 to 10 & 39.8 & 54.3\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -866,6 +894,7 @@ there is no independent server timestamp for the plan before fitting.
 \section{Limitations}\label{sec:limits}
 \begin{itemize}
 \item \textbf{Most of the survey check is post hoc.} It was planned after the Georgia score. Only the label and model questions of protocol v10 were registered, in one region, New York, where 421 of 12,344 locked cells had no measured change. The 95th percentile still carries much of the effect in Georgia and New York, so no label we tried is safe with a bad pair, and the cause of the difference between the surveys is not identified. The inventory measures dominant trees on displaced plots over a wider area, so its agreement with a label is a check on size and not a calibration.
+\item \textbf{North Carolina.} The region was found only after two of our own rules on its size were changed, before any height change was read. Its label overstates growth, 62 of 8,476 locked cells have no measured change, and the interval of 5.9~years is the shortest of all.
 \item \textbf{Georgia.} The region has 60 blocks, exactly the minimum. 445 of 16,252 locked cells have no measured change. Its interval of 9.94 years is longer than in any training region, and it was sampled more densely (300 tiles on a small footprint).
 \item \textbf{Retrospective population.} Screening uses fire perimeters and loss maps from after the forecast
 cutoff, so results describe not-later-disturbed forest, not a prospective forecast.
@@ -877,7 +906,7 @@ cutoff, so results describe not-later-disturbed forest, not a prospective foreca
 \item \textbf{Scoring and sampling details.} Cells whose epoch-B 30\,m value is missing (under 50\% valid pixels) are dropped from scoring for every model alike; epoch-A and epoch-B 30\,m means are taken over their own valid pixels; Sonoma annual rates are scaled linearly to the Maine interval (8.96 to 8.00 years); the Sonoma cross-validation used for model selection has no buffer between blocks; the Maine noise floor was measured on the first 100 tiles only; the two Maine samples differ in mean growth for an uninvestigated reason; and Sonoma training used the study box only.
 \item \textbf{The Maine test is a spatial transfer test, not a temporal forecast.} The Maine first survey (2015) precedes the end of the Sonoma training interval (2022), so test timestamps do not follow training timestamps. The fire-free training variant also chooses Sonoma training cells using loss observed after the Sonoma cutoff, which is legitimate curation of a training set but cannot be done at prediction time.
 \item \textbf{Terrain.} The registered Maine results used slope, aspect and topographic position computed inside each 250~m tile, so border cells differ from the continuous-grid terrain of the Sonoma training data. Recomputing on a buffered grid changed no result materially (Section~\ref{sec:terrain}). Removing terrain altogether did: it moved two Illinois zero-shot estimates by more than 0.05~m and took one Maine zero-shot result from WEAK across the pass bar, so zero-shot results of this size are sensitive to which predictors are included.
-\item \textbf{Delmarva and pooled training.} All four confirmatory regions are in the eastern United States. Delmarva has 61 blocks, one above the minimum of 60. The region is mostly woody wetland (58\%), not the upland forest of the other regions. The size of its growth had been seen when it was chosen. The pooled model under-predicts that growth by about 2.2~m. 86 of the 4,337 locked cells have no measured change, as do 1,072 of 7,284 (14.7\%) in South Carolina, where those cells may differ from the rest. Canopy noise could not be measured reliably there, and the few usable cells suggest it may be large. Maine, Illinois and Sonoma folds use truth that was open before v6 was written. 186 Maine cells and one Illinois cell without measured change are in no v6 table.
+\item \textbf{Delmarva and pooled training.} All five confirmatory regions are in the eastern United States. Delmarva has 61 blocks, one above the minimum of 60. The region is mostly woody wetland (58\%), not the upland forest of the other regions. The size of its growth had been seen when it was chosen. The pooled model under-predicts that growth by about 2.2~m. 86 of the 4,337 locked cells have no measured change, as do 1,072 of 7,284 (14.7\%) in South Carolina, where those cells may differ from the rest. Canopy noise could not be measured reliably there, and the few usable cells suggest it may be large. Maine, Illinois and Sonoma folds use truth that was open before v6 was written. 186 Maine cells and one Illinois cell without measured change are in no v6 table.
 \item \textbf{Model-capacity checks are Sonoma-only.} Tuning, annual Landsat series, a 1D network, per-class models, CatBoost and an MLP were compared by Sonoma cross-validation (64 blocks); they say nothing about whether climate, drought or region-aware features would help between regions, which was not tested. CatBoost and the MLP were not tuned.
 \item \textbf{Span ranking not reported.} Earlier span-ranking results did not reproduce on rerun and are excluded.
 \item \textbf{Gains below the noise floor.} The 0.121\,m screened-forest gain and the 0.062\,m all-forest gain
@@ -906,13 +935,13 @@ gave WEAK gains in both regions and failed in Delmarva.
 
 \textbf{The label measured the surveys as well as the trees.} In Georgia the second survey reached the ground through leafless crowns far more often than the
 first, so mean height fell while tree tops barely moved and nearby plots grew. A registered test in New York found the same false loss. The tree tops
-were much closer to field plots of the same years there, as predicted, but did not show their growth. In the four other eastern regions they matched the plots.
+were much closer to field plots of the same years there, as predicted, but did not show their growth. In Maine, Illinois, Delmarva and South Carolina they matched the plots.
 With that label the plain pooled model never reliably beat a constant rate.
 
 \textbf{What would help next.} Tuning, annual Landsat series, a 1D network and other model families all fell within about 0.02~m of the study model
 inside Sonoma (Section~\ref{sec:capacity}); this was not tested between regions. Ten local blocks of repeat LiDAR reduced the error far more, but a plain local median did
 nearly as well, and single draws of five blocks could be worse than no change by up to 0.46~m in Illinois and 1.13~m in Maine
-(Section~\ref{sec:calibration}). Public inventory plots improved the growth level in four of six regions at no such cost, and a growth curve built from them gave the lowest error of all models we tried, post hoc (Section~\ref{sec:curve}). Before a model of canopy change is credited or blamed, the survey
+(Section~\ref{sec:calibration}). Public inventory plots improved the growth level in four of six regions at no such cost, and a growth curve built from them, with a small learned correction, beat both no change and constant growth in a sealed test in North Carolina (Section~\ref{sec:v11}). An older model moved to the inventory level did slightly better there, so the field plots matter more than the form of the model. Before a model of canopy change is credited or blamed, the survey
 pair behind its labels should be checked.
 
 \section*{AI Assistance Disclosure}
