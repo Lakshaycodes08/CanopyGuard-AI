@@ -16,7 +16,7 @@ DISALLOWED_CHARS = {
 }
 
 TEXT_SUFFIXES = {".md", ".py", ".toml", ".yaml", ".yml", ".tex", ".txt"}
-SKIP_DIRS = {".git", ".agents", ".dvc", ".pytest_cache", ".ruff_cache", ".venv"}
+SKIP_DIRS = {".git", ".dvc", ".pytest_cache", ".ruff_cache", ".venv"}
 
 
 def find_disallowed_chars(text: str) -> list[tuple[int, str, str]]:

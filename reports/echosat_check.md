@@ -64,7 +64,7 @@ also holds a 2024 band, which is outside this check.
 - Projection mismatch: the study config is lon/lat (EPSG:4326) and the raster is
   UTM zone 10N (EPSG:32610). The check handles it by testing pixel centres in
   lon/lat. LiDAR labels use EPSG:6339, so E8 must use the pinned operation and
-  pixel-centre alignment in `reports/e8_alignment_protocol.md`; raw projected
+  pixel-centre alignment in `docs/archive/e8_alignment_protocol.md`; raw projected
   coordinates must not be treated as the same grid.
 - Band order: the files do not name the bands, but Jan Pauls, the corresponding
   author of the paper, confirmed by email (October 2026) that bands 1 to 7 are

@@ -43,14 +43,14 @@ reports/figures/*
 !reports/figures/.gitkeep
 !reports/figures/growth_curves_2013-2022.png
 paper/build/
-paper/*.aux
-paper/*.bbl
-paper/*.blg
-paper/*.fls
-paper/*.fdb_latexmk
-paper/*.log
-paper/*.out
-paper/*.synctex.gz
+paper/**/*.aux
+paper/**/*.bbl
+paper/**/*.blg
+paper/**/*.fls
+paper/**/*.fdb_latexmk
+paper/**/*.log
+paper/**/*.out
+paper/**/*.synctex.gz
 
 # Geospatial and model artifacts
 *.tif
@@ -67,10 +67,6 @@ paper/*.synctex.gz
 *.pth
 *.ckpt
 
-# Node tooling guardrail
-node_modules/
-npm-debug.log*
-
 # OS and editor
 .DS_Store
 Thumbs.db
@@ -78,6 +74,6 @@ Thumbs.db
 .vscode/
 rehaanNotes/
 
-# Local copies of work data and the deposit; see docs/FOLDERS.md
+# Local copies of work data and the deposit
 /data_archive/
 /deposit/

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "canopyguard-ai"
 version = "0.1.0"
-description = "Vegetation risk forecasting and maintenance prioritization near power-line corridors."
+description = "Cross-region tests of canopy height change with repeat airborne LiDAR."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

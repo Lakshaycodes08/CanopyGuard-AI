@@ -40,12 +40,12 @@ A WEAK is never reported as a pass.
 |---|---|
 | Protocol texts and amendments | docs/protocols/ |
 | Lock hashes and results | reports/maine_protocol/, reports/protocol_v4/ to protocol_v11/ |
-| Build and scoring code | scripts/maine_protocol/ |
+| Build and scoring code | scripts/maine_protocol/ (guide: scripts/README.md) |
 | Survey analysis | reports/survey_effect/, scripts/survey_effect/ |
 | Long manuscript and 4-page version | paper/main.tex, paper/igarss/igarss_ieeetran.tex |
-| Where each number comes from | docs/claims_log_maine.md, reports/claims_log.md |
-| Data, locks, sealed truth (not in git) | C:\dev\maine_work, copied in data_archive/ (docs/FOLDERS.md) |
-| Data deposit, not yet uploaded | deposit/zenodo_package on the project laptop |
+| Where each number comes from | docs/claims_log.md, docs/archive/claims_log_sonoma.md |
+| Data, locks, sealed truth (not in git) | on the project computer |
+| Data deposit, not yet uploaded | on the project computer |
 
 ## Checking it
 `python -m ruff check .`, `python -m pytest`, and `python scripts/maine_protocol/score_locked.py check` (verifies locked v5 and v6 predictions against their hashes; reads no truth; needs the work folder). Scored results are never rescored.
@@ -60,4 +60,4 @@ A WEAK is never reported as a pass.
 - The South Carolina coverage guard was replaced after a stopped run (v7 amendment 2).
 - No Scopus or Web of Science search has been run.
 
-docs/PROJECT_FROM_SCRATCH.md explains the concepts and the earlier Sonoma study; it predates protocols v1 to v7.
+docs/archive/ holds notes from the earlier power-line phase; docs/audits/ holds three audits of the study made in December 2026.

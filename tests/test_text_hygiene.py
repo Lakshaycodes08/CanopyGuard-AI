@@ -12,7 +12,7 @@ def test_find_disallowed_chars_reports_em_dash() -> None:
 def test_iter_text_files_skips_agents_directory(tmp_path: Path) -> None:
     keep = tmp_path / "README.md"
     keep.write_text("ok", encoding="utf-8")
-    ignored_dir = tmp_path / ".agents" / "skills"
+    ignored_dir = tmp_path / ".venv" / "lib"
     ignored_dir.mkdir(parents=True)
     ignored = ignored_dir / "SKILL.md"
     ignored.write_text("ignore", encoding="utf-8")

@@ -2,71 +2,86 @@
 
 [![CI](https://github.com/Lakshaycodes08/CanopyGuard-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Lakshaycodes08/CanopyGuard-AI/actions/workflows/ci.yml)
 
-Code, protocols and results for **"Is It Growth or the Survey? Cross-Region Tests of Canopy Height Change with Repeat Airborne LiDAR"**.
+Code, protocols and results for the paper **"Is It Growth or the Survey? Cross-Region Tests of Canopy Height Change with Repeat Airborne LiDAR"**.
 
-Models of canopy height change are usually tested in the region they were trained in. We train on repeat airborne LiDAR from some regions of the United States and test in others, against two simple guesses: nothing changed, and every stand grew at one typical rate. Protocols are fixed and predictions are hashed before a confirmatory region is scored, and each region is scored once.
+Lakshay Rawat, Priyal Anand, Rehaan Delmotra, Satvik Bhat, Pankaj Khurana and Sushama Nagpal, Netaji Subhas University of Technology, New Delhi. Maintained by Lakshay Rawat ([@Lakshaycodes08](https://github.com/Lakshaycodes08)).
 
-## What we found
+## The question
 
-| Region | Surveys | Model against no change (m) | Verdict |
+Models of canopy height change are usually tested in the region they were trained in. We train on repeat airborne LiDAR from some regions of the United States, test in others, and compare with two simple guesses: nothing changed, and every stand grew at one typical rate.
+
+For each confirmatory region the protocol is written first, the predictions are hashed and committed, and only then is the measured change opened and scored, once.
+
+## Results
+
+Gain is the drop in mean absolute error against assuming no change, in metres. Brackets are 95% intervals from resampling 5 km blocks.
+
+| Region | Surveys | Gain (m) | Verdict |
 |---|---|---|---|
-| North Carolina, Franklin and Warren Counties (confirmatory, tree-top label, growth-curve model) | 2014, 2020 | 1.401 (1.202 to 1.594) | PASS |
-| New York, Columbia and Rensselaer Counties (confirmatory, tree-top label) | 2016, 2022 | -0.110 (-0.143 to -0.076) | FAIL |
-| Georgia, Harris County (confirmatory) | 2010, 2020 | -0.993 (-1.125 to -0.857) | FAIL |
-| South Carolina, Oconee County (confirmatory) | 2011, 2020 | 1.122 (0.944 to 1.325) | PASS |
-| Delmarva, Maryland (confirmatory) | 2012, 2021 | 0.351 (0.250 to 0.452) | PASS |
-| Illinois, Pike and Scott Counties | 2015, 2023 | 0.588 (0.478 to 0.701) | PASS |
-| Central Maine | 2015, 2023 | 0.182 (0.047 to 0.318) | WEAK |
-| Sonoma County, California | 2013, 2022 | -0.485 (-0.630 to -0.332) | UNDERPOWERED |
+| North Carolina * (growth-curve model, tree-top label) | 2014, 2020 | 1.40 [1.20, 1.59] | PASS |
+| New York * (pooled model at inventory level, tree-top label) | 2016, 2022 | -0.11 [-0.14, -0.08] | FAIL |
+| Georgia * | 2010, 2020 | -0.99 [-1.12, -0.86] | FAIL |
+| South Carolina * | 2011, 2020 | 1.12 [0.94, 1.33] | PASS |
+| Delmarva * | 2012, 2021 | 0.35 [0.25, 0.45] | PASS |
+| Illinois | 2015, 2023 | 0.59 [0.48, 0.70] | PASS |
+| Maine | 2015, 2023 | 0.18 [0.05, 0.32] | WEAK |
+| Sonoma, California | 2013, 2022 | -0.48 [-0.63, -0.33] | UNDERPOWERED |
 
-Positive numbers mean a lower mean absolute error than assuming no change. Brackets are 95% intervals from resampling 5 km blocks. The New York row uses growth at the tree tops and the model moved to the field-plot growth rate; the rows below it use the pooled model and mean canopy height. The truth in the last three regions was already open when these tests were written.
+\* Confirmatory region. In the other three the truth was already open. Rows without a note use the pooled model and mean canopy height. The verdict rules are in [`docs/START_HERE.md`](docs/START_HERE.md).
 
-- The North Carolina model starts from growth curves of public field plots and adds a small learned correction. It also beat one constant growth rate, by 0.99 m (0.83 to 1.14). An older pooled model shifted to the field-plot rate did slightly better, by 0.06 m, so the field plots matter more than the form of the model.
-- That survey pair exaggerates growth (53 cm a year at the tree tops, 38 in field plots). With the excess removed the gains are 1.10 m and 0.74 m.
-- The Georgia loss comes from the surveys. Mean canopy height fell there while field plots nearby grew by about 30 cm a year, because the second survey saw deeper into leafless crowns.
-- New York repeated it under a protocol fixed beforehand: mean height fell by 39 cm a year and tree tops by 4 cm, while field plots grew by 18 cm.
-- Growth measured at the tree tops is closer to field plots of the same years, reliably so in Illinois, South Carolina, Georgia and New York. Delmarva is uncertain and Maine is a tie.
-- Tree tops do not rescue a bad survey pair. The gap between mean-height change and tree-top change shows such a pair without field data; a large gap of either sign is a warning.
-- With the tree-top label, the plain pooled model did not reliably beat one constant growth rate in any region open before North Carolina.
+1. **The two failures come from the surveys.** In Georgia and New York mean canopy height fell while nearby field plots grew, because the second survey saw deeper into leafless crowns.
+2. **Tree tops are a safer label, not a cure.** They are reliably closer to field plots in Illinois, South Carolina, Georgia and New York, uncertain in Delmarva and tied in Maine.
+3. **A bad survey pair can be spotted without field data.** A large gap of either sign between mean-height change and tree-top change is the warning.
+4. **Field plots supply most of the skill.** In North Carolina the median rate of nearby plots alone gains 1.18 m. That survey pair also exaggerates growth; with the excess removed, the gain of 1.40 m falls to 1.10 m.
 
-The survey analysis was done after the Georgia score and is marked as post hoc everywhere. The New York comparison of labels is the only part of it that was registered before scoring ([`reports/protocol_v10`](reports/protocol_v10/README.md)). The North Carolina test is in [`reports/protocol_v11`](reports/protocol_v11/README.md).
+The survey analysis was done after the Georgia score and is marked post hoc throughout. The comparison of labels in New York was registered before scoring.
 
-## Where things are
+## Repository layout
 
-| What | Where |
+```text
+paper/         four-page IGARSS paper (igarss/), full manuscript (main.tex) and figures
+docs/          study summary, frozen protocols, claims log, audits, coding rules
+reports/       lock files, hashes and results, one folder per protocol or analysis
+scripts/       entry points, one folder per analysis
+src/           canopyguard package: LiDAR, data, features, forecasting, evaluation
+experiments/   cell-size and noise sensitivity study
+configs/       settings for the Sonoma study and the LiDAR gates
+tests/         offline tests, including a check of the paper's numbers
+```
+
+| To find | Look in |
 |---|---|
-| Four-page paper and full manuscript | [`paper/igarss/`](paper/igarss), [`paper/main.tex`](paper/main.tex) |
-| Protocols and dated amendments | [`docs/protocols/`](docs/protocols/README.md) |
-| Hashes and results, one folder per protocol | [`reports/`](reports/README.md) |
-| Survey analysis | [`reports/survey_effect/`](reports/survey_effect/README.md), `scripts/survey_effect/` |
-| Build, lock and scoring code | `scripts/maine_protocol/` |
-| Short history of the project | [`docs/START_HERE.md`](docs/START_HERE.md) |
-| The original power-line plan | [`docs/corridor_plan.md`](docs/corridor_plan.md) |
-
-## Data
-
-All inputs are public: USGS 3DEP and Sonoma County LiDAR, Landsat Collection 2, NLCD 2011, Hansen forest loss, and the USDA Forest Inventory and Analysis database.
-
-The cell-level predictions and truth files are not in this repository; a public archive is planned. Their SHA-256 hashes are in the lock file of each protocol, so a copy can be checked against what was committed before scoring.
+| A short summary of every test | [`docs/START_HERE.md`](docs/START_HERE.md) |
+| What was fixed before scoring | [`docs/protocols/`](docs/protocols/README.md) |
+| The result behind a number | [`reports/`](reports/README.md) |
+| The script behind a result | [`scripts/`](scripts/README.md) |
 
 ## Setup
 
 ```bash
+git clone https://github.com/Lakshaycodes08/CanopyGuard-AI.git
+cd CanopyGuard-AI
 uv venv --python 3.11 --seed
 source .venv/bin/activate
 uv pip install -e ".[dev]"
 make check
 ```
 
-`environment.yml` is the canonical dependency list and is what CI installs from. The model scripts also need the `models` extra (SciPy, scikit-learn, LightGBM). `python -m pytest` runs offline.
+`make check` runs the linter and all tests offline. The model scripts also need `uv pip install -e ".[models]"`. `environment.yml` is the full environment that CI uses.
 
-To score or check a locked region, point the script at its work folder:
+## Checking the results
+
+`python -m pytest tests/test_paper_numbers.py` rebuilds both tables and the main sentences of the IGARSS paper from the files in `reports/` and fails if a number differs.
+
+With the archived predictions in a work folder, this compares them with the hashes committed before scoring and computes no score:
 
 ```bash
 python scripts/maine_protocol/v11_score.py <work folder> check
 ```
 
-This compares the files with the committed hashes and computes no score.
+## Data
+
+All inputs are public: USGS 3DEP and Sonoma County LiDAR, Landsat Collection 2, NLCD 2011, Hansen forest loss, and the USDA Forest Inventory and Analysis database. No data is stored in this repository. A public archive of the cell-level predictions and measured changes is planned.
 
 ## License
 

@@ -60,20 +60,20 @@ With all seven regions open we compared 540 model settings, choosing each region
 \begin{table*}[t]
 \centering\normalsize
 \caption{Registered tests. Gains are reductions in MAE (m) against no change, except ``Pooled vs constant''. Brackets: 95\% block-bootstrap intervals. Asterisk: confirmatory region; elsewhere the truth was already open. $\bar{y}$: mean observed change (m); no ch.: no change. The constant was registered in the first three rows only. Tree-top label: \dag\ pooled model at inventory level, \ddag\ growth-curve model. UNDER.: underpowered.}\label{tab:main}
-\setlength{\tabcolsep}{2.0pt}
+\setlength{\tabcolsep}{3.4pt}
 \begin{tabular}{@{}llrrrrccc@{}}
 \toprule
 Region & Surveys & Cells & $\bar{y}$ & MAE of & Sonoma & Pooled model & Verdict & Pooled vs\\
 & & (blocks) & & no ch. & only & & & constant\\
 \midrule
-N. Carolina*\textsuperscript{\ddag} & 2014--20 & 8,414 (82) & 0.96 & 5.18 & --- & 1.401 [1.202, 1.594] & PASS & 0.988 [0.832, 1.142]\\
-New York*\textsuperscript{\dag} & 2016--22 & 11,923 (96) & $-0.71$ & 1.52 & --- & $-0.110$ [$-0.143$, $-0.076$] & FAIL & 0.218 [0.182, 0.254]\\
-Georgia* & 2010--20 & 15,807 (60) & $-3.06$ & 4.44 & --- & $-0.993$ [$-1.125$, $-0.857$] & FAIL & 0.008 [$-0.102$, 0.122]\\
-S. Carolina* & 2011--20 & 6,212 (71) & 2.99 & 3.64 & $-0.007$ & 1.122 [0.944, 1.325] & PASS & 0.196 [0.055, 0.353]\\
-Delmarva* & 2012--21 & 4,251 (61) & 2.66 & 3.53 & $-0.219$ & 0.351 [0.250, 0.452] & PASS & $-0.306$ [$-0.419$, $-0.190$]\\
-Illinois & 2015--23 & 5,547 (108) & 1.89 & 2.72 & 0.069 & 0.588 [0.478, 0.701] & PASS & 0.320 [0.245, 0.399]\\
-Maine & 2015--23 & 15,402 (176) & 0.52 & 1.92 & 0.155 & 0.182 [0.047, 0.318] & WEAK & $-0.071$ [$-0.168$, 0.030]\\
-Sonoma & 2013--22 & 47,952 (24) & $-0.45$ & 1.34 & --- & $-0.485$ [$-0.630$, $-0.332$] & UNDER. & 0.375 [0.331, 0.415]\\
+N. Carolina*\textsuperscript{\ddag} & 2014--20 & 8,414 (82) & 0.96 & 5.18 & --- & 1.40 [1.20, 1.59] & PASS & 0.99 [0.83, 1.14]\\
+New York*\textsuperscript{\dag} & 2016--22 & 11,923 (96) & $-0.71$ & 1.52 & --- & $-0.11$ [$-0.14$, $-0.08$] & FAIL & 0.22 [0.18, 0.25]\\
+Georgia* & 2010--20 & 15,807 (60) & $-3.06$ & 4.44 & --- & $-0.99$ [$-1.12$, $-0.86$] & FAIL & 0.01 [$-0.10$, 0.12]\\
+S. Carolina* & 2011--20 & 6,212 (71) & 2.99 & 3.64 & $-0.01$ & 1.12 [0.94, 1.33] & PASS & 0.20 [0.06, 0.35]\\
+Delmarva* & 2012--21 & 4,251 (61) & 2.66 & 3.53 & $-0.22$ & 0.35 [0.25, 0.45] & PASS & $-0.31$ [$-0.42$, $-0.19$]\\
+Illinois & 2015--23 & 5,547 (108) & 1.89 & 2.72 & 0.07 & 0.59 [0.48, 0.70] & PASS & 0.32 [0.25, 0.40]\\
+Maine & 2015--23 & 15,402 (176) & 0.52 & 1.92 & 0.15 & 0.18 [0.05, 0.32] & WEAK & $-0.07$ [$-0.17$, 0.03]\\
+Sonoma & 2013--22 & 47,952 (24) & $-0.45$ & 1.34 & --- & $-0.48$ [$-0.63$, $-0.33$] & UNDER. & 0.37 [0.33, 0.42]\\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -137,7 +137,7 @@ The survey pair errs too, towards growth. Mean height rose by 92\,cm per year an
 \section{Discussion and Limitations}
 Three of the five confirmatory model tests passed, all where the label rose faster than the trees. In Georgia and New York it fell while the trees grew, and predictions of growth were marked wrong. Three of our seven eastern survey pairs are bad.
 
-Our screens on forest cover, point density and ground elevation passed all three, and all six surveys were leaf-off. Three cheap checks would have raised the flag: the share of the canopy seen near the ground in each survey, the change at the tree tops next to the change in the mean, and the growth of nearby field plots. The second needs no field data. Mean height minus tree tops is $-26$\,cm per year in Georgia, $-35$ in New York, 40 in North Carolina and 5 to 14 elsewhere, and it ranks the seven pairs in the same order as the error of mean height against the plots. A large gap of either sign is the warning. We suggest reporting all three with any repeat-LiDAR test, and constant growth beside no change.
+Our screens on forest cover, point density and ground elevation passed all three, and all six surveys were leaf-off. Three cheap checks would have raised the flag: the share of the canopy seen near the ground in each survey, the change at the tree tops next to the change in the mean, and the growth of nearby field plots. The second needs no field data. Mean height minus tree tops is $-25$\,cm per year in Georgia, $-35$ in New York, 40 in North Carolina and 5 to 14 elsewhere, and it ranks the seven pairs in the same order as the error of mean height against the plots. A large gap of either sign is the warning. We suggest reporting all three with any repeat-LiDAR test, and constant growth beside no change.
 
 The work has limits. Apart from the registered questions in New York and North Carolina, the survey analysis is post hoc. Tree tops still move with the sensor and are no cure for a bad pair. Field plots measure dominant trees over a wider area, so they check the size of growth and do not calibrate it. We cannot name the cause of the survey difference: flying height, pulse rate and the number of echoes recorded per crown pulse each fit some pairs and fail in others. Georgia has 60 blocks, the minimum, and up to 15\% of the cells had no measured change.
 
@@ -179,7 +179,7 @@ Protocols, hashes, scoring code and result files are at \url{github.com/Lakshayc
 \bibitem{kunsch1989} H.~R.~K\"unsch, ``The jackknife and the bootstrap for general stationary observations,'' \emph{Ann. Statist.}, vol.~17, pp.~1217--1241, 1989.
 \bibitem{bechtold2005} W.~A.~Bechtold and P.~L.~Patterson, Eds., ``The enhanced Forest Inventory and Analysis program: national sampling design and estimation procedures,'' USDA Forest Service, Gen. Tech. Rep. SRS-80, 2005, doi:10.2737/SRS-GTR-80.
 \bibitem{fiadb} USDA Forest Service, ``Forest Inventory and Analysis Database,'' FIA DataMart. [Online]. Available: https://apps.fs.usda.gov/fia/datamart/ (downloaded Dec. 23, 2026)
-\bibitem{oldham1962} P.~D.~Oldham, ``A note on the analysis of repeated measurements of the same subjects,'' \emph{J. Chronic Dis.}, vol.~15, pp.~969--977, 1962, doi:10.1016/0021-9681(62)90116-9.
 \bibitem{gretler2026} C.~M.~Gretler, D.~K{\"u}kenbrink, M.~Marty, C.~Ginzler and F.~Morsdorf, ``Why multitemporal ALS forest metrics remain challenging: Insights from operational airborne laser scanning,'' EGUsphere preprint, 2026, doi:10.5194/egusphere-2026-1689.
+\bibitem{oldham1962} P.~D.~Oldham, ``A note on the analysis of repeated measurements of the same subjects,'' \emph{J. Chronic Dis.}, vol.~15, pp.~969--977, 1962, doi:10.1016/0021-9681(62)90116-9.
 \end{thebibliography}
 \end{document}

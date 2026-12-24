@@ -23,3 +23,5 @@ One text per protocol, written and hashed before the data it governs was built o
 Historical folder name: reports/maine_protocol holds the v1 to v3 material for both Maine and Illinois because it was created first; folders were not renamed so that the paper and the lock records keep pointing at the right files.
 
 Rules that apply to every protocol: predictions are hashed before the truth is opened; scoring needs the project owner's explicit go; a result is reported whatever it shows.
+
+Frozen texts keep the paths of their time. The audits they mention are now in docs/audits/ and the first claims log is docs/archive/claims_log_sonoma.md.
