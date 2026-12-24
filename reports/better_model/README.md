@@ -41,4 +41,9 @@ Five regions with a sound survey pair, and the two doubtful ones below.
 - Given the true median of each region the error would fall to 0.756. The growth level of a region is still the largest part that could be won.
 - The curve does not depend much on its two settings: widths of 2 and 8 m give 0.845 and 0.854, type weights of 0 and 1 give 0.855 and 0.839 (0.840 as used).
 
+## Level or pattern? (after the North Carolina score)
+- In North Carolina one number, the median rate of the nearby field plots, already gains 1.181 m (1.012 to 1.332) over no change. The new model adds 0.220 m (0.131 to 0.312) to that.
+- The starting height is an input and also half of the label, so its error alone can look like skill. The growth curve, moved to the true median, beats that median by 0.221 m (0.162 to 0.280) when read at the starting height, by 0.179 m at the height of the neighbouring cells and by nothing (-0.006 m, -0.074 to 0.064) at the mean of both surveys.
+- The last check is strict, since real growth differences count against it. The level is established, the pattern is not. All eight regions are in `pattern.json` (`scripts/better_model/pattern.py`).
+
 Files: `search.json` (first round), `level.json` (second round), `checks.json` (final model and checks).

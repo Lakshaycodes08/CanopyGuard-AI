@@ -1,0 +1,298 @@
+{
+ "maine": {
+  "tiles": 15,
+  "a": {
+   "survey": "ME_ME_MA_QL2_L1_2015",
+   "all": {
+    "pulses": 2899183,
+    "low_share": 0.28608404505683155,
+    "crown_pulses": 1736381,
+    "echoes_per_crown_pulse": 1.4483416945935252,
+    "crown_pulses_with_one_echo": 0.6660917160461903
+   },
+   "deciduous": {
+    "pulses": 477961,
+    "low_share": 0.40957525823236623,
+    "crown_pulses": 231271,
+    "echoes_per_crown_pulse": 1.5266289331563403,
+    "crown_pulses_with_one_echo": 0.6339964803196251
+   }
+  },
+  "b": {
+   "survey": "ME_MidCentral_1_B23",
+   "all": {
+    "pulses": 7336427,
+    "low_share": 0.20141575728893643,
+    "crown_pulses": 5105449,
+    "echoes_per_crown_pulse": 2.3955058605031603,
+    "crown_pulses_with_one_echo": 0.20518567514825825
+   },
+   "deciduous": {
+    "pulses": 1298117,
+    "low_share": 0.26071455808682886,
+    "crown_pulses": 810618,
+    "echoes_per_crown_pulse": 2.8113069287876655,
+    "crown_pulses_with_one_echo": 0.08183632734530938
+   }
+  }
+ },
+ "illinois": {
+  "tiles": 15,
+  "a": {
+   "survey": "USGS_LPC_IL_Pike_ScottCo_2015_LAS_2017",
+   "all": {
+    "pulses": 2962258,
+    "low_share": 0.46962857387844004,
+    "crown_pulses": 1395392,
+    "echoes_per_crown_pulse": 2.649156652754208,
+    "crown_pulses_with_one_echo": 0.005346167958537816
+   },
+   "deciduous": {
+    "pulses": 2633380,
+    "low_share": 0.4583755477751027,
+    "crown_pulses": 1272738,
+    "echoes_per_crown_pulse": 2.6514247237059,
+    "crown_pulses_with_one_echo": 0.0042679640271603425
+   }
+  },
+  "b": {
+   "survey": "IL_10CoNRCS_2_D23",
+   "all": {
+    "pulses": 2237107,
+    "low_share": 0.2517000751416897,
+    "crown_pulses": 1499710,
+    "echoes_per_crown_pulse": 2.2763667642410867,
+    "crown_pulses_with_one_echo": 0.018651605977155584
+   },
+   "deciduous": {
+    "pulses": 1972841,
+    "low_share": 0.2430763553677159,
+    "crown_pulses": 1342880,
+    "echoes_per_crown_pulse": 2.273635767901823,
+    "crown_pulses_with_one_echo": 0.016894286905754795
+   }
+  }
+ },
+ "delmarva": {
+  "tiles": 15,
+  "a": {
+   "survey": "MD_NRCS-LiDAR_2012",
+   "all": {
+    "pulses": 1713092,
+    "low_share": 0.30947841680423466,
+    "crown_pulses": 1077796,
+    "echoes_per_crown_pulse": 2.2506123607807043,
+    "crown_pulses_with_one_echo": 0.14823584425995273
+   },
+   "deciduous": {
+    "pulses": 74937,
+    "low_share": 0.31633238587079815,
+    "crown_pulses": 45069,
+    "echoes_per_crown_pulse": 2.278084714548803,
+    "crown_pulses_with_one_echo": 0.13033348865073555
+   }
+  },
+  "b": {
+   "survey": "MD_Southeast_1_2019",
+   "all": {
+    "pulses": 1763092,
+    "low_share": 0.2482150676198406,
+    "crown_pulses": 1254654,
+    "echoes_per_crown_pulse": 2.2927476419793824,
+    "crown_pulses_with_one_echo": 0.11733673187986489
+   },
+   "deciduous": {
+    "pulses": 84345,
+    "low_share": 0.4838935325152647,
+    "crown_pulses": 37756,
+    "echoes_per_crown_pulse": 2.4045449729844264,
+    "crown_pulses_with_one_echo": 0.09082000211886852
+   }
+  }
+ },
+ "south_carolina": {
+  "tiles": 15,
+  "a": {
+   "survey": "SC_OconeeCo_2011",
+   "all": {
+    "pulses": 1080196,
+    "low_share": 0.30260063914326657,
+    "crown_pulses": 659354,
+    "echoes_per_crown_pulse": 2.6373404878107967,
+    "crown_pulses_with_one_echo": 0.0861676732074121
+   },
+   "deciduous": {
+    "pulses": 437596,
+    "low_share": 0.44515717693946016,
+    "crown_pulses": 208254,
+    "echoes_per_crown_pulse": 2.544032767677932,
+    "crown_pulses_with_one_echo": 0.05997003658993345
+   }
+  },
+  "b": {
+   "survey": "SC_SavannahPeeDee_1_2019",
+   "all": {
+    "pulses": 2199032,
+    "low_share": 0.11173188930402105,
+    "crown_pulses": 1837354,
+    "echoes_per_crown_pulse": 3.585262829046553,
+    "crown_pulses_with_one_echo": 0.022067603738854896
+   },
+   "deciduous": {
+    "pulses": 835760,
+    "low_share": 0.1476536326218053,
+    "crown_pulses": 668088,
+    "echoes_per_crown_pulse": 3.3779277580199016,
+    "crown_pulses_with_one_echo": 0.012651028008286333
+   }
+  }
+ },
+ "georgia": {
+  "tiles": 15,
+  "a": {
+   "survey": "GA_Harris_County_2010",
+   "all": {
+    "pulses": 1212861,
+    "low_share": 0.13100841728771886,
+    "crown_pulses": 1009343,
+    "echoes_per_crown_pulse": 2.0419916718102766,
+    "crown_pulses_with_one_echo": 0.282430254135611
+   },
+   "deciduous": {
+    "pulses": 410326,
+    "low_share": 0.09603096074828307,
+    "crown_pulses": 359664,
+    "echoes_per_crown_pulse": 2.24232617109302,
+    "crown_pulses_with_one_echo": 0.2221184216379732
+   }
+  },
+  "b": {
+   "survey": "GA_Central_2_2018",
+   "all": {
+    "pulses": 1972995,
+    "low_share": 0.45881515158426656,
+    "crown_pulses": 1017245,
+    "echoes_per_crown_pulse": 2.3181927657545627,
+    "crown_pulses_with_one_echo": 0.0634419436812174
+   },
+   "deciduous": {
+    "pulses": 713683,
+    "low_share": 0.5429497409914485,
+    "crown_pulses": 305931,
+    "echoes_per_crown_pulse": 2.3088899130849767,
+    "crown_pulses_with_one_echo": 0.03346179367242941
+   }
+  }
+ },
+ "newyork": {
+  "tiles": 15,
+  "a": {
+   "survey": "NY_Columbia_Rensselaer_2016",
+   "all": {
+    "pulses": 2831507,
+    "low_share": 0.21566713414446795,
+    "crown_pulses": 2081954,
+    "echoes_per_crown_pulse": 3.2031053519914465,
+    "crown_pulses_with_one_echo": 0.05841627624817839
+   },
+   "deciduous": {
+    "pulses": 1882870,
+    "low_share": 0.2063525362876885,
+    "crown_pulses": 1405290,
+    "echoes_per_crown_pulse": 3.2012203886742236,
+    "crown_pulses_with_one_echo": 0.05176867408150631
+   }
+  },
+  "b": {
+   "survey": "NY_Hudson_1_D22",
+   "all": {
+    "pulses": 1667648,
+    "low_share": 0.5232776940937176,
+    "crown_pulses": 718621,
+    "echoes_per_crown_pulse": 2.473184056686348,
+    "crown_pulses_with_one_echo": 0.05596552285558034
+   },
+   "deciduous": {
+    "pulses": 1124547,
+    "low_share": 0.5400476814219415,
+    "crown_pulses": 468734,
+    "echoes_per_crown_pulse": 2.475000746692154,
+    "crown_pulses_with_one_echo": 0.0381901035555347
+   }
+  }
+ },
+ "franklin": {
+  "tiles": 12,
+  "a": {
+   "survey": "NC_FranklinCo_2014",
+   "all": {
+    "pulses": 1095030,
+    "low_share": 0.4691433111421605,
+    "crown_pulses": 538921,
+    "echoes_per_crown_pulse": 2.1655956995552224,
+    "crown_pulses_with_one_echo": 0.16411496304653186
+   },
+   "deciduous": {
+    "pulses": 110925,
+    "low_share": 0.6252783412215461,
+    "crown_pulses": 37638,
+    "echoes_per_crown_pulse": 2.1751155746851585,
+    "crown_pulses_with_one_echo": 0.12543174451352357
+   }
+  },
+  "b": {
+   "survey": "NC_HurricaneFlorence_8_2020",
+   "all": {
+    "pulses": 5397477,
+    "low_share": 0.24703171500313942,
+    "crown_pulses": 3861870,
+    "echoes_per_crown_pulse": 2.82701256127213,
+    "crown_pulses_with_one_echo": 0.07969558788876892
+   },
+   "deciduous": {
+    "pulses": 534376,
+    "low_share": 0.34563678009491444,
+    "crown_pulses": 303403,
+    "echoes_per_crown_pulse": 3.095467085032119,
+    "crown_pulses_with_one_echo": 0.025856698846089196
+   }
+  }
+ },
+ "warren": {
+  "tiles": 3,
+  "a": {
+   "survey": "NC_WarrenCo_2014",
+   "all": {
+    "pulses": 362481,
+    "low_share": 0.418543316753154,
+    "crown_pulses": 203267,
+    "echoes_per_crown_pulse": 2.074193056423325,
+    "crown_pulses_with_one_echo": 0.15876162879365563
+   },
+   "deciduous": {
+    "pulses": 2510,
+    "low_share": 0.552191235059761,
+    "crown_pulses": 1079,
+    "echoes_per_crown_pulse": 2.0583873957367933,
+    "crown_pulses_with_one_echo": 0.16404077849860982
+   }
+  },
+  "b": {
+   "survey": "NC_HurricaneFlorence_8_2020",
+   "all": {
+    "pulses": 1330614,
+    "low_share": 0.251453088574147,
+    "crown_pulses": 953465,
+    "echoes_per_crown_pulse": 2.621256155181365,
+    "crown_pulses_with_one_echo": 0.08774837041737242
+   },
+   "deciduous": {
+    "pulses": 10784,
+    "low_share": 0.08679525222551929,
+    "crown_pulses": 9579,
+    "echoes_per_crown_pulse": 2.886626996554964,
+    "crown_pulses_with_one_echo": 0.050527194905522495
+   }
+  }
+ }
+}

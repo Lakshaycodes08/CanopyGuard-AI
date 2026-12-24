@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1798090293.62399 "igarss_ieeetran.tex" "igarss_ieeetran.pdf" "igarss_ieeetran" 1798090293.84792 0
+["pdflatex"] 1798091556.526 "igarss_ieeetran.tex" "igarss_ieeetran.pdf" "igarss_ieeetran" 1798091556.77511 0
   "../figs/fig_survey_effect.pdf" 1798089502.86427 46917 8aae6fb3bf676e097a0e7405832d2d93 ""
   "/etc/texmf/web2c/texmf.cnf" 1798035323.29328 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
@@ -15,9 +15,7 @@
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/times/ptmri7t.tfm" 1136768653 2288 f478fc8fed18759effb59f3dad7f3084 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/times/ptmri8r.tfm" 1136768653 4640 532ca3305aad10cc01d769f3f91f1029 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
-  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb" 1248133631 30251 6afa5cb1d0204815a708a080681d4674 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb" 1248133631 36299 5f9df58c2139e7edcf37c8fca4bd384d ""
-  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb" 1248133631 36281 c355509802a035cadc5f15869451dcee ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1248133631 35752 024fb6c41858982481f6968b5fc26508 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb" 1248133631 32762 224316ccc9ad3ca0423a14971cfa7fc1 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1248133631 32569 5e5ddc8df908dea60932f3c484a54c0d ""
@@ -60,8 +58,8 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1798035329.67248 165012 f177baa1c39a3ebd62c3096a43521a0d ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1798035371 6830949 712531d985f0521ab04e599f3dd35933 ""
-  "igarss_ieeetran.aux" 1798090293.8123 5112 9cfd9cccd93bd867d4dc03bd3868adf4 "pdflatex"
-  "igarss_ieeetran.tex" 1798089559.5528 28426 e9f29855b78731effe7b3a8bb5b174b4 ""
+  "igarss_ieeetran.aux" 1798091556.73923 5159 74a2a4eac726c116abb41dd014c0ae11 "pdflatex"
+  "igarss_ieeetran.tex" 1798091537.92483 28669 67a7dcc269fab6c3f51a8c409ed74355 ""
   (generated)
   "igarss_ieeetran.aux"
   "igarss_ieeetran.log"
