@@ -1,6 +1,6 @@
 PYTHON ?= python
 
-.PHONY: check test lint format format-check hygiene pip-check compile data features forecast risk schedule figures paper
+.PHONY: check test lint format format-check hygiene pip-check compile paper
 
 check: lint format-check test pip-check compile
 
@@ -27,23 +27,6 @@ pip-check:
 compile:
 	$(PYTHON) -m compileall -q src tests scripts
 
-data:
-	@echo "No data stages yet. Add DVC stages after choosing a study area."
-
-features:
-	@echo "No feature stage yet."
-
-forecast:
-	@echo "No forecast stage yet."
-
-risk:
-	@echo "No risk stage yet."
-
-schedule:
-	@echo "No scheduling stage yet."
-
-figures:
-	@echo "No figure stage yet."
-
 paper:
-	@echo "Draft manuscript at paper/main.tex."
+	cd paper && latexmk -pdf main.tex
+	cd paper/igarss && latexmk -pdf igarss_ieeetran.tex

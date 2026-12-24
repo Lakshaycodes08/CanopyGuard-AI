@@ -15,7 +15,7 @@ from canopyguard.features.lidar import (
 from canopyguard.io import project_root
 
 SOURCE = project_root() / "src" / "canopyguard"
-FEATURE_PACKAGES = ("features", "forecasting", "risk")
+FEATURE_PACKAGES = ("features", "forecasting")
 GATE_MODULE = "canopyguard.features.lidar"
 GATE_FUNCTIONS = (
     f"{GATE_MODULE}.select_lidar_feature_epoch",
@@ -23,7 +23,6 @@ GATE_FUNCTIONS = (
 )
 RAW_LIDAR_MODULES = (
     "canopyguard.lidar",
-    "canopyguard.data.lidar",
     "canopyguard.data.lidar_fetch",
     "canopyguard.data.echosat",
     "canopyguard.data.echosat_fire",
@@ -235,7 +234,7 @@ def test_feature_and_model_code_uses_only_the_lidar_gate(path):
     "source",
     [
         "from canopyguard.lidar.change import measure_pair",
-        "from canopyguard.data import lidar",
+        "from canopyguard.data import lidar_fetch",
         "from ..lidar import change",
         "from canopyguard.features import lidar",
         "import canopyguard.features.lidar",

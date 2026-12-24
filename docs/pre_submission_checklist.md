@@ -9,11 +9,14 @@ The IGARSS 2027 paper is due on 11 January 2027.
 - [ ] AI-use disclosure: IEEE asks for the name of the system, where it was used and how much. State how the text was reviewed.
 - [ ] Rough download date of the Sonoma LiDAR.
 - [ ] Every co-author has read the paper and agrees to the submission.
+- [ ] Author names and order typed in the form must match the PDF exactly. File name: first author's last name, `rawat.pdf`.
+- [ ] Student Paper Competition only: a signed statement from the faculty advisor, also due on 11 January.
 
 ## Settled since 18 December
 - Repository address and the access dates of the seven eastern regions are in the paper.
 - Template: the public paper kit asks for IEEEtran conference style on A4, four pages with references not counted. The draft follows it. The kit says nothing about anonymous review.
-- Both tables and the figures quoted in the results section of the IGARSS draft were compared with the result files in reports/protocol_v9, reports/posthoc_baselines and reports/survey_effect on 24 December. One rounding slip was corrected (mean change in Sonoma, -0.45 m).
+- Both tables and the main result sentences of the IGARSS draft are rebuilt from the result files by tests/test_paper_numbers.py (40 checks, all pass on 24 December). References are numbered in order of citation. Corrected on the way: two references out of order, a table 5 pt too wide, and Georgia's gap between the two labels (-25 cm per year, as the table gives; -26 came from a slightly different set of cells).
+- PDF: A4, all fonts embedded, no Type 3 fonts, no security, about 0.2 MB, readable in grey. The written margins in the kit (19 mm left, 25 mm top) differ from the official LaTeX template, which the draft follows.
 - New references (Begliomini 2026, Boudras 2026, Wasser 2013 and the survey-effect papers) were checked on Crossref or arXiv. Boudras 2026 was read in full.
 - Exact-phrase web searches of five sentences found no match outside this repository. This is a spot check, not a similarity report.
 
@@ -21,7 +24,7 @@ The IGARSS 2027 paper is due on 11 January 2027.
 - [x] New York (protocol v10) was scored once on 2026-12-24. Both papers report it: the label question passed and the model failed.
 - [x] North Carolina (protocol v11) was scored once on 2026-12-24. Both papers report it: both questions passed, with the survey pair's bias stated beside the result.
 - [ ] Optional archive deposit (Zenodo or OSF) of predictions and truth files.
-- [ ] The IGARSS text fills exactly four pages. After any edit, check that the acknowledgment is still on page 4.
+- [ ] The IGARSS text fills exactly four pages. After any edit, check that page 5 still starts with the references.
 
 ---
 

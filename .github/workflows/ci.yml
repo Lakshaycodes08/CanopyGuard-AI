@@ -69,7 +69,3 @@ jobs:
       - name: DVC metadata check
         run: |
           dvc status
-
-      - name: NPM audit (non-blocking)
-        run: |
-          npm audit --audit-level=high || true

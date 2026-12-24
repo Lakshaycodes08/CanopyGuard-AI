@@ -304,7 +304,7 @@ def write_growth_report(metrics: dict, forecast: dict) -> None:
         "The mixed Eucalyptus literature A is 55 m from FEIS E. globulus. "
         "Kew and ANBG describe E. camaldulensis up to 45 m in its native "
         "Australian range; a person still needs to verify the Jepson entry. "
-        "The exact excerpts and source dates are in reports/claims_log.md.",
+        "The exact excerpts and source dates are in docs/archive/claims_log_sonoma.md.",
         "An offline test changes a held-out fold's 2022 heights and confirms "
         "that fold's A and predictions do not change. "
         f"{settings['reviewer_spot_check']['reviewer']} reviewed the A-rule "

@@ -51,7 +51,6 @@ Real data files inside `data/` are ignored by git. Use DVC once a storage remote
 ```bash
 source .venv/bin/activate
 make check
-npm audit
 ```
 
 On Windows without Make, `scripts/check.ps1` runs the same steps.
