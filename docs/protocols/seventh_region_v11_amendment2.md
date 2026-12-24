@@ -9,3 +9,5 @@ Change: the region is Franklin County together with the neighbouring counties of
 One draw with seed 2032 covers the joint footprint. A tile belongs to the first county, in the order Franklin, Nash, Vance, Warren, whose footprint holds it with its buffer; a tile that no single county holds is dropped. The first 300 admitted tiles in draw order are used. The joint region has one interval, the mean over the tiles, as before.
 
 Unchanged: everything else.
+
+Note, same day, before the results for Nash and Warren: "adjoins the region" means within 0.02 degrees, about 2 km, of the region as it grows, so a county may join through another. The first version of `scripts/maine_protocol/v11_extend.py` measured the distance to Franklin alone, and Vance (0.028 degrees) passed the limits but was marked as not added. The code now follows the text above.

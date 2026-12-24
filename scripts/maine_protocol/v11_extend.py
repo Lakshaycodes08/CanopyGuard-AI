@@ -1,12 +1,14 @@
 """Protocol v11, amendment 2: land cover and density of the counties next to Franklin County, North Carolina.
 
 Same functions, limits and seeds as the region screen. No surface model, height or change is computed.
-usage: v11_extend.py REGION_FOOTPRINT.wkt OUT_DIR COUNTY
+usage: v11_extend.py FRANKLIN.wkt OUT_DIR COUNTY     measure one county
+       v11_extend.py FRANKLIN.wkt OUT_DIR decide     add the counties that pass and adjoin the region as it grows
 """
 
 # ruff: noqa: E402, E501
 from __future__ import annotations
 
+import fcntl
 import json
 import sys
 from pathlib import Path
@@ -43,12 +45,13 @@ def main(region, out_dir, county):
     row["gap_to_franklin_deg"] = shape.distance(wkt.loads(Path(region).read_text()))
     row["too_close"] = N.too_close(shape)
     row["forest_share"], row["wetland_share"] = S.land_cover(shape, EPSG)
-    row["density_tile_share"], row["tiles"] = S.density_share(
-        a, b, shape, EPSG, sampling
-    )
-    row["added"] = bool(
-        row["gap_to_franklin_deg"] <= ADJOINS_DEG
-        and not row["too_close"]
+    with open(Path(out_dir) / "points.lock", "w") as one_at_a_time:  # memory
+        fcntl.flock(one_at_a_time, fcntl.LOCK_EX)
+        row["density_tile_share"], row["tiles"] = S.density_share(
+            a, b, shape, EPSG, sampling
+        )
+    row["passes_limits"] = bool(
+        not row["too_close"]
         and row["forest_share"] >= S.MIN_FOREST
         and row["wetland_share"] <= S.MAX_WETLAND
         and row["density_tile_share"] >= S.MIN_TILE_SHARE
@@ -59,5 +62,31 @@ def main(region, out_dir, county):
     print(json.dumps(row))
 
 
+def decide(region, out_dir):
+    out = Path(out_dir)
+    rows = [json.loads((out / f"{c.lower()}.json").read_text()) for c in PAIRS]
+    shape = {
+        r["county"]: wkt.loads((out / f"{r['county'].lower()}.wkt").read_text())
+        for r in rows
+    }
+    grown, waiting = wkt.loads(Path(region).read_text()), list(rows)
+    while waiting:
+        gaps = [(grown.distance(shape[r["county"]]), r) for r in waiting]
+        ok = [(g, r) for g, r in gaps if r["passes_limits"] and g <= ADJOINS_DEG]
+        if not ok:
+            break
+        gap, row = ok[0]
+        row.update(added=True, gap_to_region_deg=gap)
+        grown = grown.union(shape[row["county"]])
+        waiting.remove(row)
+    for gap, row in [(grown.distance(shape[r["county"]]), r) for r in waiting]:
+        row.update(added=False, gap_to_region_deg=gap)
+    (out / "neighbours.json").write_text(json.dumps(rows, indent=1))
+    print(json.dumps(rows, indent=1))
+
+
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    if sys.argv[3] == "decide":
+        decide(*sys.argv[1:3])
+    else:
+        main(*sys.argv[1:4])
