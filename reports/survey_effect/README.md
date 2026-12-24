@@ -79,7 +79,7 @@ Georgia's second survey was flown higher and at 2.5 to 5 times the pulse rate, w
 Each region held out, all others train. Gains in m of MAE. Mean ratio is the MAE divided by that of no change, averaged over regions. P2 pooled model, CONST constant growth, INV inventory rate, P2_INV pooled model moved to the inventory level. "Own median" uses the held-out truth.
 
 
-### All six regions
+### All six regions open before New York
 
 | mean ratio | CONST | P2 | INV | P2_INV | own_median | P2_level_removed |
 |---|---|---|---|---|---|---|

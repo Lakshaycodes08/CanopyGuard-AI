@@ -1,7 +1,7 @@
 """Figures of the survey effect for the papers, from committed result files only.
 
 fig_survey_effect.pdf   test regions, LiDAR growth rate against inventory growth, and Georgia hardwood canopy heights
-fig_label_ladder.pdf    gains over no change with the tree-top label, every region held out in turn
+fig_label_ladder.pdf    gains over no change with the tree-top label, each of the six regions open before New York held out in turn
 
 The state outlines are Natural Earth 1:110m (public domain), passed as a GeoJSON file.
 
@@ -43,9 +43,10 @@ plt.rcParams.update(
 )
 # name, marker, lon, lat, label offset in points, horizontal alignment
 REGIONS = {
+    "newyork": ("New York*", "X", -73.6, 42.5, (-7, -3), "right"),
     "georgia": ("Georgia*", "P", -84.93, 32.73, (-5, -11), "center"),
     "south_carolina": ("S. Carolina*", "^", -83.1, 34.8, (6, -4), "left"),
-    "delmarva": ("Delmarva*", "o", -75.7, 38.25, (4, 4), "left"),
+    "delmarva": ("Delmarva*", "o", -75.7, 38.25, (4, -8), "left"),
     "illinois": ("Illinois", "D", -90.8, 39.6, (-3, 6), "center"),
     "maine": ("Maine", "s", -69.2, 44.9, (-6, 4), "right"),
     "sonoma": ("Sonoma", "v", -122.82, 38.65, (6, -2), "left"),
@@ -77,7 +78,11 @@ def panel_map(ax, states):
 
 def panel_rates(ax):
     same = load("inventory_same_years.json")
-    for r, v in load("effect.json").items():
+    v10 = REPO / "reports/protocol_v10"
+    same |= json.loads((v10 / "inventory_same_years.json").read_text())
+    rates = load("effect.json")
+    rates["newyork"] = json.loads((v10 / "survey_check.json").read_text())["cells"]
+    for r, v in rates.items():
         plots = same[r]["all"]
         if "rate_m_per_year" not in plots:  # too few plots in Sonoma
             continue
@@ -93,7 +98,7 @@ def panel_rates(ax):
     ax.plot([0, 38], [0, 38], color=GREY, lw=0.8, ls="--", zorder=0)
     ax.axhline(0, color=DARK, lw=0.6, zorder=0)
     ax.set_xlim(0, 38)
-    ax.set_ylim(-28, 38)
+    ax.set_ylim(-64, 38)
     ax.set_xlabel("Field plot growth (cm yr$^{-1}$)")
     ax.set_ylabel("LiDAR change (cm yr$^{-1}$)")
     ax.legend(
@@ -111,7 +116,7 @@ def panel_rates(ax):
             Line2D([], [], ls="", marker="o", color=BLUE, label="Tree tops"),
         ],
         frameon=False,
-        loc="lower left",
+        loc="lower right",
         handletextpad=0.2,
         labelspacing=0.2,
         borderaxespad=0.1,
@@ -136,9 +141,10 @@ def panel_heights(ax):
 
 def ladder():
     res = load("holdout.json")["regions"]
-    fig, ax = plt.subplots(figsize=(3.5, 3.55), layout="constrained")
-    n = len(REGIONS)
-    for i, r in enumerate(REGIONS):
+    fig, ax = plt.subplots(figsize=(3.5, 3.15), layout="constrained")
+    held_out = {k: v for k, v in REGIONS.items() if k != "newyork"}
+    n = len(held_out)
+    for i, r in enumerate(held_out):
         y0, v = n - 1 - i, res[r]["p95"]
         for name, label, marker, color, face, dy in (
             ("CONST", "Constant rate", "s", ORANGE, "white", 0.27),
@@ -172,7 +178,7 @@ def ladder():
         if i:
             ax.axhline(y0 + 0.5, color="#DDDDDD", lw=0.6, zorder=0)
     ax.axvline(0, color=DARK, lw=0.8, zorder=0)
-    ax.set_yticks(range(n - 1, -1, -1), [v[0].rstrip("*") for v in REGIONS.values()])
+    ax.set_yticks(range(n - 1, -1, -1), [v[0].rstrip("*") for v in held_out.values()])
     ax.tick_params(axis="y", length=0)
     ax.set_ylim(-0.55, n - 0.45)
     ax.set_xlabel("Gain over no change in MAE (m)")

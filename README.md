@@ -10,6 +10,7 @@ Models of canopy height change are usually tested in the region they were traine
 
 | Region | Surveys | Pooled model against no change (m) | Verdict |
 |---|---|---|---|
+| New York, Columbia and Rensselaer Counties (confirmatory, tree-top label) | 2016, 2022 | -0.110 (-0.143 to -0.076) | FAIL |
 | Georgia, Harris County (confirmatory) | 2010, 2020 | -0.993 (-1.125 to -0.857) | FAIL |
 | South Carolina, Oconee County (confirmatory) | 2011, 2020 | 1.122 (0.944 to 1.325) | PASS |
 | Delmarva, Maryland (confirmatory) | 2012, 2021 | 0.351 (0.250 to 0.452) | PASS |
@@ -17,14 +18,15 @@ Models of canopy height change are usually tested in the region they were traine
 | Central Maine | 2015, 2023 | 0.182 (0.047 to 0.318) | WEAK |
 | Sonoma County, California | 2013, 2022 | -0.485 (-0.630 to -0.332) | UNDERPOWERED |
 
-Positive numbers mean a lower mean absolute error than assuming no change. Brackets are 95% intervals from resampling 5 km blocks. The truth in the last three regions was already open when these tests were written.
+Positive numbers mean a lower mean absolute error than assuming no change. Brackets are 95% intervals from resampling 5 km blocks. The New York row uses growth at the tree tops and the model moved to the field-plot growth rate; the other rows use mean canopy height. The truth in the last three regions was already open when these tests were written.
 
 - The Georgia loss comes from the surveys. Mean canopy height fell there while field plots nearby grew by about 30 cm a year, because the second survey saw deeper into leafless crowns.
-- Growth measured at the tree tops is closer to field plots of the same years, reliably so in Illinois, South Carolina and Georgia. Delmarva is uncertain and Maine is a tie.
-- With the tree-top label, no pooled model reliably beat one constant growth rate.
-- A sixth test region in New York is locked and has not been scored ([`reports/protocol_v10`](reports/protocol_v10/README.md)).
+- New York repeated it under a protocol fixed beforehand: mean height fell by 39 cm a year and tree tops by 4 cm, while field plots grew by 18 cm.
+- Growth measured at the tree tops is closer to field plots of the same years, reliably so in Illinois, South Carolina, Georgia and New York. Delmarva is uncertain and Maine is a tie.
+- Tree tops do not rescue a bad survey pair. The gap between mean-height change and tree-top change shows such a pair without field data.
+- With the tree-top label, the pooled model did not reliably beat one constant growth rate in any region.
 
-The survey analysis was done after the Georgia score and is marked as post hoc everywhere.
+The survey analysis was done after the Georgia score and is marked as post hoc everywhere. The New York comparison of labels is the only part of it that was registered before scoring ([`reports/protocol_v10`](reports/protocol_v10/README.md)).
 
 ## Where things are
 
