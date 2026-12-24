@@ -100,6 +100,8 @@ def growth_curve(plots, d, width=4.0, other=0.2):
     for col, name in TYPE_OF.items():
         lo, hi = K.TYPES[name]
         same = plots["type"].between(lo, hi - 1).to_numpy()
+        if not same.any():  # no oak-pine type in California
+            continue
         curve = weighted_median(
             plots["rate"].to_numpy(), near * np.where(same, 1.0, other)
         )
