@@ -1,6 +1,7 @@
 """Protocol v12: the five questions, answered once from the locked predictions and the opened changes.
 
-usage: answer.py WORK LOCK_JSON OUT_JSON
+usage: answer.py surveys WORK LOCK_JSON OUT_JSON                questions 1 to 4
+       answer.py models WORK LOCK_JSON OUT_JSON SURVEYS_JSON    question 5
 """
 
 # ruff: noqa: E402, E501
@@ -221,31 +222,55 @@ def model_question(errors, t):
     return out
 
 
-def main(work, lock_path, dest):
-    work, lock = Path(work), json.loads(Path(lock_path).read_text())
+def opened(work, lock_path):
+    """Locked record and sealed table of every usable pair, after the hashes are checked."""
+    lock = json.loads(Path(lock_path).read_text())
     check_hashes(work, lock)
-    pred = pd.read_parquet(work / "lock/predictions.parquet")
-    rows, errors, rng = [], [], np.random.default_rng(SEED)
     for name, rec in lock["pairs"].items():
-        if not rec["enough"]:
-            continue
-        sealed = pd.read_parquet(work / "sealed" / f"{name}.parquet")
+        if rec["enough"]:
+            yield name, rec, pd.read_parquet(work / "sealed" / f"{name}.parquet")
+
+
+def surveys(work, pairs):
+    rng = np.random.default_rng(SEED)
+    rows = []
+    for name, rec, sealed in pairs:
         rec["nlcd"] = pd.read_parquet(work / "first" / f"{name}.parquet")["nlcd"]
         rows.append(pair_row(name, rec, sealed, rng))
-        errors.append(
-            pair_errors(rec, sealed, pred[pred["pair"] == name].drop(columns="pair"))
-        )
-    t, e = pd.DataFrame(rows), pd.DataFrame(errors)
-    main_set = t["main_set"].to_numpy()
+    t = pd.DataFrame(rows)
     out = {}
-    for name, k in {"main_set": main_set, "all_pairs": main_set | True}.items():
-        a, b = t[k].reset_index(drop=True), e[k].reset_index(drop=True)
-        out[name] = {
-            "surveys": survey_questions(a),
-            "causes": causes(a),
-            "model": model_question(b, a),
-        }
-    table = pd.concat([t, e.add_prefix("mae_")], axis=1)
+    for name, a in {"main_set": t[t["main_set"]], "all_pairs": t}.items():
+        a = a.reset_index(drop=True)
+        out[name] = {"surveys": survey_questions(a), "causes": causes(a)}
+    return out, t
+
+
+def models(work, pairs, surveys_json):
+    """Question 5; reads the gap G of each pair from the answers to questions 1 to 4."""
+    known = {r["pair"]: r for r in json.loads(Path(surveys_json).read_text())["pairs"]}
+    pred = pd.read_parquet(work / "lock/predictions.parquet")
+    rows = []
+    for name, rec, sealed in pairs:
+        own = pred[pred["pair"] == name].drop(columns="pair")
+        row = {k: known[name][k] for k in ("pair", "second", "main_set", "G")}
+        rows.append(row | pair_errors(rec, sealed, own))
+    t = pd.DataFrame(rows)
+    out = {}
+    for name, a in {"main_set": t[t["main_set"]], "all_pairs": t}.items():
+        a = a.reset_index(drop=True)
+        out[name] = model_question(a[["zero", "own_median", *MODELS]], a)
+    return out, t
+
+
+def main(part, work, lock_path, dest, *surveys_json):
+    work = Path(work)
+    if Path(dest).exists():
+        raise SystemExit(f"{dest} exists; the questions are answered once")
+    pairs = opened(work, lock_path)
+    if part == "surveys":
+        out, table = surveys(work, pairs)
+    else:
+        out, table = models(work, pairs, *surveys_json)
     out["pairs"] = json.loads(table.to_json(orient="records"))
     R.S.write(dest, out)
     print(json.dumps(out["main_set"], indent=1))

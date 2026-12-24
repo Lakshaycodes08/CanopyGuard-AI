@@ -105,9 +105,11 @@ def main(curves, work, dest):
         tables[r] = t.assign(curve=curve * years[r], change=t["rate"] * years[r])
     nc = north_carolina(Path(work))
     tables["north_carolina"] = nc.assign(curve=nc["CURVE"], change=nc["change_p95"])
-    check = json.loads((NC.NY.DEST / "survey_check.json").read_text())
+    lock = json.loads((NC.NY.DEST / "v11_lock.json").read_text())
+    plots = lock["inventory_same_years"]["all"]["rate_m_per_year"]
+    excess = float(nc["change_p95"].median() - plots * lock["baseline_years"])
     out = {
-        "north_carolina_rivals": rivals(nc, check["shift"]["excess_over_plots_m"]),
+        "north_carolina_rivals": rivals(nc, excess),
         "pattern_of_the_curve": {r: coupling(t) for r, t in tables.items()},
     }
     S.write(dest, out)

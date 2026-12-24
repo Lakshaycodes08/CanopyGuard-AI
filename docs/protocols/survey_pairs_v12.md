@@ -43,3 +43,5 @@ The code of this protocol does not interpolate and stays as it is. The two surve
 The ground surface is now interpolated in local coordinates, which halves the run time and changes it by 3 mm on average. The eight pairs measured before that were measured again.
 
 To save time the triangulation itself is done by `startinpy` instead of scipy. On two surveys with 630,000 ground points a tile the two agree to less than 0.001 mm on average and 9 mm at worst, the latter only where two points share one position.
+
+Question 5 scores a model on regions whose change was never opened, so it is answered in a separate step and only after the project owner agrees. Questions 1 to 4 compare LiDAR with field plots and do not read the predictions. The code computes and prints no model error in that step.
