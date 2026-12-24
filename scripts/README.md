@@ -11,5 +11,6 @@ Entry points. Each script states its usage in its first lines.
 | `transfer_diagnostics/` | Why transfer works or fails between regions | `reports/transfer_diagnostics/` |
 | `model_improvement/`, `model_family_check/` | Tuning, Landsat series, climate and other model families inside Sonoma | folders of the same name in `reports/` |
 | this folder | Sonoma study: canopy heights, labels, noise floor, wire check, growth curves | single files in `reports/` |
+| `make_readme_figures.py` | Draws the result chart of the main README | `docs/figures/results.png` |
 
 In `maine_protocol/`, a prefix such as `v11_` names the protocol. For v1 to v6, `build_*` make the cell tables, `lock_*` write predictions and hashes, and `score*`, `secondary*` and `calibration_*` compute results. Scripts that belong to a locked protocol are kept as they were run, including their original work-folder paths.
