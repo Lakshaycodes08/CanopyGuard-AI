@@ -1,0 +1,384 @@
+[
+ {
+  "rank": 1,
+  "a": "VA_FEMA_NorthCounties_2011",
+  "b": "VA_NorthernVA_2_B22",
+  "overlap": 96,
+  "result": "only 31 blocks of 5 km"
+ },
+ {
+  "rank": 2,
+  "a": "NC_RobesonCo_2014",
+  "b": "NC_HurricaneFlorence_7_2020",
+  "overlap": 89,
+  "forest_share": 0.1775,
+  "wetland_share": 0.3625,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 3,
+  "a": "SC_MarionCo_2008",
+  "b": "SC_SavannahPeeDee_6_2019",
+  "overlap": 83,
+  "forest_share": 0.1675,
+  "wetland_share": 0.54,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 4,
+  "a": "VT_AddisonCo_2012",
+  "b": "VT_Statewide_2_A23",
+  "overlap": 82,
+  "result": "only 69 blocks of 5 km"
+ },
+ {
+  "rank": 5,
+  "a": "SC_LaurensCo_2008",
+  "b": "SC_SavannahPeeDee_2_2019",
+  "overlap": 80,
+  "result": "no footprint overlap"
+ },
+ {
+  "rank": 6,
+  "a": "NC_JohnstonCo_2014",
+  "b": "NC_HurricaneFlorence_5_2020",
+  "overlap": 77,
+  "forest_share": 0.2375,
+  "wetland_share": 0.215,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 7,
+  "a": "SC_FlorenceCo_2009",
+  "b": "SC_SavannahPeeDee_6_2019",
+  "overlap": 76,
+  "forest_share": 0.155,
+  "wetland_share": 0.4025,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 8,
+  "a": "NC_ColumbusCo_2014",
+  "b": "NC_HurricaneFlorence_1_2020",
+  "overlap": 74,
+  "forest_share": 0.22,
+  "wetland_share": 0.375,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 9,
+  "a": "SC_OrangeburgCo_2008",
+  "b": "SC_SavannahPeeDee_5_2019",
+  "overlap": 71,
+  "result": "only 35 blocks of 5 km"
+ },
+ {
+  "rank": 10,
+  "a": "SC_ClarendonCo_2008",
+  "b": "SC_SavannahPeeDee_5_2019",
+  "overlap": 70,
+  "result": "only 10 blocks of 5 km"
+ },
+ {
+  "rank": 11,
+  "a": "VA_LoudounCo_2012",
+  "b": "VA_NorthernVA_1_B22",
+  "overlap": 70,
+  "forest_share": 0.3625,
+  "wetland_share": 0.02,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 12,
+  "a": "NC_HalifaxCo_2014",
+  "b": "NC_HurricaneFlorence_11_2020",
+  "overlap": 69,
+  "forest_share": 0.41,
+  "wetland_share": 0.195,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 13,
+  "a": "SC_MarlboroCo_2008",
+  "b": "SC_SavannahPeeDee_6_2019",
+  "overlap": 69,
+  "forest_share": 0.1775,
+  "wetland_share": 0.3675,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 14,
+  "a": "NC_NewHanoverCo_2014",
+  "b": "NC_HurFlo_NOAA_14_2020",
+  "overlap": 68,
+  "result": "only 37 blocks of 5 km"
+ },
+ {
+  "rank": 15,
+  "a": "AL_BlountCo_2010",
+  "b": "AL_17Co_1_2020",
+  "overlap": 67,
+  "forest_share": 0.4925,
+  "wetland_share": 0.0025,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 16,
+  "a": "NC_BladenCo_2014",
+  "b": "NC_HurricaneFlorence_1_2020",
+  "overlap": 67,
+  "result": "only 24 blocks of 5 km"
+ },
+ {
+  "rank": 17,
+  "a": "NC_BrunswickCo_2014",
+  "b": "NC_HurricaneFlorence_1_2020",
+  "overlap": 66,
+  "forest_share": 0.3625,
+  "wetland_share": 0.3825,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 18,
+  "a": "NC_EdgecombeCo_2014",
+  "b": "NC_HurricaneFlorence_11_2020",
+  "overlap": 66,
+  "result": "only 69 blocks of 5 km"
+ },
+ {
+  "rank": 19,
+  "a": "NC_NashCo_2014",
+  "b": "NC_HurricaneFlorence_11_2020",
+  "overlap": 66,
+  "result": "only 51 blocks of 5 km"
+ },
+ {
+  "rank": 20,
+  "a": "SC_UnionCo_2008",
+  "b": "SC_SavannahPeeDee_2_2019",
+  "overlap": 65,
+  "result": "no footprint overlap"
+ },
+ {
+  "rank": 21,
+  "a": "NC_SampsonCo_2014",
+  "b": "NC_HurricaneFlorence_5_2020",
+  "overlap": 63,
+  "forest_share": 0.2225,
+  "wetland_share": 0.195,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 22,
+  "a": "SC_ChesterfieldCo_2008",
+  "b": "SC_SavannahPeeDee_5_2019",
+  "overlap": 63,
+  "result": "only 23 blocks of 5 km"
+ },
+ {
+  "rank": 23,
+  "a": "SC_DarlingtonCo_2008",
+  "b": "SC_SavannahPeeDee_6_2019",
+  "overlap": 63,
+  "forest_share": 0.19,
+  "wetland_share": 0.27,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 24,
+  "a": "SC_NewberryCo_2008",
+  "b": "SC_SavannahPeeDee_2_2019",
+  "overlap": 63,
+  "result": "only 7 blocks of 5 km"
+ },
+ {
+  "rank": 25,
+  "a": "NC_PenderCo_2014",
+  "b": "NC_HurFlo_NOAA_14_2020",
+  "overlap": 62,
+  "result": "only 19 blocks of 5 km"
+ },
+ {
+  "rank": 26,
+  "a": "SC_GreenwoodCo_2008",
+  "b": "SC_SavannahPeeDee_2_2019",
+  "overlap": 62,
+  "result": "no footprint overlap"
+ },
+ {
+  "rank": 27,
+  "a": "NC_FranklinCo_2014",
+  "b": "NC_HurricaneFlorence_8_2020",
+  "overlap": 61,
+  "result": "only 64 blocks of 5 km"
+ },
+ {
+  "rank": 28,
+  "a": "TN_Nashville_2011",
+  "b": "TN_DavidsonCo_1_2022",
+  "overlap": 61,
+  "forest_share": 0.4175,
+  "wetland_share": 0.005,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 29,
+  "a": "NC_WayneCo_2014",
+  "b": "NC_HurricaneFlorence_10_2020",
+  "overlap": 60,
+  "result": "only 49 blocks of 5 km"
+ },
+ {
+  "rank": 30,
+  "a": "NJ_CumberlandCo_2008",
+  "b": "NJ_SouthernNJ_2018",
+  "overlap": 59,
+  "forest_share": 0.2175,
+  "wetland_share": 0.1775,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 31,
+  "a": "AL_BaldwinCo-East_2011",
+  "b": "AL_SWCentral_1_B22",
+  "overlap": 58,
+  "result": "no footprint overlap"
+ },
+ {
+  "rank": 32,
+  "a": "MN_RockCo_2010",
+  "b": "MN_MORiverBigSioux_1_B21",
+  "overlap": 58,
+  "forest_share": 0.0075,
+  "wetland_share": 0.0,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 33,
+  "a": "MN_WasecaCo_2010",
+  "b": "MN_SEDriftless_1_2021",
+  "overlap": 58,
+  "result": "only 33 blocks of 5 km"
+ },
+ {
+  "rank": 34,
+  "a": "NC_LenoirCo_2014",
+  "b": "NC_HurricaneFlorence_10_2020",
+  "overlap": 58,
+  "result": "only 20 blocks of 5 km"
+ },
+ {
+  "rank": 35,
+  "a": "NJ_CapeMayCo_2008",
+  "b": "NJ_SouthernNJ_2018",
+  "overlap": 57,
+  "result": "only 55 blocks of 5 km"
+ },
+ {
+  "rank": 36,
+  "a": "MN_CottonwoodCo_2010",
+  "b": "MN_MORiverBigSioux_1_B21",
+  "overlap": 56,
+  "result": "only 19 blocks of 5 km"
+ },
+ {
+  "rank": 37,
+  "a": "MN_MurrayCo_2010",
+  "b": "MN_MORiverBigSioux_1_B21",
+  "overlap": 56,
+  "forest_share": 0.0025,
+  "wetland_share": 0.0,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 38,
+  "a": "SC_FairfieldCo_2008",
+  "b": "SC_SavannahPeeDee_2_2019",
+  "overlap": 55,
+  "result": "no footprint overlap"
+ },
+ {
+  "rank": 39,
+  "a": "SC_DillonCo_2008",
+  "b": "SC_SavannahPeeDee_6_2019",
+  "overlap": 53,
+  "result": "only 65 blocks of 5 km"
+ },
+ {
+  "rank": 40,
+  "a": "NC_DuplinCo_2014",
+  "b": "NC_HurricaneFlorence_10_2020",
+  "overlap": 52,
+  "result": "only 32 blocks of 5 km"
+ },
+ {
+  "rank": 41,
+  "a": "SC_LancasterCo_2008",
+  "b": "SC_SavannahPeeDee_5_2019",
+  "overlap": 52,
+  "result": "only 50 blocks of 5 km"
+ },
+ {
+  "rank": 42,
+  "a": "NC_VanceCo_2014",
+  "b": "NC_HurricaneFlorence_4_2020",
+  "overlap": 51,
+  "result": "only 44 blocks of 5 km"
+ },
+ {
+  "rank": 43,
+  "a": "OR_Malheur_USFS_2010",
+  "b": "OR_UpperJohnDay_1_2020",
+  "overlap": 51,
+  "result": "only 65 blocks of 5 km"
+ },
+ {
+  "rank": 44,
+  "a": "NC_WarrenCo_2014",
+  "b": "NC_HurricaneFlorence_8_2020",
+  "overlap": 48,
+  "result": "only 40 blocks of 5 km"
+ },
+ {
+  "rank": 45,
+  "a": "SC_CherokeeCo_2008",
+  "b": "SC_SavannahPeeDee_1_2019",
+  "overlap": 48,
+  "result": "only 14 blocks of 5 km"
+ },
+ {
+  "rank": 46,
+  "a": "NJ_GloucesterCo_2007",
+  "b": "NJ_SouthernNJ_2018",
+  "overlap": 40,
+  "result": "only 22 blocks of 5 km"
+ },
+ {
+  "rank": 47,
+  "a": "SC_ChesterCo_2008",
+  "b": "SC_SavannahPeeDee_2_2019",
+  "overlap": 39,
+  "result": "no footprint overlap"
+ },
+ {
+  "rank": 48,
+  "a": "NC_WilsonCo_2014",
+  "b": "NC_HurricaneFlorence_8_2020",
+  "overlap": 38,
+  "result": "only 28 blocks of 5 km"
+ },
+ {
+  "rank": 49,
+  "a": "NC_GreeneCo_2014",
+  "b": "NC_HurricaneFlorence_10_2020",
+  "overlap": 37,
+  "result": "only 44 blocks of 5 km"
+ },
+ {
+  "rank": 50,
+  "a": "WI_Bayfield_TL_2016",
+  "b": "WI_12County_12_B22",
+  "overlap": 22,
+  "result": "only 12 blocks of 5 km"
+ }
+]
