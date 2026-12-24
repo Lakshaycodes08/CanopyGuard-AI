@@ -103,3 +103,17 @@ Source: reports/protocol_v5/canopy_noise_maine.json, canopy_noise_illinois.json,
 | CHM uncertainty and annual growth at NEON sites | doi:10.1109/igarss.2017.8127592 | abstract (OpenAlex) |
 | ECHOSAT covers 2018 to 2024 | arXiv:2602.21421 | paper text |
 | South Carolina (v7) numbers in main.tex and the IGARSS draft | reports/protocol_v7/v7_results.json, v7_lock.json, screen_log.json | scored once |
+
+## Corrected labels and protocol v12 (added 2026-12-24)
+
+| Claim in both papers | Source |
+|---|---|
+| Registered and corrected gains | reports/protocol_v6/, v7/, v9/, v10/, v11/ and reports/label_check/rescored.json |
+| Size of the resampling flaw | reports/label_check/shift_effect.json |
+| Growth rates of plots, mean height and tree tops | reports/label_check/rates.json |
+| Six-region hold-out, with and without Georgia | reports/label_check/holdout.json, without_georgia.json |
+| Growth-curve model again on the corrected labels | reports/label_check/model_checks.json |
+| Starting-height checks | reports/label_check/pattern.json, weak_spots.json |
+| 35 pairs: how many mislead, warning sign, tree tops, causes | reports/protocol_v12/surveys.json |
+| 35 pairs: gains of the growth curve | reports/protocol_v12/models.json |
+| The same without mapped forest loss (post hoc) | reports/protocol_v12/without_loss.json |

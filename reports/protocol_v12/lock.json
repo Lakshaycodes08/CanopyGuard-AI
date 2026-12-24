@@ -1,0 +1,3655 @@
+{
+ "protocol": "docs/protocols/survey_pairs_v12.md",
+ "predictions_sha256": "b486295a780dfc4d0436985a3cea98a61389bfb92af951b822b6e011e9afaf23",
+ "constant_m_per_year": 0.13725525785823856,
+ "pairs_enough": 52,
+ "pairs_main_set": 35,
+ "pairs": {
+  "AL_BlountCo_2010": {
+   "a": "AL_BlountCo_2010",
+   "b": "AL_17Co_1_2020",
+   "epsg": 32616,
+   "tiles": 24,
+   "cells": 916,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 3.3499652777777778,
+     "first_returns_per_m2": 1.8927430555555556,
+     "first_share": 0.5657224978926783,
+     "returns_per_pulse": 1.7628279447118962,
+     "angle_deg": 9.382529743260434,
+     "ground_z": 233.24,
+     "years": null,
+     "height_above_ground_m": 1147.721308289154,
+     "main_gap_us": 10.0
+    },
+    {
+     "points_per_m2": 7.115954861111112,
+     "first_returns_per_m2": 2.5636979166666665,
+     "first_share": 0.3456704186998907,
+     "returns_per_pulse": 3.0783143361402607,
+     "angle_deg": 6.3827075024849185,
+     "ground_z": 233.3405,
+     "years": [
+      2020.9683520118679,
+      2021.0505250414144,
+      2021.095054185755
+     ],
+     "height_above_ground_m": 2200.747204592124,
+     "main_gap_us": 1.61
+    }
+   ],
+   "years": [
+    2010.12,
+    2021.0505250414144
+   ],
+   "plots_before": {
+    "plots": 1079,
+    "rate": 0.223204871818712
+   },
+   "plots_same_years": {
+    "plots": 1051,
+    "rate": 0.2717495917434075
+   },
+   "hardwood_plots_same_years": {
+    "plots": 506,
+    "rate": 0.20709575629306795
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "0c13b04950f5c9a22c322e8f3485b3add83d18fb194ecbc02c3e28b61c89092c"
+  },
+  "AL_ColbertLauderdale_2011": {
+   "a": "AL_ColbertLauderdale_2011",
+   "b": "AL_17Co_1_2020",
+   "epsg": 32616,
+   "tiles": 24,
+   "cells": 1031,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 2.1523958333333333,
+     "first_returns_per_m2": 1.1074392361111112,
+     "first_share": 0.48227915899133966,
+     "returns_per_pulse": 2.0793056357123776,
+     "angle_deg": 6.209970598477527,
+     "ground_z": 200.13,
+     "years": null,
+     "height_above_ground_m": 1127.1799790874086,
+     "main_gap_us": 14.0
+    },
+    {
+     "points_per_m2": 7.207074652777777,
+     "first_returns_per_m2": 2.689513888888889,
+     "first_share": 0.35826054398616347,
+     "returns_per_pulse": 3.0206486742055842,
+     "angle_deg": 6.397653480102104,
+     "ground_z": 199.7505,
+     "years": [
+      2021.0999644819426,
+      2021.114227354029,
+      2021.147254736181
+     ],
+     "height_above_ground_m": 2230.9761447438427,
+     "main_gap_us": 1.61
+    }
+   ],
+   "years": [
+    2011.12,
+    2021.114227354029
+   ],
+   "plots_before": {
+    "plots": 1106,
+    "rate": 0.1430412816285101
+   },
+   "plots_same_years": {
+    "plots": 928,
+    "rate": 0.35419402257484756
+   },
+   "hardwood_plots_same_years": {
+    "plots": 564,
+    "rate": 0.2912775062890659
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "8a0afdb03ff00ef7162f8d1eb42321653a2d16654c0636fd258a2aae07fef86d"
+  },
+  "AL_TriCounty_2010": {
+   "a": "AL_TriCounty_2010",
+   "b": "AL_17Co_2_2020",
+   "epsg": 32616,
+   "tiles": 19,
+   "cells": 843,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 2.308194444444444,
+     "first_returns_per_m2": 1.1363541666666666,
+     "first_share": 0.5080806127959836,
+     "returns_per_pulse": 1.9702499532911268,
+     "angle_deg": 4.798492718427794,
+     "ground_z": 211.53,
+     "years": null,
+     "height_above_ground_m": 1143.4288642612041,
+     "main_gap_us": 14.0
+    },
+    {
+     "points_per_m2": 6.840451388888889,
+     "first_returns_per_m2": 3.61828125,
+     "first_share": 0.5094111194637878,
+     "returns_per_pulse": 1.9805569020429568,
+     "angle_deg": 5.501397403283947,
+     "ground_z": 209.985,
+     "years": [
+      2020.9437440091406,
+      2020.9683528297664,
+      2021.006623331949
+     ],
+     "height_above_ground_m": 2250.2141723975187,
+     "main_gap_us": 2.03
+    }
+   ],
+   "years": [
+    2010.12,
+    2020.9683528297664
+   ],
+   "plots_before": {
+    "plots": 1433,
+    "rate": 0.225864362049171
+   },
+   "plots_same_years": {
+    "plots": 1192,
+    "rate": 0.25903822837421064
+   },
+   "hardwood_plots_same_years": {
+    "plots": 520,
+    "rate": 0.18122651375801874
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "51078005e725c084f144b9ed6a0933ccd8cabca2274087883df428cc8f390156"
+  },
+  "GA_Bibb_Jasper_Jones_Monroe_2010": {
+   "a": "GA_Bibb_Jasper_Jones_Monroe_2010",
+   "b": "GA_Central_5_2018",
+   "epsg": 32617,
+   "tiles": 23,
+   "cells": 1076,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 1.944782986111111,
+     "first_returns_per_m2": 1.200642361111111,
+     "first_share": 0.6132651512260281,
+     "returns_per_pulse": 1.636581557970787,
+     "angle_deg": 4.908579676795316,
+     "ground_z": 158.075,
+     "years": null,
+     "height_above_ground_m": 1402.8543057657876,
+     "main_gap_us": 14.0
+    },
+    {
+     "points_per_m2": 4.320685763888889,
+     "first_returns_per_m2": 2.4866493055555554,
+     "first_share": 0.5335896828769262,
+     "returns_per_pulse": 1.8620542766991672,
+     "angle_deg": 9.02992735101946,
+     "ground_z": 157.351,
+     "years": [
+      2019.9637007451715,
+      2019.9846656851905,
+      2020.0897605302605
+     ],
+     "height_above_ground_m": 2025.7551912774015,
+     "main_gap_us": 3.01
+    }
+   ],
+   "years": [
+    2010.12,
+    2019.9846656851905
+   ],
+   "plots_before": {
+    "plots": 1442,
+    "rate": 0.21549969886871762
+   },
+   "plots_same_years": {
+    "plots": 1414,
+    "rate": 0.27727737704135513
+   },
+   "hardwood_plots_same_years": {
+    "plots": 584,
+    "rate": 0.20269263272688148
+   },
+   "enough": true,
+   "main_set": false,
+   "sealed_sha256": "2f24ac12c978106090f4db6e3abd4cccf0b66d76fb512b2fb0ef4c564c78c0b0"
+  },
+  "GA_Bryan_County_2010": {
+   "a": "GA_Bryan_County_2010",
+   "b": "GA_Statewide_B5_2018",
+   "epsg": 32617,
+   "tiles": 24,
+   "cells": 1052,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 2.0885069444444446,
+     "first_returns_per_m2": 1.3465885416666667,
+     "first_share": 0.6381378202021191,
+     "returns_per_pulse": 1.6357608460716926,
+     "angle_deg": 7.979050523342648,
+     "ground_z": 4.64,
+     "years": [
+      2010.1367093804502,
+      2010.136828093117,
+      2010.1599415401738
+     ],
+     "height_above_ground_m": 1820.1172772283962,
+     "main_gap_us": 8.11
+    },
+    {
+     "points_per_m2": 3.1278385416666667,
+     "first_returns_per_m2": 2.107769097222222,
+     "first_share": 0.6718344568550899,
+     "returns_per_pulse": 1.4927730118201399,
+     "angle_deg": 6.863788549434939,
+     "ground_z": 4.689499999999995,
+     "years": [
+      2019.1046653606863,
+      2019.2899749937615,
+      2019.3029589904895
+     ],
+     "height_above_ground_m": 1981.2415811131427,
+     "main_gap_us": 7.63
+    }
+   ],
+   "years": [
+    2010.136828093117,
+    2019.2899749937615
+   ],
+   "plots_before": {
+    "plots": 639,
+    "rate": 0.20578074534612092
+   },
+   "plots_same_years": {
+    "plots": 603,
+    "rate": 0.38227767661821466
+   },
+   "hardwood_plots_same_years": {
+    "plots": 212,
+    "rate": 0.252399641991344
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "8f1372ee8acdac33e4326096969c1568c5261a692bd772434e37e9396d530cfa"
+  },
+  "GA_Camden_County_2010": {
+   "a": "GA_Camden_County_2010",
+   "b": "GA_Statewide_B5_2018",
+   "epsg": 32617,
+   "tiles": 24,
+   "cells": 885,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 2.647282986111111,
+     "first_returns_per_m2": 2.0077430555555553,
+     "first_share": 0.7008270833586636,
+     "returns_per_pulse": 1.430436518231994,
+     "angle_deg": 4.828497347805971,
+     "ground_z": 4.365000000000009,
+     "years": null,
+     "height_above_ground_m": 1582.3478502138846,
+     "main_gap_us": 7.39
+    },
+    {
+     "points_per_m2": 2.634557291666667,
+     "first_returns_per_m2": 2.0436371527777775,
+     "first_share": 0.7302875125619037,
+     "returns_per_pulse": 1.3671536694507447,
+     "angle_deg": 10.211104700398703,
+     "ground_z": 4.574999999999989,
+     "years": [
+      2019.1864674429576,
+      2019.3068901384142,
+      2019.309986850502
+     ],
+     "height_above_ground_m": 2013.396816194066,
+     "main_gap_us": 7.63
+    }
+   ],
+   "years": [
+    2010.12,
+    2019.3068901384142
+   ],
+   "plots_before": {
+    "plots": 658,
+    "rate": 0.21184517234393319
+   },
+   "plots_same_years": {
+    "plots": 687,
+    "rate": 0.29517646178305046
+   },
+   "hardwood_plots_same_years": {
+    "plots": 211,
+    "rate": 0.20871053483764906
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "7b79582cda7f0c708bb122ce8601e44e54e1e20f4a2197cad9bb752486954457"
+  },
+  "GA_Charlton_Brantley_Camden_2010": {
+   "a": "GA_Charlton_Brantley_Camden_2010",
+   "b": "GA_Statewide_12_2018",
+   "epsg": 32617,
+   "tiles": 20,
+   "cells": 792,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 1.7952430555555556,
+     "first_returns_per_m2": 1.0245659722222222,
+     "first_share": 0.7087618048268626,
+     "returns_per_pulse": 1.415123924117928,
+     "angle_deg": 3.45739669209893,
+     "ground_z": 18.120000000000005,
+     "years": null,
+     "height_above_ground_m": 1764.2623168051796,
+     "main_gap_us": 7.39
+    },
+    {
+     "points_per_m2": 2.8846180555555554,
+     "first_returns_per_m2": 2.1693055555555554,
+     "first_share": 0.7670173453543099,
+     "returns_per_pulse": 1.3084830080898913,
+     "angle_deg": 9.004040813407395,
+     "ground_z": 18.159999999999968,
+     "years": [
+      2019.175556907455,
+      2019.2569760665008,
+      2019.3097514429576
+     ],
+     "height_above_ground_m": 1985.655210279907,
+     "main_gap_us": 7.63
+    }
+   ],
+   "years": [
+    2010.12,
+    2019.2569760665008
+   ],
+   "plots_before": {
+    "plots": 924,
+    "rate": 0.23434665848650027
+   },
+   "plots_same_years": {
+    "plots": 1016,
+    "rate": 0.28135928164936813
+   },
+   "hardwood_plots_same_years": {
+    "plots": 321,
+    "rate": 0.20871053483764906
+   },
+   "enough": true,
+   "main_set": false,
+   "sealed_sha256": "b34724b62614ec6c221fcb552ac5a1b950395ae6a59766a032508920bdb2ef6c"
+  },
+  "GA_Heard_County_2010": {
+   "a": "GA_Heard_County_2010",
+   "b": "GA_Central_6_2018",
+   "epsg": 32616,
+   "tiles": 24,
+   "cells": 976,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 2.0164670138888887,
+     "first_returns_per_m2": 1.3298871527777778,
+     "first_share": 0.6612824766023153,
+     "returns_per_pulse": 1.5163604035384501,
+     "angle_deg": 5.275090117568567,
+     "ground_z": 238.935,
+     "years": null,
+     "height_above_ground_m": 1381.8332994762357,
+     "main_gap_us": 14.0
+    },
+    {
+     "points_per_m2": 3.1484982638888885,
+     "first_returns_per_m2": 2.19609375,
+     "first_share": 0.6197037709218172,
+     "returns_per_pulse": 1.6087480528062548,
+     "angle_deg": 11.389493637877411,
+     "ground_z": 238.7525,
+     "years": [
+      2020.022756145512,
+      2020.0757810456112,
+      2020.076839220061
+     ],
+     "height_above_ground_m": 2052.8615102443664,
+     "main_gap_us": 3.01
+    }
+   ],
+   "years": [
+    2010.12,
+    2020.0757810456112
+   ],
+   "plots_before": {
+    "plots": 1066,
+    "rate": 0.1917301967208167
+   },
+   "plots_same_years": {
+    "plots": 933,
+    "rate": 0.2734617615110476
+   },
+   "hardwood_plots_same_years": {
+    "plots": 380,
+    "rate": 0.1969812153492902
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "a9f7057db81fbe5981821e4ef991ef41e85de8c379d2f878cbd8ab799186c22b"
+  },
+  "GA_McIntosh_County_2010": {
+   "a": "GA_McIntosh_County_2010",
+   "b": "GA_Statewide_B5_2018",
+   "epsg": 32617,
+   "tiles": 24,
+   "cells": 1071,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 2.574513888888889,
+     "first_returns_per_m2": 1.6838975694444445,
+     "first_share": 0.6604441991133634,
+     "returns_per_pulse": 1.5178316387844935,
+     "angle_deg": 5.542571166810067,
+     "ground_z": 4.384999999999998,
+     "years": null,
+     "height_above_ground_m": 1533.2620826399957,
+     "main_gap_us": 6.96
+    },
+    {
+     "points_per_m2": 3.099809027777778,
+     "first_returns_per_m2": 2.046232638888889,
+     "first_share": 0.6620235424546657,
+     "returns_per_pulse": 1.5104299365617446,
+     "angle_deg": 5.482834049603518,
+     "ground_z": 4.444999999999993,
+     "years": [
+      2019.1810427352266,
+      2019.3040985079374,
+      2019.304413194526
+     ],
+     "height_above_ground_m": 2011.9325651574443,
+     "main_gap_us": 7.63
+    }
+   ],
+   "years": [
+    2010.12,
+    2019.3040985079374
+   ],
+   "plots_before": {
+    "plots": 723,
+    "rate": 0.20126729904782859
+   },
+   "plots_same_years": {
+    "plots": 644,
+    "rate": 0.3566405398957494
+   },
+   "hardwood_plots_same_years": {
+    "plots": 212,
+    "rate": 0.23798721143428211
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "ea93f20679bd4291a2353ca82822c10f19a9bbcddda4445fa3b75c5394384814"
+  },
+  "GA_PotatoCreek_2009": {
+   "a": "GA_PotatoCreek_2009",
+   "b": "GA_Central_5_2018",
+   "epsg": 32616,
+   "tiles": 22,
+   "cells": 678,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 9.711649305555556,
+     "first_returns_per_m2": 4.771649305555556,
+     "first_share": 0.5005717657933564,
+     "returns_per_pulse": 2.0062508538438215,
+     "angle_deg": 7.807536815359843,
+     "ground_z": 257.03,
+     "years": null,
+     "height_above_ground_m": 904.4462761602456,
+     "main_gap_us": 8.0
+    },
+    {
+     "points_per_m2": 3.553880208333333,
+     "first_returns_per_m2": 2.205199652777778,
+     "first_share": 0.6137475808432857,
+     "returns_per_pulse": 1.6237955235770538,
+     "angle_deg": 8.079243389705402,
+     "ground_z": 256.771,
+     "years": [
+      2020.0197582574745,
+      2020.0198454034175,
+      2020.0199899489198
+     ],
+     "height_above_ground_m": 1957.0958219828174,
+     "main_gap_us": 3.01
+    }
+   ],
+   "years": [
+    2009.12,
+    2020.0198454034175
+   ],
+   "plots_before": {
+    "plots": 906,
+    "rate": 0.1919017738282239
+   },
+   "plots_same_years": {
+    "plots": 894,
+    "rate": 0.26927021052112354
+   },
+   "hardwood_plots_same_years": {
+    "plots": 371,
+    "rate": 0.20325652835378252
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "2e987130b96d145a3f15671038b33cd610cbec6cf4b23a54f09df972deba067f"
+  },
+  "GA_Walton_County_2010": {
+   "a": "GA_Walton_County_2010",
+   "b": "GA_Central_1_2018",
+   "epsg": 32617,
+   "tiles": 22,
+   "cells": 760,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 2.842942708333333,
+     "first_returns_per_m2": 2.1466319444444446,
+     "first_share": 0.7242622078771643,
+     "returns_per_pulse": 1.386043160275106,
+     "angle_deg": 7.063490107712854,
+     "ground_z": 227.915,
+     "years": null,
+     "height_above_ground_m": 1521.4101957218445,
+     "main_gap_us": 7.39
+    },
+    {
+     "points_per_m2": 3.679904513888889,
+     "first_returns_per_m2": 2.225685763888889,
+     "first_share": 0.5920342334392522,
+     "returns_per_pulse": 1.6859404490355319,
+     "angle_deg": 8.956436971971588,
+     "ground_z": 228.5985,
+     "years": [
+      2020.0236493539264,
+      2020.0238484011115,
+      2020.0584159450416
+     ],
+     "height_above_ground_m": 1969.2769889344636,
+     "main_gap_us": 3.01
+    }
+   ],
+   "years": [
+    2010.12,
+    2020.0238484011115
+   ],
+   "plots_before": {
+    "plots": 1043,
+    "rate": 0.2081316480227938
+   },
+   "plots_same_years": {
+    "plots": 1124,
+    "rate": 0.2595759501379167
+   },
+   "hardwood_plots_same_years": {
+    "plots": 551,
+    "rate": 0.19748966042558067
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "70408deb5775d1816e778d6f7382640a4bdb366fb79aa0e0ea720206376385d0"
+  },
+  "GA_Wayne_Long_McIntosh_2010": {
+   "a": "GA_Wayne_Long_McIntosh_2010",
+   "b": "GA_Statewide_B5_2018",
+   "epsg": 32617,
+   "tiles": 22,
+   "cells": 832,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 2.438307291666667,
+     "first_returns_per_m2": 1.5804600694444444,
+     "first_share": 0.6640594222530869,
+     "returns_per_pulse": 1.5111574148686584,
+     "angle_deg": 5.1817621949267485,
+     "ground_z": 5.045000000000016,
+     "years": null,
+     "height_above_ground_m": 1589.1504956324234,
+     "main_gap_us": 6.96
+    },
+    {
+     "points_per_m2": 2.78296875,
+     "first_returns_per_m2": 2.1509635416666666,
+     "first_share": 0.7516135820538715,
+     "returns_per_pulse": 1.331144658332315,
+     "angle_deg": 8.468231649028302,
+     "ground_z": 5.042999999999992,
+     "years": [
+      2019.3040405116494,
+      2019.3042164435278,
+      2019.3098701640224
+     ],
+     "height_above_ground_m": 1992.0800661418248,
+     "main_gap_us": 7.63
+    }
+   ],
+   "years": [
+    2010.12,
+    2019.3042164435278
+   ],
+   "plots_before": {
+    "plots": 769,
+    "rate": 0.20646901490622582
+   },
+   "plots_same_years": {
+    "plots": 692,
+    "rate": 0.3566405398957494
+   },
+   "hardwood_plots_same_years": {
+    "plots": 217,
+    "rate": 0.23836401667207952
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "ba5e96817e230643885224215b040638273a86def1106179fa7330949ffe0038"
+  },
+  "MI_DickinsonCo-NRCS_2012": {
+   "a": "MI_DickinsonCo-NRCS_2012",
+   "b": "MI_FEMA_Dickinson_Iron_Menominee_2019",
+   "epsg": 32616,
+   "tiles": 24,
+   "cells": 869,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 2.2362760416666667,
+     "first_returns_per_m2": 1.6431163194444445,
+     "first_share": 0.746355362614861,
+     "returns_per_pulse": 1.355676435205587,
+     "angle_deg": 8.134369038238177,
+     "ground_z": 353.135,
+     "years": [
+      2012.8758362240717,
+      2012.8769262392393,
+      2012.878273280959
+     ],
+     "height_above_ground_m": 2274.3258371523552,
+     "main_gap_us": 8.7
+    },
+    {
+     "points_per_m2": 5.058159722222222,
+     "first_returns_per_m2": 2.6161892361111114,
+     "first_share": 0.5211476911984674,
+     "returns_per_pulse": 1.9226310964551274,
+     "angle_deg": 6.350940139716373,
+     "ground_z": 352.924,
+     "years": [
+      2020.3634204300004,
+      2020.385926291026,
+      2020.3902918892488
+     ],
+     "height_above_ground_m": 2984.2241132219215,
+     "main_gap_us": 1.55
+    }
+   ],
+   "years": [
+    2012.8769262392393,
+    2020.385926291026
+   ],
+   "plots_before": {
+    "plots": 2624,
+    "rate": 0.11470185401589778
+   },
+   "plots_same_years": {
+    "plots": 1122,
+    "rate": 0.0786859984671722
+   },
+   "hardwood_plots_same_years": {
+    "plots": 756,
+    "rate": 0.06220015126070057
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "701a056ff3d52e26d5708c30ebd1495f4f81a5439d3e32b824b845cce2b6c99a"
+  },
+  "MN_WasecaCo_2010": {
+   "a": "MN_WasecaCo_2010",
+   "b": "MN_SEDriftless_1_2021",
+   "epsg": 32615,
+   "tiles": 23,
+   "cells": 791,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 1.282795138888889,
+     "first_returns_per_m2": 0.8346701388888889,
+     "first_share": 0.6457918552036199,
+     "returns_per_pulse": 1.5430991529646239,
+     "angle_deg": 7.402850790004565,
+     "ground_z": 341.13,
+     "years": null,
+     "height_above_ground_m": 1680.887373905477,
+     "main_gap_us": 14.0
+    },
+    {
+     "points_per_m2": 14.630538194444444,
+     "first_returns_per_m2": 8.77736111111111,
+     "first_share": 0.6228526469308907,
+     "returns_per_pulse": 1.6099219691943663,
+     "angle_deg": 5.086733004450581,
+     "ground_z": 340.8399999999965,
+     "years": [
+      2021.307879513584,
+      2021.4016060955184,
+      2021.4419481557634
+     ],
+     "height_above_ground_m": 1925.2372545712205,
+     "main_gap_us": 0.66
+    }
+   ],
+   "years": [
+    2010.12,
+    2021.4016060955184
+   ],
+   "plots_before": {
+    "plots": 151,
+    "rate": -0.11810607290988398
+   },
+   "plots_same_years": {
+    "plots": 191,
+    "rate": 0.18691050273308044
+   },
+   "hardwood_plots_same_years": {
+    "plots": 174,
+    "rate": 0.1906912391953556
+   },
+   "enough": true,
+   "main_set": false,
+   "sealed_sha256": "439713f1fa6b24a0c81dbaa4ce84963b015b5770192ea46a2908b99305510b4b"
+  },
+  "NC_BladenCo_2014": {
+   "a": "NC_BladenCo_2014",
+   "b": "NC_HurricaneFlorence_1_2020",
+   "epsg": 32617,
+   "tiles": 14,
+   "cells": 450,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 2.941545138888889,
+     "first_returns_per_m2": 1.9780902777777778,
+     "first_share": 0.6982760147078786,
+     "returns_per_pulse": 1.4333071312050443,
+     "angle_deg": 8.718343413295385,
+     "ground_z": 7.257000000000005,
+     "years": [
+      2014.146383273176,
+      2014.1465419969852,
+      2014.1867786125024
+     ],
+     "height_above_ground_m": 2137.7856081686896,
+     "main_gap_us": 7.87
+    },
+    {
+     "points_per_m2": 17.626944444444444,
+     "first_returns_per_m2": 9.342239583333333,
+     "first_share": 0.5209513156293585,
+     "returns_per_pulse": 1.9238880279106678,
+     "angle_deg": 10.346945556957168,
+     "ground_z": 7.269999999999982,
+     "years": [
+      2019.9469725567517,
+      2019.9470364025137,
+      2019.9472535983011
+     ],
+     "height_above_ground_m": 1364.4619865540799,
+     "main_gap_us": 1.04
+    }
+   ],
+   "years": [
+    2014.1465419969852,
+    2019.9470364025137
+   ],
+   "plots_before": {
+    "plots": 647,
+    "rate": 0.2822358038214282
+   },
+   "plots_same_years": {
+    "plots": 81,
+    "rate": 0.1917739541543987
+   },
+   "hardwood_plots_same_years": {
+    "plots": 26,
+    "rate": -0.025859528459678587
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "548a638a274df1f6659281f400eff56ec6d57aad92b340f40fa91a463e649926"
+  },
+  "NC_BrunswickCo_2014": {
+   "a": "NC_BrunswickCo_2014",
+   "b": "NC_HurricaneFlorence_1_2020",
+   "epsg": 32617,
+   "tiles": 21,
+   "cells": 664,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 3.1290538194444446,
+     "first_returns_per_m2": 1.9442100694444444,
+     "first_share": 0.65352290413857,
+     "returns_per_pulse": 1.5331408141948009,
+     "angle_deg": 9.874388228423644,
+     "ground_z": 14.201999999999998,
+     "years": [
+      2014.123932517305,
+      2014.1464045889022,
+      2014.1680785169922
+     ],
+     "height_above_ground_m": 2124.6666239148053,
+     "main_gap_us": 7.87
+    },
+    {
+     "points_per_m2": 16.875269097222223,
+     "first_returns_per_m2": 10.263333333333334,
+     "first_share": 0.572570508534468,
+     "returns_per_pulse": 1.7345063646507342,
+     "angle_deg": 10.550706540496503,
+     "ground_z": 14.170000000000016,
+     "years": [
+      2019.94726718379,
+      2020.0159185839034,
+      2020.0213416488311
+     ],
+     "height_above_ground_m": 1365.254294754351,
+     "main_gap_us": 1.04
+    }
+   ],
+   "years": [
+    2014.1464045889022,
+    2020.0159185839034
+   ],
+   "plots_before": {
+    "plots": 657,
+    "rate": 0.2932722025914523
+   },
+   "plots_same_years": {
+    "plots": 224,
+    "rate": 0.26926756468586294
+   },
+   "hardwood_plots_same_years": {
+    "plots": 81,
+    "rate": 0.1389683492936913
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "0fda98dcc710cec8502e69edda1d455fe6050122d69e411e734171d35e9002a4"
+  },
+  "NC_ColumbusCo_2014": {
+   "a": "NC_ColumbusCo_2014",
+   "b": "NC_HurricaneFlorence_1_2020",
+   "epsg": 32617,
+   "tiles": 19,
+   "cells": 716,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 3.1757118055555558,
+     "first_returns_per_m2": 2.0618055555555554,
+     "first_share": 0.5687072028008032,
+     "returns_per_pulse": 1.8275851860623464,
+     "angle_deg": 9.694034835964175,
+     "ground_z": 12.16500000000002,
+     "years": [
+      2014.1464695411148,
+      2014.1681029614601,
+      2014.1841175256588
+     ],
+     "height_above_ground_m": 2490.6668659891225,
+     "main_gap_us": 8.58
+    },
+    {
+     "points_per_m2": 19.237951388888888,
+     "first_returns_per_m2": 10.987708333333334,
+     "first_share": 0.4784826134657729,
+     "returns_per_pulse": 2.114511608249971,
+     "angle_deg": 8.13599789928317,
+     "ground_z": 12.230000000000018,
+     "years": [
+      2019.9469650008243,
+      2020.0181979652125,
+      2020.0212881982502
+     ],
+     "height_above_ground_m": 1362.9512281720006,
+     "main_gap_us": 1.04
+    }
+   ],
+   "years": [
+    2014.1681029614601,
+    2020.0181979652125
+   ],
+   "plots_before": {
+    "plots": 816,
+    "rate": 0.3200408866924523
+   },
+   "plots_same_years": {
+    "plots": 287,
+    "rate": 0.2791010392244999
+   },
+   "hardwood_plots_same_years": {
+    "plots": 105,
+    "rate": 0.1791902435743699
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "bbb3567ca8622e2c95a434f6514fe3915cab450a717a3d2a144ffe6168d0dbf7"
+  },
+  "NC_DuplinCo_2014": {
+   "a": "NC_DuplinCo_2014",
+   "b": "NC_HurricaneFlorence_10_2020",
+   "epsg": 32618,
+   "tiles": 17,
+   "cells": 566,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 3.1657725694444445,
+     "first_returns_per_m2": 1.9512586805555556,
+     "first_share": 0.6218262987697252,
+     "returns_per_pulse": 1.62660270652909,
+     "angle_deg": 9.97756763596518,
+     "ground_z": 30.296999999999997,
+     "years": [
+      2014.1312265361933,
+      2014.1359200752968,
+      2014.1873074226569
+     ],
+     "height_above_ground_m": 2131.260830828178,
+     "main_gap_us": 7.87
+    },
+    {
+     "points_per_m2": 17.563428819444447,
+     "first_returns_per_m2": 11.12084201388889,
+     "first_share": 0.49975462255438785,
+     "returns_per_pulse": 1.980298701940034,
+     "angle_deg": 8.462920533835948,
+     "ground_z": 30.060000000000002,
+     "years": [
+      2020.023597867437,
+      2020.024123953886,
+      2020.026618119403
+     ],
+     "height_above_ground_m": 1357.2201493327827,
+     "main_gap_us": 1.04
+    }
+   ],
+   "years": [
+    2014.1359200752968,
+    2020.024123953886
+   ],
+   "plots_before": {
+    "plots": 721,
+    "rate": 0.2986795417148699
+   },
+   "plots_same_years": {
+    "plots": 194,
+    "rate": 0.2748659073178863
+   },
+   "hardwood_plots_same_years": {
+    "plots": 78,
+    "rate": 0.17600952251668167
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "05b2826a5fd3026604c72fb1745c6427b1cd48cf43cfd9e427fb7bc7d77fbcde"
+  },
+  "NC_EdgecombeCo_2014": {
+   "a": "NC_EdgecombeCo_2014",
+   "b": "NC_HurricaneFlorence_11_2020",
+   "epsg": 32618,
+   "tiles": 22,
+   "cells": 639,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 3.621814236111111,
+     "first_returns_per_m2": 2.404904513888889,
+     "first_share": 0.6604345112439197,
+     "returns_per_pulse": 1.5282337979078096,
+     "angle_deg": 9.244762514424663,
+     "ground_z": 24.855,
+     "years": [
+      2014.1317502564264,
+      2014.140347706711,
+      2014.146167547041
+     ],
+     "height_above_ground_m": 3240.7122615920343,
+     "main_gap_us": 5.01
+    },
+    {
+     "points_per_m2": 14.284557291666667,
+     "first_returns_per_m2": 8.680434027777778,
+     "first_share": 0.39843022288913627,
+     "returns_per_pulse": 2.509213147916715,
+     "angle_deg": 11.33758206696205,
+     "ground_z": 24.974999999999966,
+     "years": [
+      2020.0157536438505,
+      2020.0517365804544,
+      2020.0785980029495
+     ],
+     "height_above_ground_m": 1385.5937940264002,
+     "main_gap_us": 1.4
+    }
+   ],
+   "years": [
+    2014.140347706711,
+    2020.0517365804544
+   ],
+   "plots_before": {
+    "plots": 912,
+    "rate": 0.3532080473325985
+   },
+   "plots_same_years": {
+    "plots": 322,
+    "rate": 0.3333978273803681
+   },
+   "hardwood_plots_same_years": {
+    "plots": 132,
+    "rate": 0.19846711432165456
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "1e675fb21824baade08104981431b1a8cbc75c29ad12a49c9432045c366e79d4"
+  },
+  "NC_GreeneCo_2014": {
+   "a": "NC_GreeneCo_2014",
+   "b": "NC_HurricaneFlorence_10_2020",
+   "epsg": 32618,
+   "tiles": 19,
+   "cells": 611,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 3.5081249999999997,
+     "first_returns_per_m2": 2.2831336805555553,
+     "first_share": 0.6250670980845299,
+     "returns_per_pulse": 1.595812308855192,
+     "angle_deg": 9.733338027282091,
+     "ground_z": 25.343999999999994,
+     "years": [
+      2014.1243701347612,
+      2014.1324486999924,
+      2014.1845333321476
+     ],
+     "height_above_ground_m": 2462.4520109315404,
+     "main_gap_us": 5.01
+    },
+    {
+     "points_per_m2": 16.275086805555556,
+     "first_returns_per_m2": 9.03890625,
+     "first_share": 0.5604248527466769,
+     "returns_per_pulse": 1.7945349211670798,
+     "angle_deg": 10.901211843849541,
+     "ground_z": 24.419999999999987,
+     "years": [
+      2019.9552134452335,
+      2019.955831184987,
+      2019.9580564201863
+     ],
+     "height_above_ground_m": 1336.0198980112395,
+     "main_gap_us": 1.01
+    }
+   ],
+   "years": [
+    2014.1324486999924,
+    2019.955831184987
+   ],
+   "plots_before": {
+    "plots": 788,
+    "rate": 0.3127721914477093
+   },
+   "plots_same_years": {
+    "plots": 87,
+    "rate": 0.26632756743636027
+   },
+   "hardwood_plots_same_years": {
+    "plots": 31,
+    "rate": 0.14948399482886998
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "2c18766f3d2566f997de2c46f8a4fd7a90d3db7699540b8454915806916a934c"
+  },
+  "NC_HalifaxCo_2014": {
+   "a": "NC_HalifaxCo_2014",
+   "b": "NC_HurricaneFlorence_11_2020",
+   "epsg": 32618,
+   "tiles": 17,
+   "cells": 643,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 3.4208680555555557,
+     "first_returns_per_m2": 2.356484375,
+     "first_share": 0.6717892808170285,
+     "returns_per_pulse": 1.4887367280212107,
+     "angle_deg": 6.880162496026856,
+     "ground_z": 31.1385,
+     "years": [
+      2014.1325982388346,
+      2014.1655472097414,
+      2014.167417042861
+     ],
+     "height_above_ground_m": 3266.506473402175,
+     "main_gap_us": 5.01
+    },
+    {
+     "points_per_m2": 22.64629340277778,
+     "first_returns_per_m2": 10.881293402777779,
+     "first_share": 0.44630077640066057,
+     "returns_per_pulse": 2.2464206245005194,
+     "angle_deg": 8.710573761101923,
+     "ground_z": 31.090000000000032,
+     "years": [
+      2020.0785788406856,
+      2020.1593384954194,
+      2020.1611533221621
+     ],
+     "height_above_ground_m": 1389.1842212865374,
+     "main_gap_us": 1.4
+    }
+   ],
+   "years": [
+    2014.1655472097414,
+    2020.1593384954194
+   ],
+   "plots_before": {
+    "plots": 1024,
+    "rate": 0.3385379183939059
+   },
+   "plots_same_years": {
+    "plots": 390,
+    "rate": 0.38192011567893946
+   },
+   "hardwood_plots_same_years": {
+    "plots": 158,
+    "rate": 0.2247326544152593
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "249544dea1d104462ba411d39d438889f535432229a271be41affbd993c24c66"
+  },
+  "NC_JohnstonCo_2014": {
+   "a": "NC_JohnstonCo_2014",
+   "b": "NC_HurricaneFlorence_5_2020",
+   "epsg": 32617,
+   "tiles": 21,
+   "cells": 720,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 3.6221006944444447,
+     "first_returns_per_m2": 2.1050260416666666,
+     "first_share": 0.557146297627216,
+     "returns_per_pulse": 1.8003810469930985,
+     "angle_deg": 5.963793198022608,
+     "ground_z": 49.82599999999999,
+     "years": [
+      2014.1061619546945,
+      2014.1084966514745,
+      2014.1320274789373
+     ],
+     "height_above_ground_m": 2404.8211745716167,
+     "main_gap_us": 7.87
+    },
+    {
+     "points_per_m2": 14.953350694444444,
+     "first_returns_per_m2": 10.825815972222223,
+     "first_share": 0.6081019993518373,
+     "returns_per_pulse": 1.6010290986024827,
+     "angle_deg": 10.198874792996037,
+     "ground_z": 49.914999999999964,
+     "years": [
+      2019.9578239032296,
+      2020.02518721337,
+      2020.0708705564623
+     ],
+     "height_above_ground_m": 1333.782351711111,
+     "main_gap_us": 1.04
+    }
+   ],
+   "years": [
+    2014.1084966514745,
+    2020.02518721337
+   ],
+   "plots_before": {
+    "plots": 993,
+    "rate": 0.3512829362792483
+   },
+   "plots_same_years": {
+    "plots": 298,
+    "rate": 0.3061138132752358
+   },
+   "hardwood_plots_same_years": {
+    "plots": 126,
+    "rate": 0.19807773981450166
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "5fce1b5bf7e162b6f463bb29e0b8643d7a16a70a1b417d6274be64451d0ca20e"
+  },
+  "NC_LenoirCo_2014": {
+   "a": "NC_LenoirCo_2014",
+   "b": "NC_HurricaneFlorence_10_2020",
+   "epsg": 32618,
+   "tiles": 14,
+   "cells": 409,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 3.100755208333333,
+     "first_returns_per_m2": 1.9569444444444444,
+     "first_share": 0.6002558760726189,
+     "returns_per_pulse": 1.6713339370829123,
+     "angle_deg": 5.040108222909085,
+     "ground_z": 7.092500000000001,
+     "years": [
+      2014.129538759135,
+      2014.1295924157316,
+      2014.184138244385
+     ],
+     "height_above_ground_m": 2002.8875075998847,
+     "main_gap_us": 7.87
+    },
+    {
+     "points_per_m2": 13.620512152777778,
+     "first_returns_per_m2": 7.298333333333334,
+     "first_share": 0.5253610440773088,
+     "returns_per_pulse": 1.9012067643027821,
+     "angle_deg": 11.551434548758161,
+     "ground_z": 7.849999999999994,
+     "years": [
+      2019.9554728912256,
+      2019.958203968179,
+      2019.9585253418093
+     ],
+     "height_above_ground_m": 1402.5630473889223,
+     "main_gap_us": 1.01
+    }
+   ],
+   "years": [
+    2014.1295924157316,
+    2019.958203968179
+   ],
+   "plots_before": {
+    "plots": 725,
+    "rate": 0.2904661339455063
+   },
+   "plots_same_years": {
+    "plots": 82,
+    "rate": 0.2788682068155586
+   },
+   "hardwood_plots_same_years": {
+    "plots": 27,
+    "rate": 0.14948399482886998
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "687485821086ee5708ba2ab1d59b5fc05d6056319df4d1db50cf02b6c5b277d0"
+  },
+  "NC_NashCo_2014": {
+   "a": "NC_NashCo_2014",
+   "b": "NC_HurricaneFlorence_11_2020",
+   "epsg": 32618,
+   "tiles": 17,
+   "cells": 428,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 3.600329861111111,
+     "first_returns_per_m2": 2.417204861111111,
+     "first_share": 0.6796168819501275,
+     "returns_per_pulse": 1.4972141437954658,
+     "angle_deg": 8.428533132976765,
+     "ground_z": 49.99499999999999,
+     "years": [
+      2014.1359439231107,
+      2014.1463312393826,
+      2014.1464917583044
+     ],
+     "height_above_ground_m": 3264.11967077032,
+     "main_gap_us": 5.01
+    },
+    {
+     "points_per_m2": 20.295225694444444,
+     "first_returns_per_m2": 8.407994791666667,
+     "first_share": 0.43935918093286375,
+     "returns_per_pulse": 2.2506020975849372,
+     "angle_deg": 10.592729455821049,
+     "ground_z": 50.27999999999997,
+     "years": [
+      2020.012970054634,
+      2020.0155088882725,
+      2020.1611464326556
+     ],
+     "height_above_ground_m": 1397.4567553612787,
+     "main_gap_us": 1.4
+    }
+   ],
+   "years": [
+    2014.1463312393826,
+    2020.0155088882725
+   ],
+   "plots_before": {
+    "plots": 902,
+    "rate": 0.3624703606501293
+   },
+   "plots_same_years": {
+    "plots": 316,
+    "rate": 0.3768422515224136
+   },
+   "hardwood_plots_same_years": {
+    "plots": 128,
+    "rate": 0.24679524597384428
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "f87f4307bda56a7ca3a60b5e9665b05aa1324798510582c3e8529d722b755dee"
+  },
+  "NC_NewHanoverCo_2014": {
+   "a": "NC_NewHanoverCo_2014",
+   "b": "NC_HurFlo_NOAA_14_2020",
+   "epsg": 32618,
+   "tiles": 23,
+   "cells": 814,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 3.8764756944444443,
+     "first_returns_per_m2": 2.1706770833333335,
+     "first_share": 0.6360299756196883,
+     "returns_per_pulse": 1.5753876855277928,
+     "angle_deg": 6.9001342552989255,
+     "ground_z": 5.437999999999988,
+     "years": [
+      2014.1237350956346,
+      2014.153767673507,
+      2014.1864205616023
+     ],
+     "height_above_ground_m": 2121.7258772196788,
+     "main_gap_us": 7.87
+    },
+    {
+     "points_per_m2": 30.798975694444444,
+     "first_returns_per_m2": 10.463211805555556,
+     "first_share": 0.371169838861467,
+     "returns_per_pulse": 2.7329255861365955,
+     "angle_deg": 7.774689651890277,
+     "ground_z": 5.720000000000027,
+     "years": [
+      2019.9035982609953,
+      2019.9122817313923,
+      2020.1586854216973
+     ],
+     "height_above_ground_m": 395.8652930768332,
+     "main_gap_us": 3.4
+    }
+   ],
+   "years": [
+    2014.153767673507,
+    2019.9122817313923
+   ],
+   "plots_before": {
+    "plots": 478,
+    "rate": 0.27540105926363867
+   },
+   "plots_same_years": {
+    "plots": 66,
+    "rate": 0.17365952316149275
+   },
+   "hardwood_plots_same_years": {
+    "plots": 20,
+    "rate": -0.054444749302029916
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "d974724e27e6af1106025e8cc66dbf02038ed28dda729fcf6ebb2ac03497b01e"
+  },
+  "NC_PenderCo_2014": {
+   "a": "NC_PenderCo_2014",
+   "b": "NC_HurFlo_NOAA_14_2020",
+   "epsg": 32618,
+   "tiles": 19,
+   "cells": 649,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 3.1070746527777775,
+     "first_returns_per_m2": 2.1435850694444447,
+     "first_share": 0.7019061252606926,
+     "returns_per_pulse": 1.42989489098971,
+     "angle_deg": 6.389124358737681,
+     "ground_z": 9.783999999999992,
+     "years": [
+      2014.1592496234655,
+      2014.1594198346506,
+      2014.1679012428333
+     ],
+     "height_above_ground_m": 2094.228598078393,
+     "main_gap_us": 7.87
+    },
+    {
+     "points_per_m2": 27.672734375,
+     "first_returns_per_m2": 9.877621527777778,
+     "first_share": 0.3443096417549337,
+     "returns_per_pulse": 2.9470419278161106,
+     "angle_deg": 7.672456132616574,
+     "ground_z": 9.580000000000041,
+     "years": [
+      2019.9090278321653,
+      2019.9091775117706,
+      2019.917684624111
+     ],
+     "height_above_ground_m": 397.90222155133,
+     "main_gap_us": 5.1
+    }
+   ],
+   "years": [
+    2014.1594198346506,
+    2019.9091775117706
+   ],
+   "plots_before": {
+    "plots": 475,
+    "rate": 0.2691385382570804
+   },
+   "plots_same_years": {
+    "plots": 65,
+    "rate": 0.1917739541543987
+   },
+   "hardwood_plots_same_years": {
+    "plots": 18,
+    "rate": -0.03523531838147846
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "37b9c5cb9b4df50cf395b5daf0c53833014bdd94688cef3bda4a6e61817800f6"
+  },
+  "NC_RobesonCo_2014": {
+   "a": "NC_RobesonCo_2014",
+   "b": "NC_HurricaneFlorence_7_2020",
+   "epsg": 32617,
+   "tiles": 21,
+   "cells": 807,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 3.510798611111111,
+     "first_returns_per_m2": 2.0489930555555556,
+     "first_share": 0.6086217868587922,
+     "returns_per_pulse": 1.7268401964432962,
+     "angle_deg": 9.894866571951866,
+     "ground_z": 31.836000000000013,
+     "years": [
+      2014.1483226557013,
+      2014.1867136420353,
+      2014.1919487157297
+     ],
+     "height_above_ground_m": 2287.1690064764157,
+     "main_gap_us": 8.58
+    },
+    {
+     "points_per_m2": 17.87217013888889,
+     "first_returns_per_m2": 11.231996527777778,
+     "first_share": 0.5590339563758335,
+     "returns_per_pulse": 1.7794368307861261,
+     "angle_deg": 7.733668725947992,
+     "ground_z": 31.730000000000018,
+     "years": [
+      2020.013359894816,
+      2020.01549736535,
+      2020.0157563819685
+     ],
+     "height_above_ground_m": 1369.908604101131,
+     "main_gap_us": 1.04
+    }
+   ],
+   "years": [
+    2014.1867136420353,
+    2020.01549736535
+   ],
+   "plots_before": {
+    "plots": 1003,
+    "rate": 0.314214969208695
+   },
+   "plots_same_years": {
+    "plots": 356,
+    "rate": 0.2724104064657468
+   },
+   "hardwood_plots_same_years": {
+    "plots": 135,
+    "rate": 0.2128936757734078
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "47a264384aa9c4089fc5a005a4011fe14518c45b83acb805f5ac5468c241b96a"
+  },
+  "NC_SampsonCo_2014": {
+   "a": "NC_SampsonCo_2014",
+   "b": "NC_HurricaneFlorence_5_2020",
+   "epsg": 32617,
+   "tiles": 22,
+   "cells": 761,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 3.566605902777778,
+     "first_returns_per_m2": 2.1821961805555556,
+     "first_share": 0.6483627764502494,
+     "returns_per_pulse": 1.5519488529041912,
+     "angle_deg": 6.042722516585908,
+     "ground_z": 38.744999999999976,
+     "years": [
+      2014.1050091274253,
+      2014.1081632144333,
+      2014.1870932581191
+     ],
+     "height_above_ground_m": 2233.8065929895524,
+     "main_gap_us": 7.87
+    },
+    {
+     "points_per_m2": 21.704140625,
+     "first_returns_per_m2": 10.968489583333334,
+     "first_share": 0.5110819842852723,
+     "returns_per_pulse": 1.9616074115705895,
+     "angle_deg": 10.713269630579425,
+     "ground_z": 38.379999999999995,
+     "years": [
+      2020.023490238621,
+      2020.0239335708811,
+      2020.0432654551134
+     ],
+     "height_above_ground_m": 1359.2658329565184,
+     "main_gap_us": 1.04
+    }
+   ],
+   "years": [
+    2014.1081632144333,
+    2020.0239335708811
+   ],
+   "plots_before": {
+    "plots": 925,
+    "rate": 0.30973448208666365
+   },
+   "plots_same_years": {
+    "plots": 261,
+    "rate": 0.28691273301301123
+   },
+   "hardwood_plots_same_years": {
+    "plots": 100,
+    "rate": 0.2116757967701436
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "61701e65d3f79bf36df1f7f02e1bab9c0d1a899e1a3f98cfe88a8bc62ede3d63"
+  },
+  "NC_VanceCo_2014": {
+   "a": "NC_VanceCo_2014",
+   "b": "NC_HurricaneFlorence_4_2020",
+   "epsg": 32617,
+   "tiles": 22,
+   "cells": 579,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 3.514314236111111,
+     "first_returns_per_m2": 2.3226822916666663,
+     "first_share": 0.6654613644515344,
+     "returns_per_pulse": 1.5206542499872175,
+     "angle_deg": 5.380214145051844,
+     "ground_z": 108.49549999999999,
+     "years": [
+      2014.1481711828312,
+      2014.1619095193503,
+      2014.1622133504306
+     ],
+     "height_above_ground_m": 3185.2778713922653,
+     "main_gap_us": 5.01
+    },
+    {
+     "points_per_m2": 21.786588541666667,
+     "first_returns_per_m2": 10.663854166666667,
+     "first_share": 0.41061834698765176,
+     "returns_per_pulse": 2.4432338264503897,
+     "angle_deg": 8.295632929541256,
+     "ground_z": 108.27499999999998,
+     "years": [
+      2020.0811352465203,
+      2020.0813084334432,
+      2020.0838843604868
+     ],
+     "height_above_ground_m": 1402.8870700319485,
+     "main_gap_us": 1.4
+    }
+   ],
+   "years": [
+    2014.1619095193503,
+    2020.0813084334432
+   ],
+   "plots_before": {
+    "plots": 921,
+    "rate": 0.33501249092257174
+   },
+   "plots_same_years": {
+    "plots": 345,
+    "rate": 0.381630389322037
+   },
+   "hardwood_plots_same_years": {
+    "plots": 150,
+    "rate": 0.23626873106709856
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "16cc2755e00bd1870aa771d968fec5081d5b2212c953edcc42eb4072abc77d2d"
+  },
+  "NC_WayneCo_2014": {
+   "a": "NC_WayneCo_2014",
+   "b": "NC_HurricaneFlorence_10_2020",
+   "epsg": 32618,
+   "tiles": 20,
+   "cells": 512,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 3.082517361111111,
+     "first_returns_per_m2": 2.084140625,
+     "first_share": 0.6275294599881974,
+     "returns_per_pulse": 1.5912220545236213,
+     "angle_deg": 7.305822689031344,
+     "ground_z": 37.139999999999986,
+     "years": [
+      2014.12452888451,
+      2014.1360292864786,
+      2014.187327940094
+     ],
+     "height_above_ground_m": 2222.800812609178,
+     "main_gap_us": 7.87
+    },
+    {
+     "points_per_m2": 17.862413194444443,
+     "first_returns_per_m2": 8.841223958333334,
+     "first_share": 0.5429749006568797,
+     "returns_per_pulse": 1.8998631210685661,
+     "angle_deg": 11.179484035329004,
+     "ground_z": 36.995000000000005,
+     "years": [
+      2019.9551846446093,
+      2020.0239350156485,
+      2020.070893072802
+     ],
+     "height_above_ground_m": 1353.0777730893883,
+     "main_gap_us": 1.04
+    }
+   ],
+   "years": [
+    2014.1360292864786,
+    2020.0239350156485
+   ],
+   "plots_before": {
+    "plots": 851,
+    "rate": 0.30973448208666365
+   },
+   "plots_same_years": {
+    "plots": 241,
+    "rate": 0.2737587341530715
+   },
+   "hardwood_plots_same_years": {
+    "plots": 97,
+    "rate": 0.16194384927803124
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "59b8ae05b7ad2a1e5a689e4ff22ab6fefdf761b4cfbe2026ab5d60f1fe814efd"
+  },
+  "NC_WilsonCo_2014": {
+   "a": "NC_WilsonCo_2014",
+   "b": "NC_HurricaneFlorence_8_2020",
+   "epsg": 32617,
+   "tiles": 23,
+   "cells": 762,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 3.86640625,
+     "first_returns_per_m2": 2.4459461805555556,
+     "first_share": 0.6471101671616514,
+     "returns_per_pulse": 1.59323593229229,
+     "angle_deg": 5.542763882993357,
+     "ground_z": 45.7185,
+     "years": [
+      2014.1078381216305,
+      2014.135996723518,
+      2014.1360749520081
+     ],
+     "height_above_ground_m": 3251.56095418323,
+     "main_gap_us": 5.01
+    },
+    {
+     "points_per_m2": 18.92830729166667,
+     "first_returns_per_m2": 11.19125,
+     "first_share": 0.5496181247444635,
+     "returns_per_pulse": 1.8218714386727375,
+     "angle_deg": 8.091036932525515,
+     "ground_z": 45.764999999999986,
+     "years": [
+      2019.9579351168709,
+      2019.9583986436912,
+      2020.027054946527
+     ],
+     "height_above_ground_m": 1341.4775400253402,
+     "main_gap_us": 1.01
+    }
+   ],
+   "years": [
+    2014.135996723518,
+    2019.9583986436912
+   ],
+   "plots_before": {
+    "plots": 786,
+    "rate": 0.3624703606501293
+   },
+   "plots_same_years": {
+    "plots": 87,
+    "rate": 0.2784991390146943
+   },
+   "hardwood_plots_same_years": {
+    "plots": 39,
+    "rate": 0.20462845959563816
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "5aa2450a98b4bd6a1679b287d51a7c9262774eeaf1b092bc07907086f2093481"
+  },
+  "NJ_CapeMayCo_2008": {
+   "a": "NJ_CapeMayCo_2008",
+   "b": "NJ_SouthernNJ_2018",
+   "epsg": 32618,
+   "tiles": 22,
+   "cells": 724,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 1.5767534722222223,
+     "first_returns_per_m2": 1.033828125,
+     "first_share": 0.6519723525795449,
+     "returns_per_pulse": 1.538300190543365,
+     "angle_deg": 6.368995415287003,
+     "ground_z": 4.539999999999999,
+     "years": null,
+     "height_above_ground_m": 1524.2839352820015,
+     "main_gap_us": 14.95
+    },
+    {
+     "points_per_m2": 9.501362847222222,
+     "first_returns_per_m2": 4.194730902777778,
+     "first_share": 0.38067875758552083,
+     "returns_per_pulse": 2.626935748410734,
+     "angle_deg": 11.900549210161195,
+     "ground_z": 4.550500000000284,
+     "years": [
+      2019.2545004514322,
+      2019.2573184779158,
+      2019.296198671368
+     ],
+     "height_above_ground_m": 1691.1641664245426,
+     "main_gap_us": 2.03
+    }
+   ],
+   "years": [
+    2008.12,
+    2019.2573184779158
+   ],
+   "plots_before": {
+    "plots": 5,
+    "rate": 0.4193615839616861
+   },
+   "plots_same_years": {
+    "plots": 311,
+    "rate": 0.1842297298573042
+   },
+   "hardwood_plots_same_years": {
+    "plots": 173,
+    "rate": 0.09898690605388401
+   },
+   "enough": false,
+   "main_set": false,
+   "sealed_sha256": "b08bcd7a95d90ae636b06795ed885b26cbe1442e5fda862f42d6dcbb90965c63"
+  },
+  "NJ_CumberlandCo_2008": {
+   "a": "NJ_CumberlandCo_2008",
+   "b": "NJ_SouthernNJ_2018",
+   "epsg": 32618,
+   "tiles": 24,
+   "cells": 859,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 1.57875,
+     "first_returns_per_m2": 1.0557204861111111,
+     "first_share": 0.6784810682050937,
+     "returns_per_pulse": 1.476387930230401,
+     "angle_deg": 5.5882005609507726,
+     "ground_z": 14.079999999999984,
+     "years": null,
+     "height_above_ground_m": 1556.1215270276148,
+     "main_gap_us": 14.95
+    },
+    {
+     "points_per_m2": 11.66884548611111,
+     "first_returns_per_m2": 4.875190972222223,
+     "first_share": 0.41047394707717333,
+     "returns_per_pulse": 2.426203465631432,
+     "angle_deg": 9.558387063058012,
+     "ground_z": 13.666000000000167,
+     "years": [
+      2019.2491722384204,
+      2019.2736300356637,
+      2019.2962328932344
+     ],
+     "height_above_ground_m": 1650.1239307000424,
+     "main_gap_us": 2.03
+    }
+   ],
+   "years": [
+    2008.12,
+    2019.2736300356637
+   ],
+   "plots_before": {
+    "plots": 31,
+    "rate": 0.3245625247111422
+   },
+   "plots_same_years": {
+    "plots": 351,
+    "rate": 0.1826443651739433
+   },
+   "hardwood_plots_same_years": {
+    "plots": 218,
+    "rate": 0.10880235783006331
+   },
+   "enough": false,
+   "main_set": false,
+   "sealed_sha256": "72605466956615fdb47d93e092a359fecc5ba21b34c6712ae5fc8013a108e76a"
+  },
+  "NJ_GloucesterCo_2007": {
+   "a": "NJ_GloucesterCo_2007",
+   "b": "NJ_SouthernNJ_2018",
+   "epsg": 32618,
+   "tiles": 15,
+   "cells": 293,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 1.27078125,
+     "first_returns_per_m2": 0.7489930555555555,
+     "first_share": 0.589395740262579,
+     "returns_per_pulse": 1.6932223819016272,
+     "angle_deg": 5.57811911753633,
+     "ground_z": 32.138000000000034,
+     "years": null,
+     "height_above_ground_m": 1569.4820615861602,
+     "main_gap_us": 14.0
+    },
+    {
+     "points_per_m2": 6.583888888888889,
+     "first_returns_per_m2": 3.3222395833333334,
+     "first_share": 0.43954664705869284,
+     "returns_per_pulse": 2.2824703712126957,
+     "angle_deg": 12.176241318773531,
+     "ground_z": 31.91699999999946,
+     "years": [
+      2019.2436783882567,
+      2019.2961749227352,
+      2019.296447784856
+     ],
+     "height_above_ground_m": 1659.842105761347,
+     "main_gap_us": 2.03
+    }
+   ],
+   "years": [
+    2007.12,
+    2019.2961749227352
+   ],
+   "plots_before": {
+    "plots": 46,
+    "rate": 0.2402454112876985
+   },
+   "plots_same_years": {
+    "plots": 381,
+    "rate": 0.17970940742324504
+   },
+   "hardwood_plots_same_years": {
+    "plots": 271,
+    "rate": 0.13626473067680606
+   },
+   "enough": false,
+   "main_set": false,
+   "sealed_sha256": "f001b109d02d7b1a615c05ec39ddaa395bbf8ec29bc712f583641542df17ca97"
+  },
+  "NJ_SussexWarren_2008": {
+   "a": "NJ_SussexWarren_2008",
+   "b": "NJ_NW6Co_2017",
+   "epsg": 32618,
+   "tiles": 6,
+   "cells": 108,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 0.4980208333333333,
+     "first_returns_per_m2": 0.36325520833333336,
+     "first_share": 0.7650472579831462,
+     "returns_per_pulse": 1.2769256630425194,
+     "angle_deg": 0.0,
+     "ground_z": 270.755,
+     "years": null,
+     "height_above_ground_m": null,
+     "main_gap_us": null
+    },
+    {
+     "points_per_m2": 3.318975694444444,
+     "first_returns_per_m2": 2.350416666666667,
+     "first_share": 0.6926410772895004,
+     "returns_per_pulse": 1.4487733857508025,
+     "angle_deg": 8.019492161122246,
+     "ground_z": 270.67650000000003,
+     "years": [
+      2018.162042375139,
+      2018.2712821748319,
+      2018.2850178826695
+     ],
+     "height_above_ground_m": 1654.1846233113508,
+     "main_gap_us": 3.99
+    }
+   ],
+   "years": [
+    2008.12,
+    2018.2712821748319
+   ],
+   "plots_before": {
+    "plots": 308,
+    "rate": 0.11129618188347913
+   },
+   "plots_same_years": {
+    "plots": 707,
+    "rate": 0.11215824645236382
+   },
+   "hardwood_plots_same_years": {
+    "plots": 656,
+    "rate": 0.10740933249890428
+   },
+   "enough": false,
+   "main_set": false,
+   "sealed_sha256": "fafd8d688c9706413dbada407849370c440611f258bb6cb63a2c590002cbc23a"
+  },
+  "NY_Region2Lot1-FEMA_2012": {
+   "a": "NY_Region2Lot1-FEMA_2012",
+   "b": "NY_HudsonRiverRegion_1_2020",
+   "epsg": 32618,
+   "tiles": 6,
+   "cells": 45,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 0.48180555555555554,
+     "first_returns_per_m2": 0.42834201388888893,
+     "first_share": 0.9200900634451135,
+     "returns_per_pulse": 1.0869729597359106,
+     "angle_deg": 5.834293775139827,
+     "ground_z": 173.91250000000002,
+     "years": [
+      2012.2212243623458,
+      2012.2565185866174,
+      2012.3030727796452
+     ],
+     "height_above_ground_m": 2257.8232452733237,
+     "main_gap_us": 20.03
+    },
+    {
+     "points_per_m2": 8.917335069444444,
+     "first_returns_per_m2": 8.917335069444444,
+     "first_share": 1.0,
+     "returns_per_pulse": 1.0,
+     "angle_deg": 15.0,
+     "ground_z": 200.4345,
+     "years": [
+      2018.6916968058408,
+      2019.5216673992952,
+      2019.5954420843157
+     ],
+     "height_above_ground_m": null,
+     "main_gap_us": null
+    }
+   ],
+   "years": [
+    2012.2565185866174,
+    2019.5216673992952
+   ],
+   "plots_before": {
+    "plots": 1357,
+    "rate": 0.07316813230406834
+   },
+   "plots_same_years": {
+    "plots": 641,
+    "rate": 0.1277577317763582
+   },
+   "hardwood_plots_same_years": {
+    "plots": 523,
+    "rate": 0.11373594577337211
+   },
+   "enough": false,
+   "main_set": false,
+   "sealed_sha256": "b854056394bc7fb9c9eefa96209ff9e1b8b0a45631e7442a33beac41cb3bd391"
+  },
+  "SC_AndersonCo_2011": {
+   "a": "SC_AndersonCo_2011",
+   "b": "SC_SavannahPeeDee_2_2019",
+   "epsg": 32617,
+   "tiles": 7,
+   "cells": 201,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 1.7863541666666667,
+     "first_returns_per_m2": 1.0850347222222223,
+     "first_share": 0.5479808944854537,
+     "returns_per_pulse": 1.8236011215408996,
+     "angle_deg": 5.296705048917438,
+     "ground_z": 270.33,
+     "years": [
+      2011.2077761913931,
+      2011.2080600567363,
+      2011.2300412800028
+     ],
+     "height_above_ground_m": 1475.0030961707719,
+     "main_gap_us": 14.31
+    },
+    {
+     "points_per_m2": 15.258784722222222,
+     "first_returns_per_m2": 7.253923611111111,
+     "first_share": 0.48881573097855335,
+     "returns_per_pulse": 2.046763485278561,
+     "angle_deg": 4.829244301030498,
+     "ground_z": 269.77,
+     "years": [
+      2020.0431115406616,
+      2020.0431125550779,
+      2020.0431241397398
+     ],
+     "height_above_ground_m": 1909.767389310013,
+     "main_gap_us": 0.77
+    }
+   ],
+   "years": [
+    2011.2080600567363,
+    2020.0431125550779
+   ],
+   "plots_before": {
+    "plots": 806,
+    "rate": 0.25156067014147865
+   },
+   "plots_same_years": {
+    "plots": 881,
+    "rate": 0.20462881537312505
+   },
+   "hardwood_plots_same_years": {
+    "plots": 500,
+    "rate": 0.13379171420146796
+   },
+   "enough": false,
+   "main_set": false,
+   "sealed_sha256": "c043fec2e543323b6eec446526df25ddd4d911af595eadf1719b32c864d9178e"
+  },
+  "SC_BerkeleyCo_2009": {
+   "a": "SC_BerkeleyCo_2009",
+   "b": "SC_Berkeley_2016",
+   "epsg": 32617,
+   "tiles": 18,
+   "cells": 686,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 2.2891666666666666,
+     "first_returns_per_m2": 1.26,
+     "first_share": 0.5547060570071259,
+     "returns_per_pulse": 1.7298273785628262,
+     "angle_deg": 8.027095276278468,
+     "ground_z": 11.389999999999986,
+     "years": null,
+     "height_above_ground_m": 1464.1658388185317,
+     "main_gap_us": 14.0
+    },
+    {
+     "points_per_m2": 6.478489583333333,
+     "first_returns_per_m2": 3.5532465277777776,
+     "first_share": 0.4719740067108631,
+     "returns_per_pulse": 2.1253958292413015,
+     "angle_deg": 12.083733017233518,
+     "ground_z": 10.563999999999993,
+     "years": [
+      2017.1570352442866,
+      2017.170551225061,
+      2017.1737122630716
+     ],
+     "height_above_ground_m": 2020.2779001564804,
+     "main_gap_us": 2.65
+    }
+   ],
+   "years": [
+    2009.12,
+    2017.170551225061
+   ],
+   "plots_before": {
+    "plots": 828,
+    "rate": 0.3063095252071637
+   },
+   "plots_same_years": {
+    "plots": 871,
+    "rate": 0.33365350090785456
+   },
+   "hardwood_plots_same_years": {
+    "plots": 345,
+    "rate": 0.21732893538489537
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "3b51d49ce3ecada4de32601232eedf4b6e8703f4b47aa7453c399477da8f4c75"
+  },
+  "SC_CherokeeCo_2008": {
+   "a": "SC_CherokeeCo_2008",
+   "b": "SC_SavannahPeeDee_1_2019",
+   "epsg": 32617,
+   "tiles": 13,
+   "cells": 284,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 1.1007552083333332,
+     "first_returns_per_m2": 0.9202604166666666,
+     "first_share": 0.8089765827818731,
+     "returns_per_pulse": 1.2156665843498495,
+     "angle_deg": 5.996692088254586,
+     "ground_z": 228.245,
+     "years": null,
+     "height_above_ground_m": 1867.1611060022333,
+     "main_gap_us": 8.93
+    },
+    {
+     "points_per_m2": 6.738984375,
+     "first_returns_per_m2": 2.639809027777778,
+     "first_share": 0.3851322606227112,
+     "returns_per_pulse": 2.6030704557132065,
+     "angle_deg": 4.325247134221455,
+     "ground_z": 228.30999999999997,
+     "years": [
+      2020.0323655293266,
+      2020.0428294560338,
+      2020.0432025307941
+     ],
+     "height_above_ground_m": 2441.114211090121,
+     "main_gap_us": 1.7
+    }
+   ],
+   "years": [
+    2008.12,
+    2020.0428294560338
+   ],
+   "plots_before": {
+    "plots": 710,
+    "rate": 0.2436624015243234
+   },
+   "plots_same_years": {
+    "plots": 1006,
+    "rate": 0.20859523428445678
+   },
+   "hardwood_plots_same_years": {
+    "plots": 554,
+    "rate": 0.1496083457904367
+   },
+   "enough": false,
+   "main_set": false,
+   "sealed_sha256": "d72631dd6c5890473e2e2b19394cf3bf739a33cfccc6855aac33bc3f303a5e97"
+  },
+  "SC_ChesterfieldCo_2008": {
+   "a": "SC_ChesterfieldCo_2008",
+   "b": "SC_SavannahPeeDee_5_2019",
+   "epsg": 32617,
+   "tiles": 23,
+   "cells": 684,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 1.2134027777777778,
+     "first_returns_per_m2": 0.9141493055555555,
+     "first_share": 0.7556167638798876,
+     "returns_per_pulse": 1.3296762204274177,
+     "angle_deg": 5.454037717959734,
+     "ground_z": 144.66,
+     "years": null,
+     "height_above_ground_m": 1875.3589473809345,
+     "main_gap_us": 8.93
+    },
+    {
+     "points_per_m2": 4.093055555555556,
+     "first_returns_per_m2": 2.725138888888889,
+     "first_share": 0.6416640717444105,
+     "returns_per_pulse": 1.5617960348606086,
+     "angle_deg": 8.214360078837778,
+     "ground_z": 145.81,
+     "years": [
+      2020.0566735171847,
+      2020.0708479499513,
+      2020.0712236858262
+     ],
+     "height_above_ground_m": 1960.5188364881237,
+     "main_gap_us": 7.15
+    }
+   ],
+   "years": [
+    2008.12,
+    2020.0708479499513
+   ],
+   "plots_before": {
+    "plots": 739,
+    "rate": 0.25431002676449804
+   },
+   "plots_same_years": {
+    "plots": 979,
+    "rate": 0.3138424092207764
+   },
+   "hardwood_plots_same_years": {
+    "plots": 384,
+    "rate": 0.22243073337500924
+   },
+   "enough": true,
+   "main_set": false,
+   "sealed_sha256": "24f491b3ee29e8ef27f0f12d0c6be76b968c01da593ed4b0e200be295fe9b3c7"
+  },
+  "SC_ClarendonCo_2008": {
+   "a": "SC_ClarendonCo_2008",
+   "b": "SC_SavannahPeeDee_5_2019",
+   "epsg": 32617,
+   "tiles": 12,
+   "cells": 322,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 1.206875,
+     "first_returns_per_m2": 0.9522222222222222,
+     "first_share": 0.6983714682251677,
+     "returns_per_pulse": 1.4325043757292881,
+     "angle_deg": 7.153542888844297,
+     "ground_z": 53.52,
+     "years": null,
+     "height_above_ground_m": 1811.5270717035046,
+     "main_gap_us": 8.93
+    },
+    {
+     "points_per_m2": 3.465434027777778,
+     "first_returns_per_m2": 2.392048611111111,
+     "first_share": 0.6311520839491576,
+     "returns_per_pulse": 1.5891168808359921,
+     "angle_deg": 6.338941984839449,
+     "ground_z": 53.49000000000001,
+     "years": [
+      2020.0753627258941,
+      2020.0754910169605,
+      2020.0755825235667
+     ],
+     "height_above_ground_m": 1963.3809758241962,
+     "main_gap_us": 7.15
+    }
+   ],
+   "years": [
+    2008.12,
+    2020.0754910169605
+   ],
+   "plots_before": {
+    "plots": 813,
+    "rate": 0.27725694316554655
+   },
+   "plots_same_years": {
+    "plots": 1027,
+    "rate": 0.27828823127108976
+   },
+   "hardwood_plots_same_years": {
+    "plots": 371,
+    "rate": 0.1494176151528113
+   },
+   "enough": true,
+   "main_set": false,
+   "sealed_sha256": "1ccb8b528e46c8f45565c6cdd6c50321d02a40d8026bb9f1305afdcf49e89f52"
+  },
+  "SC_DarlingtonCo_2008": {
+   "a": "SC_DarlingtonCo_2008",
+   "b": "SC_SavannahPeeDee_6_2019",
+   "epsg": 32617,
+   "tiles": 23,
+   "cells": 865,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 1.4753993055555554,
+     "first_returns_per_m2": 1.011918402777778,
+     "first_share": 0.6426929597332807,
+     "returns_per_pulse": 1.562131141039929,
+     "angle_deg": 7.603410847750055,
+     "ground_z": 40.584999999999994,
+     "years": null,
+     "height_above_ground_m": 1869.7007370071733,
+     "main_gap_us": 8.93
+    },
+    {
+     "points_per_m2": 3.8673524305555556,
+     "first_returns_per_m2": 2.57671875,
+     "first_share": 0.6229608786018015,
+     "returns_per_pulse": 1.6656635620819715,
+     "angle_deg": 7.24129984334021,
+     "ground_z": 41.39499999999998,
+     "years": [
+      2020.020774020243,
+      2020.045916212368,
+      2020.1932310438303
+     ],
+     "height_above_ground_m": 1964.5269385443971,
+     "main_gap_us": 7.15
+    }
+   ],
+   "years": [
+    2008.12,
+    2020.045916212368
+   ],
+   "plots_before": {
+    "plots": 994,
+    "rate": 0.225248795227454
+   },
+   "plots_same_years": {
+    "plots": 1247,
+    "rate": 0.2976841426436134
+   },
+   "hardwood_plots_same_years": {
+    "plots": 472,
+    "rate": 0.19816701873754486
+   },
+   "enough": true,
+   "main_set": false,
+   "sealed_sha256": "88a199e5367c446ed0179ce558f2726fc264b1662312d9e8b28e71cc360a7107"
+  },
+  "SC_DillonCo_2008": {
+   "a": "SC_DillonCo_2008",
+   "b": "SC_SavannahPeeDee_6_2019",
+   "epsg": 32617,
+   "tiles": 24,
+   "cells": 786,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 1.337560763888889,
+     "first_returns_per_m2": 0.895859375,
+     "first_share": 0.6615250181979696,
+     "returns_per_pulse": 1.517526703279851,
+     "angle_deg": 5.884830475045798,
+     "ground_z": 29.015,
+     "years": null,
+     "height_above_ground_m": 1871.7411482094228,
+     "main_gap_us": 8.93
+    },
+    {
+     "points_per_m2": 3.0460243055555556,
+     "first_returns_per_m2": 2.1405208333333334,
+     "first_share": 0.6792081874243369,
+     "returns_per_pulse": 1.4972686252976652,
+     "angle_deg": 7.0235828231494,
+     "ground_z": 28.515000000000015,
+     "years": [
+      2020.016270811373,
+      2020.0462339935393,
+      2020.1903563753315
+     ],
+     "height_above_ground_m": 1975.419494693589,
+     "main_gap_us": 7.15
+    }
+   ],
+   "years": [
+    2008.12,
+    2020.0462339935393
+   ],
+   "plots_before": {
+    "plots": 881,
+    "rate": 0.16001675884685734
+   },
+   "plots_same_years": {
+    "plots": 1100,
+    "rate": 0.30847095192603613
+   },
+   "hardwood_plots_same_years": {
+    "plots": 387,
+    "rate": 0.21556077805205523
+   },
+   "enough": true,
+   "main_set": false,
+   "sealed_sha256": "aea09171447b509b176067533ab6d25c0dd12fc2ac93a5d3c4f280eff806393e"
+  },
+  "SC_FlorenceCo_2009": {
+   "a": "SC_FlorenceCo_2009",
+   "b": "SC_SavannahPeeDee_6_2019",
+   "epsg": 32617,
+   "tiles": 23,
+   "cells": 874,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 2.539262152777778,
+     "first_returns_per_m2": 1.492170138888889,
+     "first_share": 0.6195637638198457,
+     "returns_per_pulse": 1.5771834436263594,
+     "angle_deg": 7.394031833967805,
+     "ground_z": 24.11500000000001,
+     "years": null,
+     "height_above_ground_m": 1456.1038543036045,
+     "main_gap_us": 14.0
+    },
+    {
+     "points_per_m2": 3.738828125,
+     "first_returns_per_m2": 2.4749913194444444,
+     "first_share": 0.6580151157427616,
+     "returns_per_pulse": 1.5410078369947557,
+     "angle_deg": 6.504079442086481,
+     "ground_z": 24.00999999999999,
+     "years": [
+      2020.0617829441703,
+      2020.090661198073,
+      2020.2169203061455
+     ],
+     "height_above_ground_m": 1988.007441023255,
+     "main_gap_us": 7.39
+    }
+   ],
+   "years": [
+    2009.12,
+    2020.090661198073
+   ],
+   "plots_before": {
+    "plots": 1031,
+    "rate": 0.2434969599982974
+   },
+   "plots_same_years": {
+    "plots": 1243,
+    "rate": 0.2885718640010463
+   },
+   "hardwood_plots_same_years": {
+    "plots": 471,
+    "rate": 0.17059731985937776
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "b4347398c7ae04a4988fb42ff7618d66ef288739666ea0ba7fbacc20c4504bab"
+  },
+  "SC_Kershaw_2010": {
+   "a": "SC_Kershaw_2010",
+   "b": "SC_SavannahPeeDee_5_2019",
+   "epsg": 32617,
+   "tiles": 24,
+   "cells": 1057,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 1.9701215277777777,
+     "first_returns_per_m2": 1.3376302083333331,
+     "first_share": 0.6665753237203553,
+     "returns_per_pulse": 1.5031197542498165,
+     "angle_deg": 7.975177546300742,
+     "ground_z": 94.02499999999998,
+     "years": [
+      2010.1434997868548,
+      2010.1555789412796,
+      2010.225799244877
+     ],
+     "height_above_ground_m": 1404.7935597305093,
+     "main_gap_us": 13.95
+    },
+    {
+     "points_per_m2": 3.847248263888889,
+     "first_returns_per_m2": 2.7061197916666666,
+     "first_share": 0.6564265594140337,
+     "returns_per_pulse": 1.5382163458424865,
+     "angle_deg": 11.157722781075158,
+     "ground_z": 96.17499999999998,
+     "years": [
+      2020.053728964427,
+      2020.056809329993,
+      2020.0604948778885
+     ],
+     "height_above_ground_m": 1955.1903057485113,
+     "main_gap_us": 7.15
+    }
+   ],
+   "years": [
+    2010.1555789412796,
+    2020.056809329993
+   ],
+   "plots_before": {
+    "plots": 1132,
+    "rate": 0.2869362488087369
+   },
+   "plots_same_years": {
+    "plots": 1265,
+    "rate": 0.2747425419771594
+   },
+   "hardwood_plots_same_years": {
+    "plots": 489,
+    "rate": 0.19357754121914755
+   },
+   "enough": true,
+   "main_set": false,
+   "sealed_sha256": "eac7810744be6019ffa0ff496e017c6c89ff7ca6774bfa7f67375bbc33406c65"
+  },
+  "SC_LancasterCo_2008": {
+   "a": "SC_LancasterCo_2008",
+   "b": "SC_SavannahPeeDee_5_2019",
+   "epsg": 32617,
+   "tiles": 21,
+   "cells": 752,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 1.2506597222222222,
+     "first_returns_per_m2": 0.9733159722222222,
+     "first_share": 0.7414228020183689,
+     "returns_per_pulse": 1.3521340137859132,
+     "angle_deg": 7.948129895692874,
+     "ground_z": 154.07,
+     "years": null,
+     "height_above_ground_m": 1920.1482065836883,
+     "main_gap_us": 8.93
+    },
+    {
+     "points_per_m2": 3.996701388888889,
+     "first_returns_per_m2": 2.6803906250000002,
+     "first_share": 0.6381170733937178,
+     "returns_per_pulse": 1.5717481157543531,
+     "angle_deg": 6.606491827016441,
+     "ground_z": 154.2,
+     "years": [
+      2020.0566324797153,
+      2020.0572977790034,
+      2020.071190711359
+     ],
+     "height_above_ground_m": 1938.0070557572378,
+     "main_gap_us": 7.15
+    }
+   ],
+   "years": [
+    2008.12,
+    2020.0572977790034
+   ],
+   "plots_before": {
+    "plots": 850,
+    "rate": 0.2565647570170546
+   },
+   "plots_same_years": {
+    "plots": 1128,
+    "rate": 0.27656987310410536
+   },
+   "hardwood_plots_same_years": {
+    "plots": 441,
+    "rate": 0.20226056799693026
+   },
+   "enough": true,
+   "main_set": false,
+   "sealed_sha256": "edbee2f708896b4996229c99a159d9841ad71d836d97dadd12a07448485fa3e6"
+  },
+  "SC_LexingtonCo_2010": {
+   "a": "SC_LexingtonCo_2010",
+   "b": "SC_SavannahPeeDee_5_2019",
+   "epsg": 32617,
+   "tiles": 10,
+   "cells": 373,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 1.8644357638888889,
+     "first_returns_per_m2": 1.214921875,
+     "first_share": 0.6588195049788086,
+     "returns_per_pulse": 1.525869986632004,
+     "angle_deg": 7.268412543102198,
+     "ground_z": 98.06,
+     "years": null,
+     "height_above_ground_m": 1542.1146540093373,
+     "main_gap_us": 13.92
+    },
+    {
+     "points_per_m2": 4.636440972222222,
+     "first_returns_per_m2": 2.2544270833333333,
+     "first_share": 0.5004713322581982,
+     "returns_per_pulse": 2.0627254411527134,
+     "angle_deg": 12.54322189232023,
+     "ground_z": 97.56,
+     "years": [
+      2020.0604589682766,
+      2020.0773049599638,
+      2020.092268449109
+     ],
+     "height_above_ground_m": 2487.8331697990043,
+     "main_gap_us": 1.85
+    }
+   ],
+   "years": [
+    2010.12,
+    2020.0773049599638
+   ],
+   "plots_before": {
+    "plots": 1242,
+    "rate": 0.26836206809957086
+   },
+   "plots_same_years": {
+    "plots": 1357,
+    "rate": 0.25486751884130643
+   },
+   "hardwood_plots_same_years": {
+    "plots": 479,
+    "rate": 0.14024279765371017
+   },
+   "enough": false,
+   "main_set": false,
+   "sealed_sha256": "6e2307e7a54525a82089080825de4cb759286bc550efb8eb063b5ad7ccf599f0"
+  },
+  "SC_MarionCo_2008": {
+   "a": "SC_MarionCo_2008",
+   "b": "SC_SavannahPeeDee_6_2019",
+   "epsg": 32617,
+   "tiles": 22,
+   "cells": 765,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 1.337361111111111,
+     "first_returns_per_m2": 0.9310763888888889,
+     "first_share": 0.6389891301970562,
+     "returns_per_pulse": 1.5728783392945767,
+     "angle_deg": 7.095958720550392,
+     "ground_z": 11.490000000000009,
+     "years": null,
+     "height_above_ground_m": 1874.9285929874497,
+     "main_gap_us": 8.93
+    },
+    {
+     "points_per_m2": 3.322013888888889,
+     "first_returns_per_m2": 2.3352083333333336,
+     "first_share": 0.6688438782700116,
+     "returns_per_pulse": 1.5068726798434835,
+     "angle_deg": 5.5234422817970374,
+     "ground_z": 11.819999999999993,
+     "years": [
+      2020.075871538022,
+      2020.1903530997772,
+      2020.2168172593429
+     ],
+     "height_above_ground_m": 1994.3271477596218,
+     "main_gap_us": 7.39
+    }
+   ],
+   "years": [
+    2008.12,
+    2020.1903530997772
+   ],
+   "plots_before": {
+    "plots": 859,
+    "rate": 0.18331928753114562
+   },
+   "plots_same_years": {
+    "plots": 1122,
+    "rate": 0.30278441329811684
+   },
+   "hardwood_plots_same_years": {
+    "plots": 400,
+    "rate": 0.20469070903611805
+   },
+   "enough": true,
+   "main_set": false,
+   "sealed_sha256": "59aaa52f7cfa7e8fd8fdf45584a6db51a3ff2be23e9278b5392613b15717fdc3"
+  },
+  "SC_MarlboroCo_2008": {
+   "a": "SC_MarlboroCo_2008",
+   "b": "SC_SavannahPeeDee_6_2019",
+   "epsg": 32617,
+   "tiles": 21,
+   "cells": 772,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 1.38328125,
+     "first_returns_per_m2": 0.94609375,
+     "first_share": 0.6678594331153007,
+     "returns_per_pulse": 1.5059949622166247,
+     "angle_deg": 7.765695775834826,
+     "ground_z": 38.75999999999999,
+     "years": null,
+     "height_above_ground_m": 1858.386508224146,
+     "main_gap_us": 8.93
+    },
+    {
+     "points_per_m2": 3.2260243055555557,
+     "first_returns_per_m2": 2.394045138888889,
+     "first_share": 0.6526525531622863,
+     "returns_per_pulse": 1.5597152283382532,
+     "angle_deg": 7.076795999711731,
+     "ground_z": 38.870000000000005,
+     "years": [
+      2020.0127803831658,
+      2020.0164687971699,
+      2020.0461022977859
+     ],
+     "height_above_ground_m": 1970.1452839049352,
+     "main_gap_us": 7.15
+    }
+   ],
+   "years": [
+    2008.12,
+    2020.0164687971699
+   ],
+   "plots_before": {
+    "plots": 909,
+    "rate": 0.19015012501088216
+   },
+   "plots_same_years": {
+    "plots": 1152,
+    "rate": 0.3038720141195635
+   },
+   "hardwood_plots_same_years": {
+    "plots": 453,
+    "rate": 0.22042930188209178
+   },
+   "enough": true,
+   "main_set": false,
+   "sealed_sha256": "0288c0f072c96b427dc9f7b8f7be2196256dc7c8ac1408994fadccca36917d3d"
+  },
+  "SC_NewberryCo_2008": {
+   "a": "SC_NewberryCo_2008",
+   "b": "SC_SavannahPeeDee_2_2019",
+   "epsg": 32617,
+   "tiles": 13,
+   "cells": 371,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 1.1927951388888889,
+     "first_returns_per_m2": 0.8675607638888889,
+     "first_share": 0.7296962174932872,
+     "returns_per_pulse": 1.3745989184159286,
+     "angle_deg": 7.4712724366154895,
+     "ground_z": 125.81,
+     "years": null,
+     "height_above_ground_m": 1919.2744111965794,
+     "main_gap_us": 8.93
+    },
+    {
+     "points_per_m2": 18.546909722222225,
+     "first_returns_per_m2": 6.257682291666667,
+     "first_share": 0.37651744035290646,
+     "returns_per_pulse": 2.65975306111359,
+     "angle_deg": 7.759329676861773,
+     "ground_z": 128.19,
+     "years": [
+      2020.012858441771,
+      2020.0215372736507,
+      2020.0592917093247
+     ],
+     "height_above_ground_m": 1758.3743225750263,
+     "main_gap_us": 0.77
+    }
+   ],
+   "years": [
+    2008.12,
+    2020.0215372736507
+   ],
+   "plots_before": {
+    "plots": 841,
+    "rate": 0.24283891003640395
+   },
+   "plots_same_years": {
+    "plots": 1055,
+    "rate": 0.240667502690345
+   },
+   "hardwood_plots_same_years": {
+    "plots": 376,
+    "rate": 0.10724770491815967
+   },
+   "enough": true,
+   "main_set": false,
+   "sealed_sha256": "08a7cb92e96afbdc395d06de9a320b904204dcc90209669fa444ea748e844e9f"
+  },
+  "SC_OrangeburgCo_2008": {
+   "a": "SC_OrangeburgCo_2008",
+   "b": "SC_SavannahPeeDee_5_2019",
+   "epsg": 32617,
+   "tiles": 12,
+   "cells": 315,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 1.062873263888889,
+     "first_returns_per_m2": 0.6525173611111111,
+     "first_share": 0.6712721319088735,
+     "returns_per_pulse": 1.4939749670059923,
+     "angle_deg": 3.8852451413866045,
+     "ground_z": 54.335,
+     "years": null,
+     "height_above_ground_m": 1916.552450734062,
+     "main_gap_us": 8.93
+    },
+    {
+     "points_per_m2": 5.689496527777777,
+     "first_returns_per_m2": 2.0195833333333333,
+     "first_share": 0.3565933112070748,
+     "returns_per_pulse": 2.766172683777967,
+     "angle_deg": 8.479921501877152,
+     "ground_z": 54.484999999999985,
+     "years": [
+      2020.0594450780286,
+      2020.0599605661023,
+      2020.0707836320532
+     ],
+     "height_above_ground_m": 2541.518806564044,
+     "main_gap_us": 1.85
+    }
+   ],
+   "years": [
+    2008.12,
+    2020.0599605661023
+   ],
+   "plots_before": {
+    "plots": 981,
+    "rate": 0.2469484478418415
+   },
+   "plots_same_years": {
+    "plots": 1200,
+    "rate": 0.26843399200133167
+   },
+   "hardwood_plots_same_years": {
+    "plots": 425,
+    "rate": 0.1592373529049791
+   },
+   "enough": true,
+   "main_set": false,
+   "sealed_sha256": "33c653a0aae5b16283a9ff81282395895cc634e0bf4d968dd8d9b71739884f1c"
+  },
+  "SC_PickensCo_2011": {
+   "a": "SC_PickensCo_2011",
+   "b": "SC_SavannahPeeDee_1_2019",
+   "epsg": 32617,
+   "tiles": 24,
+   "cells": 991,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 1.9131336805555557,
+     "first_returns_per_m2": 1.083888888888889,
+     "first_share": 0.5866679936518604,
+     "returns_per_pulse": 1.7052529915643995,
+     "angle_deg": 7.628147295883423,
+     "ground_z": 317.005,
+     "years": [
+      2011.197251750348,
+      2011.2081578074549,
+      2011.2212107159326
+     ],
+     "height_above_ground_m": 1419.073476987317,
+     "main_gap_us": 14.31
+    },
+    {
+     "points_per_m2": 10.004887152777776,
+     "first_returns_per_m2": 3.4122916666666665,
+     "first_share": 0.38256215752915235,
+     "returns_per_pulse": 2.6146076260827176,
+     "angle_deg": 7.389346370258927,
+     "ground_z": 317.275,
+     "years": [
+      2020.0024478998223,
+      2020.0223864521618,
+      2020.0240832372685
+     ],
+     "height_above_ground_m": 2352.779732531848,
+     "main_gap_us": 1.85
+    }
+   ],
+   "years": [
+    2011.2081578074549,
+    2020.0223864521618
+   ],
+   "plots_before": {
+    "plots": 1102,
+    "rate": 0.2175189148607711
+   },
+   "plots_same_years": {
+    "plots": 1224,
+    "rate": 0.1996535974776022
+   },
+   "hardwood_plots_same_years": {
+    "plots": 812,
+    "rate": 0.1557680016025501
+   },
+   "enough": true,
+   "main_set": false,
+   "sealed_sha256": "dd62ed063f747ba34edfffd5b8700f52498fe662b1c7d03e9211a558d7a12911"
+  },
+  "SC_RichlandCo_2010": {
+   "a": "SC_RichlandCo_2010",
+   "b": "SC_SavannahPeeDee_2_2019",
+   "epsg": 32617,
+   "tiles": 17,
+   "cells": 547,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 2.199010416666667,
+     "first_returns_per_m2": 1.2180902777777778,
+     "first_share": 0.5859589094118194,
+     "returns_per_pulse": 1.8119905407369241,
+     "angle_deg": 8.161044924756565,
+     "ground_z": 79.60999999999999,
+     "years": null,
+     "height_above_ground_m": 1533.9373882157581,
+     "main_gap_us": 13.92
+    },
+    {
+     "points_per_m2": 14.676197916666666,
+     "first_returns_per_m2": 6.216319444444444,
+     "first_share": 0.41707507786724773,
+     "returns_per_pulse": 2.5295408224067177,
+     "angle_deg": 7.848511850531752,
+     "ground_z": 81.19999999999999,
+     "years": [
+      2020.0128199957564,
+      2020.0153303160241,
+      2020.059310234725
+     ],
+     "height_above_ground_m": 1840.750342373314,
+     "main_gap_us": 0.77
+    }
+   ],
+   "years": [
+    2010.12,
+    2020.0153303160241
+   ],
+   "plots_before": {
+    "plots": 1087,
+    "rate": 0.2668069366890584
+   },
+   "plots_same_years": {
+    "plots": 1203,
+    "rate": 0.25127800692809055
+   },
+   "hardwood_plots_same_years": {
+    "plots": 433,
+    "rate": 0.1293095693841874
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "a4dfaf3b7d4450e4de5009d64e3b39a6dcb2a372854ffb3858ec06674bd6976c"
+  },
+  "SC_SaludaCo_2010": {
+   "a": "SC_SaludaCo_2010",
+   "b": "SC_SavannahPeeDee_2_2019",
+   "epsg": 32617,
+   "tiles": 17,
+   "cells": 655,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 2.0683854166666666,
+     "first_returns_per_m2": 1.2630729166666668,
+     "first_share": 0.5898196670776819,
+     "returns_per_pulse": 1.6922715097667733,
+     "angle_deg": 8.715456743527747,
+     "ground_z": 144.2,
+     "years": null,
+     "height_above_ground_m": 1358.1817966991853,
+     "main_gap_us": 13.92
+    },
+    {
+     "points_per_m2": 15.16359375,
+     "first_returns_per_m2": 6.503177083333333,
+     "first_share": 0.41025583560900886,
+     "returns_per_pulse": 2.7103841117274143,
+     "angle_deg": 9.79155510450855,
+     "ground_z": 144.96,
+     "years": [
+      2020.021801041963,
+      2020.0240231589744,
+      2020.0593540238935
+     ],
+     "height_above_ground_m": 1759.0392359567845,
+     "main_gap_us": 0.8
+    }
+   ],
+   "years": [
+    2010.12,
+    2020.0240231589744
+   ],
+   "plots_before": {
+    "plots": 976,
+    "rate": 0.25927694775615645
+   },
+   "plots_same_years": {
+    "plots": 1089,
+    "rate": 0.23988281420091392
+   },
+   "hardwood_plots_same_years": {
+    "plots": 374,
+    "rate": 0.10724770491815967
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "3fb114a8a7f4b89be4a74a67b9296ec2131fe8c472790826405d6ae26a7e3070"
+  },
+  "SC_WilliamsburgCo_2008": {
+   "a": "SC_WilliamsburgCo_2008",
+   "b": "SC_Berkeley_2016",
+   "epsg": 32617,
+   "tiles": 16,
+   "cells": 694,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 1.4545833333333333,
+     "first_returns_per_m2": 0.87296875,
+     "first_share": 0.6057595070670962,
+     "returns_per_pulse": 1.6554207512375037,
+     "angle_deg": 7.827740201179327,
+     "ground_z": 6.179999999999993,
+     "years": null,
+     "height_above_ground_m": 1890.4990671873597,
+     "main_gap_us": 8.93
+    },
+    {
+     "points_per_m2": 7.092708333333333,
+     "first_returns_per_m2": 3.77015625,
+     "first_share": 0.5634982593100538,
+     "returns_per_pulse": 1.7642378402665968,
+     "angle_deg": 5.8375140242709955,
+     "ground_z": 6.199999999999989,
+     "years": [
+      2016.9585775973935,
+      2017.1598198096017,
+      2017.1709241390686
+     ],
+     "height_above_ground_m": 1984.2862033177598,
+     "main_gap_us": 2.5
+    }
+   ],
+   "years": [
+    2008.12,
+    2017.1598198096017
+   ],
+   "plots_before": {
+    "plots": 678,
+    "rate": 0.2846591342331721
+   },
+   "plots_same_years": {
+    "plots": 797,
+    "rate": 0.3439089772753081
+   },
+   "hardwood_plots_same_years": {
+    "plots": 324,
+    "rate": 0.225630278264343
+   },
+   "enough": true,
+   "main_set": false,
+   "sealed_sha256": "14b5b8447a34c281a1a757a6a047c2615f71ca2eb6773747bc8f9e88a69c120f"
+  },
+  "TN_ShelbyCo_2012": {
+   "a": "TN_ShelbyCo_2012",
+   "b": "TN_WestTN_B3_2019",
+   "epsg": 32616,
+   "tiles": 15,
+   "cells": 539,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 1.5334548611111112,
+     "first_returns_per_m2": 0.91484375,
+     "first_share": 0.6113621750711858,
+     "returns_per_pulse": 1.6339765056078244,
+     "angle_deg": 8.103738949099775,
+     "ground_z": 105.93,
+     "years": [
+      2012.0625483775325,
+      2012.0629046322629,
+      2012.0630620942113
+     ],
+     "height_above_ground_m": 1877.0633927759104,
+     "main_gap_us": 8.7
+    },
+    {
+     "points_per_m2": 5.1174131944444445,
+     "first_returns_per_m2": 2.7962326388888887,
+     "first_share": 0.5331493441267813,
+     "returns_per_pulse": 1.853217696403642,
+     "angle_deg": 6.496697641172266,
+     "ground_z": 106.51999999999998,
+     "years": [
+      2021.0179815509591,
+      2021.0371074394004,
+      2021.0482347021157
+     ],
+     "height_above_ground_m": 2513.0810359432826,
+     "main_gap_us": 1.73
+    }
+   ],
+   "years": [
+    2012.0629046322629,
+    2021.0371074394004
+   ],
+   "plots_before": {
+    "plots": 357,
+    "rate": 0.15874134937283155
+   },
+   "plots_same_years": {
+    "plots": 330,
+    "rate": 0.34222612586030154
+   },
+   "hardwood_plots_same_years": {
+    "plots": 254,
+    "rate": 0.30614874478758036
+   },
+   "enough": true,
+   "main_set": false,
+   "sealed_sha256": "e360cf8cc2563e80d55ed37a00e00758a43284e1d4fc49eecc928ad57b2a949f"
+  },
+  "VA_FEMA_NorthCounties_2011": {
+   "a": "VA_FEMA_NorthCounties_2011",
+   "b": "VA_NorthernVA_2_B22",
+   "epsg": 32618,
+   "tiles": 14,
+   "cells": 280,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 3.247170138888889,
+     "first_returns_per_m2": 1.719609375,
+     "first_share": 0.4846281246508789,
+     "returns_per_pulse": 2.0803034256313113,
+     "angle_deg": 8.311065859422266,
+     "ground_z": 69.435,
+     "years": null,
+     "height_above_ground_m": 955.866159177915,
+     "main_gap_us": 13.95
+    },
+    {
+     "points_per_m2": 3.2063368055555554,
+     "first_returns_per_m2": 2.0884375,
+     "first_share": 0.6954538696960231,
+     "returns_per_pulse": 1.4456059090816908,
+     "angle_deg": 9.93853407196979,
+     "ground_z": 67.95049999999998,
+     "years": [
+      2022.9505038329341,
+      2022.9703924002733,
+      2022.9892082851093
+     ],
+     "height_above_ground_m": 3059.720152038256,
+     "main_gap_us": 1.07
+    }
+   ],
+   "years": [
+    2011.12,
+    2022.9703924002733
+   ],
+   "plots_before": {
+    "plots": 795,
+    "rate": 0.1433112850315344
+   },
+   "plots_same_years": {
+    "plots": 875,
+    "rate": 0.20692466038680143
+   },
+   "hardwood_plots_same_years": {
+    "plots": 675,
+    "rate": 0.16443918050350143
+   },
+   "enough": false,
+   "main_set": false,
+   "sealed_sha256": "bd8b9854d90cd71b27cf5297770312b93592044ef0f6bebb0a008bd1c57199c6"
+  },
+  "VA_LoudounCo_2012": {
+   "a": "VA_LoudounCo_2012",
+   "b": "VA_NorthernVA_1_B22",
+   "epsg": 32618,
+   "tiles": 24,
+   "cells": 1144,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 2.2588802083333333,
+     "first_returns_per_m2": 1.1964496527777777,
+     "first_share": 0.5650197264901806,
+     "returns_per_pulse": 1.7738339553269005,
+     "angle_deg": 8.226413247402062,
+     "ground_z": 127.345,
+     "years": [
+      2012.2452974318394,
+      2012.2576973559826,
+      2012.2854644993963
+     ],
+     "height_above_ground_m": 974.5946627981061,
+     "main_gap_us": 13.95
+    },
+    {
+     "points_per_m2": 17.20205729166667,
+     "first_returns_per_m2": 10.083906249999998,
+     "first_share": 0.5849405115271722,
+     "returns_per_pulse": 1.7129258615296927,
+     "angle_deg": 8.526643658343204,
+     "ground_z": 128.0775,
+     "years": [
+      2022.9396047658063,
+      2022.972851609842,
+      2022.992111987928
+     ],
+     "height_above_ground_m": 1927.0101394149078,
+     "main_gap_us": 0.66
+    }
+   ],
+   "years": [
+    2012.2576973559826,
+    2022.972851609842
+   ],
+   "plots_before": {
+    "plots": 758,
+    "rate": 0.1361589037800441
+   },
+   "plots_same_years": {
+    "plots": 718,
+    "rate": 0.151306559722645
+   },
+   "hardwood_plots_same_years": {
+    "plots": 626,
+    "rate": 0.13887679809370768
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "341f306098681e9308f95e0330901bacb219e38f5e09b6a9e2671da78ce5ff1a"
+  },
+  "VA_NRCS-Lot2_2011": {
+   "a": "VA_NRCS-Lot2_2011",
+   "b": "VA_NShenandoah_1_2020",
+   "epsg": 32617,
+   "tiles": 20,
+   "cells": 982,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 3.2092708333333335,
+     "first_returns_per_m2": 1.4383940972222222,
+     "first_share": 0.45253588975372383,
+     "returns_per_pulse": 2.2192154589455564,
+     "angle_deg": 8.774614896017914,
+     "ground_z": 535.2099999999919,
+     "years": null,
+     "height_above_ground_m": 1002.882762529011,
+     "main_gap_us": 14.0
+    },
+    {
+     "points_per_m2": 4.971111111111112,
+     "first_returns_per_m2": 2.7829774305555555,
+     "first_share": 0.5464434914476941,
+     "returns_per_pulse": 1.8256428742774844,
+     "angle_deg": 6.2394326403262035,
+     "ground_z": 535.9100000000001,
+     "years": [
+      2020.9137342622712,
+      2020.924427509342,
+      2021.0344820252794
+     ],
+     "height_above_ground_m": 2214.2241976121977,
+     "main_gap_us": 8.34
+    }
+   ],
+   "years": [
+    2011.12,
+    2020.924427509342
+   ],
+   "plots_before": {
+    "plots": 1261,
+    "rate": 0.10770857287092651
+   },
+   "plots_same_years": {
+    "plots": 1647,
+    "rate": 0.20146157054760677
+   },
+   "hardwood_plots_same_years": {
+    "plots": 1355,
+    "rate": 0.18622041294927014
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "b480419e45ca7a2afd6a6fb7fc76f76e788fa761245331f87dc21c839387d63d"
+  },
+  "VT_AddisonCo_2012": {
+   "a": "VT_AddisonCo_2012",
+   "b": "VT_Statewide_2_A23",
+   "epsg": 32618,
+   "tiles": 17,
+   "cells": 564,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 0.7424305555555555,
+     "first_returns_per_m2": 0.5377083333333332,
+     "first_share": 0.8125889432163949,
+     "returns_per_pulse": 1.296520339855996,
+     "angle_deg": 8.95535879239182,
+     "ground_z": 189.42400000000004,
+     "years": [
+      2012.9330603572791,
+      2012.9411839949917,
+      2012.9416942354724
+     ],
+     "height_above_ground_m": 1718.384313943396,
+     "main_gap_us": 14.54
+    },
+    {
+     "points_per_m2": 14.489505208333334,
+     "first_returns_per_m2": 9.151336805555555,
+     "first_share": 0.599925471489887,
+     "returns_per_pulse": 1.8070498659942946,
+     "angle_deg": 6.456516773505251,
+     "ground_z": 189.775,
+     "years": [
+      2023.3045671051404,
+      2023.3233347867022,
+      2023.3583206160763
+     ],
+     "height_above_ground_m": 2009.697489284712,
+     "main_gap_us": 0.6
+    }
+   ],
+   "years": [
+    2012.9411839949917,
+    2023.3233347867022
+   ],
+   "plots_before": {
+    "plots": 1236,
+    "rate": 0.08229607736607691
+   },
+   "plots_same_years": {
+    "plots": 1367,
+    "rate": 0.10539072130286259
+   },
+   "hardwood_plots_same_years": {
+    "plots": 1091,
+    "rate": 0.09501359270934
+   },
+   "enough": true,
+   "main_set": false,
+   "sealed_sha256": "d9f2809b7ca7d1650e64d340e4c4d5822d33241558bb9c763ea787f3e3304fa2"
+  },
+  "WI_Bayfield_TL_2016": {
+   "a": "WI_Bayfield_TL_2016",
+   "b": "WI_12County_12_B22",
+   "epsg": 32615,
+   "tiles": 19,
+   "cells": 597,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 5.227552083333333,
+     "first_returns_per_m2": 2.319826388888889,
+     "first_share": 0.4988347330707779,
+     "returns_per_pulse": 2.0104673505438995,
+     "angle_deg": 6.611451028380477,
+     "ground_z": 216.91,
+     "years": [
+      2015.8082108034905,
+      2015.8156034095923,
+      2015.8378422660685
+     ],
+     "height_above_ground_m": 1675.422935173819,
+     "main_gap_us": 3.99
+    },
+    {
+     "points_per_m2": 19.164618055555554,
+     "first_returns_per_m2": 11.254774305555555,
+     "first_share": 0.5493150017064015,
+     "returns_per_pulse": 1.7834927695579132,
+     "angle_deg": 10.370536423776622,
+     "ground_z": 217.04,
+     "years": [
+      2022.3904241436321,
+      2022.3904923522955,
+      2022.3917660012091
+     ],
+     "height_above_ground_m": 1530.9244878067266,
+     "main_gap_us": 0.83
+    }
+   ],
+   "years": [
+    2015.8156034095923,
+    2022.3904923522955
+   ],
+   "plots_before": {
+    "plots": 1443,
+    "rate": 0.058993638347433035
+   },
+   "plots_same_years": {
+    "plots": 589,
+    "rate": 0.12118832177386178
+   },
+   "hardwood_plots_same_years": {
+    "plots": 361,
+    "rate": 0.11305152477416652
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "97d02a0701e1aa8cba6467a0e5b39b54230f3aebae15a413221292499569929c"
+  }
+ }
+}

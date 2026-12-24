@@ -1,0 +1,62 @@
+{
+ "georgia": {
+  "cells": 1338,
+  "M": {
+   "now": -32.22306431822342,
+   "committed": -28.36188316345215,
+   "mean_abs_difference_m": 0.3929405453077081,
+   "ok": true
+  },
+  "T": {
+   "now": 10.724363920115914,
+   "committed": 3.9669647216796875,
+   "mean_abs_difference_m": 0.7981060539974322,
+   "ok": false
+  }
+ },
+ "newyork": {
+  "cells": 1232,
+  "M": {
+   "now": -34.555578708558095,
+   "committed": -32.329681396484375,
+   "mean_abs_difference_m": 0.27132525751763253,
+   "ok": true
+  },
+  "T": {
+   "now": 7.428122223573182,
+   "committed": -3.2305071353912354,
+   "mean_abs_difference_m": 0.7717555051654195,
+   "ok": false
+  }
+ },
+ "south_carolina": {
+  "cells": 1171,
+  "M": {
+   "now": 30.223290591048,
+   "committed": 36.90011215209961,
+   "mean_abs_difference_m": 0.6359882581626999,
+   "ok": false
+  },
+  "T": {
+   "now": 20.17547159196655,
+   "committed": 18.397109985351562,
+   "mean_abs_difference_m": 0.4015096883614106,
+   "ok": true
+  }
+ },
+ "illinois": {
+  "cells": 897,
+  "M": {
+   "now": 17.600508701866477,
+   "committed": 19.339508056640625,
+   "mean_abs_difference_m": 0.19338794241073276,
+   "ok": true
+  },
+  "T": {
+   "now": 16.461893943163084,
+   "committed": 12.638968467712402,
+   "mean_abs_difference_m": 0.35880805473696287,
+   "ok": true
+  }
+ }
+}

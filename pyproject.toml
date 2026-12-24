@@ -25,6 +25,7 @@ dependencies = [
 [project.optional-dependencies]
 lidar = [
   "laspy[lazrs]>=2.5",
+  "startinpy>=0.12",
 ]
 dev = [
   "pytest>=9.1",

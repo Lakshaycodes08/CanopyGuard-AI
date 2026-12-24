@@ -1,5 +1,9 @@
 """Lake County 2015-16 vs 2023 LiDAR noise gate. LiDAR only. No labels/models/Landsat.
-No WESM/FRAP (hosts blocked here): footprint = core bbox, density gate drops uncovered tiles."""
+No WESM/FRAP (hosts blocked here): footprint = core bbox, density gate drops uncovered tiles.
+
+Known flaw, kept because the registered labels were built this way: the finished canopy surface of the
+second survey is shifted with bilinear interpolation, which cuts tree tops. scripts/label_check moves
+the points instead; reports/label_check gives the size of the effect."""
 
 import json
 import sys

@@ -308,6 +308,7 @@ def _rasterize_epoch(
     pts: dict[str, NDArray[Any]],
     core_box: TileBox,
     resolution_m: float = 1.0,
+    tin: Any = LinearNDInterpolator,
 ) -> dict[str, Any]:
     """Interpolate 1 m TIN DTM and bin max-Z DSM inside core_box (north-up grid)."""
     xmin, ymin, xmax, ymax = core_box
@@ -325,7 +326,7 @@ def _rasterize_epoch(
     grid_x, grid_y = np.meshgrid(cx, cy)
 
     xy = np.column_stack([gx, gy])
-    dtm = LinearNDInterpolator(xy, gz)(grid_x, grid_y)
+    dtm = tin(xy, gz)(grid_x, grid_y)
     missing = ~np.isfinite(dtm)
     if missing.any():
         dtm[missing] = NearestNDInterpolator(xy, gz)(grid_x[missing], grid_y[missing])
