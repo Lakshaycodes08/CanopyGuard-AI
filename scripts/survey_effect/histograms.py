@@ -21,6 +21,39 @@ import cell_stats as CS
 EDGES = np.arange(0.0, 41.0, 1.0)
 
 
+def counts(t, fs):
+    """Pixel counts per 1 m height class, by forest type and survey."""
+    key = {
+        (round(a, 1), round(b, 1)): "deciduous" if d > 0 else "evergreen"
+        for a, b, d, e in zip(t["x"], t["y"], t["nlcd_41"], t["nlcd_42"], strict=True)
+        if d > 0 or e > 0
+    }
+    n = {
+        k: {s: np.zeros(len(EDGES) - 1, int) for s in ("first_survey", "second_survey")}
+        for k in ("deciduous", "evergreen")
+    }
+    done = set()
+    for f in fs:
+        with np.load(f, allow_pickle=True) as z:
+            for i, (cx, cy) in enumerate(z["centers"]):
+                pair = z[f"chm_a_{i}"], z[f"chm_b_aligned_{i}"]
+                for row in range(8):
+                    for col in range(8):
+                        k = (
+                            round(cx - 120 + 30 * col + 15, 1),
+                            round(cy + 120 - 30 * row - 15, 1),
+                        )
+                        if k not in key or k in done:
+                            continue
+                        done.add(k)
+                        for s, a in zip(
+                            ("first_survey", "second_survey"), pair, strict=True
+                        ):
+                            v = a[30 * row : 30 * row + 30, 30 * col : 30 * col + 30]
+                            n[key[k]][s] += np.histogram(v[np.isfinite(v)], EDGES)[0]
+    return {k: {s: c.tolist() for s, c in v.items()} for k, v in n.items()}
+
+
 def main(folder, work, archive, dest):
     out = {"edges_m": EDGES.tolist()}
     files = {
@@ -32,45 +65,8 @@ def main(folder, work, archive, dest):
         t = pd.read_parquet(Path(folder) / f"{r}.parquet")
         if r == "georgia":
             t = t[t["hansen_clean"].astype(bool)]
-        key = {
-            (round(a, 1), round(b, 1)): "deciduous" if d > 0 else "evergreen"
-            for a, b, d, e in zip(
-                t["x"], t["y"], t["nlcd_41"], t["nlcd_42"], strict=True
-            )
-            if d > 0 or e > 0
-        }
-        n = {
-            k: {
-                s: np.zeros(len(EDGES) - 1, int)
-                for s in ("first_survey", "second_survey")
-            }
-            for k in ("deciduous", "evergreen")
-        }
-        done = set()
-        for f in fs:
-            with np.load(f, allow_pickle=True) as z:
-                for i, (cx, cy) in enumerate(z["centers"]):
-                    pair = z[f"chm_a_{i}"], z[f"chm_b_aligned_{i}"]
-                    for row in range(8):
-                        for col in range(8):
-                            k = (
-                                round(cx - 120 + 30 * col + 15, 1),
-                                round(cy + 120 - 30 * row - 15, 1),
-                            )
-                            if k not in key or k in done:
-                                continue
-                            done.add(k)
-                            for s, a in zip(
-                                ("first_survey", "second_survey"), pair, strict=True
-                            ):
-                                v = a[
-                                    30 * row : 30 * row + 30, 30 * col : 30 * col + 30
-                                ]
-                                n[key[k]][s] += np.histogram(v[np.isfinite(v)], EDGES)[
-                                    0
-                                ]
-        out[r] = {k: {s: c.tolist() for s, c in v.items()} for k, v in n.items()}
-        print(r, len(done), "cells", flush=True)
+        out[r] = counts(t, fs)
+        print(r, flush=True)
     Path(dest).write_text(json.dumps(out))
 
 

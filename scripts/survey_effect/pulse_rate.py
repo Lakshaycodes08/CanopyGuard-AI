@@ -67,17 +67,22 @@ def survey(name, crs, boxes):
     }
 
 
+def region(name, table, n_tiles):
+    crs, *surveys = {**P.SURVEYS, "newyork": P.NEW_YORK}[name]
+    c = P.centres(table).sample(frac=1, random_state=P.SEED).head(n_tiles)
+    boxes = [
+        (x - P.HALF, y - P.HALF, x + P.HALF, y + P.HALF)
+        for x, y in zip(c["x"], c["y"], strict=True)
+    ]
+    return {s: survey(s, crs, boxes) for s in surveys}
+
+
 def main(cells_dir, out_json, n_tiles=10):
     result = {}
-    for region, (crs, *surveys) in P.SURVEYS.items():
-        table = pd.read_parquet(Path(cells_dir) / f"{region}.parquet")
-        c = P.centres(table).sample(frac=1, random_state=P.SEED).head(n_tiles)
-        boxes = [
-            (x - P.HALF, y - P.HALF, x + P.HALF, y + P.HALF)
-            for x, y in zip(c["x"], c["y"], strict=True)
-        ]
-        result[region] = {name: survey(name, crs, boxes) for name in surveys}
-        print(region, json.dumps(result[region]), flush=True)
+    for name in P.SURVEYS:
+        table = pd.read_parquet(Path(cells_dir) / f"{name}.parquet")
+        result[name] = region(name, table, n_tiles)
+        print(name, json.dumps(result[name]), flush=True)
     Path(out_json).write_text(json.dumps(result, indent=1) + "\n")
 
 

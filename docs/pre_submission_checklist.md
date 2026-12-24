@@ -18,7 +18,7 @@ The IGARSS 2027 paper is due on 11 January 2027.
 - Exact-phrase web searches of five sentences found no match outside this repository. This is a spot check, not a similarity report.
 
 ## Open
-- [ ] New York (protocol v10) is locked. If it is scored, both papers need the result, pass or fail.
+- [x] New York (protocol v10) was scored once on 2026-12-24. Both papers report it: the label question passed and the model failed.
 - [ ] Optional archive deposit (Zenodo or OSF) of predictions and truth files.
 - [ ] The IGARSS text fills exactly four pages. After any edit, check that the acknowledgment is still on page 4.
 

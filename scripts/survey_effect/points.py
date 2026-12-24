@@ -42,6 +42,7 @@ SURVEYS = {
     "south_carolina": ("EPSG:32617", "SC_OconeeCo_2011", "SC_SavannahPeeDee_1_2019"),
     "georgia": ("EPSG:32616", "GA_Harris_County_2010", "GA_Central_2_2018"),
 }
+NEW_YORK = ("EPSG:32618", "NY_Columbia_Rensselaer_2016", "NY_Hudson_1_D22")
 N_TILES, SEED, HALF, BUFFER, PX = 40, 42, 120.0, 20.0, 30
 BATCH = 5
 
@@ -121,7 +122,7 @@ def cell_values(chm):
 
 
 def region(name, table):
-    crs, ept_a, ept_b = SURVEYS[name]
+    crs, ept_a, ept_b = {**SURVEYS, "newyork": NEW_YORK}[name]
     c = centres(table).sample(frac=1, random_state=SEED).head(N_TILES)
     boxes = [
         (x - HALF, y - HALF, x + HALF, y + HALF)
@@ -174,39 +175,43 @@ def region(name, table):
     return pd.DataFrame(pulses), pd.concat(rows)
 
 
+def summary(r, t):
+    pulses, d = region(r, t)
+    for kind in ("all", "first"):
+        for k in ("mean", "p95", "low"):
+            d[f"{kind}_d{k}"] = d[f"{kind}_{k}_b"] - d[f"{kind}_{k}_a"]
+    cols = [
+        "label",
+        *(
+            f"{a}_{b}"
+            for a in ("all", "first")
+            for b in ("dmean", "dp95", "low_a", "low_b")
+        ),
+    ]
+    masks = {
+        "all": np.ones(len(d), bool),
+        "deciduous": d["nlcd_41"],
+        "evergreen": d["nlcd_42"],
+    }
+    res = {
+        "surveys": {**SURVEYS, "newyork": NEW_YORK}[r][1:],
+        "n_tiles": int(d["tile_id"].nunique()),
+        "pulses": pulses.median().to_dict(),
+        "cells": {
+            k: {"n": int(m.sum()), **d.loc[m, cols].median().to_dict()}
+            for k, m in masks.items()
+        },
+        "rebuilt_against_label_mean_abs_difference_m": float(
+            (d["all_dmean"] - d["label"]).abs().mean()
+        ),
+    }
+    return res
+
+
 def main(folder, dest, *regions):
     dest = Path(dest)
     for r in regions or SURVEYS:
-        t = pd.read_parquet(Path(folder) / f"{r}.parquet")
-        pulses, d = region(r, t)
-        for kind in ("all", "first"):
-            for k in ("mean", "p95", "low"):
-                d[f"{kind}_d{k}"] = d[f"{kind}_{k}_b"] - d[f"{kind}_{k}_a"]
-        cols = [
-            "label",
-            *(
-                f"{a}_{b}"
-                for a in ("all", "first")
-                for b in ("dmean", "dp95", "low_a", "low_b")
-            ),
-        ]
-        masks = {
-            "all": np.ones(len(d), bool),
-            "deciduous": d["nlcd_41"],
-            "evergreen": d["nlcd_42"],
-        }
-        res = {
-            "surveys": SURVEYS[r][1:],
-            "n_tiles": int(d["tile_id"].nunique()),
-            "pulses": pulses.median().to_dict(),
-            "cells": {
-                k: {"n": int(m.sum()), **d.loc[m, cols].median().to_dict()}
-                for k, m in masks.items()
-            },
-            "rebuilt_against_label_mean_abs_difference_m": float(
-                (d["all_dmean"] - d["label"]).abs().mean()
-            ),
-        }
+        res = summary(r, pd.read_parquet(Path(folder) / f"{r}.parquet"))
         (dest / f"points_{r}.json").write_text(json.dumps(res, indent=1))
         print(r, json.dumps(res), flush=True)
 

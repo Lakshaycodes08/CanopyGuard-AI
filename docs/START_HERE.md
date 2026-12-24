@@ -8,7 +8,7 @@ Using only data that existed before the first airborne laser survey, can a model
 It began as power-line corridor vegetation forecasting. The results do not support corridor clearance forecasts; the papers are about canopy-change transfer between regions.
 
 ## Regions
-Sonoma (California, first training region), central Maine, Illinois (Pike and Scott counties), Delmarva (Maryland), Oconee County (South Carolina), Harris County (Georgia). Columbia and Rensselaer Counties (New York) are locked and not scored.
+Sonoma (California, first training region), central Maine, Illinois (Pike and Scott counties), Delmarva (Maryland), Oconee County (South Carolina), Harris County (Georgia), Columbia and Rensselaer Counties (New York).
 
 ## Protocols, in order
 | Protocol | Tested | Outcome |
@@ -23,7 +23,7 @@ Sonoma (California, first training region), central Maine, Illinois (Pike and Sc
 | v8 | climate and region features | draft, never run |
 | v9 | pooled training on Georgia, against a constant rate and against no change | both FAIL (confirmatory) |
 | post hoc | why Georgia failed | the two surveys see leafless crowns differently; a tree-top label fits field plots better |
-| v10 | tree-top label and inventory level on New York | locked, not scored |
+| v10 | tree-top label and inventory level on New York | label question PASS, model against no change FAIL (confirmatory) |
 
 ## Labels
 Improvement is the drop in mean absolute error against no change, with a 95% interval from resampling 5 km blocks.
@@ -49,8 +49,8 @@ A WEAK is never reported as a pass.
 `python -m ruff check .`, `python -m pytest`, and `python scripts/maine_protocol/score_locked.py check` (verifies locked v5 and v6 predictions against their hashes; reads no truth; needs the work folder). Scored results are never rescored.
 
 ## Points to keep stating
-- Delmarva, South Carolina and Georgia are the confirmatory tests of pooled training: two passes and one failure.
-- The survey analysis and the tree-top label are post hoc. Tree tops are reliably closer to the field plots in three of five regions.
+- Delmarva, South Carolina and Georgia are the confirmatory tests of pooled training: two passes and one failure. New York tests the tree-top label and the inventory level: the label passes, the model fails.
+- The survey analysis and the tree-top label are post hoc, except the New York comparison of labels. Tree tops are reliably closer to the field plots in four of six regions.
 - The pooled model under-predicts mean height growth in Delmarva and South Carolina (2.2 m and 1.5 m).
 - 14.7% of South Carolina cells have no measured change, and they may differ from the rest.
 - Delmarva's growth size was seen before scoring; South Carolina, Georgia and New York were chosen without growth data.
