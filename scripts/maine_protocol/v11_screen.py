@@ -1,6 +1,7 @@
 """Protocol v11 region screen: the v10 screen continued after the New York pair.
 
-New York joins the 50 km rule, and footprints that touch fewer than 70 blocks of 5 km are skipped.
+New York joins the 50 km rule, and footprints that touch too few blocks of 5 km are skipped: fewer than 70 in the
+first run, fewer than 60 after amendment 1, which screens again only the pairs that the block count had stopped.
 No surface model, height or change is computed.
 usage: v11_screen.py candidates.txt tally_all.json out_dir earlier_screen_log.json [...]
 """
@@ -23,7 +24,7 @@ from shapely.prepared import prep
 
 # lon/lat extent of the scored New York cells
 N.TRAINING["New York"] = (-73.8927, 41.9887, -73.3543, 42.7330)
-MIN_BLOCKS, BLOCK_M = 70, 5000.0
+MIN_BLOCKS, BLOCK_M = 60, 5000.0
 
 
 def blocks_touched(shape):
@@ -50,6 +51,7 @@ def reject(shape):
 
 def main(list_path, tally_path, out_dir, *logs):
     done = [r for f in logs for r in json.loads(Path(f).read_text())]
+    done = [r for r in done if not r["result"].startswith("only 6")]
     seen = {r["a"] for r in done} | {r["b"] for r in done if r["result"] == "pass"}
     order = [c for c in S.candidates(list_path, tally_path) if c[0] not in seen]
     print("v11 candidates", len(order), flush=True)

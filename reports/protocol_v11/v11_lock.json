@@ -1,0 +1,146 @@
+{
+ "baseline_years": 5.899656666666666,
+ "cells_without_tree_top_height_dropped": 2,
+ "constants_m": {
+  "CONST": 0.5975484142466634,
+  "CONST_mean": 0.5718989725586673
+ },
+ "inventory_rate_m_per_year": 0.32827390755124664,
+ "inventory_same_years": {
+  "all": {
+   "ci95": [
+    0.3275139287304949,
+    0.41361021947927584
+   ],
+   "median_visit_years": [
+    2014.4583333333333,
+    2020.0416666666667
+   ],
+   "n_plots": 431,
+   "rate_m_per_year": 0.3805114565619519,
+   "share_without_canopy_trees_at_second_visit": 0.060324825986078884
+  },
+  "all_150km": {
+   "ci95": [
+    0.28652831689064967,
+    0.35186033308955544
+   ],
+   "median_visit_years": [
+    2014.375,
+    2020.0416666666667
+   ],
+   "n_plots": 847,
+   "rate_m_per_year": 0.3275139287304949,
+   "share_without_canopy_trees_at_second_visit": 0.0602125147579693
+  },
+  "all_50km": {
+   "ci95": [
+    0.2520370828473244,
+    0.40683975361417635
+   ],
+   "median_visit_years": [
+    2014.2916666666667,
+    2020.2083333333333
+   ],
+   "n_plots": 156,
+   "rate_m_per_year": 0.3521842791280543,
+   "share_without_canopy_trees_at_second_visit": 0.08333333333333333
+  },
+  "hardwood": {
+   "ci95": [
+    0.180196177220879,
+    0.31471226504180644
+   ],
+   "median_visit_years": [
+    2014.375,
+    2020.0416666666667
+   ],
+   "n_plots": 183,
+   "rate_m_per_year": 0.21963026968386437,
+   "share_without_canopy_trees_at_second_visit": 0.01639344262295082
+  },
+  "oak_pine": {
+   "ci95": [
+    0.16264477786106063,
+    0.49332197674128336
+   ],
+   "median_visit_years": [
+    2014.5,
+    2020.1666666666665
+   ],
+   "n_plots": 66,
+   "rate_m_per_year": 0.3150878307564354,
+   "share_without_canopy_trees_at_second_visit": 0.030303030303030304
+  },
+  "softwood": {
+   "ci95": [
+    0.47227855086532927,
+    0.644039728721626
+   ],
+   "median_visit_years": [
+    2014.4583333333333,
+    2020.0416666666667
+   ],
+   "n_plots": 179,
+   "rate_m_per_year": 0.5750735838922675,
+   "share_without_canopy_trees_at_second_visit": 0.11731843575418995
+  }
+ },
+ "median_predictions_m": {
+  "CURVE": 1.7572681645308734,
+  "NEW": 1.7625845931756,
+  "P2": 0.5672253848646236,
+  "P2_INV": 1.936703347177429
+ },
+ "missing_predictor_share": 0.0,
+ "n_blocks": 82,
+ "n_cells": 8476,
+ "n_tiles": 285,
+ "nlcd_shares": {
+  "41": 0.12151958470976876,
+  "42": 0.4643699858423785,
+  "43": 0.25707881075979233,
+  "90": 0.05781028787163756
+ },
+ "predictions_sha256": "bae395524b6b2d1c107415d65fd598b0998885f3b9f983b6c45d9bab213f11bf",
+ "protocol": "docs/protocols/seventh_region_v11.md with its amendments",
+ "radius_km": 150,
+ "refit_difference_south_carolina": 0.0,
+ "region": "Franklin and Warren Counties, North Carolina",
+ "sealed_truth_sha256": "f8a2091baa9d67227f0076c3394b64ffbc3d77c8c71f5febc1f79f3c9c9ee81a",
+ "setting": [
+  "all",
+  "curve",
+  "both",
+  false,
+  "small",
+  0.75
+ ],
+ "surveys": [
+  "NC_FranklinCo_2014",
+  "NC_HurricaneFlorence_8_2020",
+  "NC_WarrenCo_2014"
+ ],
+ "terrain_check": {
+  "max_tile_difference_m": 0.4450926945014855,
+  "mean_abs_core_elevation_difference_m": 0.016402188023633895
+ },
+ "training_cells": {
+  "delmarva": 4243,
+  "georgia": 15723,
+  "illinois": 5545,
+  "maine": 15387,
+  "newyork": 11923,
+  "sonoma": 47952,
+  "south_carolina": 6126
+ },
+ "training_years": {
+  "delmarva": 8.92662,
+  "georgia": 9.944,
+  "illinois": 8.05,
+  "maine": 7.997,
+  "newyork": 6.82452,
+  "sonoma": 8.96,
+  "south_carolina": 8.806979999999998
+ }
+}

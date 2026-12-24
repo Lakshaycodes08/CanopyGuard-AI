@@ -1,0 +1,67 @@
+{
+ "north_carolina": {
+  "50km": {
+   "n_plots": 425,
+   "available": true,
+   "rate_m_per_year": 0.42638000204503895,
+   "ci95": [
+    0.36473466969722024,
+    0.4832970644287518
+   ],
+   "mean_rate_m_per_year": 0.1970765622649533,
+   "share_without_canopy_trees_at_second_visit": 0.042352941176470586,
+   "median_first_height_m": 19.776384582577553,
+   "second_visit_years": [
+    2004.0,
+    2014.0
+   ],
+   "median_interval_years": 5.666666666666515,
+   "plots_by_state": {
+    "NC": 290,
+    "VA": 135
+   }
+  },
+  "100km": {
+   "n_plots": 1186,
+   "available": true,
+   "rate_m_per_year": 0.32827390755124664,
+   "ci95": [
+    0.2871553062059506,
+    0.3599813209217458
+   ],
+   "mean_rate_m_per_year": 0.06192819916670626,
+   "share_without_canopy_trees_at_second_visit": 0.05311973018549747,
+   "median_first_height_m": 19.989604207952063,
+   "second_visit_years": [
+    2003.0,
+    2014.0
+   ],
+   "median_interval_years": 5.5,
+   "plots_by_state": {
+    "NC": 707,
+    "VA": 479
+   }
+  },
+  "150km": {
+   "n_plots": 2368,
+   "available": true,
+   "rate_m_per_year": 0.28351516477142724,
+   "ci95": [
+    0.2589969355849395,
+    0.30234201818523243
+   ],
+   "mean_rate_m_per_year": 0.0548602587765759,
+   "share_without_canopy_trees_at_second_visit": 0.05025337837837838,
+   "median_first_height_m": 20.01570219293561,
+   "second_visit_years": [
+    2002.0,
+    2014.0
+   ],
+   "median_interval_years": 5.4166666666667425,
+   "plots_by_state": {
+    "NC": 1358,
+    "VA": 1010
+   }
+  }
+ }
+}

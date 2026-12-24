@@ -80,7 +80,9 @@ def main(work, cells_dir, better, fia):
     full = pd.read_parquet(work / f"predictors/{G.TAG}_epochA_predictors.parquet")
     d, terrain = T.buffered_terrain(full, G.NAME)
     C.assert_no_label_columns([c for c in d.columns if c != "hansen_clean"])
-    d = d[d["start_h"] >= C.FOREST_MIN_H_M].reset_index(drop=True)
+    d = d[d["start_h"] >= C.FOREST_MIN_H_M]
+    no_top = int(d["start_p95"].isna().sum())  # no tree-top height, so no label either
+    d = d.dropna(subset=["start_p95"]).reset_index(drop=True)
     held_years = G.baseline_years(work)
     curve, new = new_model(tables, d, S.field_plots(fia, G.NAME, d, RADIUS_KM))
     near = S.field_plots(fia, G.NAME, d, 100)
@@ -118,6 +120,7 @@ def main(work, cells_dir, better, fia):
         "predictions_sha256": C.sha256_file(dest),
         "sealed_truth_sha256": C.sha256_file(work / f"sealed/{G.TAG}_two_labels.csv"),
         "n_cells": int(len(out)),
+        "cells_without_tree_top_height_dropped": no_top,
         "n_tiles": int(out["tile_id"].nunique()),
         "n_blocks": int(out["block_5km"].nunique()),
         "baseline_years": held_years,

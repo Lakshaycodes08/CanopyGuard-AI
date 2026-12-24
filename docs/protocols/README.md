@@ -16,7 +16,7 @@ One text per protocol, written and hashed before the data it governs was built o
 | v9 | Fifth region, Georgia: pooled model against constant growth | fifth_region_v9.md and its amendments | reports/protocol_v9/ |
 | v10 | Sixth region: tree-top label and inventory level | sixth_region_v10.md and its amendments | reports/protocol_v10/ |
 | post hoc | Why transfer works or fails on the open regions | posthoc_transfer_diagnostics.md | reports/transfer_diagnostics/ |
-| v11 | Seventh test region: the growth-curve model | seventh_region_v11.md | reports/protocol_v11/ (region not chosen yet) |
+| v11 | Seventh test region: the growth-curve model | seventh_region_v11.md | reports/protocol_v11/ |
 | post hoc | Whether Georgia's loss is the forest or the surveys | posthoc_survey_effect.md | reports/survey_effect/ |
 | post hoc | A better model for unseen regions | posthoc_better_model.md | reports/better_model/ |
 
