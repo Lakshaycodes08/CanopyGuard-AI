@@ -75,6 +75,22 @@ Using first returns only does not remove the Georgia drop, so it does not come f
 
 Georgia's second survey was flown higher and at 2.5 to 5 times the pulse rate, which means less energy per pulse. South Carolina's second survey was also higher and at more than eight times the rate, yet fewer of its first returns reached the ground. So pulse rate and height alone do not explain the difference. The cause is not identified.
 
+### Echoes per crown pulse (not in the plan)
+`echoes.py` asks whether one scanner misses weak echoes. It would let more pulses pass a leafless crown and also record fewer echoes from the pulses that do hit one (first echo at least 5 m above ground). First and second survey, deciduous cells of 15 random tiles:
+
+| Region | Pulses with first echo below 2 m | Echoes per crown pulse |
+|---|---|---|
+| Maine | 41% to 26% | 1.53 to 2.81 |
+| Illinois | 46% to 24% | 2.65 to 2.27 |
+| Delmarva (few deciduous cells) | 32% to 48% | 2.28 to 2.40 |
+| South Carolina | 45% to 15% | 2.54 to 3.38 |
+| Georgia | 10% to 54% | 2.24 to 2.31 |
+| New York | 21% to 54% | 3.20 to 2.48 |
+| North Carolina, Franklin (12 tiles) | 63% to 35% | 2.18 to 3.10 |
+| North Carolina, Warren (3 tiles) | 55% to 9% | 2.06 to 2.89 |
+
+The idea fits Maine, South Carolina, New York and North Carolina. It fails in Georgia, where the echoes hardly change, and in Illinois, where they go the wrong way. It is not the common cause. File: `echoes.json`.
+
 ## 4. The hold-out tests with both labels
 Each region held out, all others train. Gains in m of MAE. Mean ratio is the MAE divided by that of no change, averaged over regions. P2 pooled model, CONST constant growth, INV inventory rate, P2_INV pooled model moved to the inventory level. "Own median" uses the held-out truth.
 
