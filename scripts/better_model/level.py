@@ -4,7 +4,7 @@ curves   growth curves for other radii, widths and type weights
 round2   nested choice of plot radius and level blend on top of the first-round settings
 checks   curve variants, error left with the true regional level, share of the gain from the curve
 
-usage: level.py curves FIA_DIR WORK | level.py round2 WORK SEARCH.json OUT.json | level.py checks WORK SEARCH.json OUT.json
+usage: level.py curves FIA_DIR WORK | level.py round2 WORK SEARCH.json OUT.json | level.py checks WORK SEARCH.json LEVEL.json OUT.json
 """
 
 # ruff: noqa: E402, E501
@@ -41,6 +41,7 @@ def curves(fia, work):
             print(r, km, len(plots), round(out[f"km{km}"].median(), 3), flush=True)
             if km == 100:
                 assert np.allclose(out["km100"], d["curve"])
+            if km == 150:
                 for name, how in VARIANTS.items():
                     out[name] = S.growth_curve(plots, d, **how)
         out.to_parquet(Path(work) / f"curves_{r}.parquet")
@@ -120,35 +121,92 @@ def round2(work, first, dest):
     S.write(dest, out)
 
 
-def checks(work, first, dest):
-    tables, years = S.load(work), S.baseline_years()
+def check_region(args):
+    """The final model (first-round setting, second-round radius) against every baseline."""
+    work, r, cfg, km = args
+    years = S.baseline_years()[r]
+    tables = with_radius(work, km)
+    t = tables[r]
+    y, b = t["rate"].to_numpy(), t["block_5km"].to_numpy()
+    zero = np.abs(y).mean()
+    seeds = (1, 2, 3, 4, 5)
+    present = ("all", "rate", "plain", False, "lgbm")
+    raw = S.learn(
+        S.training_table(tables, S.training_regions((r,), "all"), "rate"),
+        [t],
+        S.INPUTS["plain"],
+        "lgbm",
+        seeds,
+        centre=False,
+    )[0]
+    c = pd.read_parquet(Path(work) / f"curves_{r}.parquet")
+    new = S.predict(tables, r, cfg, 1.0)
+    rows = {
+        "CONST": np.full(len(y), S.constant(tables, r)),
+        "P2": raw,
+        "INV": t["level"].to_numpy(),
+        "P2_INV": S.predict(tables, r, (*present, 1.0), 1.0),
+        "CURVE": t["curve"].to_numpy(),
+        "final": new,
+        "final_true_level": new + np.median(y - new),
+        "own_median": np.full(len(y), np.median(y)),
+    }
+    out = {
+        "setting": list(cfg),
+        "ratio": {k: float(np.abs(y - v).mean() / zero) for k, v in rows.items()},
+        "ratio_curve_variants": {
+            k: float(np.abs(y - c[k].to_numpy()).mean() / zero) for k in VARIANTS
+        },
+        "mae_no_change_m": float(zero * years),
+        "final_vs": {
+            k: S.gain(y * years, v * years, new * years, b)
+            for k, v in {"no_change": 0 * y, **rows}.items()
+            if k not in ("final", "final_true_level")
+        },
+        "true_level_vs_own_median": S.gain(
+            y * years, rows["own_median"] * years, rows["final_true_level"] * years, b
+        ),
+        "spearman": {
+            k: float(pd.Series(rows[k]).corr(pd.Series(y), "spearman"))
+            for k in ("P2", "CURVE", "final")
+        },
+        "median_rate": {
+            "observed": float(np.median(y)),
+            "final": float(np.median(new)),
+        },
+    }
+    return r, out
+
+
+def checks(work, first, second, dest):
     first = json.loads(Path(first).read_text())["nested"]
-    out = {}
-    for r, t in tables.items():
-        y = t["rate"].to_numpy()
-        zero = np.abs(y).mean()
-        c = pd.read_parquet(Path(work) / f"curves_{r}.parquet")
-        p = S.predict(tables, r, tuple(first[r]["setting"]), 1.0)
-        rows = {f"curve_{k}": c[k].to_numpy() for k in VARIANTS}
-        rows["inventory_rate"] = t["level"].to_numpy()
-        rows["final"] = p
-        rows["final_true_level"] = p + np.median(y - p)
-        rows["own_median"] = np.full(len(y), np.median(y))
-        out[r] = {k: float(np.abs(y - v).mean() / zero) for k, v in rows.items()}
-        out[r]["final_true_level_vs_own_median"] = S.gain(
-            y * years[r],
-            rows["own_median"] * years[r],
-            rows["final_true_level"] * years[r],
-            t["block_5km"].to_numpy(),
-        )
+    second = json.loads(Path(second).read_text())["regions"]
+    jobs = [
+        (work, r, tuple(first[r]["setting"]), second[r]["radius_km"]) for r in S.REGIONS
+    ]
+    with ProcessPoolExecutor(4) as pool:
+        out = dict(pool.map(check_region, jobs))
+    for r, q in out.items():
+        print(r, {k: round(v, 3) for k, v in q["ratio"].items()})
         print(
-            r,
-            {k: round(v, 3) for k, v in out[r].items() if isinstance(v, float)},
-            flush=True,
+            "   ",
+            {
+                k: [round(v["gain_m"], 3), *(round(float(a), 3) for a in v["ci95"])]
+                for k, v in q["final_vs"].items()
+            },
+            q["spearman"],
+            q["median_rate"],
         )
-    names = [k for k, v in out["maine"].items() if isinstance(v, float)]
-    out["mean_five"] = {k: float(np.mean([out[r][k] for r in S.GOOD])) for k in names}
-    print({k: round(v, 4) for k, v in out["mean_five"].items()})
+    out = {"regions": out}
+    for group, regions in (("five", S.GOOD), ("seven", S.REGIONS)):
+        out[group] = {
+            part: {
+                k: float(np.mean([out["regions"][r][part][k] for r in regions]))
+                for k in out["regions"]["maine"][part]
+            }
+            for part in ("ratio", "ratio_curve_variants")
+        }
+        print(group, json.dumps(out[group]))
     S.write(dest, out)
 
 

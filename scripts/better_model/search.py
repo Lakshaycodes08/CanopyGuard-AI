@@ -188,8 +188,8 @@ def training_table(tables, regions, target, most=None):
     return pd.concat(parts, ignore_index=True)
 
 
-def learn(train, held, feats, learner, seeds=(1,)):
-    """Predicted pattern of each held-out table, centred on zero."""
+def learn(train, held, feats, learner, seeds=(1,), centre=True):
+    """Predicted pattern of each held-out table, centred on zero unless told otherwise."""
     x = train[feats]
 
     def boosted(leaves, trees):
@@ -232,7 +232,7 @@ def learn(train, held, feats, learner, seeds=(1,)):
                 strict=False,
             )
         ]
-    return [p - np.median(p) for p in res]
+    return [p - np.median(p) for p in res] if centre else res
 
 
 def level_of(t, target):
