@@ -159,9 +159,29 @@ def draw_all(work):
                 if not gate.exists():
                     jobs.append((name, [c, str(window), str(lo), str(lo + STEP)]))
         run_jobs(work, jobs)
+        join_small(work)
         if len(admitted(work)) >= G.N_TEST:
             break
     print("final admitted", len(admitted(work)), flush=True)
+
+
+def join_small(work):
+    """Fewer than three admitted tiles cannot be aligned alone, so such a batch is run again with the one before it."""
+    for gate in sorted((work / "tiles").glob("gate_*.json")):
+        saved = gate.with_name(gate.name.replace("gate_", "tiles_", 1))
+        n = json.loads(gate.read_text())["tiles_admitted"]
+        if n == 0 or saved.with_suffix(".npz").exists():
+            continue
+        _, _, county, window, start = gate.name.split("_")[:5]
+        lo, joined = int(start[1:]) - STEP, gate.name.replace(".json", ".joined")
+        if lo < 0 or gate.with_name(joined).exists():
+            continue
+        batch_args = [county, window[1:], str(lo), str(lo + 2 * STEP)]
+        subprocess.run(
+            [sys.executable, "-W", "ignore", __file__, str(work), "batch", *batch_args],
+            check=True,
+        )
+        gate.with_name(joined).touch()
 
 
 def ring_step(work):

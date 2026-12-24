@@ -1,0 +1,82 @@
+{
+ "north_carolina": {
+  "all_50km": {
+   "n_plots": 156,
+   "rate_m_per_year": 0.3521842791280543,
+   "ci95": [
+    0.2520370828473244,
+    0.40683975361417635
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.08333333333333333,
+   "median_visit_years": [
+    2014.2916666666667,
+    2020.2083333333333
+   ]
+  },
+  "all_150km": {
+   "n_plots": 847,
+   "rate_m_per_year": 0.3275139287304949,
+   "ci95": [
+    0.28652831689064967,
+    0.35186033308955544
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.0602125147579693,
+   "median_visit_years": [
+    2014.375,
+    2020.0416666666667
+   ]
+  },
+  "all": {
+   "n_plots": 431,
+   "rate_m_per_year": 0.3805114565619519,
+   "ci95": [
+    0.3275139287304949,
+    0.41361021947927584
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.060324825986078884,
+   "median_visit_years": [
+    2014.4583333333333,
+    2020.0416666666667
+   ]
+  },
+  "softwood": {
+   "n_plots": 179,
+   "rate_m_per_year": 0.5750735838922675,
+   "ci95": [
+    0.47227855086532927,
+    0.644039728721626
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.11731843575418995,
+   "median_visit_years": [
+    2014.4583333333333,
+    2020.0416666666667
+   ]
+  },
+  "oak_pine": {
+   "n_plots": 66,
+   "rate_m_per_year": 0.3150878307564354,
+   "ci95": [
+    0.16264477786106063,
+    0.49332197674128336
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.030303030303030304,
+   "median_visit_years": [
+    2014.5,
+    2020.1666666666665
+   ]
+  },
+  "hardwood": {
+   "n_plots": 183,
+   "rate_m_per_year": 0.21963026968386437,
+   "ci95": [
+    0.180196177220879,
+    0.31471226504180644
+   ],
+   "share_without_canopy_trees_at_second_visit": 0.01639344262295082,
+   "median_visit_years": [
+    2014.375,
+    2020.0416666666667
+   ]
+  }
+ }
+}

@@ -12,3 +12,5 @@ Years that follow:
 About half of the drawn tiles are admitted; the others have too few points in one survey or too many empty cells. The first survey is thin (3 to 5 points per square metre), the second dense (10 to 30), and both are thinned to the same density as in every region.
 
 Batches hold 20 tiles instead of 30 and at most three run at once, for memory. The draw order, and so the 300 tiles, do not depend on it.
+
+Added after the build: 600 draws were read and 302 tiles admitted; the first 300 are kept. A batch with fewer than three admitted tiles cannot be aligned alone; one such batch (two tiles) was read again together with the batch before it, so that no admitted tile is lost.
