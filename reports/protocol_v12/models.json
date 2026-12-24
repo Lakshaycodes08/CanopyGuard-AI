@@ -1,0 +1,870 @@
+{
+ "main_set": {
+  "all": {
+   "pairs": 35,
+   "mae": {
+    "zero": 4.332209265977874,
+    "own_median": 3.722605182126268,
+    "CURVE": 3.7648016608708668,
+    "CURVE_OWN": 3.737306403143357,
+    "PLOTS": 3.863362191215114,
+    "CONST": 3.9696085219967747
+   },
+   "CURVE_vs_PLOTS": {
+    "gain_m": 0.09856053034424687,
+    "ci95": [
+     0.048818629057589706,
+     0.14348087535009024
+    ],
+    "pairs_better": 26
+   },
+   "CURVE_OWN_vs_PLOTS": {
+    "gain_m": 0.12605578807175752,
+    "ci95": [
+     0.07850570043370053,
+     0.1693421610862243
+    ],
+    "pairs_better": 28
+   },
+   "CURVE_vs_zero": {
+    "gain_m": 0.5674076051070064,
+    "ci95": [
+     0.3937442144946707,
+     0.763560775717288
+    ],
+    "pairs_better": 32
+   },
+   "CURVE_vs_CONST": {
+    "gain_m": 0.20480686112590774,
+    "ci95": [
+     0.09887509628672203,
+     0.32763534873408695
+    ],
+    "pairs_better": 28
+   },
+   "PLOTS_vs_zero": {
+    "gain_m": 0.46884707476275955,
+    "ci95": [
+     0.2743134805789948,
+     0.7032206010172812
+    ],
+    "pairs_better": 30
+   },
+   "PLOTS_vs_CONST": {
+    "gain_m": 0.10624633078166086,
+    "ci95": [
+     -0.01919106206850975,
+     0.2677777853681146
+    ],
+    "pairs_better": 20
+   }
+  },
+  "unflagged": {
+   "pairs": 21,
+   "mae": {
+    "zero": 4.264061963344894,
+    "own_median": 3.774673816721138,
+    "CURVE": 3.7549046707717313,
+    "CURVE_OWN": 3.7405544735182947,
+    "PLOTS": 3.864217955503263,
+    "CONST": 3.889447776722149
+   },
+   "CURVE_vs_PLOTS": {
+    "gain_m": 0.10931328473153316,
+    "ci95": [
+     0.05029688825184849,
+     0.16067560160156863
+    ],
+    "pairs_better": 16
+   },
+   "CURVE_OWN_vs_PLOTS": {
+    "gain_m": 0.12366348198496895,
+    "ci95": [
+     0.06668592379490815,
+     0.17070514640871637
+    ],
+    "pairs_better": 17
+   },
+   "CURVE_vs_zero": {
+    "gain_m": 0.5091572925731646,
+    "ci95": [
+     0.3682157946644328,
+     0.6915309393731659
+    ],
+    "pairs_better": 19
+   },
+   "CURVE_vs_CONST": {
+    "gain_m": 0.13454310595041863,
+    "ci95": [
+     0.07915846042966372,
+     0.20941808469557513
+    ],
+    "pairs_better": 16
+   },
+   "PLOTS_vs_zero": {
+    "gain_m": 0.3998440078416314,
+    "ci95": [
+     0.23892099651622584,
+     0.609148218355725
+    ],
+    "pairs_better": 19
+   },
+   "PLOTS_vs_CONST": {
+    "gain_m": 0.025229821218885454,
+    "ci95": [
+     -0.052412377543175986,
+     0.13173929135580734
+    ],
+    "pairs_better": 11
+   }
+  },
+  "curve_adds": true
+ },
+ "all_pairs": {
+  "all": {
+   "pairs": 52,
+   "mae": {
+    "zero": 4.541339961111633,
+    "own_median": 3.880103828262779,
+    "CURVE": 3.9718072186556985,
+    "CURVE_OWN": 3.9427902627406777,
+    "PLOTS": 4.067529962301564,
+    "CONST": 4.12739941822512
+   },
+   "CURVE_vs_PLOTS": {
+    "gain_m": 0.09572274364586646,
+    "ci95": [
+     0.025139115733978482,
+     0.17971883230583477
+    ],
+    "pairs_better": 35
+   },
+   "CURVE_OWN_vs_PLOTS": {
+    "gain_m": 0.12473969956088767,
+    "ci95": [
+     0.05207723045887725,
+     0.21030385593538525
+    ],
+    "pairs_better": 37
+   },
+   "CURVE_vs_zero": {
+    "gain_m": 0.5695327424559342,
+    "ci95": [
+     0.41751962526012265,
+     0.7200357586335696
+    ],
+    "pairs_better": 46
+   },
+   "CURVE_vs_CONST": {
+    "gain_m": 0.15559219956942172,
+    "ci95": [
+     0.0673167929901611,
+     0.2528103276627771
+    ],
+    "pairs_better": 38
+   },
+   "PLOTS_vs_zero": {
+    "gain_m": 0.4738099988100679,
+    "ci95": [
+     0.27690933260296907,
+     0.6630990966061407
+    ],
+    "pairs_better": 45
+   },
+   "PLOTS_vs_CONST": {
+    "gain_m": 0.05986945592355524,
+    "ci95": [
+     -0.07220454012351947,
+     0.1894634972105183
+    ],
+    "pairs_better": 29
+   }
+  },
+  "unflagged": {
+   "pairs": 35,
+   "mae": {
+    "zero": 4.544988701384864,
+    "own_median": 3.9261921910602404,
+    "CURVE": 3.970315206561873,
+    "CURVE_OWN": 3.9505798798970133,
+    "PLOTS": 4.026848394177034,
+    "CONST": 4.085266266116631
+   },
+   "CURVE_vs_PLOTS": {
+    "gain_m": 0.056533187615160886,
+    "ci95": [
+     -0.012105466791488549,
+     0.13280743644227236
+    ],
+    "pairs_better": 22
+   },
+   "CURVE_OWN_vs_PLOTS": {
+    "gain_m": 0.07626851428002138,
+    "ci95": [
+     0.008079552600583522,
+     0.14899931802559319
+    ],
+    "pairs_better": 23
+   },
+   "CURVE_vs_zero": {
+    "gain_m": 0.5746734948229895,
+    "ci95": [
+     0.43582360186210495,
+     0.7130396787631018
+    ],
+    "pairs_better": 31
+   },
+   "CURVE_vs_CONST": {
+    "gain_m": 0.1149510595547581,
+    "ci95": [
+     0.06066031018468875,
+     0.1752487308267078
+    ],
+    "pairs_better": 25
+   },
+   "PLOTS_vs_zero": {
+    "gain_m": 0.5181403072078287,
+    "ci95": [
+     0.32880240511746733,
+     0.6930965673604064
+    ],
+    "pairs_better": 33
+   },
+   "PLOTS_vs_CONST": {
+    "gain_m": 0.05841787193959719,
+    "ci95": [
+     -0.03029411904407593,
+     0.1401065304452089
+    ],
+    "pairs_better": 20
+   }
+  },
+  "curve_adds": true
+ },
+ "pairs": [
+  {
+   "pair": "AL_BlountCo_2010",
+   "second": "AL_17Co_1_2020",
+   "main_set": true,
+   "G": 0.1544718274,
+   "zero": 2.8512647746,
+   "own_median": 2.1384463491,
+   "CURVE": 2.0780743357,
+   "CURVE_OWN": 2.0082236769,
+   "PLOTS": 2.2056043014,
+   "CONST": 2.1855050563
+  },
+  {
+   "pair": "AL_ColbertLauderdale_2011",
+   "second": "AL_17Co_1_2020",
+   "main_set": true,
+   "G": 0.6256499182,
+   "zero": 3.8710354033,
+   "own_median": 2.8869740166,
+   "CURVE": 3.0513906542,
+   "CURVE_OWN": 3.0537642709,
+   "PLOTS": 3.1161724411,
+   "CONST": 3.1402528693
+  },
+  {
+   "pair": "AL_TriCounty_2010",
+   "second": "AL_17Co_2_2020",
+   "main_set": true,
+   "G": -14.1283839087,
+   "zero": 4.2643881038,
+   "own_median": 3.674335171,
+   "CURVE": 3.4760983756,
+   "CURVE_OWN": 3.4376456535,
+   "PLOTS": 3.7742309087,
+   "CONST": 3.6920399412
+  },
+  {
+   "pair": "GA_Bibb_Jasper_Jones_Monroe_2010",
+   "second": "GA_Central_5_2018",
+   "main_set": false,
+   "G": -30.5265304484,
+   "zero": 4.1745585899,
+   "own_median": 3.8164977502,
+   "CURVE": 3.4408071378,
+   "CURVE_OWN": 3.319047051,
+   "PLOTS": 3.9445142702,
+   "CONST": 3.8168475594
+  },
+  {
+   "pair": "GA_Bryan_County_2010",
+   "second": "GA_Statewide_B5_2018",
+   "main_set": true,
+   "G": -10.8598076216,
+   "zero": 7.2422607094,
+   "own_median": 6.8445567902,
+   "CURVE": 6.3815119911,
+   "CURVE_OWN": 6.3904228308,
+   "PLOTS": 6.8451672067,
+   "CONST": 6.9112750032
+  },
+  {
+   "pair": "GA_Camden_County_2010",
+   "second": "GA_Statewide_B5_2018",
+   "main_set": true,
+   "G": -7.5610039,
+   "zero": 6.0461499644,
+   "own_median": 6.0452821253,
+   "CURVE": 6.2113633314,
+   "CURVE_OWN": 6.1860549263,
+   "PLOTS": 6.4330607181,
+   "CONST": 6.2015489348
+  },
+  {
+   "pair": "GA_Charlton_Brantley_Camden_2010",
+   "second": "GA_Statewide_12_2018",
+   "main_set": false,
+   "G": 23.5263601562,
+   "zero": 8.8836975288,
+   "own_median": 8.1715473307,
+   "CURVE": 9.5270377725,
+   "CURVE_OWN": 9.5031361989,
+   "PLOTS": 9.5881028575,
+   "CONST": 9.2263030617
+  },
+  {
+   "pair": "GA_Heard_County_2010",
+   "second": "GA_Central_6_2018",
+   "main_set": true,
+   "G": -25.7999077274,
+   "zero": 5.2360173901,
+   "own_median": 5.0227450978,
+   "CURVE": 4.8526541353,
+   "CURVE_OWN": 4.730440071,
+   "PLOTS": 5.0558469507,
+   "CONST": 5.0227823846
+  },
+  {
+   "pair": "GA_McIntosh_County_2010",
+   "second": "GA_Statewide_B5_2018",
+   "main_set": true,
+   "G": 7.1536961964,
+   "zero": 5.6512470727,
+   "own_median": 5.4635589111,
+   "CURVE": 5.3633868486,
+   "CURVE_OWN": 5.3755204594,
+   "PLOTS": 5.5829155474,
+   "CONST": 5.4741556349
+  },
+  {
+   "pair": "GA_PotatoCreek_2009",
+   "second": "GA_Central_5_2018",
+   "main_set": true,
+   "G": -26.8908257037,
+   "zero": 3.9103090673,
+   "own_median": 3.598609715,
+   "CURVE": 3.5461254407,
+   "CURVE_OWN": 3.4477506708,
+   "PLOTS": 3.6765408945,
+   "CONST": 3.6001145562
+  },
+  {
+   "pair": "GA_Walton_County_2010",
+   "second": "GA_Central_1_2018",
+   "main_set": true,
+   "G": -15.2920407968,
+   "zero": 2.2250914491,
+   "own_median": 1.6104209218,
+   "CURVE": 1.4322989236,
+   "CURVE_OWN": 1.3872903742,
+   "PLOTS": 1.6630843468,
+   "CONST": 1.6298200889
+  },
+  {
+   "pair": "GA_Wayne_Long_McIntosh_2010",
+   "second": "GA_Statewide_B5_2018",
+   "main_set": true,
+   "G": 1.0650758381,
+   "zero": 6.8382752905,
+   "own_median": 6.5394449004,
+   "CURVE": 6.789075164,
+   "CURVE_OWN": 6.7817420889,
+   "PLOTS": 6.5432842581,
+   "CONST": 6.5730067757
+  },
+  {
+   "pair": "MI_DickinsonCo-NRCS_2012",
+   "second": "MI_FEMA_Dickinson_Iron_Menominee_2019",
+   "main_set": true,
+   "G": -9.992882696,
+   "zero": 2.2278150127,
+   "own_median": 2.0578760154,
+   "CURVE": 2.0837597848,
+   "CURVE_OWN": 2.0857250996,
+   "PLOTS": 2.0667395698,
+   "CONST": 2.0977747084
+  },
+  {
+   "pair": "MN_WasecaCo_2010",
+   "second": "MN_SEDriftless_1_2021",
+   "main_set": false,
+   "G": 24.2237492741,
+   "zero": 1.9347942316,
+   "own_median": 1.3375960784,
+   "CURVE": 1.6900381859,
+   "CURVE_OWN": 1.6785344501,
+   "PLOTS": 2.9701474888,
+   "CONST": 1.3394048537
+  },
+  {
+   "pair": "NC_BladenCo_2014",
+   "second": "NC_HurricaneFlorence_1_2020",
+   "main_set": true,
+   "G": -27.4427940473,
+   "zero": 4.060987265,
+   "own_median": 3.1187938365,
+   "CURVE": 2.9873619854,
+   "CURVE_OWN": 2.9400974647,
+   "PLOTS": 3.2264225787,
+   "CONST": 3.5353902946
+  },
+  {
+   "pair": "NC_BrunswickCo_2014",
+   "second": "NC_HurricaneFlorence_1_2020",
+   "main_set": true,
+   "G": -17.9953993279,
+   "zero": 5.0478880342,
+   "own_median": 4.7613004894,
+   "CURVE": 4.8617742812,
+   "CURVE_OWN": 4.8375466906,
+   "PLOTS": 4.8696764408,
+   "CONST": 4.7892376004
+  },
+  {
+   "pair": "NC_ColumbusCo_2014",
+   "second": "NC_HurricaneFlorence_1_2020",
+   "main_set": true,
+   "G": -23.7811500881,
+   "zero": 5.2754066515,
+   "own_median": 4.7998588632,
+   "CURVE": 4.6371837273,
+   "CURVE_OWN": 4.5979688354,
+   "PLOTS": 4.8116213885,
+   "CONST": 4.9241266574
+  },
+  {
+   "pair": "NC_DuplinCo_2014",
+   "second": "NC_HurricaneFlorence_10_2020",
+   "main_set": true,
+   "G": -20.9605143084,
+   "zero": 4.4249933103,
+   "own_median": 3.7960778335,
+   "CURVE": 3.7880351113,
+   "CURVE_OWN": 3.7620257794,
+   "PLOTS": 3.7971837347,
+   "CONST": 4.0182695734
+  },
+  {
+   "pair": "NC_EdgecombeCo_2014",
+   "second": "NC_HurricaneFlorence_11_2020",
+   "main_set": true,
+   "G": 27.9256149647,
+   "zero": 5.6174727684,
+   "own_median": 4.0987782636,
+   "CURVE": 4.6076878612,
+   "CURVE_OWN": 4.5639590045,
+   "PLOTS": 4.323983945,
+   "CONST": 5.0640376493
+  },
+  {
+   "pair": "NC_GreeneCo_2014",
+   "second": "NC_HurricaneFlorence_10_2020",
+   "main_set": true,
+   "G": -7.0947575982,
+   "zero": 4.4059251237,
+   "own_median": 4.2992435926,
+   "CURVE": 4.3301331163,
+   "CURVE_OWN": 4.308303093,
+   "PLOTS": 4.390972223,
+   "CONST": 4.3017948649
+  },
+  {
+   "pair": "NC_HalifaxCo_2014",
+   "second": "NC_HurricaneFlorence_11_2020",
+   "main_set": true,
+   "G": 25.9986478013,
+   "zero": 5.0019175569,
+   "own_median": 2.5757368189,
+   "CURVE": 3.2014661803,
+   "CURVE_OWN": 3.1345197043,
+   "PLOTS": 3.4229298358,
+   "CONST": 4.3339235126
+  },
+  {
+   "pair": "NC_JohnstonCo_2014",
+   "second": "NC_HurricaneFlorence_5_2020",
+   "main_set": true,
+   "G": -20.963227141,
+   "zero": 6.8594827826,
+   "own_median": 6.7132403259,
+   "CURVE": 6.7497134171,
+   "CURVE_OWN": 6.6688106384,
+   "PLOTS": 6.9066339434,
+   "CONST": 6.7235459238
+  },
+  {
+   "pair": "NC_LenoirCo_2014",
+   "second": "NC_HurricaneFlorence_10_2020",
+   "main_set": true,
+   "G": -27.1659500537,
+   "zero": 3.1735651584,
+   "own_median": 2.7876284275,
+   "CURVE": 2.5503216471,
+   "CURVE_OWN": 2.5259364944,
+   "PLOTS": 2.8009098858,
+   "CONST": 2.9308373866
+  },
+  {
+   "pair": "NC_NashCo_2014",
+   "second": "NC_HurricaneFlorence_11_2020",
+   "main_set": true,
+   "G": 31.6709889854,
+   "zero": 4.7171699127,
+   "own_median": 3.1345446551,
+   "CURVE": 3.5278965479,
+   "CURVE_OWN": 3.5067910032,
+   "PLOTS": 3.345728426,
+   "CONST": 4.1309267208
+  },
+  {
+   "pair": "NC_NewHanoverCo_2014",
+   "second": "NC_HurFlo_NOAA_14_2020",
+   "main_set": true,
+   "G": -20.2446751241,
+   "zero": 3.0935185189,
+   "own_median": 3.0265370768,
+   "CURVE": 3.5209422508,
+   "CURVE_OWN": 3.5028219831,
+   "PLOTS": 3.488155084,
+   "CONST": 3.0665640492
+  },
+  {
+   "pair": "NC_PenderCo_2014",
+   "second": "NC_HurFlo_NOAA_14_2020",
+   "main_set": true,
+   "G": -17.0183447039,
+   "zero": 1.8553931209,
+   "own_median": 1.4454993313,
+   "CURVE": 1.4671624657,
+   "CURVE_OWN": 1.4466004549,
+   "PLOTS": 1.486590303,
+   "CONST": 1.4876503799
+  },
+  {
+   "pair": "NC_RobesonCo_2014",
+   "second": "NC_HurricaneFlorence_7_2020",
+   "main_set": true,
+   "G": -21.8468520374,
+   "zero": 2.691015872,
+   "own_median": 2.4486867305,
+   "CURVE": 2.3836807919,
+   "CURVE_OWN": 2.3787438507,
+   "PLOTS": 2.5565880755,
+   "CONST": 2.4657822162
+  },
+  {
+   "pair": "NC_SampsonCo_2014",
+   "second": "NC_HurricaneFlorence_5_2020",
+   "main_set": true,
+   "G": -13.7850843149,
+   "zero": 3.8106508541,
+   "own_median": 3.2102140798,
+   "CURVE": 3.1854697078,
+   "CURVE_OWN": 3.1759581632,
+   "PLOTS": 3.2291268683,
+   "CONST": 3.3735535538
+  },
+  {
+   "pair": "NC_VanceCo_2014",
+   "second": "NC_HurricaneFlorence_4_2020",
+   "main_set": true,
+   "G": 23.5628087826,
+   "zero": 5.5485202151,
+   "own_median": 3.5347536972,
+   "CURVE": 4.1586581936,
+   "CURVE_OWN": 4.0967087893,
+   "PLOTS": 4.1563694513,
+   "CONST": 4.9376802441
+  },
+  {
+   "pair": "NC_WayneCo_2014",
+   "second": "NC_HurricaneFlorence_10_2020",
+   "main_set": true,
+   "G": -13.3313860443,
+   "zero": 3.0849514281,
+   "own_median": 2.3691015112,
+   "CURVE": 2.2115447763,
+   "CURVE_OWN": 2.1608458091,
+   "PLOTS": 2.3734559305,
+   "CONST": 2.614363449
+  },
+  {
+   "pair": "NC_WilsonCo_2014",
+   "second": "NC_HurricaneFlorence_8_2020",
+   "main_set": true,
+   "G": 13.5427609397,
+   "zero": 3.6811740957,
+   "own_median": 2.3693152336,
+   "CURVE": 2.4766146594,
+   "CURVE_OWN": 2.4384837411,
+   "PLOTS": 2.4619838809,
+   "CONST": 3.0832461971
+  },
+  {
+   "pair": "SC_BerkeleyCo_2009",
+   "second": "SC_Berkeley_2016",
+   "main_set": true,
+   "G": -14.0255918732,
+   "zero": 6.1818615411,
+   "own_median": 5.371619664,
+   "CURVE": 5.3972939348,
+   "CURVE_OWN": 5.4121544831,
+   "PLOTS": 5.3781965313,
+   "CONST": 5.6736732185
+  },
+  {
+   "pair": "SC_ChesterfieldCo_2008",
+   "second": "SC_SavannahPeeDee_5_2019",
+   "main_set": false,
+   "G": -17.7770436424,
+   "zero": 7.7762868937,
+   "own_median": 6.546882501,
+   "CURVE": 6.8445407193,
+   "CURVE_OWN": 6.8065181644,
+   "PLOTS": 6.7477607388,
+   "CONST": 7.1699842173
+  },
+  {
+   "pair": "SC_ClarendonCo_2008",
+   "second": "SC_SavannahPeeDee_5_2019",
+   "main_set": false,
+   "G": -9.265091766,
+   "zero": 6.4412054404,
+   "own_median": 4.9646629196,
+   "CURVE": 4.9366272239,
+   "CURVE_OWN": 4.9110388995,
+   "PLOTS": 5.0375418399,
+   "CONST": 5.6207690502
+  },
+  {
+   "pair": "SC_DarlingtonCo_2008",
+   "second": "SC_SavannahPeeDee_6_2019",
+   "main_set": false,
+   "G": 0.5847482418,
+   "zero": 5.3401729261,
+   "own_median": 4.1105590107,
+   "CURVE": 4.3257444312,
+   "CURVE_OWN": 4.3566845979,
+   "PLOTS": 4.1311557215,
+   "CONST": 4.4178535883
+  },
+  {
+   "pair": "SC_DillonCo_2008",
+   "second": "SC_SavannahPeeDee_6_2019",
+   "main_set": false,
+   "G": -0.9184786901,
+   "zero": 6.177653249,
+   "own_median": 5.7291165618,
+   "CURVE": 5.7443952061,
+   "CURVE_OWN": 5.775263494,
+   "PLOTS": 5.7313282694,
+   "CONST": 5.7335571981
+  },
+  {
+   "pair": "SC_FlorenceCo_2009",
+   "second": "SC_SavannahPeeDee_6_2019",
+   "main_set": true,
+   "G": -2.7842120219,
+   "zero": 4.4667423105,
+   "own_median": 3.4163507639,
+   "CURVE": 3.3698322293,
+   "CURVE_OWN": 3.3326952467,
+   "PLOTS": 3.4165754117,
+   "CONST": 3.6308203558
+  },
+  {
+   "pair": "SC_Kershaw_2010",
+   "second": "SC_SavannahPeeDee_5_2019",
+   "main_set": false,
+   "G": -7.3813175733,
+   "zero": 6.2162772901,
+   "own_median": 5.871508338,
+   "CURVE": 6.2986995767,
+   "CURVE_OWN": 6.2272473036,
+   "PLOTS": 6.1327025474,
+   "CONST": 5.8895834924
+  },
+  {
+   "pair": "SC_LancasterCo_2008",
+   "second": "SC_SavannahPeeDee_5_2019",
+   "main_set": false,
+   "G": -9.4320248634,
+   "zero": 6.6222404209,
+   "own_median": 5.0870236237,
+   "CURVE": 5.4243433413,
+   "CURVE_OWN": 5.428257229,
+   "PLOTS": 5.3107873957,
+   "CONST": 5.8484028758
+  },
+  {
+   "pair": "SC_MarionCo_2008",
+   "second": "SC_SavannahPeeDee_6_2019",
+   "main_set": false,
+   "G": 8.3315293675,
+   "zero": 4.4239404213,
+   "own_median": 4.2148314252,
+   "CURVE": 4.4474319995,
+   "CURVE_OWN": 4.4701672381,
+   "PLOTS": 4.3240962233,
+   "CONST": 4.2333360046
+  },
+  {
+   "pair": "SC_MarlboroCo_2008",
+   "second": "SC_SavannahPeeDee_6_2019",
+   "main_set": false,
+   "G": -5.7378193002,
+   "zero": 7.6343025139,
+   "own_median": 6.8469515187,
+   "CURVE": 7.2131602384,
+   "CURVE_OWN": 7.1119430382,
+   "PLOTS": 6.9109371674,
+   "CONST": 7.051224515
+  },
+  {
+   "pair": "SC_NewberryCo_2008",
+   "second": "SC_SavannahPeeDee_2_2019",
+   "main_set": false,
+   "G": 10.1632409283,
+   "zero": 3.5053279011,
+   "own_median": 2.9425784773,
+   "CURVE": 2.8832737332,
+   "CURVE_OWN": 2.842843408,
+   "PLOTS": 3.1853078589,
+   "CONST": 2.9454631805
+  },
+  {
+   "pair": "SC_OrangeburgCo_2008",
+   "second": "SC_SavannahPeeDee_5_2019",
+   "main_set": false,
+   "G": 13.2804990309,
+   "zero": 2.5783994194,
+   "own_median": 1.5229069979,
+   "CURVE": 1.5326461671,
+   "CURVE_OWN": 1.464978151,
+   "PLOTS": 1.7011748352,
+   "CONST": 1.5947492298
+  },
+  {
+   "pair": "SC_PickensCo_2011",
+   "second": "SC_SavannahPeeDee_1_2019",
+   "main_set": false,
+   "G": 14.0503608932,
+   "zero": 3.1978822789,
+   "own_median": 2.0945631643,
+   "CURVE": 2.1420046992,
+   "CURVE_OWN": 2.0926484853,
+   "PLOTS": 2.1432580721,
+   "CONST": 2.3936997572
+  },
+  {
+   "pair": "SC_RichlandCo_2010",
+   "second": "SC_SavannahPeeDee_2_2019",
+   "main_set": true,
+   "G": -1.1928805098,
+   "zero": 5.2186118721,
+   "own_median": 4.9761857756,
+   "CURVE": 5.2238666726,
+   "CURVE_OWN": 5.2879964708,
+   "PLOTS": 5.3192698708,
+   "CONST": 4.9778126286
+  },
+  {
+   "pair": "SC_SaludaCo_2010",
+   "second": "SC_SavannahPeeDee_2_2019",
+   "main_set": true,
+   "G": 4.4887258547,
+   "zero": 6.9732004484,
+   "own_median": 6.7221089975,
+   "CURVE": 6.3684901737,
+   "CURVE_OWN": 6.3498932764,
+   "PLOTS": 6.8626937421,
+   "CONST": 6.7267905769
+  },
+  {
+   "pair": "SC_WilliamsburgCo_2008",
+   "second": "SC_Berkeley_2016",
+   "main_set": false,
+   "G": -18.0294645464,
+   "zero": 5.7977802504,
+   "own_median": 5.5498186269,
+   "CURVE": 5.5878340077,
+   "CURVE_OWN": 5.5631594307,
+   "PLOTS": 5.6981473724,
+   "CONST": 5.5572107802
+  },
+  {
+   "pair": "TN_ShelbyCo_2012",
+   "second": "TN_WestTN_B3_2019",
+   "main_set": false,
+   "G": -19.8986132691,
+   "zero": 2.2784778557,
+   "own_median": 1.5678166919,
+   "CURVE": 1.5762852713,
+   "CURVE_OWN": 1.5354787498,
+   "PLOTS": 1.6237713018,
+   "CONST": 1.6745124537
+  },
+  {
+   "pair": "VA_LoudounCo_2012",
+   "second": "VA_NorthernVA_1_B22",
+   "main_set": true,
+   "G": -26.7111999153,
+   "zero": 2.47164661,
+   "own_median": 2.3670398816,
+   "CURVE": 2.4033327544,
+   "CURVE_OWN": 2.397505877,
+   "PLOTS": 2.5001854331,
+   "CONST": 2.5039137899
+  },
+  {
+   "pair": "VA_NRCS-Lot2_2011",
+   "second": "VA_NShenandoah_1_2020",
+   "main_set": true,
+   "G": -18.0601552934,
+   "zero": 1.92095678,
+   "own_median": 1.6185800059,
+   "CURVE": 1.6384919577,
+   "CURVE_OWN": 1.642278332,
+   "PLOTS": 1.6204522325,
+   "CONST": 1.6564886798
+  },
+  {
+   "pair": "VT_AddisonCo_2012",
+   "second": "VT_Statewide_2_A23",
+   "main_set": false,
+   "G": 5.1297318626,
+   "zero": 1.5393564573,
+   "own_median": 1.0993566791,
+   "CURVE": 1.1510475287,
+   "CURVE_OWN": 1.1324236629,
+   "PLOTS": 1.1131473867,
+   "CONST": 1.1755696598
+  },
+  {
+   "pair": "WI_Bayfield_TL_2016",
+   "second": "WI_12County_12_B22",
+   "main_set": true,
+   "G": -11.8039147903,
+   "zero": 1.680417841,
+   "own_median": 1.4477355055,
+   "CURVE": 1.4553647024,
+   "CURVE_OWN": 1.4524988028,
+   "PLOTS": 1.5093243326,
+   "CONST": 1.4575927936
+  }
+ ]
+}
