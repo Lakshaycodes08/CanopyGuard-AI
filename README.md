@@ -47,11 +47,11 @@ Gain is the drop in mean absolute error against assuming no change, in metres. B
 | Delmarva * | 2012, 2021 | 0.35 [0.25, 0.45] | PASS | 0.33 [0.23, 0.43] |
 | Illinois | 2015, 2023 | 0.59 [0.48, 0.70] | PASS | 0.55 [0.44, 0.67] |
 | Maine | 2015, 2023 | 0.18 [0.05, 0.32] | WEAK | 0.05 [-0.09, 0.19] |
-| Sonoma, California | 2013, 2022 | -0.48 [-0.63, -0.33] | UNDERPOWERED | not possible |
+| Sonoma, California | 2013, 2022 | -0.48 [-0.63, -0.33] | UNDERPOWERED | -0.49 [-0.64, -0.34] |
 
 \* Confirmatory region. In the other three the truth was already open. Rows without a note use the pooled model and mean canopy height. PASS means the whole interval lies above 0.10 m. WEAK means a smaller or less certain gain, and UNDERPOWERED means too few blocks to judge.
 
-The last column was added later. While preparing the final test we found that our own alignment step had blurred the second survey slightly, so we rebuilt the measured changes of the seven eastern regions and compared the same predictions again. The verdicts stay as they were scored. By the same rule Maine would drop to FAIL and New York would rise to WEAK; the others would not change ([details](reports/label_check/README.md)).
+The last column was added later. While preparing the final test we found that our own alignment step had blurred the second survey slightly, so we rebuilt the measured changes of all eight regions and compared the same predictions again. The verdicts stay as they were scored. By the same rule Maine would drop to FAIL and New York would rise to WEAK; the others would not change ([details](reports/label_check/README.md)).
 
 ### The final test: 35 new survey pairs
 
@@ -78,7 +78,7 @@ The survey analysis was done after the Georgia score and is marked post hoc thro
 
 ### Limits
 
-These are tests in new places, not forecasts of the future. The 35 pairs lie mostly in the Southeast and have 12 to 24 small tiles each. We do not know why two surveys see the canopy differently. Within a region, the model explains only a small part of how growth varies from cell to cell. The Sonoma labels have the same flaw and have not been rebuilt. Power lines are the motivation; no result here ranks lines or plans maintenance.
+These are tests in new places, not forecasts of the future. The 35 pairs lie mostly in the Southeast and have 12 to 24 small tiles each. We do not know why two surveys see the canopy differently. Within a region, the model explains only a small part of how growth varies from cell to cell. Power lines are the motivation; no result here ranks lines or plans maintenance.
 
 ## Repository layout
 

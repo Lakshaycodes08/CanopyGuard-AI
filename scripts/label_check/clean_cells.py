@@ -1,4 +1,5 @@
 """Scored cells with the second-survey heights taken from the surfaces of rebuild.py. Same cells, same predictors.
+Sonoma comes from sonoma.py.
 
 usage: clean_cells.py CELLS_DIR CLEAN_TILES_DIR OUT_DIR SUMMARY_JSON
 """
@@ -77,7 +78,6 @@ def main(cells, tiles, dest, summary):
         t.dropna(subset=["target_change_m", "p95_b"]).reset_index(drop=True).to_parquet(
             dest / f"{r}.parquet"
         )
-    pd.read_parquet(Path(cells) / "sonoma.parquet").to_parquet(dest / "sonoma.parquet")
     Path(summary).write_text(json.dumps(report, indent=1) + "\n")
 
 

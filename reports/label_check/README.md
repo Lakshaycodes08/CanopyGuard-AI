@@ -21,6 +21,7 @@ Same predictions, same cells, same rule; gain over no change in m (`rescored.jso
 | Delmarva | 0.35 [0.25, 0.45] PASS | 0.33 [0.23, 0.43] | PASS |
 | Illinois | 0.59 [0.48, 0.70] PASS | 0.55 [0.44, 0.67] | PASS |
 | Maine | 0.18 [0.05, 0.32] WEAK | 0.05 [-0.09, 0.19] | FAIL |
+| Sonoma | -0.48 [-0.63, -0.33] UNDERPOWERED | -0.49 [-0.64, -0.34] | UNDERPOWERED |
 
 The gain over constant growth in North Carolina goes from 0.99 to 1.04 m. With the excess over the field plots removed the two gains are 1.09 and 0.73 m (1.10 and 0.74 before).
 
@@ -40,8 +41,12 @@ Median annual change in cm (`rates.json`); gap: mean height minus tree tops.
 - The three bad pairs stay bad. The gap now separates them better: at least 29 cm per year in the bad pairs and at most 7 in the others.
 - Two statements do not survive. Tree tops do not lie within 0.5 cm of the plots in three of the four sound regions, and they are not closer than mean height in Delmarva and Maine. They are reliably closer in Illinois, South Carolina and the three bad pairs.
 
-## What has not been corrected
-The Sonoma label has the same flaw. It was built from the public USGS point clouds, and its recorded shift is 0.11 m. An earlier version of this file said that it came from county grids, that its shift was not recorded and that it could not be read again. That was wrong. By the artefact above, at 0.14 m, its tree-top changes are probably a few tenths of a metre too low over nine years and its mean changes too high.
+## Sonoma
+Rebuilt last, on the same day (`sonoma.json`, code in `scripts/label_check/sonoma.py`). An earlier version of this file said that Sonoma came from county grids and could not be read again. That was wrong: the label was built from the public USGS point clouds, with a recorded shift of 0.11 m.
+
+All 592 tiles with scored cells were read again and all 47,952 cells were found. On 60 check tiles the old step gives the committed heights back, with a median difference of 1 mm for mean height and less for tree tops. The correction raises tree tops by 0.10 m and lowers mean height by 0.01 m over nine years (medians). The registered comparison goes from -0.48 to -0.49 m.
+
+The predictions of protocol v12 were locked before this and stay as they were. Its constant would be 13.9 instead of 13.7 cm per year.
 
 ## The model comparisons again
 Everything here is post hoc. Settings and predictions are those found with the old label.

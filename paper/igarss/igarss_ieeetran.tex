@@ -34,7 +34,7 @@ Repeat airborne LiDAR has measured forest growth for two decades~\cite{yu2004,na
 \subsection{Labels and predictors}\label{sec:label}
 The registered label is the change in mean canopy height of a 30\,m forest cell (at least 5\,m tall at the start) between two USGS 3DEP surveys~\cite{usgs3dep} flown 6 to 10 years apart, after thinning both to the same local point density (Table~\ref{tab:main}, Fig.~\ref{fig:survey}a). All predictors predate the change they predict: mean and 95th-percentile height, canopy fraction, elevation, slope, aspect and topographic position from the first survey, NLCD 2011 forest class~\cite{homer2015}, and the mean and trend of Landsat 5/7~\cite{landsat} NDVI, NBR and SWIR1 over the 12 years before it.
 
-\emph{A correction.} To align the surveys we had moved the finished 1\,m canopy surface of the second one by 0.03 to 0.54\,m, with bilinear interpolation. This averages peaks away and drops pixels beside gaps. On surfaces without any change a move of 0.14\,m lowers tree tops by 0.28 to 0.53\,m and raises mean height by 0.04 to 0.50\,m. We found this after the tests in Table~\ref{tab:main} and built the eastern labels again from shifted points. Table~\ref{tab:main} keeps the registered results and adds the corrected gains; what we report post hoc uses the corrected labels. Sonoma has the same flaw and was not rebuilt.
+\emph{A correction.} To align the surveys we had moved the finished 1\,m canopy surface of the second one by 0.03 to 0.54\,m, with bilinear interpolation. This averages peaks away and drops pixels beside gaps. On surfaces without any change a move of 0.14\,m lowers tree tops by 0.28 to 0.53\,m and raises mean height by 0.04 to 0.50\,m. We found this after the tests in Table~\ref{tab:main} and built all labels again from shifted points. Table~\ref{tab:main} keeps the registered results and adds the corrected gains; what we report post hoc uses the corrected labels.
 
 \subsection{Models}
 The main model is LightGBM~\cite{ke2017} with absolute-error loss (300 trees, learning rate 0.05, 15 leaves, at least 200 cells per leaf, 0.8 row and column subsampling). It predicts change per year. The Sonoma-only model was trained on 47,952 cells without Hansen forest loss~\cite{hansen2013}. Pooled models average five seeds and give each training region the same total weight. They were trained on Sonoma, Maine and Illinois for Delmarva, on the other two of these for each of the three, and on all regions scored before for South Carolina, Georgia (79,364 cells) and New York.
@@ -74,7 +74,7 @@ S. Carolina* & 2011--20 & 6,212 & 3.64 & 1.12 [0.94, 1.33] & PASS & 0.97 [0.79, 
 Delmarva* & 2012--21 & 4,251 & 3.53 & 0.35 [0.25, 0.45] & PASS & 0.33 [0.23, 0.43] & $-0.31$ [$-0.42$, $-0.19$]\\
 Illinois & 2015--23 & 5,547 & 2.72 & 0.59 [0.48, 0.70] & PASS & 0.55 [0.44, 0.67] & 0.32 [0.25, 0.40]\\
 Maine & 2015--23 & 15,402 & 1.92 & 0.18 [0.05, 0.32] & WEAK & 0.05 [$-0.09$, 0.19] & $-0.07$ [$-0.17$, 0.03]\\
-Sonoma & 2013--22 & 47,952 & 1.34 & $-0.48$ [$-0.63$, $-0.33$] & UNDER. & --- & 0.37 [0.33, 0.42]\\
+Sonoma & 2013--22 & 47,952 & 1.34 & $-0.48$ [$-0.63$, $-0.33$] & UNDER. & $-0.49$ [$-0.64$, $-0.34$] & 0.37 [0.33, 0.42]\\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -94,7 +94,7 @@ The loss sits in hardwoods. In deciduous cells the mean height fell by 4.7\,m (m
 The registered label test passed: tree tops were closer to the plots than mean height, by 35.4\,cm per year as scored (31.8 to 38.8) and by 47.6\,cm with the corrected label (43.8 to 51.6). They still missed the growth of 192 plots, 18.2\,cm per year, by 11\,cm (Table~\ref{tab:rates}). The pattern is Georgia's: 8\% of first-return pixels in deciduous cells lay below 2\,m in 2016 and 43\% in 2022. The pooled model at inventory level lost to no change by 0.110\,m (0.076 to 0.143): a FAIL.
 
 \subsection{Tree tops and field plots}
-In Maine, Illinois, Delmarva and South Carolina mean height grew 1 to 9\,cm per year faster than the plots and tree tops 1 to 5\,cm (Table~\ref{tab:rates}). Taking the plot rate as exact, tree tops were reliably closer in Illinois, South Carolina and the three bad pairs, Georgia, New York and North Carolina; Delmarva and Maine are ties. Bad pairs also spoil training: adding Georgia turned the gain over no change in South Carolina from 0.93\,m (0.76 to 1.12) into $-0.55$\,m ($-0.76$ to $-0.32$) with the mean-height label (post hoc).
+In Maine, Illinois, Delmarva and South Carolina mean height grew 1 to 9\,cm per year faster than the plots and tree tops 1 to 5\,cm (Table~\ref{tab:rates}). Taking the plot rate as exact, tree tops were reliably closer in Illinois, South Carolina and the three bad pairs, Georgia, New York and North Carolina; Delmarva and Maine are ties. Bad pairs also spoil training: adding Georgia turned the gain over no change in South Carolina from 0.93\,m (0.76 to 1.13) into $-0.55$\,m ($-0.76$ to $-0.32$) with the mean-height label (post hoc).
 
 \begin{table}[t]
 \centering\normalsize
@@ -167,7 +167,7 @@ Protocols, hashes, scoring code and result files are at \url{github.com/Lakshayc
 \bibitem{heiskanen2024} J.~Heiskanen, E.~Haurinen, C.~Wekesa and P.~Pellikka, ``Repeat airborne laser scanning to assess canopy height changes in tropical montane forests,'' \emph{ISPRS Ann. Photogramm. Remote Sens. Spatial Inf. Sci.}, vol.~X-3-2024, pp.~179--185, 2024, doi:10.5194/isprs-annals-X-3-2024-179-2024.
 \bibitem{fischer2024} F.~J.~Fischer, T.~Jackson, G.~Vincent and T.~Jucker, ``Robust characterisation of forest structure from airborne laser scanning---A systematic assessment and sample workflow for ecologists,'' \emph{Methods Ecol. Evol.}, vol.~15, no.~10, pp.~1873--1888, 2024, doi:10.1111/2041-210X.14416.
 \bibitem{begliomini2026} F.~N.~Begliomini et al., ``Tracking forest carbon and growth in large-scale passive restoration using multi-temporal airborne lidar,'' \emph{ISPRS J. Photogramm. Remote Sens.}, vol.~240, pp.~54--69, 2026, doi:10.1016/j.isprsjprs.2026.07.013.
-\bibitem{usgs3dep} U.S. Geological Survey, ``3D Elevation Program (3DEP) lidar point clouds.'' [Online]. Available: https://www.usgs.gov/core-science-systems/ngp/3dep (accessed Sept. 2026 for Sonoma and Dec. 11--24, 2026 for the seven eastern regions)
+\bibitem{usgs3dep} U.S. Geological Survey, ``3D Elevation Program (3DEP) lidar point clouds.'' [Online]. Available: https://www.usgs.gov/core-science-systems/ngp/3dep (accessed Sept. and Dec. 2026)
 \bibitem{homer2015} C.~Homer et al., ``Completion of the 2011 National Land Cover Database,'' \emph{Photogramm. Eng. Remote Sens.}, vol.~81, no.~5, pp.~345--354, 2015, doi:10.1016/S0099-1112(15)30100-2.
 \bibitem{landsat} U.S. Geological Survey, Earth Resources Observation and Science Center, ``Landsat 4--5 TM and Landsat 7 ETM+ Collection 2 Level-2 science products,'' 2020, doi:10.5066/P9IAXOVV and doi:10.5066/P9C7I13B.
 \bibitem{ke2017} G.~Ke et al., ``LightGBM: a highly efficient gradient boosting decision tree,'' in \emph{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)}, 2017.

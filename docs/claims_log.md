@@ -110,6 +110,7 @@ Source: reports/protocol_v5/canopy_noise_maine.json, canopy_noise_illinois.json,
 |---|---|
 | Registered and corrected gains | reports/protocol_v6/, v7/, v9/, v10/, v11/ and reports/label_check/rescored.json |
 | Size of the resampling flaw | reports/label_check/shift_effect.json |
+| Sonoma label rebuilt | reports/label_check/sonoma.json |
 | Growth rates of plots, mean height and tree tops | reports/label_check/rates.json |
 | Six-region hold-out, with and without Georgia | reports/label_check/holdout.json, without_georgia.json |
 | Growth-curve model again on the corrected labels | reports/label_check/model_checks.json |

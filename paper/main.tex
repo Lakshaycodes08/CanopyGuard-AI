@@ -625,12 +625,12 @@ Both primary tests failed. Over 15,807 cells in 60 blocks the pooled model was n
 \subsection{A flaw in our label, found late}\label{sec:correction}
 All tests up to this point, and the registered scores of the two protocols that follow, share a flaw that we found only after the last of them. The two surveys of a pair had been lined up by moving the finished 1~m canopy surface of the second survey by a fraction of a pixel, 0.14~m for example, with bilinear interpolation. The first survey was not touched. Averaging neighbouring pixels cuts the tree tops of one survey only, and pixels beside a gap drop out, which raises its mean height. On surfaces without any true change a move of 0.14~m lowers the tree-top label by 0.28 to 0.53~m and raises mean height by 0.04 to 0.50~m (\texttt{reports/label\_check/shift\_effect.json}).
 
-We wrote a plan (\texttt{docs/protocols/posthoc\_label\_resampling.md}), read all 1,711 scored tiles of the seven eastern regions again, moved the points of the second survey by the same shift and built the surfaces afterwards. With the old step put back the code returns the old surfaces to within 1~cm, and the first survey to within 1.4~cm. The locked predictions were then compared with the corrected label (Table~\ref{tab:correction}). For Maine, Illinois and Delmarva the models were refitted, and each refit returned the registered gain to 0.001~m before the label was changed. The registered verdicts stand as scored. With the corrected label Delmarva, Illinois, South Carolina and North Carolina keep their PASS and Georgia keeps its FAIL. Maine would drop from WEAK to FAIL and New York would rise from FAIL to WEAK.
+We wrote a plan (\texttt{docs/protocols/posthoc\_label\_resampling.md}), read all 1,711 scored tiles of the seven eastern regions again, moved the points of the second survey by the same shift and built the surfaces afterwards. With the old step put back the code returns the old surfaces to within 1~cm, and the first survey to within 1.4~cm. Sonoma was rebuilt a few hours after the others: 592 tiles, with its recorded shift of 0.11~m. There the old step returns the committed heights with a median difference of 1~mm, and the correction raises tree tops by 0.10~m and lowers mean height by 0.01~m over nine years (medians over cells). The locked predictions were then compared with the corrected label (Table~\ref{tab:correction}). For Sonoma, Maine, Illinois and Delmarva the models were refitted, and each refit returned the registered gain to 0.001~m before the label was changed. The registered verdicts stand as scored. With the corrected label Delmarva, Illinois, South Carolina and North Carolina keep their PASS, Georgia keeps its FAIL and Sonoma stays UNDERPOWERED. Maine would drop from WEAK to FAIL and New York would rise from FAIL to WEAK.
 
 \begin{table}[ht]
 \centering
 \footnotesize
-\caption{Registered results and the same predictions against the corrected label: gain in m with 95\% block-bootstrap intervals. The verdict beside the corrected gain applies the registered rule after the fact. North Carolina: growth-curve model, tree-top label. New York: pooled model at inventory level, tree-top label. All others: pooled model, mean height. The constant was registered in the first three rows only. Source: \texttt{reports/label\_check/rescored.json}.}\label{tab:correction}
+\caption{Registered results and the same predictions against the corrected label: gain in m with 95\% block-bootstrap intervals. The verdict beside the corrected gain applies the registered rule after the fact. North Carolina: growth-curve model, tree-top label. New York: pooled model at inventory level, tree-top label. All others: pooled model, mean height. The constant was registered in the first three rows only. UNDER.: underpowered. Source: \texttt{reports/label\_check/rescored.json}.}\label{tab:correction}
 \setlength{\tabcolsep}{3pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lllllll}
@@ -646,11 +646,12 @@ South Carolina & 1.12 [0.94, 1.33] & PASS & 0.97 [0.79, 1.18] & PASS & 0.20 [0.0
 Delmarva & 0.35 [0.25, 0.45] & PASS & 0.33 [0.23, 0.43] & PASS & $-0.31$ [$-0.42$, $-0.19$] & $-0.29$ [$-0.40$, $-0.17$]\\
 Illinois & 0.59 [0.48, 0.70] & PASS & 0.55 [0.44, 0.67] & PASS & 0.32 [0.25, 0.40] & 0.29 [0.22, 0.37]\\
 Maine & 0.18 [0.05, 0.32] & WEAK & 0.05 [$-0.09$, 0.19] & FAIL & $-0.07$ [$-0.17$, 0.03] & $-0.16$ [$-0.26$, $-0.06$]\\
+Sonoma & $-0.48$ [$-0.63$, $-0.33$] & UNDER. & $-0.49$ [$-0.64$, $-0.34$] & UNDER. & 0.37 [0.33, 0.42] & 0.37 [0.33, 0.41]\\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-The Sonoma label has the same flaw and has not been rebuilt. It was made from the public point clouds through the same step, with a shift of 0.11~m. On surfaces without any change a shift of 0.14~m lowers tree tops by 0.28 to 0.53~m, so its tree-top changes are probably too low by a few tenths of a metre over nine years. Everything reported above and in Sections~\ref{sec:maine} to~\ref{sec:diagnostics} uses the registered label. From here on, numbers called registered use it too, and all others use the corrected label.
+The predictions of protocol v12 (Section~\ref{sec:v12}) were locked before Sonoma was rebuilt and stay as they were. With the corrected Sonoma label the constant used there would be 13.9 instead of 13.7~cm per year. Everything reported above and in Sections~\ref{sec:maine} to~\ref{sec:diagnostics} uses the registered label. From here on, numbers called registered use it too, and all others use the corrected label.
 
 \subsection{Did the forest change, or did the surveys?}\label{sec:survey}
 A median loss of 2.7~m in ten years contradicts the growth recorded in field plots nearby. We first looked at Georgia alone, then wrote a plan (\texttt{docs/protocols/posthoc\_survey\_effect.md}) before looking at the other regions. Everything in this section is post hoc and changes no verdict.
@@ -700,11 +701,11 @@ Maine & 11.0 & 11.8 & 11.9 & 9.3 & 13.5 & 11.9\\
 The change of the 95th percentile, taken per 10~m block and averaged over the 30~m cell, is less exposed to pulses that reach the ground. Over the seven eastern regions its average distance from plots of the same years is 9~cm per year, against 27~cm for mean height. The label is not free of the effect. In Georgia's hardwoods it rose by only 1~cm per year while the plots grew by 23, and in North Carolina it still shows 21~cm too much.
 
 \paragraph{The tests repeated.}
-We held out each of the first six regions in turn, trained on the other five with the same cells, predictors, settings and seeds, and used each label (Table~\ref{tab:labels}). With tree tops the pooled model beat the constant in Georgia only, by 0.10~m; it was worse in four regions, by 0.11 to 0.47~m, and no different in Delmarva. Moving it to the inventory level improved it in four regions, by 0.32 to 0.86~m, and hurt in Illinois ($-0.20$~m) and Georgia ($-0.13$~m). Averaged over regions this was the most accurate of the methods that do not use the held-out truth, with an MAE of 0.871 times that of no change, against 0.895 for the inventory rate, 0.916 for the constant and 1.005 for the pooled model.
+We held out each of the first six regions in turn, trained on the other five with the same cells, predictors, settings and seeds, and used each label (Table~\ref{tab:labels}). With tree tops the pooled model beat the constant in Georgia only, by 0.10~m; it was worse in four regions, by 0.11 to 0.44~m, and no different in Delmarva. Moving it to the inventory level improved it in four regions, by 0.29 to 0.81~m, and hurt in Illinois ($-0.20$~m) and Georgia ($-0.12$~m). Averaged over regions this was the most accurate of the methods that do not use the held-out truth, with an MAE of 0.857 times that of no change, against 0.880 for the inventory rate, 0.896 for the constant and 0.983 for the pooled model.
 
-The covariates do carry some pattern within regions. When the level is taken from the truth, the pooled model beats the region's own median by 0.30~m in Delmarva (0.17 to 0.43), 0.24~m in South Carolina (0.12 to 0.39) and 0.15~m in Georgia (0.07 to 0.24). The gain is 0.02~m in Illinois, and the model loses slightly in Maine and Sonoma ($-0.06$~m in both). What fails to transfer first is the level.
+The covariates do carry some pattern within regions. When the level is taken from the truth, the pooled model beats the region's own median by 0.30~m in Delmarva (0.17 to 0.43), 0.23~m in South Carolina (0.11 to 0.39) and 0.16~m in Georgia (0.07 to 0.25). The gain is 0.02~m in Illinois, and the model loses slightly in Maine ($-0.06$~m) and Sonoma ($-0.08$~m). What fails to transfer first is the level.
 
-One doubtful survey pair does much damage as training data. With the mean-height label the gain in South Carolina was 0.93~m (0.76 to 1.12) when four regions trained the model and $-0.55$~m ($-0.76$ to $-0.32$) when Georgia was added. In Illinois it went from 0.58 to $-0.12$~m. With tree tops the drop in South Carolina was from 0.64 to 0.34~m.
+One doubtful survey pair does much damage as training data. With the mean-height label the gain in South Carolina was 0.93~m (0.76 to 1.13) when four regions trained the model and $-0.55$~m ($-0.76$ to $-0.32$) when Georgia was added. In Illinois it went from 0.57 to $-0.13$~m. With tree tops the drop in South Carolina was from 0.70 to 0.38~m.
 
 \begin{table}[ht]
 \centering
@@ -716,14 +717,14 @@ One doubtful survey pair does much damage as training data. With the mean-height
 \toprule
 Held out & Constant & Pooled (P2) & INV & P2-INV & P2 $-$ constant\\
 \midrule
-Georgia & 0.05 [$-0.05$, 0.15] & 0.15 [-0.00, 0.30] & $-0.04$ [$-0.16$, 0.08] & 0.02 [$-0.15$, 0.19] & 0.10 [0.02, 0.18]\\
-South Carolina & 0.80 [0.74, 0.87] & 0.33 [0.20, 0.51] & 0.96 [0.83, 1.09] & 1.19 [1.00, 1.43] & $-0.47$ [$-0.61$, $-0.30$]\\
-Delmarva & 0.87 [0.78, 0.94] & 0.91 [0.76, 1.06] & 1.19 [1.05, 1.31] & 1.49 [1.30, 1.67] & 0.04 [$-0.10$, 0.20]\\
-Illinois & 0.59 [0.51, 0.67] & 0.48 [0.42, 0.54] & 0.23 [0.21, 0.25] & 0.28 [0.25, 0.32] & $-0.11$ [$-0.14$, $-0.07$]\\
-Maine & 0.29 [0.21, 0.36] & $-0.15$ [$-0.27$, $-0.03$] & 0.24 [0.21, 0.27] & 0.22 [0.15, 0.29] & $-0.44$ [$-0.51$, $-0.37$]\\
-Sonoma (registered label) & $-0.70$ [$-0.81$, $-0.59$] & $-0.81$ [$-0.93$, $-0.68$] & $-0.42$ [$-0.51$, $-0.32$] & $-0.49$ [$-0.59$, $-0.39$] & $-0.11$ [$-0.17$, $-0.05$]\\
+Georgia & 0.05 [$-0.06$, 0.15] & 0.14 [$-0.01$, 0.30] & $-0.04$ [$-0.16$, 0.08] & 0.02 [$-0.15$, 0.19] & 0.10 [0.02, 0.18]\\
+South Carolina & 0.82 [0.75, 0.88] & 0.38 [0.24, 0.56] & 0.96 [0.83, 1.09] & 1.19 [0.99, 1.42] & $-0.43$ [$-0.57$, $-0.27$]\\
+Delmarva & 0.88 [0.80, 0.95] & 0.93 [0.78, 1.09] & 1.19 [1.05, 1.31] & 1.49 [1.30, 1.68] & 0.05 [$-0.09$, 0.20]\\
+Illinois & 0.60 [0.51, 0.67] & 0.49 [0.43, 0.54] & 0.23 [0.21, 0.25] & 0.28 [0.25, 0.32] & $-0.11$ [$-0.15$, $-0.07$]\\
+Maine & 0.28 [0.20, 0.36] & $-0.16$ [$-0.28$, $-0.04$] & 0.24 [0.21, 0.27] & 0.21 [0.15, 0.28] & $-0.44$ [$-0.51$, $-0.37$]\\
+Sonoma & $-0.57$ [$-0.69$, $-0.44$] & $-0.68$ [$-0.81$, $-0.54$] & $-0.30$ [$-0.40$, $-0.19$] & $-0.38$ [$-0.49$, $-0.27$] & $-0.11$ [$-0.17$, $-0.06$]\\
 \midrule
-Mean ratio & 0.916 & 1.005 & 0.895 & 0.871 & \\
+Mean ratio & 0.896 & 0.983 & 0.880 & 0.857 & \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -757,7 +758,7 @@ The model that came out has two parts. The first is a growth curve: the weighted
 \begin{table}[ht]
 \centering
 \footnotesize
-\caption{Post hoc: seven-region hold-out with the tree-top label. Error as a share of the no-change error, and gain in m of the new model with 95\% 5~km block-bootstrap intervals. Settings were chosen without the held-out region. Georgia and New York fail the survey check; the mean is over the other five. Corrected label, except in Sonoma; the settings are those chosen with the registered label. Source: \texttt{reports/label\_check/model\_checks.json}.}\label{tab:curve}
+\caption{Post hoc: seven-region hold-out with the tree-top label. Error as a share of the no-change error, and gain in m of the new model with 95\% 5~km block-bootstrap intervals. Settings were chosen without the held-out region. Georgia and New York fail the survey check; the mean is over the other five. Corrected label; the settings are those chosen with the registered label. Source: \texttt{reports/label\_check/model\_checks.json}.}\label{tab:curve}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{lrrrrrll}
 \toprule
@@ -765,21 +766,21 @@ The model that came out has two parts. The first is a growth curve: the weighted
 \cmidrule(lr){2-6}\cmidrule(l){7-8}
 Region & CONST & P2 & P2-INV & Curve & New & no change & CONST\\
 \midrule
-New York & 1.02 & 1.01 & 0.94 & 0.96 & 0.94 & 0.08 [0.04, 0.10] & 0.10 [0.05, 0.14]\\
-Georgia & 0.98 & 0.96 & 0.99 & 0.95 & 0.93 & 0.27 [0.12, 0.42] & 0.20 [0.11, 0.29]\\
+New York & 1.02 & 1.02 & 0.94 & 0.96 & 0.94 & 0.08 [0.04, 0.10] & 0.10 [0.05, 0.14]\\
+Georgia & 0.98 & 0.96 & 0.99 & 0.95 & 0.93 & 0.27 [0.11, 0.42] & 0.20 [0.11, 0.28]\\
 \midrule
-South Carolina & 0.75 & 0.81 & 0.56 & 0.58 & 0.56 & 1.16 [1.00, 1.37] & 0.49 [0.35, 0.67]\\
-Delmarva & 0.80 & 0.85 & 0.58 & 0.65 & 0.60 & 1.45 [1.24, 1.64] & 0.70 [0.53, 0.88]\\
+South Carolina & 0.75 & 0.79 & 0.56 & 0.58 & 0.56 & 1.17 [1.00, 1.37] & 0.49 [0.35, 0.67]\\
+Delmarva & 0.80 & 0.84 & 0.58 & 0.65 & 0.60 & 1.45 [1.24, 1.64] & 0.70 [0.53, 0.88]\\
 Illinois & 0.75 & 0.82 & 0.86 & 0.82 & 0.81 & 0.38 [0.34, 0.43] & $-0.11$ [$-0.16$, $-0.07$]\\
-Maine & 0.81 & 0.86 & 0.87 & 0.87 & 0.85 & 0.26 [0.22, 0.31] & $-0.06$ [$-0.10$, $-0.01$]\\
-Sonoma & 1.36 & 1.52 & 1.37 & 1.20 & 1.20 & $-0.28$ [$-0.35$, $-0.21$] & 0.22 [0.16, 0.27]\\
+Maine & 0.81 & 0.86 & 0.87 & 0.87 & 0.85 & 0.26 [0.21, 0.31] & $-0.06$ [$-0.10$, $-0.02$]\\
+Sonoma & 1.26 & 1.42 & 1.28 & 1.12 & 1.12 & $-0.16$ [$-0.24$, $-0.09$] & 0.21 [0.15, 0.26]\\
 \midrule
-Mean of the five & 0.89 & 0.97 & 0.85 & 0.82 & 0.80 & & \\
+Mean of the five & 0.87 & 0.95 & 0.83 & 0.81 & 0.79 & & \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The error is 0.80 of no change on average, against 0.85 for the pooled model at inventory level and 0.89 for the constant (Table~\ref{tab:curve}). With the registered label these numbers were 0.82, 0.88 and 0.94. The new model beats no change in all six eastern regions, Georgia and New York included, where it lost before the label was corrected. It beats constant growth in New York, Georgia, South Carolina, Delmarva and Sonoma and loses to it in Illinois and Maine. Most of the gain is the curve itself (0.82); the learned part adds 0.02 on average, most of it in Delmarva. There are limits. In Sonoma the model still loses to no change, in Delmarva it loses to the pooled model at inventory level by 0.10~m, and given the true median of each region the error would fall to 0.71, so the regional growth level remains the largest part left to win.
+The error is 0.79 of no change on average, against 0.83 for the pooled model at inventory level and 0.87 for the constant (Table~\ref{tab:curve}). With the registered label these numbers were 0.82, 0.88 and 0.94. The new model beats no change in all six eastern regions, Georgia and New York included, where it lost before the label was corrected. It beats constant growth in New York, Georgia, South Carolina, Delmarva and Sonoma and loses to it in Illinois and Maine. Most of the gain is the curve itself (0.81); the learned part adds 0.02 on average, most of it in Delmarva. There are limits. In Sonoma the model still loses to no change, in Delmarva it loses to the pooled model at inventory level by 0.09~m, and given the true median of each region the error would fall to 0.70, so the regional growth level remains the largest part left to win.
 
 How far could a better pattern go? We trained the same small learner inside each region on its own truth, with whole 5~km blocks held out, and compared it with the median of the region. The local model gained 0.07 to 0.63~m, and the transferred pattern reached between nothing (Sonoma, New York) and nine tenths (Georgia) of that. Even the local model leaves most of the error of the median in place, so these predictors explain little of the variation inside a region, whoever trains them. The seven regions were open, so this alone confirms nothing. The sealed tests follow.
 
@@ -808,12 +809,12 @@ Both primary questions passed (Table~\ref{tab:v11}). In the registered scoring n
 
 How much of the gain is only the level of the region? The median rate of the field plots, one number for every cell, already gains 1.27~m over no change (1.11 to 1.42). The new model adds 0.19~m to that (0.09 to 0.29), and moved to the true median it still beats that median by 0.24~m (0.16 to 0.32), which no shift of the label can change. This looks like knowledge of the pattern inside the region, but there is a catch. The starting height is an input and also one half of the label. Where the first survey reads too low, the model expects a young, fast stand and the label shows a large rise, so error alone can look like skill \cite{oldham1962}. We tested this on the curve alone (Table~\ref{tab:coupling}). Read at the mean height of the neighbouring cells, which removes error that differs from cell to cell but not error shared by a stand, most of its advantage stays. Read at the mean of the two surveys, which is the usual remedy, nothing reliable is left in any region. That remedy is strict, because real differences in growth between stands of one height also count against the curve.
 
-A third check was planned before it was run (\texttt{docs/protocols/posthoc\_weak\_spots.md}). A small model learned the starting height from the six Landsat columns and the land-cover class of the same region, in five folds of whole 5~km blocks, so no block saw its own LiDAR height. The estimate correlates with the LiDAR height at 0.43 to 0.71. It cannot carry the error of a single cell or stand into the test. Read at this height the curve beats the true median by 0.11~m in North Carolina (0.06 to 0.17) and by 0.25~m in its evergreen cells (0.17 to 0.33), where leafless crowns matter less. Delmarva, South Carolina and Georgia show gains of 0.12 to 0.21~m, Maine and Sonoma about 1~cm or less, and Illinois and New York small losses. The curve therefore knows something about growth inside a region, clearly so in the fast-growing southern and coastal forests. One risk remains. If the first survey is biased in the same way for all stands of one spectral type, the satellite height inherits that bias.
+A third check was planned before it was run (\texttt{docs/protocols/posthoc\_weak\_spots.md}). A small model learned the starting height from the six Landsat columns and the land-cover class of the same region, in five folds of whole 5~km blocks, so no block saw its own LiDAR height. The estimate correlates with the LiDAR height at 0.43 to 0.71. It cannot carry the error of a single cell or stand into the test. Read at this height the curve beats the true median by 0.11~m in North Carolina (0.06 to 0.17) and by 0.25~m in its evergreen cells (0.17 to 0.33), where leafless crowns matter less. Delmarva, South Carolina and Georgia show gains of 0.12 to 0.21~m, Maine and Sonoma 2~cm or less, and Illinois and New York small losses. The curve therefore knows something about growth inside a region, clearly so in the fast-growing southern and coastal forests. One risk remains. If the first survey is biased in the same way for all stands of one spectral type, the satellite height inherits that bias.
 
 \begin{table}[ht]
 \centering
 \footnotesize
-\caption{Does the shape of the growth curve help, or the error of the starting height? Gain in m over the true median of the region, after moving the curve to that median, with 95\% block-bootstrap intervals. The curve is read at four heights. Post hoc. Corrected label except in Sonoma. Source: \texttt{pattern.json} and \texttt{weak\_spots.json} in \texttt{reports/label\_check}.}\label{tab:coupling}
+\caption{Does the shape of the growth curve help, or the error of the starting height? Gain in m over the true median of the region, after moving the curve to that median, with 95\% block-bootstrap intervals. The curve is read at four heights. Post hoc. Corrected label. Source: \texttt{pattern.json} and \texttt{weak\_spots.json} in \texttt{reports/label\_check}.}\label{tab:coupling}
 \setlength{\tabcolsep}{2.2pt}
 \begin{tabular}{lllll}
 \toprule
@@ -826,12 +827,12 @@ S. Carolina & 0.167 [0.086, 0.266] & 0.151 [0.076, 0.245] & 0.122 [0.061, 0.198]
 Delmarva & 0.151 [0.042, 0.266] & 0.144 [0.041, 0.253] & 0.125 [0.034, 0.223] & $-0.033$ [$-0.122$, 0.056]\\
 Illinois & 0.019 [$-0.012$, 0.052] & $-0.001$ [$-0.031$, 0.028] & $-0.024$ [$-0.045$, $-0.004$] & $-0.058$ [$-0.088$, $-0.027$]\\
 Maine & 0.010 [0.007, 0.014] & 0.007 [0.004, 0.011] & 0.002 [0.000, 0.003] & 0.002 [$-0.001$, 0.006]\\
-Sonoma & $-0.036$ [$-0.052$, $-0.024$] & $-0.015$ [$-0.031$, $-0.001$] & 0.013 [0.003, 0.022] & $-0.006$ [$-0.017$, 0.005]\\
+Sonoma & $-0.025$ [$-0.040$, $-0.012$] & $-0.006$ [$-0.022$, 0.008] & 0.018 [0.008, 0.028] & 0.006 [$-0.006$, 0.016]\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The same plan held two more checks, and both came out against us. An 80\% error range, built from the annual errors in the other sound regions, held 67 to 86\% of the cells in the five sound regions but only 39\% in North Carolina. Errors there are larger than anywhere the range was learned from, so we do not offer one. The mean of the new model and the pooled model at inventory level was no better than the new model over the five sound regions (0.811 of the error of no change against 0.804), so the model stays as it was locked.
+The same plan held two more checks, and both came out against us. An 80\% error range, built from the annual errors in the other sound regions, held 66 to 85\% of the cells in the five sound regions but only 40\% in North Carolina. Errors there are larger than anywhere the range was learned from, so we do not offer one. The mean of the new model and the pooled model at inventory level was no better than the new model over the five sound regions (0.794 of the error of no change against 0.787), so the model stays as it was locked.
 
 The survey check had one side: a pair counts as doubtful when mean height grows at least 10~cm per year slower than the tree tops. North Carolina passed, because it errs in the other direction. Mean height rose by 89~cm per year and tree tops by 60, while 431 field plots of the same years grew by 38 (33 to 41). In deciduous cells 51\% of the 1~m canopy pixels lay below 2~m in 2014 and 17\% in 2020 (medians over cells), and mean height rose by 6.2~m in six years. The first survey missed much of the leafless canopy that the second one saw, the mirror image of Georgia. By the spacing of point times it ran at about 200~kHz from 3,200~m, and the second at about 710~kHz from 1,390~m. In the raw points of 40 random tiles the share of first-return pixels below 2~m fell from 55 to 10\% in deciduous cells and from 26 to 4\% in evergreen cells. Point density is not the reason: the second survey has five times as many first returns per square metre, but both surveys were thinned to the same density before these surfaces were built. The survey flown lower saw more canopy, as in Georgia and New York, but South Carolina breaks that pattern. The 99th percentile rose by 49~cm per year. Such a pair flatters any model that predicts growth. We therefore lowered every measured change by the regional excess of 1.27~m and compared again: the gains over no change and constant growth fell to 1.09 and 0.73~m and stayed far from zero, and the difference to the pooled model at inventory level vanished. A single shift cannot repair errors that differ from cell to cell, so this is a check on size only.
 
@@ -990,7 +991,7 @@ there is no independent server timestamp for the plan before fitting.
 
 \section{Limitations}\label{sec:limits}
 \begin{itemize}
-\item \textbf{A label flaw found after scoring.} The second survey of every eastern region was resampled with bilinear interpolation before its height was taken (Section~\ref{sec:correction}). We corrected it for all scored tiles of the seven eastern regions, but the early Maine and Illinois tests, the calibration study, the noise estimates and Sections~\ref{sec:v56} to~\ref{sec:diagnostics} use the registered label, and so did the choice of model settings in Section~\ref{sec:curve}. The Sonoma label has not been corrected. The correction moves mean change by 0.05 to 0.44~m, less than most effects reported here but not less than all of them.
+\item \textbf{A label flaw found after scoring.} The second survey of every region was resampled with bilinear interpolation before its height was taken (Section~\ref{sec:correction}). We corrected it for all scored tiles of the eight regions, but the early Maine and Illinois tests, the calibration study, the noise estimates and Sections~\ref{sec:v56} to~\ref{sec:diagnostics} use the registered label, and so did the choice of model settings in Section~\ref{sec:curve}. The correction moves mean change by 0.01 to 0.44~m, less than most effects reported here but not less than all of them.
 \item \textbf{The survey checks.} The label question of protocol v10 and the pair questions of protocol v12 were registered; the rest was planned after the Georgia score. The new pairs lie mostly in the Southeast, have 12 to 24 tiles each and share second surveys, so a single pair is uncertain. The 95th percentile still carries part of the effect, no label we tried is safe with a bad pair, and the cause of the difference between the surveys is not identified. The inventory measures dominant trees on displaced plots over a wider area, so its agreement with a label is a check on size and not a calibration. In New York 421 of 12,344 locked cells had no measured change.
 \item \textbf{North Carolina.} The region was found only after two of our own rules on its size were changed, before any height change was read. Its label overstates growth, 62 of 8,476 locked cells have no measured change, and the interval of 5.9~years is the shortest of all.
 \item \textbf{Georgia.} The region has 60 blocks, exactly the minimum. 445 of 16,252 locked cells have no measured change. Its interval of 9.94 years is longer than in any training region, and it was sampled more densely (300 tiles on a small footprint).
@@ -1098,7 +1099,7 @@ digital elevation model, n39w123 tile.
 \bibitem{ke2017} Ke et al. (2017). LightGBM: a highly efficient gradient boosting decision tree. In Advances in Neural Information Processing Systems 30.
 \bibitem{kunsch1989} K\"unsch (1989). The jackknife and the bootstrap for general stationary observations. Ann. Statist. 17:1217--1241. \href{https://doi.org/10.1214/aos/1176347265}{doi:10.1214/aos/1176347265}.
 \bibitem{holm1979} Holm (1979). A simple sequentially rejective multiple test procedure. Scand. J. Statist. 6(2):65--70. \href{https://doi.org/10.2307/4615733}{doi:10.2307/4615733}.
-\bibitem{usgs3dep} U.S. Geological Survey. 3D Elevation Program (3DEP) airborne LiDAR point clouds, public EPT store (\texttt{usgs-lidar-public}); projects named in the protocols. Accessed September 2026 for Sonoma and 11 to 24 December 2026 for the seven eastern regions.
+\bibitem{usgs3dep} U.S. Geological Survey. 3D Elevation Program (3DEP) airborne LiDAR point clouds, public EPT store (\texttt{usgs-lidar-public}); projects named in the protocols. Accessed September and December 2026.
 \bibitem{landsat} U.S. Geological Survey, Earth Resources Observation and Science Center. Landsat 4--5 Thematic Mapper Level-2, Collection 2, doi:10.5066/P9IAXOVV; Landsat 7 Enhanced Thematic Mapper Plus Level-2, Collection 2, doi:10.5066/P9C7I13B.
 \bibitem{mccune2002} McCune and Keon (2002). Equations for potential
 annual direct incident radiation and heat load. J. Veg. Sci. 13:603--606.
