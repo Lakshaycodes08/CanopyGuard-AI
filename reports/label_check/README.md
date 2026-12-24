@@ -42,3 +42,11 @@ Median annual change in cm (`rates.json`); gap: mean height minus tree tops.
 
 ## What could not be corrected
 Sonoma was made from county grids with the same step and cannot be read again here. Its shift is not recorded; an earlier pair of Sonoma surveys needed 0.14 m. At that size its tree-top changes would be about 0.3 to 0.5 m too low and its mean changes up to 0.5 m too high over nine years.
+
+## The model comparisons again
+Everything here is post hoc. Settings and predictions are those found with the old label.
+
+- `model_checks.json`: the growth-curve model, fitted without the region tested, now beats no change in all six eastern regions that were open, by 0.08 m in New York to 1.45 m in Delmarva. Before the correction it lost in Georgia and New York. It still loses to constant growth in Maine and Illinois, and to no change in Sonoma.
+- `holdout.json`, `without_georgia.json`: with tree tops the pooled model beats the constant in Georgia only. Adding Georgia to the training data turns the mean-height gain in South Carolina from 0.93 m into -0.55 m.
+- `retrained_north_carolina.json`: trained again on corrected labels, the North Carolina model gains 1.44 m, as much as the locked one.
+- `pattern.json`, `weak_spots.json`, `ceiling.json`: the checks on the starting height and on the best a local model could do. Their conclusions stand; the numbers move by a few centimetres.

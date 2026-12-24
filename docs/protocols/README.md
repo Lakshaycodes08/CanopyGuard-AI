@@ -19,6 +19,11 @@ One text per protocol, written and hashed before the data it governs was built o
 | v11 | Seventh test region: the growth-curve model | seventh_region_v11.md | reports/protocol_v11/ |
 | post hoc | Whether Georgia's loss is the forest or the surveys | posthoc_survey_effect.md | reports/survey_effect/ |
 | post hoc | A better model for unseen regions | posthoc_better_model.md | reports/better_model/ |
+| post hoc | Weak spots of that model | posthoc_weak_spots.md | reports/better_model/, reports/label_check/ |
+| post hoc | How much any model could add inside a region | posthoc_model_ceiling.md | reports/better_model/, reports/label_check/ |
+| post hoc | The labels without resampling | posthoc_label_resampling.md | reports/label_check/ |
+| v12 | The growth curve and the survey pairs on 35 new pairs | survey_pairs_v12.md (amendments inside) | reports/protocol_v12/ |
+| post hoc | The v12 pairs without mapped forest loss | posthoc_survey_pairs_loss.md | reports/protocol_v12/without_loss.json |
 
 Historical folder name: reports/maine_protocol holds the v1 to v3 material for both Maine and Illinois because it was created first; folders were not renamed so that the paper and the lock records keep pointing at the right files.
 
