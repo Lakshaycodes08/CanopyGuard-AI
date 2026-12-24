@@ -192,3 +192,33 @@ def test_references_are_numbered_in_order_of_citation():
     body, listed = TEXT.split(r"\begin{thebibliography}")
     cited = [k.strip() for m in re.findall(r"\\cite\{([^}]*)\}", body) for k in m.split(",")]  # fmt: skip
     assert list(dict.fromkeys(cited)) == re.findall(r"\\bibitem\{([^}]*)\}", listed)
+
+
+LONG = re.sub(r"\s+", " ", (ROOT / "paper/main.tex").read_text("utf-8"))
+HOLDOUT, RETRY = load("label_check/holdout"), load("label_check/model_checks")
+FULL_NAMES = {"georgia": "Georgia", "south_carolina": "South Carolina", "delmarva": "Delmarva", "illinois": "Illinois", "maine": "Maine", "sonoma": "Sonoma"}  # fmt: skip
+
+
+@pytest.mark.parametrize("region", FULL_NAMES)
+def test_long_paper_table_of_the_tree_top_holdout(region):
+    gains = HOLDOUT["regions"][region]["p95"]["gains"]
+    names = ("CONST_vs_zero", "P2_vs_zero", "INV_vs_zero", "P2_INV_vs_zero", "P2_vs_CONST")  # fmt: skip
+    row = " & ".join(cell(gains[n]) for n in names)
+    assert f"{FULL_NAMES[region]} & {row}" in LONG
+
+
+@pytest.mark.parametrize("region", FULL_NAMES)
+def test_long_paper_table_of_the_growth_curve(region):
+    r = RETRY["regions"][region]
+    shares = [f"{r['ratio'][k]:.2f}" for k in ("CONST", "P2", "P2_INV", "CURVE", "final")]  # fmt: skip
+    gains = [cell(r["final_vs"][k]) for k in ("no_change", "CONST")]
+    assert f"{FULL_NAMES[region]} & {' & '.join(shares + gains)}" in LONG
+
+
+def test_long_paper_mean_ratios():
+    ratio = HOLDOUT["mean_ratio_to_no_change"]["p95"]
+    row = " & ".join(f"{ratio[k]:.3f}" for k in ("CONST", "P2", "INV", "P2_INV"))
+    assert f"Mean ratio & {row}" in LONG
+    five = RETRY["five"]["ratio"]
+    row = " & ".join(f"{five[k]:.2f}" for k in ("CONST", "P2", "P2_INV", "CURVE", "final"))  # fmt: skip
+    assert f"Mean of the five & {row}" in LONG

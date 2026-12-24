@@ -1,0 +1,22 @@
+{
+ "cells": 47952,
+ "found": 47952,
+ "tiles": 592,
+ "old_way": {
+  "tiles": 60,
+  "mean": {
+   "cells_10m": 145346,
+   "median_abs_difference_m": 0.0014100785336673693,
+   "mean_difference_m": 3.969999257139356e-06
+  },
+  "p95": {
+   "cells_10m": 145346,
+   "median_abs_difference_m": 0.0001527005160531624,
+   "mean_difference_m": 0.010040059813827195
+  }
+ },
+ "second_survey_median_shift_m": {
+  "mean": -0.01021378442818155,
+  "p95": 0.09501279329694778
+ }
+}

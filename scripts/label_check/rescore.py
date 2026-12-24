@@ -30,6 +30,7 @@ R, KEY = LB.R, ["tile_id", "x", "y"]
 MAX_DIFF_M = 0.001
 OPEN = ("sonoma", "maine", "illinois")  # open when protocol v6 was locked
 TRAINING = {
+    "sonoma": OPEN,
     "maine": OPEN,
     "illinois": OPEN,
     "delmarva": OPEN,
@@ -37,7 +38,7 @@ TRAINING = {
     "georgia": (*OPEN, "delmarva", "south_carolina"),
 }
 GAINS = {
-    "protocol_v6/loro_v6_results": ("maine", "illinois", "delmarva"),
+    "protocol_v6/loro_v6_results": ("sonoma", "maine", "illinois", "delmarva"),
     "protocol_v7/v7_results": ("south_carolina",),
     "protocol_v9/v9_results": ("georgia",),
 }

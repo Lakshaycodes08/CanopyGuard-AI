@@ -7,7 +7,7 @@ The IGARSS 2027 paper is due on 11 January 2027.
 - [ ] Corresponding author, e-mail addresses, ORCIDs.
 - [ ] Funding and acknowledgements, or "none".
 - [ ] AI-use disclosure: IEEE asks for the name of the system, where it was used and how much. State how the text was reviewed.
-- [x] Rough download date of the Sonoma LiDAR: September 2026. The project log has the 2013-2022 run starting on Colab on 24 September, and the result files are dated 29 September.
+- [x] Rough download date of the Sonoma LiDAR: September 2026. The project log has the 2013-2022 run starting on Colab on 24 September, and the result files are dated 29 September. The points were read again on 24 December.
 - [ ] Every co-author has read the paper and agrees to the submission.
 - [ ] Author names and order typed in the form must match the PDF exactly. File name: first author's last name, `rawat.pdf`.
 - [ ] Student Paper Competition only: a signed statement from the faculty advisor, also due on 11 January.

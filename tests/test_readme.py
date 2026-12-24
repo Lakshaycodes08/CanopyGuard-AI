@@ -40,9 +40,7 @@ def test_result_row(region, result):
     assert low == pytest.approx(result["ci95_lo"], abs=0.0051)
     assert high == pytest.approx(result["ci95_hi"], abs=0.0051)
     assert f"| {result['decision']} |" in row
-    assert len(corrected) == (0 if name == "Sonoma" else 3)
-    if corrected:
-        assert corrected == pytest.approx(corrected_gain(name), abs=0.0051)
+    assert corrected == pytest.approx(corrected_gain(name), abs=0.0051)
 
 
 @pytest.mark.parametrize(("name", "key"), FINAL_TEST)
