@@ -1,4 +1,4 @@
-"""Protocol v11: Franklin, Nash, Vance and Warren Counties, North Carolina, as one region (amendment 2).
+"""Protocol v11: Franklin and Warren Counties, North Carolina, as one region (amendment 2).
 
 The v9 and v10 build with one draw over the joint footprint and one pair of surveys per county. Tiles of different
 counties never share a batch, so alignment and dates belong to one pair. No growth statistic is computed or printed.
@@ -32,15 +32,12 @@ from shapely.ops import transform, unary_union
 import canopyguard.evaluation.sierra_metadata as M
 
 HERE = Path(__file__).resolve().parent
-PLACE = "Franklin, Nash, Vance and Warren Counties, North Carolina"
+PLACE = "Franklin and Warren Counties, North Carolina"
 FOOTPRINTS = G.REPO / "reports/protocol_v11/footprints"
 PAIRS = {
     "franklin": ("NC_FranklinCo_2014", "NC_HurricaneFlorence_8_2020"),
-    "nash": ("NC_NashCo_2014", "NC_HurricaneFlorence_11_2020"),
-    "vance": ("NC_VanceCo_2014", "NC_HurricaneFlorence_4_2020"),
     "warren": ("NC_WarrenCo_2014", "NC_HurricaneFlorence_8_2020"),
 }
-PAIRS = {c: p for c, p in PAIRS.items() if (FOOTPRINTS / f"{c}.wkt").exists()}
 G.EPT = tuple(dict.fromkeys(s for pair in PAIRS.values() for s in pair))
 G.CRS, G.NAME, G.TAG = "EPSG:32617", "north_carolina", "nc"
 WINDOW, STEP, WORKERS = 480, 30, 3

@@ -1,0 +1,47 @@
+[
+ {
+  "county": "Nash",
+  "a": "NC_NashCo_2014",
+  "b": "NC_HurricaneFlorence_11_2020",
+  "blocks_touched": 51,
+  "gap_to_franklin_deg": 0.0,
+  "too_close": null,
+  "forest_share": 0.2575,
+  "wetland_share": 0.21,
+  "density_tile_share": 0.8,
+  "tiles": 40,
+  "passes_limits": false,
+  "added": false,
+  "gap_to_region_deg": 0.0
+ },
+ {
+  "county": "Vance",
+  "a": "NC_VanceCo_2014",
+  "b": "NC_HurricaneFlorence_4_2020",
+  "blocks_touched": 44,
+  "gap_to_franklin_deg": 0.02842806562487254,
+  "too_close": null,
+  "forest_share": 0.61,
+  "wetland_share": 0.015,
+  "density_tile_share": 0.85,
+  "tiles": 40,
+  "passes_limits": true,
+  "added": false,
+  "gap_to_region_deg": 0.02842806562487254
+ },
+ {
+  "county": "Warren",
+  "a": "NC_WarrenCo_2014",
+  "b": "NC_HurricaneFlorence_8_2020",
+  "blocks_touched": 40,
+  "gap_to_franklin_deg": 0.0,
+  "too_close": null,
+  "forest_share": 0.695,
+  "wetland_share": 0.0675,
+  "density_tile_share": 0.9,
+  "tiles": 40,
+  "passes_limits": true,
+  "added": true,
+  "gap_to_region_deg": 0.0
+ }
+]
