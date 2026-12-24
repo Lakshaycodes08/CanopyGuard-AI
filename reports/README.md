@@ -1,8 +1,8 @@
 # reports
 
 - maine_protocol/: locks, tile orders, results and noise floors for protocols v1 to v3 (Maine and Illinois).
-- protocol_v4/ to protocol_v7/, protocol_v9/ and protocol_v10/: one folder per protocol, each with lock files, admitted tile orders and, once scored, result JSONs. v8 was never run. v10 (New York) is scored and has a survey check beside the result.
-- better_model/: post hoc search for a model that does better in unseen regions; its sealed test is protocol v11.
+- protocol_v4/ to protocol_v7/, protocol_v9/ to protocol_v11/: one folder per protocol, each with lock files, admitted tile orders and, once scored, result JSONs. v8 was never run. v10 (New York) and v11 (North Carolina) have a survey check beside the result.
+- better_model/: post hoc search for a model that does better in unseen regions; its sealed test, protocol v11, passed.
 - survey_effect/: post hoc check of the surveys behind the labels.
 - posthoc_baselines/, transfer_diagnostics/, model_improvement/, model_family_check/: other exploratory checks.
 - second_region/: repeat-LiDAR region search outputs (gate files, footprints, tile centres, tally).

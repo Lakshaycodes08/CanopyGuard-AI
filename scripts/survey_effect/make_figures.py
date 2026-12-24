@@ -43,10 +43,11 @@ plt.rcParams.update(
 )
 # name, marker, lon, lat, label offset in points, horizontal alignment
 REGIONS = {
+    "north_carolina": ("N. Carolina*", "p", -78.25, 36.25, (6, -5), "left"),
     "newyork": ("New York*", "X", -73.6, 42.5, (-7, -3), "right"),
     "georgia": ("Georgia*", "P", -84.93, 32.73, (-5, -11), "center"),
-    "south_carolina": ("S. Carolina*", "^", -83.1, 34.8, (6, -4), "left"),
-    "delmarva": ("Delmarva*", "o", -75.7, 38.25, (4, -8), "left"),
+    "south_carolina": ("S. Carolina*", "^", -83.1, 34.8, (5, -9), "left"),
+    "delmarva": ("Delmarva*", "o", -75.7, 38.25, (5, -2), "left"),
     "illinois": ("Illinois", "D", -90.8, 39.6, (-3, 6), "center"),
     "maine": ("Maine", "s", -69.2, 44.9, (-6, 4), "right"),
     "sonoma": ("Sonoma", "v", -122.82, 38.65, (6, -2), "left"),
@@ -78,10 +79,11 @@ def panel_map(ax, states):
 
 def panel_rates(ax):
     same = load("inventory_same_years.json")
-    v10 = REPO / "reports/protocol_v10"
-    same |= json.loads((v10 / "inventory_same_years.json").read_text())
     rates = load("effect.json")
-    rates["newyork"] = json.loads((v10 / "survey_check.json").read_text())["cells"]
+    for r, folder in (("newyork", "protocol_v10"), ("north_carolina", "protocol_v11")):
+        rep = REPO / "reports" / folder
+        same |= json.loads((rep / "inventory_same_years.json").read_text())
+        rates[r] = json.loads((rep / "survey_check.json").read_text())["cells"]
     for r, v in rates.items():
         plots = same[r]["all"]
         if "rate_m_per_year" not in plots:  # too few plots in Sonoma
@@ -95,10 +97,10 @@ def panel_rates(ax):
             x, mean, REGIONS[r][1], color=ORANGE, mfc="white", ms=6, mew=1.3, zorder=2
         )
         ax.plot(x, top, REGIONS[r][1], color=BLUE, ms=6, zorder=3)
-    ax.plot([0, 38], [0, 38], color=GREY, lw=0.8, ls="--", zorder=0)
+    ax.plot([0, 45], [0, 45], color=GREY, lw=0.8, ls="--", zorder=0)
     ax.axhline(0, color=DARK, lw=0.6, zorder=0)
-    ax.set_xlim(0, 38)
-    ax.set_ylim(-64, 38)
+    ax.set_xlim(0, 45)
+    ax.set_ylim(-64, 102)
     ax.set_xlabel("Field plot growth (cm yr$^{-1}$)")
     ax.set_ylabel("LiDAR change (cm yr$^{-1}$)")
     ax.legend(
@@ -116,7 +118,7 @@ def panel_rates(ax):
             Line2D([], [], ls="", marker="o", color=BLUE, label="Tree tops"),
         ],
         frameon=False,
-        loc="lower right",
+        loc="upper left",
         handletextpad=0.2,
         labelspacing=0.2,
         borderaxespad=0.1,
@@ -142,7 +144,7 @@ def panel_heights(ax):
 def ladder():
     res = load("holdout.json")["regions"]
     fig, ax = plt.subplots(figsize=(3.5, 3.15), layout="constrained")
-    held_out = {k: v for k, v in REGIONS.items() if k != "newyork"}
+    held_out = {k: v for k, v in REGIONS.items() if k in res}
     n = len(held_out)
     for i, r in enumerate(held_out):
         y0, v = n - 1 - i, res[r]["p95"]

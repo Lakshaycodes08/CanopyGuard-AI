@@ -8,8 +8,9 @@ Models of canopy height change are usually tested in the region they were traine
 
 ## What we found
 
-| Region | Surveys | Pooled model against no change (m) | Verdict |
+| Region | Surveys | Model against no change (m) | Verdict |
 |---|---|---|---|
+| North Carolina, Franklin and Warren Counties (confirmatory, tree-top label, growth-curve model) | 2014, 2020 | 1.401 (1.202 to 1.594) | PASS |
 | New York, Columbia and Rensselaer Counties (confirmatory, tree-top label) | 2016, 2022 | -0.110 (-0.143 to -0.076) | FAIL |
 | Georgia, Harris County (confirmatory) | 2010, 2020 | -0.993 (-1.125 to -0.857) | FAIL |
 | South Carolina, Oconee County (confirmatory) | 2011, 2020 | 1.122 (0.944 to 1.325) | PASS |
@@ -18,15 +19,17 @@ Models of canopy height change are usually tested in the region they were traine
 | Central Maine | 2015, 2023 | 0.182 (0.047 to 0.318) | WEAK |
 | Sonoma County, California | 2013, 2022 | -0.485 (-0.630 to -0.332) | UNDERPOWERED |
 
-Positive numbers mean a lower mean absolute error than assuming no change. Brackets are 95% intervals from resampling 5 km blocks. The New York row uses growth at the tree tops and the model moved to the field-plot growth rate; the other rows use mean canopy height. The truth in the last three regions was already open when these tests were written.
+Positive numbers mean a lower mean absolute error than assuming no change. Brackets are 95% intervals from resampling 5 km blocks. The New York row uses growth at the tree tops and the model moved to the field-plot growth rate; the rows below it use the pooled model and mean canopy height. The truth in the last three regions was already open when these tests were written.
 
+- The North Carolina model starts from growth curves of public field plots and adds a small learned correction. It also beat one constant growth rate, by 0.99 m (0.83 to 1.14). An older pooled model shifted to the field-plot rate did slightly better, by 0.06 m, so the field plots matter more than the form of the model.
+- That survey pair exaggerates growth (53 cm a year at the tree tops, 38 in field plots). With the excess removed the gains are 1.10 m and 0.74 m.
 - The Georgia loss comes from the surveys. Mean canopy height fell there while field plots nearby grew by about 30 cm a year, because the second survey saw deeper into leafless crowns.
 - New York repeated it under a protocol fixed beforehand: mean height fell by 39 cm a year and tree tops by 4 cm, while field plots grew by 18 cm.
 - Growth measured at the tree tops is closer to field plots of the same years, reliably so in Illinois, South Carolina, Georgia and New York. Delmarva is uncertain and Maine is a tie.
-- Tree tops do not rescue a bad survey pair. The gap between mean-height change and tree-top change shows such a pair without field data.
-- With the tree-top label, the pooled model did not reliably beat one constant growth rate in any region.
+- Tree tops do not rescue a bad survey pair. The gap between mean-height change and tree-top change shows such a pair without field data; a large gap of either sign is a warning.
+- With the tree-top label, the plain pooled model did not reliably beat one constant growth rate in any region open before North Carolina.
 
-The survey analysis was done after the Georgia score and is marked as post hoc everywhere. The New York comparison of labels is the only part of it that was registered before scoring ([`reports/protocol_v10`](reports/protocol_v10/README.md)).
+The survey analysis was done after the Georgia score and is marked as post hoc everywhere. The New York comparison of labels is the only part of it that was registered before scoring ([`reports/protocol_v10`](reports/protocol_v10/README.md)). The North Carolina test is in [`reports/protocol_v11`](reports/protocol_v11/README.md).
 
 ## Where things are
 
@@ -60,7 +63,7 @@ make check
 To score or check a locked region, point the script at its work folder:
 
 ```bash
-python scripts/maine_protocol/v10_score.py <work folder> check
+python scripts/maine_protocol/v11_score.py <work folder> check
 ```
 
 This compares the files with the committed hashes and computes no score.

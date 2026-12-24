@@ -25,7 +25,7 @@ import labels as LB
 import points as P
 import pulse_rate as PR
 
-NAME = "newyork"
+NAME, TAG, VERSION = "newyork", "ny", "v10"
 DEST = LB.REPO / "reports/protocol_v10"
 KEY = ["tile_id", "x", "y"]
 
@@ -33,8 +33,8 @@ KEY = ["tile_id", "x", "y"]
 def scored_cells(work):
     """Locked cells with their predictors and both measured changes."""
     locked = pd.read_csv(work / "lock/predictions.csv", dtype={"tile_id": str})
-    truth = pd.read_csv(work / "sealed/ny_two_labels.csv", dtype={"tile_id": str})
-    full = pd.read_parquet(work / "predictors/ny_epochA_predictors.parquet")
+    truth = pd.read_csv(work / f"sealed/{TAG}_two_labels.csv", dtype={"tile_id": str})
+    full = pd.read_parquet(work / f"predictors/{TAG}_epochA_predictors.parquet")
     full["tile_id"] = full["tile_id"].astype(str)
     parts = [
         locked[[*KEY, "block_5km"]],
@@ -47,7 +47,7 @@ def scored_cells(work):
     for t in parts[1:]:
         d = d.merge(t, on=KEY, how="left", validate="one_to_one")
     d = d.dropna(subset=["change_mean", "change_p95"]).reset_index(drop=True)
-    scored = json.loads((DEST / "v10_results.json").read_text())["n_cells"]
+    scored = json.loads((DEST / f"{VERSION}_results.json").read_text())["n_cells"]
     if len(d) != scored:
         raise ValueError(f"{len(d)} cells, but {scored} were scored")
     return d.assign(target_change_m=d["change_mean"])
@@ -55,12 +55,12 @@ def scored_cells(work):
 
 def cells(work, folder):
     d = scored_cells(work)
-    files = sorted((work / "tiles").glob("tiles_ny_*.npz"))
+    files = sorted((work / "tiles").glob(f"tiles_{TAG}_*.npz"))
     t = pd.concat([d, CS.from_tiles(d, files)], axis=1)
     gap = (t["p95_b"] - t["p95_a"] - t["change_p95"]).abs().max()
     print("largest tree-top label difference", gap)
     t.to_parquet(folder / f"{NAME}.parquet")
-    years = json.loads((DEST / "v10_lock.json").read_text())["baseline_years"]
+    years = json.loads((DEST / f"{VERSION}_lock.json").read_text())["baseline_years"]
     for k in ("p50", "p99"):
         t[f"change_{k}"] = t[f"{k}_b"] - t[f"{k}_a"]
     out = {

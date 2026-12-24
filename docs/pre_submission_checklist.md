@@ -11,7 +11,7 @@ The IGARSS 2027 paper is due on 11 January 2027.
 - [ ] Every co-author has read the paper and agrees to the submission.
 
 ## Settled since 18 December
-- Repository address and the access dates of the five eastern regions are in the paper.
+- Repository address and the access dates of the seven eastern regions are in the paper.
 - Template: the public paper kit asks for IEEEtran conference style on A4, four pages with references not counted. The draft follows it. The kit says nothing about anonymous review.
 - Both tables and the figures quoted in the results section of the IGARSS draft were compared with the result files in reports/protocol_v9, reports/posthoc_baselines and reports/survey_effect on 24 December. One rounding slip was corrected (mean change in Sonoma, -0.45 m).
 - New references (Begliomini 2026, Boudras 2026, Wasser 2013 and the survey-effect papers) were checked on Crossref or arXiv. Boudras 2026 was read in full.
@@ -19,6 +19,7 @@ The IGARSS 2027 paper is due on 11 January 2027.
 
 ## Open
 - [x] New York (protocol v10) was scored once on 2026-12-24. Both papers report it: the label question passed and the model failed.
+- [x] North Carolina (protocol v11) was scored once on 2026-12-24. Both papers report it: both questions passed, with the survey pair's bias stated beside the result.
 - [ ] Optional archive deposit (Zenodo or OSF) of predictions and truth files.
 - [ ] The IGARSS text fills exactly four pages. After any edit, check that the acknowledgment is still on page 4.
 

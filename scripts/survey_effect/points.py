@@ -176,7 +176,10 @@ def region(name, table):
 
 
 def summary(r, t):
-    pulses, d = region(r, t)
+    return describe(*region(r, t), {**SURVEYS, "newyork": NEW_YORK}[r][1:])
+
+
+def describe(pulses, d, surveys):
     for kind in ("all", "first"):
         for k in ("mean", "p95", "low"):
             d[f"{kind}_d{k}"] = d[f"{kind}_{k}_b"] - d[f"{kind}_{k}_a"]
@@ -194,7 +197,7 @@ def summary(r, t):
         "evergreen": d["nlcd_42"],
     }
     res = {
-        "surveys": {**SURVEYS, "newyork": NEW_YORK}[r][1:],
+        "surveys": surveys,
         "n_tiles": int(d["tile_id"].nunique()),
         "pulses": pulses.median().to_dict(),
         "cells": {

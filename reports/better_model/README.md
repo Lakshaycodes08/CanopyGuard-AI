@@ -1,6 +1,6 @@
 # A better model for unseen regions
 
-Post hoc: the change data of all seven regions were open. Plan, written before the fits: `docs/protocols/posthoc_better_model.md`. Code: `scripts/better_model/`. The sealed test of the result is protocol v11.
+Post hoc: the change data of all seven regions were open. Plan, written before the fits: `docs/protocols/posthoc_better_model.md`. Code: `scripts/better_model/`. The sealed test of the result, protocol v11, passed in North Carolina (`reports/protocol_v11`).
 
 **The model.** A growth curve from forest inventory plots within 150 km (growth against tree height and forest type, visits before the first survey) plus 0.75 times a small LightGBM that learns how cells differ from that curve inside a region.
 
