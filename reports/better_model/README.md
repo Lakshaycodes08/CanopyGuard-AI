@@ -44,6 +44,13 @@ Five regions with a sound survey pair, and the two doubtful ones below.
 ## Level or pattern? (after the North Carolina score)
 - In North Carolina one number, the median rate of the nearby field plots, already gains 1.181 m (1.012 to 1.332) over no change. The new model adds 0.220 m (0.131 to 0.312) to that.
 - The starting height is an input and also half of the label, so its error alone can look like skill. The growth curve, moved to the true median, beats that median by 0.221 m (0.162 to 0.280) when read at the starting height, by 0.179 m at the height of the neighbouring cells and by nothing (-0.006 m, -0.074 to 0.064) at the mean of both surveys.
-- The last check is strict, since real growth differences count against it. The level is established, the pattern is not. All eight regions are in `pattern.json` (`scripts/better_model/pattern.py`).
+- The last check is strict, since real growth differences count against it. All eight regions are in `pattern.json` (`scripts/better_model/pattern.py`).
+
+## Three weak spots, checked under a written plan
+Plan: `docs/protocols/posthoc_weak_spots.md`. Code: `scripts/better_model/weak_spots.py`. Numbers: `weak_spots.json`.
+
+1. **Skill inside a region: shown.** With the starting height estimated from satellite data only, never from a block's own LiDAR, the curve still beats the true median: by 0.122 m (0.073 to 0.174) in North Carolina, 0.253 m in its evergreen cells, 0.135 m in South Carolina and 0.138 m in Delmarva. In Maine and Sonoma the gain is about 1 cm or less, and Illinois and New York show none.
+2. **Error range: not usable.** An 80% range learned from the other regions holds 67 to 85% of the cells in the five sound regions but only 47% in North Carolina.
+3. **Average with the older model: no gain.** 0.837 of the no-change error over the five sound regions, against 0.823 for the new model alone.
 
 Files: `search.json` (first round), `level.json` (second round), `checks.json` (final model and checks).
