@@ -32,3 +32,14 @@ If it is a real gain, the next step is a new region under a fixed protocol, scor
 - With the growth curve as level, the model learns the growth rate minus the curve, centred per region, so that height is not counted twice.
 - Extra trees (200 trees, leaves of 50 or more) and ridge (standardised inputs, penalty 10) are fitted to rates clipped at each region's 5th and 95th percentile.
 - The search fits use at most 4,000 random cells per training region and one seed. The chosen settings are refitted on all cells with five seeds.
+
+## Second round (written after the first round was read, before its fits)
+First round: the nested procedure averaged 0.839 of no change over the five regions, against 0.883 for P2-INV. It won in four of five and had an interval above zero in three, so the rule above is met. It lost to P2-INV in Delmarva. Most of the gain comes from the growth curve; what is left is mainly the level of growth.
+
+So the second round changes the level only. Everything else keeps the setting that the first round chose for that held-out region without seeing it.
+- Radius for the plots behind the curve: 50, 100 or 150 km.
+- Blend: the median level moved 0, 25, 50, 75 or 100% of the way from the curve's median to the constant rate of the training regions.
+
+Chosen by the same nested rule. It replaces the first-round model only if it beats it on the main average and in at least four of the five regions. This is the last round on these regions; more would only fit the seven regions we have.
+
+Checks on the final model, reported whatever they show: the curve with widths of 2 and 8 m and with type weights of 0 and 1; the error left when the true regional median is given; how the gain splits between the curve and the learned pattern.

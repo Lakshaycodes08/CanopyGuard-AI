@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import itertools
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -55,6 +56,7 @@ INPUTS = {
     "both": C.SET_B + RANKS,
 }
 LEARNERS = ("lgbm", "small", "mean3")
+JOBS = int(os.environ.get("JOBS", 1))
 STRENGTH = (0.0, 0.25, 0.5, 0.75, 1.0)
 DATA_SETTINGS = list(
     itertools.product(
@@ -67,6 +69,11 @@ TYPE_OF = {
     "nlcd_42": "softwood",
     "nlcd_43": "oak_pine",
 }
+
+
+def write(dest, out):
+    text = json.dumps(out, indent=1, default=lambda v: v.item())
+    Path(dest).write_text(text + "\n")
 
 
 def baseline_years():
@@ -85,23 +92,23 @@ def weighted_median(values, weights):
     return values[order][at]
 
 
-def growth_curve(plots, d):
+def growth_curve(plots, d, width=4.0, other=0.2):
     grid = np.arange(4, 50.5, 0.5)
-    near = np.exp(-0.5 * ((grid[:, None] - plots["h1"].to_numpy()) / 4.0) ** 2) + 1e-9
+    near = np.exp(-0.5 * ((grid[:, None] - plots["h1"].to_numpy()) / width) ** 2) + 1e-9
     row = np.clip(np.round((d["start_p95"].to_numpy() - 4) / 0.5), 0, len(grid) - 1)
     out = weighted_median(plots["rate"].to_numpy(), near)[row.astype(int)]
     for col, name in TYPE_OF.items():
         lo, hi = K.TYPES[name]
         same = plots["type"].between(lo, hi - 1).to_numpy()
         curve = weighted_median(
-            plots["rate"].to_numpy(), near * np.where(same, 1.0, 0.2)
+            plots["rate"].to_numpy(), near * np.where(same, 1.0, other)
         )
         here = d[col].to_numpy() > 0
         out[here] = curve[row.astype(int)][here]
     return out
 
 
-def field_plots(fia, r, d):
+def field_plots(fia, r, d, radius=100):
     states, epsg, year = I.SETUP[r]
     p = I.visits(Path(fia), states, year)
     kind = pd.concat([K.forest_type(Path(fia), s) for s in states])
@@ -112,7 +119,7 @@ def field_plots(fia, r, d):
         p["LON"].to_numpy(), p["LAT"].to_numpy()
     )
     km = cKDTree(d[["x", "y"]].to_numpy()).query(np.c_[px, py])[0] / 1000
-    return p[km <= 100]
+    return p[km <= radius]
 
 
 def neighbourhood(d):
@@ -194,16 +201,16 @@ def learn(train, held, feats, learner, seeds=(1,)):
                 "num_leaves": leaves,
                 "n_estimators": trees,
                 "random_state": s,
-                "n_jobs": 1,
+                "n_jobs": JOBS,
             }
             m = lgb.LGBMRegressor(**params).fit(x, train["y"], sample_weight=train["w"])
-            out = [o + m.predict(h[feats]) / len(seeds) for o, h in zip(out, held)]
+            out = [
+                o + m.predict(h[feats]) / len(seeds)
+                for o, h in zip(out, held, strict=False)
+            ]
         return out
 
-    if learner == "small":
-        res = boosted(7, 100)
-    else:
-        res = boosted(15, 300)
+    res = boosted(7, 100) if learner == "small" else boosted(15, 300)
     if learner == "mean3":
         mid, sd = x.mean(), x.std().replace(0, 1)
 
@@ -211,7 +218,7 @@ def learn(train, held, feats, learner, seeds=(1,)):
             return ((t[feats] - mid) / sd).fillna(0.0).clip(-5, 5).to_numpy()
 
         trees = ExtraTreesRegressor(
-            200, min_samples_leaf=50, max_features=0.5, n_jobs=1, random_state=1
+            200, min_samples_leaf=50, max_features=0.5, n_jobs=JOBS, random_state=1
         ).fit(z(train), train["y_clip"], sample_weight=train["w"])
         line = Ridge(alpha=10.0).fit(
             z(train), train["y_clip"], sample_weight=train["w"]
@@ -222,6 +229,7 @@ def learn(train, held, feats, learner, seeds=(1,)):
                 res,
                 [trees.predict(z(h)) for h in held],
                 [line.predict(z(h)) for h in held],
+                strict=False,
             )
         ]
     return [p - np.median(p) for p in res]
@@ -254,9 +262,9 @@ def fit(work, part, parts):
         scored = [r for r in pair if r in GOOD]
         for learner in LEARNERS:
             pred = learn(train, [tables[r] for r in scored], feats, learner)
-            for r, p in zip(scored, pred):
+            for r, p in zip(scored, pred, strict=False):
                 away = next(q for q in pair if q != r)
-                for s, v in zip(STRENGTH, ratios(tables[r], target, p)):
+                for s, v in zip(STRENGTH, ratios(tables[r], target, p), strict=False):
                     rows.append((away, r, which, target, inputs, around, learner, s, v))
     cols = [
         "away",
@@ -297,6 +305,7 @@ def score(tables, years, r, cfg, now):
         "zero": np.zeros(len(y)),
         "CONST": np.full(len(y), constant(tables, r) * years[r]),
         "INV": t["level"].to_numpy() * years[r],
+        "CURVE": t["curve"].to_numpy() * years[r],
         "P2_INV": now,
         "own_median": np.full(len(y), np.median(y)),
     }
@@ -352,12 +361,12 @@ def choose(work, dest):
                         ]
                     )
                 )
-                for k in ("CONST", "INV", "P2_INV", "own_median", "new")
+                for k in ("CONST", "INV", "CURVE", "P2_INV", "own_median", "new")
             }
             for group, regions in (("five", GOOD), ("seven", REGIONS))
         }
         print(name, json.dumps(out[f"{name}_mean_ratio"], indent=1))
-    Path(dest).write_text(json.dumps(out, indent=1) + "\n")
+    write(dest, out)
 
 
 if __name__ == "__main__":
