@@ -1,0 +1,32 @@
+[
+ {
+  "rank": 1,
+  "a": "VT_AddisonCo_2012",
+  "b": "VT_Statewide_2_A23",
+  "overlap": 82,
+  "forest_share": 0.485,
+  "wetland_share": 0.0825,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 2,
+  "a": "NC_EdgecombeCo_2014",
+  "b": "NC_HurricaneFlorence_11_2020",
+  "overlap": 66,
+  "forest_share": 0.225,
+  "wetland_share": 0.2125,
+  "result": "fails land cover"
+ },
+ {
+  "rank": 3,
+  "a": "NC_FranklinCo_2014",
+  "b": "NC_HurricaneFlorence_8_2020",
+  "overlap": 61,
+  "forest_share": 0.515,
+  "wetland_share": 0.0475,
+  "density_tile_share": 0.825,
+  "tiles": 40,
+  "result": "pass",
+  "epsg": 32617
+ }
+]

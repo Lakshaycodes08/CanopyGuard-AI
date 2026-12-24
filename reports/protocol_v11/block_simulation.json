@@ -1,0 +1,16 @@
+[
+ {
+  "footprints": [
+   "franklin"
+  ],
+  "tiles_in_draw": 577,
+  "blocks_if_60%_admitted": {
+   "median": 56.0,
+   "p05": 54.0
+  },
+  "blocks_if_80%_admitted": {
+   "median": 56.0,
+   "p05": 54.0
+  }
+ }
+]
