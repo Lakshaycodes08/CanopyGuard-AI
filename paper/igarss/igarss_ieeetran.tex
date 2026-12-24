@@ -123,19 +123,19 @@ Both questions passed (Table~\ref{tab:main}). Most of the gain is the growth lev
 After the fact we also ran this model, each time fitted without the region tested, on the corrected tree-top labels. It beat no change in the other six eastern regions, by 0.08\,m in New York to 1.45\,m in Delmarva, all intervals above zero, but it lost to the constant in Maine and Illinois and to no change in Sonoma.
 
 \subsection{The growth curve on 35 new pairs}\label{sec:pairs}
-One region with a bad pair is thin evidence, so the last protocol tested the curve alone on many pairs, once. It passed. It beat no change by 0.57\,m (0.39 to 0.76; better in 32 of the 35 pairs), constant growth by 0.20\,m (0.10 to 0.33; 28 pairs) and the median rate of the plots within 100\,km by 0.10\,m (0.05 to 0.14; 26 pairs). The MAE is still 3.76\,m, against 4.33\,m for no change. The step from one rate to a curve is small, but it holds in the 21 pairs that are not flagged (0.51, 0.13 and 0.11\,m) and, post hoc, in cells without mapped forest loss~\cite{hansen2013} (0.94, 0.34 and 0.08\,m); all six intervals lie above zero.
+The last protocol tested the curve alone on many pairs, once. It passed. It beat no change by 0.57\,m (0.39 to 0.76; better in 32 of the 35 pairs), constant growth by 0.20\,m (0.10 to 0.33; 28 pairs) and the median rate of the plots within 100\,km by 0.10\,m (0.05 to 0.14; 26 pairs). The MAE is still 3.76\,m, against 4.33\,m for no change. The step from one rate to a curve is small, but it holds in the 21 pairs that are not flagged (0.51, 0.13 and 0.11\,m) and, post hoc, in cells without mapped forest loss~\cite{hansen2013} (0.94, 0.34 and 0.08\,m); all six intervals exclude zero.
 
 \subsection{Half of the pairs mislead}
 In 19 of the 35 pairs, 54\% (38 to 72), mean height missed the plots by more than 20\,cm per year, 14 times with too little growth. Part of this is forest loss: without cells of mapped loss 13 pairs remain. Tree tops were the safer label: their mean distance to the plots was 11.7\,cm per year against 24.1, a gain of 12.4 (8.1 to 17.5).
 
-The gap between mean height and tree tops follows the error (rank correlation 0.71, 0.38 to 0.94; Fig.~\ref{fig:survey}b), but as a yes-or-no warning it fell short of our rule. It flagged 12 of the 19 bad pairs (63\%, 80\% required) and passed 14 of the 16 others. We compared the change in ground seen by first returns with six settings: flying height, pulse rate, energy, echoes per crown pulse, point density and scan angle. None explained it.
+The gap between mean height and tree tops follows the error (rank correlation 0.71, 0.38 to 0.94; Fig.~\ref{fig:survey}b), but as a yes-or-no warning it fell short of our rule. It flagged 12 of the 19 bad pairs (63\%, 80\% required) and passed 14 of the 16 others. We compared the change in ground seen by first returns with six settings: flying height, pulse rate, energy, echoes per crown pulse, point density and scan angle. None explained it, so the cause is unknown.
 
 \section{Discussion and Limitations}
-A model that knows only public field plots and the first survey beats no change and constant growth in seven eastern states. Fine patterns learned from other regions' LiDAR add little, partly because the labels carry the surveys as well as the forest.
+A model that knows only public field plots and the first survey beats no change and constant growth in seven eastern states. Fine patterns learned from other regions' LiDAR add little, partly because the labels also carry the surveys.
 
 Our screens on forest cover, point density and ground elevation passed all three bad test regions, and all six of their surveys were leaf-off. Three cheap checks help: the change at the tree tops beside that of the mean, the share of canopy seen near the ground in each survey, and nearby field plots. A large gap between mean and tops, of either sign, is a reason to distrust a pair; a small one does not clear it. Any repeat-LiDAR test should report these checks and constant growth, and should align surveys by moving points, not finished rasters.
 
-The work has limits. The new pairs lie mostly in the Southeast and have 12 to 24 tiles each, so single pairs are noisy. Field plots measure dominant trees over a wider area; they check growth and do not calibrate it. Tree tops still move with the sensor. The cause of the survey difference is unknown. Up to 15\% of the cells of a region had no measured change.
+The work has limits. The new pairs lie mostly in the Southeast, and with 12 to 24 tiles single pairs are noisy. Field plots sample dominant trees over a wider area and can only check growth. Tree tops still move with the sensor. Laser noise alone, measured between flight lines (post hoc), would give an MAE of 0.50 to 0.71\,m in Maine and 0.67 to 0.95\,m in Illinois, 29 to 45\% of the pooled model's error there; differences between surveys come on top. Up to 15\% of the cells of a region had no measured change.
 
 \section{Conclusions}
 A growth curve from public field plots beat no change, constant growth and a single local rate on 35 new survey pairs. Pooled models trained on other regions' LiDAR passed two sealed tests and failed two, and both failures came with surveys that saw the canopy differently. Such pairs are common, so the pair should be checked before a model is credited or blamed.
@@ -144,9 +144,9 @@ A growth curve from public field plots beat no change, constant growth and a sin
 Protocols, hashes, scoring code and result files are at \url{github.com/Lakshaycodes08/CanopyGuard-AI}.
 
 \section*{Acknowledgment}
-\todo{funding, grant numbers and other acknowledgements, if any; none have been supplied}
+\todo{funding and thanks, if any}
 
-\emph{AI-use disclosure.} A generative AI assistant was used to draft text, write analysis and figure code, and plan the protocols. The authors remain responsible for the content. \todo{IEEE policy asks that the AI system be identified by name; authors decide the final wording, state the level of human rewriting and review, and confirm that all co-authors have read the manuscript}
+\emph{AI-use disclosure.} A generative AI assistant was used to draft text, write analysis and figure code, and plan the protocols. The authors remain responsible for the content. \todo{name of the AI system, sections and level of use; all co-authors have read the paper}
 
 \small
 \begin{thebibliography}{18}
