@@ -1,0 +1,33 @@
+# Protocol v12: many survey pairs, one small sample each
+
+Written 2026-12-24, before any height or change of these pairs was computed. It asks two things that eight regions cannot answer well: how often a pair of surveys is misleading and why, and whether the growth curve adds anything to one plain growth rate. No earlier verdict changes.
+
+## Pairs
+The pool is every pair in the four region screens (`reports/protocol_v7`, `v9`, `v10`, `v11`). Most were passed over because the county was small or had too little forest, which does not matter here. Left out: the five pairs already used, the two in Oregon and Washington, and pairs whose footprints do not overlap.
+
+Up to 4,000 random points (seed 2033) are drawn in the shared footprint. A point becomes the centre of a 240 m tile if at least half of its NLCD 2011 pixels are forest (41, 42, 43 or 90) and it lies at least 1 km from every tile already kept. The first 24 are used. A pair stays if at least 12 tiles and 300 cells remain.
+
+## Measurements
+Ground, 1 m canopy surface, density matching and the two labels are those of `scripts/survey_effect/points.py`. Cells are 30 m, forest in NLCD 2011 and at least 5 m tall at the start. For each pair:
+
+- **M**: median annual change of mean height. **T**: median annual change at the tree tops. **G** = M - T.
+- **P**: median annual growth of field plots within 100 km with both visits between one year before the first survey and the year of the second. **E** = M - P. At least 50 plots are needed.
+- **D**: change of the share of 1 m pixels, among those hit by a first return, whose highest first return is below 2 m. Cells that are leafless in winter only (NLCD 41 and 90).
+
+Years come from the GPS times of the points. Where a survey stores no absolute time, the year in its name is used, taken as the middle of February.
+
+The main set holds pairs with a median tile density of at least 2 points per square metre in both surveys, the limit of the region screens. All pairs are reported too. Before any new pair is opened, the code is run on known pairs and must give their published rates within 5 cm per year.
+
+## Questions and rules
+Pairs that share a second survey are not independent. All intervals resample the second surveys (10,000 draws, seed 42) and keep their pairs together. A pair is **bad** if E is beyond 20 cm per year in either direction, and **flagged** if G is beyond 20 cm per year. Both limits separate the seven known eastern pairs.
+
+1. **How common are bad pairs?** The share, with its interval. No rule.
+2. **Does the flag work?** Yes if it finds at least 80% of the bad pairs and passes at least 80% of the others. G and E share M, so part of their agreement is built in. The flag is therefore compared with one that uses M alone, beyond 20 cm per year from the median M of all pairs, and must do better.
+3. **Are tree tops the safer label?** Yes if the interval of the mean of |M - P| - |T - P| is above zero.
+4. **Why?** D is compared with the change between the surveys in six settings: flying height, pulse rate, height squared times pulse rate (inverse of the energy that reaches a square metre from one pulse), echoes per crown pulse, first returns per square metre, and mean scan angle; logarithms of ratios except for the angle and the echoes. A setting counts as a cause we can name if its rank correlation with D has a 99.2% interval (six looks) that excludes zero. A linear model of all six is scored by leaving out one second survey at a time.
+5. **Does the growth curve add to one rate?** For every cell the annual change at the tree tops is predicted by the growth curve of the locked v11 model (plots within 150 km, last visit before the first survey) and by the median of the plots within 100 km. The curve is read at the mean height of the other cells of the same tile, so that an error in a cell's own height cannot look like skill. Yes if the interval of the mean gain over all main pairs is above zero. The gains over no change and over constant growth are reported too, and all of them again for unflagged pairs only.
+
+The full v11 model needs twelve years of Landsat for every county, which is too slow here, so question 5 tests its growth curve, the part that carries most of its gain.
+
+## Order
+Predictions of question 5 are made from the first survey and the field plots only. Their hash is committed before any change is read. The scores are computed once. Every pair, every question and every failure is reported.
