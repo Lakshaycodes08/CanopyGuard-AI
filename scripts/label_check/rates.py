@@ -55,6 +55,7 @@ def rates(folder, dest):
     del tables["sonoma"]
     out = LB.step_effect(tables, years, inv)
     for r, t in tables.items():
+        t = t.dropna(subset=["change_mean", "change_p95"])
         same, n = plots[r], years[r]
         q = out[r]
         q["plots"] = {k: same[k].get("rate_m_per_year") for k in ("all", "hardwood")}

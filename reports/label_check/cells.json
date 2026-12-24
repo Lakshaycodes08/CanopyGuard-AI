@@ -1,0 +1,72 @@
+{
+ "maine": {
+  "cells": 15402,
+  "found": 15402,
+  "first_survey_mean_abs_difference_m": 3.239004638728927e-05,
+  "second_survey_median_shift_m": {
+   "mean": -0.08748547648240379,
+   "p95": 0.2170286761389839,
+   "p99": 0.19461615562438972
+  }
+ },
+ "illinois": {
+  "cells": 5547,
+  "found": 5547,
+  "first_survey_mean_abs_difference_m": 4.201498935931153e-07,
+  "second_survey_median_shift_m": {
+   "mean": -0.06839186595473734,
+   "p95": 0.2294494908302953,
+   "p99": 0.18762285232543618
+  }
+ },
+ "delmarva": {
+  "cells": 4251,
+  "found": 4251,
+  "first_survey_mean_abs_difference_m": 4.126690786821463e-05,
+  "second_survey_median_shift_m": {
+   "mean": -0.13231649234725307,
+   "p95": 0.3227312617831757,
+   "p99": 0.23349927902221523
+  }
+ },
+ "south_carolina": {
+  "cells": 6212,
+  "found": 6212,
+  "first_survey_mean_abs_difference_m": 5.169484267165585e-07,
+  "second_survey_median_shift_m": {
+   "mean": -0.4437410736523919,
+   "p95": 0.12805621359083297,
+   "p99": 0.12308811187744162
+  }
+ },
+ "georgia": {
+  "cells": 15807,
+  "found": 15807,
+  "first_survey_mean_abs_difference_m": 3.3955048604404534e-05,
+  "second_survey_median_shift_m": {
+   "mean": -0.21203888493054013,
+   "p95": 0.5725784765349466,
+   "p99": 0.4227804756164595
+  }
+ },
+ "newyork": {
+  "cells": 11923,
+  "found": 11923,
+  "first_survey_mean_abs_difference_m": 0.00010731450668108637,
+  "second_survey_median_shift_m": {
+   "mean": -0.04687621821021537,
+   "p95": 0.6594447241889085,
+   "p99": 0.43002408981323725
+  }
+ },
+ "north_carolina": {
+  "cells": 8414,
+  "found": 8414,
+  "first_survey_mean_abs_difference_m": 5.0240582157572745e-05,
+  "second_survey_median_shift_m": {
+   "mean": -0.18753381881954745,
+   "p95": 0.3826424863603357,
+   "p99": 0.3440119314193719
+  }
+ }
+}

@@ -27,14 +27,29 @@ import v10_score as V10
 import v11_score as V11
 
 R, KEY = LB.R, ["tile_id", "x", "y"]
-FOUR = ("sonoma", "maine", "illinois", "delmarva")
+MAX_DIFF_M = 0.001
+OPEN = ("sonoma", "maine", "illinois")  # open when protocol v6 was locked
 TRAINING = {
-    "maine": FOUR,
-    "illinois": FOUR,
-    "delmarva": FOUR,
-    "south_carolina": FOUR,
-    "georgia": (*FOUR, "south_carolina"),
+    "maine": OPEN,
+    "illinois": OPEN,
+    "delmarva": OPEN,
+    "south_carolina": (*OPEN, "delmarva"),
+    "georgia": (*OPEN, "delmarva", "south_carolina"),
 }
+GAINS = {
+    "protocol_v6/loro_v6_results": ("maine", "illinois", "delmarva"),
+    "protocol_v7/v7_results": ("south_carolina",),
+    "protocol_v9/v9_results": ("georgia",),
+}
+
+
+def registered_gain(r):
+    """Gain over no change in the committed result file of the region's protocol."""
+    name = next(k for k, v in GAINS.items() if r in v)
+    d = json.loads((S.REPO / f"reports/{name}.json").read_text())
+    if r == "georgia":
+        return d["primary"]["H2_P2_vs_no_change"]["improvement_m"]
+    return d.get(r, d)["primary_P2_vs_B0"]["improvement_m"]
 
 
 def registered(old, clean, years, r):
@@ -61,6 +76,9 @@ def registered(old, clean, years, r):
             | {"decision": SL.decide(gain["ci95"][0], gain["gain_m"], n)},
             "P2_vs_CONST": R.gain(y, q["CONST"].to_numpy(), q["P2"].to_numpy(), b),
         }
+    refit = out["committed"]["P2_vs_no_change"]["gain_m"]
+    if abs(refit - registered_gain(r)) > MAX_DIFF_M:
+        raise SystemExit(f"{r}: refit {refit}, registered {registered_gain(r)}")
     return out
 
 

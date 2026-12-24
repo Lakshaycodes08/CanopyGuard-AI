@@ -44,4 +44,7 @@ The ground surface is now interpolated in local coordinates, which halves the ru
 
 To save time the triangulation itself is done by `startinpy` instead of scipy. On two surveys with 630,000 ground points a tile the two agree to less than 0.001 mm on average and 9 mm at worst, the latter only where two points share one position.
 
-Question 5 scores a model on regions whose change was never opened, so it is answered in a separate step and only after the project owner agrees. Questions 1 to 4 compare LiDAR with field plots and do not read the predictions. The code computes and prints no model error in that step.
+Question 5 scores a model on regions whose change was never opened, so it is answered in a separate step and only after the project owner agrees. Questions 1 to 4 compare LiDAR with field plots and do not read the predictions. The code computes and prints no model error in that step. The owner agreed to one run on 2026-12-24, before the predictions were locked and while the surveys were still being read.
+
+## Amendment 3 (2026-12-24, with the lock, before any change was read)
+61 of the 63 pairs were measured. The first survey of Effingham, Screven and Bulloch Counties, Georgia, cannot be read from its public file, and the first survey of Nashville, Tennessee, has no ground classification. 52 pairs have enough tiles, cells and plots, and 35 of them form the main set. Predictions, hashes and flight dates are in `reports/protocol_v12/lock.json`.
