@@ -222,3 +222,30 @@ def test_long_paper_mean_ratios():
     five = RETRY["five"]["ratio"]
     row = " & ".join(f"{five[k]:.2f}" for k in ("CONST", "P2", "P2_INV", "CURVE", "final"))  # fmt: skip
     assert f"Mean of the five & {row}" in LONG
+
+
+def noise_claim():
+    """Noise-only error, central and conservative, and its share of the pooled model's error."""
+    path = ROOT / "experiments/resolution_sensitivity/results/noise_density_matched.json"  # fmt: skip
+    measured = json.loads(path.read_text("utf-8"))
+    ranges, shares = {}, []
+    for region in ("maine", "illinois"):
+        central = measured[region]["by_rule_and_size"]["angle_15_size_30"]["noise_only_mae_between_epochs_m"]  # fmt: skip
+        ranges[region] = (central, central * 2**0.5)
+        shares += [100 * v / V6[region]["mae_m"]["P2_equal"] for v in ranges[region]]
+    return ranges, min(shares), max(shares)
+
+
+def test_noise_share():
+    ranges, low, high = noise_claim()
+    maine, illinois = (f"{a:.2f} to {b:.2f}\\,m" for a, b in ranges.values())
+    share = f"{low:.0f} to {high:.0f}\\%"
+    assert f"{maine} in Maine and {illinois} in Illinois, {share}" in TEXT
+    assert f"it is {share}" in LONG
+
+
+def test_climate_check_uses_the_wide_blocks():
+    name = "model_improvement/climate_sonoma_cv_results_block10000"
+    diff = load(name)["paired_minus_study"]["plus_climate"]
+    low, high = diff["ci95"]
+    assert f"${diff['point']:.3f}$~m (${low:.3f}$ to {high:.3f})" in LONG
