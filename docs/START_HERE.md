@@ -57,7 +57,7 @@ A WEAK is never reported as a pass.
 ## Points to keep stating
 - Delmarva, South Carolina and Georgia are the confirmatory tests of pooled training: two passes and one failure. New York tests the tree-top label and the inventory level: the label passes, the model fails. North Carolina tests the growth-curve model: both questions pass.
 - The North Carolina surveys exaggerate growth, and the survey check, which looked only for false loss, let the pair through. With the corrected label and the excess removed the gains are 1.09 and 0.73 m. The pooled model at inventory level did slightly better there (0.06 m as registered).
-- Registered verdicts stay as scored. Corrected numbers always stand beside them and are post hoc. Sonoma could not be corrected.
+- Registered verdicts stay as scored. Corrected numbers always stand beside them and are post hoc. The Sonoma label has the same flaw and has not been rebuilt.
 - The gain of the curve over a single plot rate is small (0.10 m) beside an error of 3.76 m.
 - The survey analysis and the tree-top label are post hoc, except the New York comparison of labels and the questions of v12. Tree tops are reliably closer to the field plots in Illinois, South Carolina, Georgia, New York and North Carolina, and tie in Maine and Delmarva.
 - The pooled model under-predicts mean height growth in Delmarva and South Carolina (2.2 m and 1.5 m).

@@ -78,7 +78,7 @@ The survey analysis was done after the Georgia score and is marked post hoc thro
 
 ### Limits
 
-These are tests in new places, not forecasts of the future. The 35 pairs lie mostly in the Southeast and have 12 to 24 small tiles each. We do not know why two surveys see the canopy differently. Within a region, the model explains only a small part of how growth varies from cell to cell. The Sonoma labels could not be corrected. Power lines are the motivation; no result here ranks lines or plans maintenance.
+These are tests in new places, not forecasts of the future. The 35 pairs lie mostly in the Southeast and have 12 to 24 small tiles each. We do not know why two surveys see the canopy differently. Within a region, the model explains only a small part of how growth varies from cell to cell. The Sonoma labels have the same flaw and have not been rebuilt. Power lines are the motivation; no result here ranks lines or plans maintenance.
 
 ## Repository layout
 
