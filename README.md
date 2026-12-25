@@ -6,7 +6,7 @@ CanopyGuard-AI predicts how much forest canopy grows between two airborne laser 
 
 The project began with a practical need: a power utility or forester wants to know where trees are growing, but repeat LiDAR exists for few places. A model is useful there only if it works outside its training region. The project tests that, and shows that a failed test is sometimes the fault of the surveys and not of the model.
 
-This repository holds the code, protocols and results for the paper **"Is It Growth or the Survey? Cross-Region Tests of Canopy Height Change with Repeat Airborne LiDAR"**, by Lakshay Rawat, Priyal Anand, Rehaan Delmotra, Satvik Bhat, Pankaj Khurana and Sushama Nagpal, Netaji Subhas University of Technology, New Delhi. Maintained by Lakshay Rawat ([@Lakshaycodes08](https://github.com/Lakshaycodes08)).
+This repository holds the code, protocols and results for the paper **"Is It Growth or the Survey? Cross-Region Tests of Canopy Height Change with Repeat Airborne LiDAR"**, by Lakshay Rawat, Rehaan Delmotra, Priyal Anand, Satvik Bhat, Pankaj Khurana and Sushama Nagpal, Netaji Subhas University of Technology, New Delhi. Maintained by Lakshay Rawat ([@Lakshaycodes08](https://github.com/Lakshaycodes08)).
 
 ![Map of the regions and survey pairs, the warning sign for bad pairs, and canopy heights in Georgia](docs/figures/survey_effect.png)
 
