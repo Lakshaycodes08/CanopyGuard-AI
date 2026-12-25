@@ -19,9 +19,9 @@ KM = (25, 50, 100)
 def rates(work, d, epsg, first, second):
     out = {}
     for km in KM:
-        judge = R.nearby(str(work), int(second), *d, epsg, km)
+        judge = R.nearby(str(work), int(second), d, epsg, km)
         judge = judge[judge["date"] - judge["interval"] >= int(first) - 1]
-        before = R.nearby(str(work), int(first), *d, epsg, km)
+        before = R.nearby(str(work), int(first), d, epsg, km)
         out[f"same_years_{km}km"] = R.rate_summary(judge)
         out[f"before_{km}km"] = R.rate_summary(before)
     return out
@@ -41,8 +41,7 @@ def main(work, dest):
         rec["enough"] = bool(
             rec["tiles"] >= R.MIN_TILES
             and rec["cells"] >= R.MIN_CELLS
-            and min(n["same_years_100km"]["plots"], n["before_100km"]["plots"])
-            >= R.MIN_PLOTS
+            and n["same_years_100km"]["plots"] >= R.MIN_PLOTS
         )
         rec["main_set"] = bool(rec["enough"] and min(density) >= R.MIN_DENSITY)
         rec["sealed_sha256"] = R.C.sha256_file(work / "sealed" / f"{path.stem}.parquet")
