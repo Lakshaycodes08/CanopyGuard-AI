@@ -1,7 +1,7 @@
 # reports
 
 - maine_protocol/: locks, tile orders, results and noise floors for protocols v1 to v3 (Maine and Illinois).
-- protocol_v4/ to protocol_v7/, protocol_v9/ to protocol_v12/: one folder per protocol, each with lock files, admitted tile orders and, once scored, result JSONs. v8 was never run. v10 (New York) and v11 (North Carolina) have a survey check beside the result. v12 covers 35 new survey pairs.
+- protocol_v4/ to protocol_v7/, protocol_v9/ to protocol_v13/: one folder per protocol, each with lock files, admitted tile orders and, once scored, result JSONs. v8 was never run. v10 (New York) and v11 (North Carolina) have a survey check beside the result. v12 covers 35 new survey pairs and v13 six western ones.
 - label_check/: the measured changes rebuilt without resampling, and every later comparison repeated with them. Use these numbers for anything that is not a registered score.
 - review_checks/: checks asked for in review of the paper: other alignments, unchanged surfaces, other distances to plots, other limits, all methods with the same error measures.
 - better_model/: post hoc search for a model that does better in unseen regions; its sealed test, protocol v11, passed.

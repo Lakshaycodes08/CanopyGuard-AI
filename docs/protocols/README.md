@@ -24,6 +24,7 @@ One text per protocol, written and hashed before the data it governs was built o
 | post hoc | The labels without resampling | posthoc_label_resampling.md | reports/label_check/ |
 | v12 | The growth curve and the survey pairs on 35 new pairs | survey_pairs_v12.md (amendments inside) | reports/protocol_v12/ |
 | post hoc | The v12 pairs without mapped forest loss | posthoc_survey_pairs_loss.md | reports/protocol_v12/without_loss.json |
+| v13 | Six survey pairs in the western United States, no model | western_pairs_v13.md (amendment inside) | reports/protocol_v13/ |
 | post hoc | Checks asked for in review of the paper | posthoc_review_checks.md | reports/review_checks/ |
 
 Historical folder name: reports/maine_protocol holds the v1 to v3 material for both Maine and Illinois because it was created first; folders were not renamed so that the paper and the lock records keep pointing at the right files.

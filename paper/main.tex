@@ -37,7 +37,7 @@ and field plots grew; the second survey reached the ground through leafless crow
 confirmed this once in New York: mean height fell while field plots of the same years grew by 18~cm per year, and change at the tree tops was closer to the plots,
 although the model lost to no change by 0.110~m. A growth curve built from public inventory plots, with a small learned correction, was then locked and passed a sealed test in North Carolina,
 by 1.40~m over no change (1.20 to 1.59) and 0.99~m over constant growth (0.83 to 1.14), most of it from the level of growth. In a last registered test the curve alone, without LiDAR training data, was scored once on 35 new survey pairs in seven states. It beat
-no change by 0.57~m (0.39 to 0.76), constant growth by 0.20~m (0.10 to 0.33) and the median rate of nearby plots by 0.10~m (0.05 to 0.14). In 19 of these pairs mean height missed the plots by more than 20~cm per year. Tree tops halved the error, and the gap between the two flagged 12 of the 19.
+no change by 0.57~m (0.39 to 0.76), constant growth by 0.20~m (0.10 to 0.33) and the median rate of nearby plots by 0.10~m (0.05 to 0.14). In 19 of these pairs mean height missed the plots by more than 20~cm per year. Tree tops halved the error, and the gap between the two flagged 12 of the 19. None of six western pairs, tested the same way, was that far off.
 We also found an error of our own: aligning a finished canopy raster by a fraction of a pixel lowers its tree tops by decimetres. The registered results are kept and shown beside corrected ones. Local calibration
 reduced errors far more, but did no better than a local median. Measured canopy noise accounts for roughly a quarter to
 over a third of the best zero-shot errors in Maine and Illinois. Tests of canopy change should check the survey pair before
@@ -62,12 +62,12 @@ We began in Sonoma County, California, with a comparison of growth priors and pr
 blocked evaluation and a measured noise floor. We then moved to Maine, Illinois, the Delmarva coastal plain, South Carolina
 and Georgia. Each transfer test ran under a protocol frozen before scoring, and in the last three of these regions the change data stayed sealed until
 the predictions were locked and their hashes published. The third question was not planned. It came from the failure in Georgia, and most of the work
-under it is post hoc. We then registered it as a test of its own and scored that once in a seventh region, in New York. The best model found on the way was locked and scored once in an eighth, in North Carolina, and its growth curve once more on 35 new survey pairs. While preparing that last test we found a flaw in how our own labels had been aligned; the registered results are kept and shown beside the corrected ones.
+under it is post hoc. We then registered it as a test of its own and scored that once in a seventh region, in New York. The best model found on the way was locked and scored once in an eighth, in North Carolina, and its growth curve once more on 35 new survey pairs. Six western pairs were then checked against field plots only. While preparing that last test we found a flaw in how our own labels had been aligned; the registered results are kept and shown beside the corrected ones.
 
 The contributions are: (i) transfer tests in seven regions, with the failures reported beside the passes; (ii) constant growth and
 the forest inventory rate as baselines for canopy change, against which much of the apparent skill disappears; (iii) evidence from
 raw pulses and field plots of the same years that differences between surveys can exceed ten years of growth in mean canopy height, confirmed in a fresh region
-and counted over 35 further pairs, with a safer tree-top label and a warning sign whose limits we measure; (iv) a growth curve built on public field plots that beat no change, constant growth and a single local rate on those pairs; and (v) a set of negative results on tuning, longer satellite series, climate and model families that
+and counted over 35 further pairs in the East and six in the West, with a safer tree-top label and a warning sign whose limits we measure; (iv) a growth curve built on public field plots that beat no change, constant growth and a single local rate on those pairs; and (v) a set of negative results on tuning, longer satellite series, climate and model families that
 show where further modelling effort did not pay. We have not measured conductor clearance and make no claim about it.
 
 \section{Related Work}\label{sec:related}
@@ -925,6 +925,32 @@ The mean distance from the plots was 24.1~cm per year for mean height and 11.7 f
 \paragraph{No cause can be named.}
 We compared the change in the share of pixels where first returns reach the ground with the change in six settings: flying height, pulse rate, energy, echoes per crown pulse, point density and scan angle. None has a rank correlation whose 99.2\% interval excludes zero. The largest is flying height (0.44, $-0.20$ to 0.83). A linear model of all six predicts left-out surveys worse than their mean does.
 
+\subsection{Six western pairs (protocol v13)}\label{sec:v13}
+The 35 pairs are all in the East and Southeast, where many crowns are leafless in winter. A further protocol (\texttt{docs/protocols/western\_pairs\_v13.md}) was frozen to ask whether the same disagreement occurs in the West, with the code and rules of protocol v12. The public archive holds eight western pairs with a gap of 5.5 to 12 years and at least 500~km\textsuperscript{2} in common. One has too few forest tiles and one, in Montana, has too few cells and too thin a first survey. Six pairs in four areas remain. The Placer surveys had been looked at in our first search for regions, where they failed as a test region. The changes were opened once, and no model was scored.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{The six western pairs (cm per year)}\label{tab:west}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& & & \head{Mean} & \head{Tree} & \head{Field} & \multicolumn{3}{c}{Mean height minus plots within}\\
+\cmidrule(l){7-9}
+\head{First survey} & \head{Years} & \head{Cells} & \head{height} & \head{tops} & \head{plots} & \head{100 km} & \head{50 km} & \head{25 km}\\
+\midrule
+Calaveras, CA (block 12) & 11.3 & 849 & 0.6 & 2.8 & 2.1 & $-1.6$ & $-3.7$ & $-4.5$\\
+Calaveras, CA (block 3) & 10.8 & 818 & 1.9 & 4.8 & 3.6 & $-1.7$ & $-4.3$ & $-2.4$\\
+Placer, CA (block 2) & 9.1 & 823 & 7.1 & 12.1 & 7.7 & $-0.7$ & $-4.8$ & $-13.6$\\
+Placer, CA (block 5) & 10.1 & 1,006 & 8.3 & 13.1 & 7.7 & 0.6 & 0.4 & 2.1\\
+Malheur, OR & 10.0 & 1,144 & 21.5 & 19.1 & 7.4 & 14.1 & 15.4 & 14.7\\
+Kittitas, WA & 11.4 & 786 & 26.3 & 23.5 & 12.1 & 14.2 & 17.8 & 21.3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No pair is bad (Table~\ref{tab:west}). The four pairs in the Sierra Nevada agree with the plots within 2~cm per year. The other two lie 14~cm per year above them, and with only the plots within 25~km Kittitas would cross the limit of 20. Without cells of mapped forest loss, a second run fixed in advance, there is still no bad pair. Tree tops are no closer to the plots than mean height: the mean difference over the four areas is $-0.3$~cm per year ($-3.3$ to 2.6). The warning sign flags none of the six, which is right, but it had nothing to find.
+
+Four areas cannot give a rate, and only 7\% of the 5,426 cells are deciduous or wetland forest. What these pairs do show is that the disagreement is not a property of every repeat survey. Few leafless trees would fit the pattern in the East, but these pairs do not test that explanation.
+
 \subsection{How firm are these results? (post hoc)}\label{sec:checks}
 The checks below were planned (\texttt{docs/protocols/posthoc\_review\_checks.md}) after all results were known, on regions and pairs that were already open. They change no verdict and are reported whichever way they came out (\texttt{reports/review\_checks}).
 
@@ -1120,7 +1146,7 @@ there is no independent server timestamp for the plan before fitting.
 \section{Limitations}\label{sec:limits}
 \begin{itemize}
 \item \textbf{A label flaw found after scoring.} The second survey of every region was resampled with bilinear interpolation before its height was taken (Section~\ref{sec:correction}). We corrected it for all scored tiles of the eight regions, but the early Maine and Illinois tests, the calibration study, the noise estimates and Sections~\ref{sec:v56} to~\ref{sec:diagnostics} use the registered label, and so did the choice of model settings in Section~\ref{sec:curve}. The correction moves mean change by 0.01 to 0.44~m, less than most effects reported here but not less than all of them.
-\item \textbf{The survey checks.} The label question of protocol v10 and the pair questions of protocol v12 were registered; the rest was planned after the Georgia score. The new pairs lie mostly in the Southeast, have 12 to 24 tiles each and share second surveys, so a single pair is uncertain (Section~\ref{sec:checks}). Seventeen of the 35 are in North Carolina, and no tropical or boreal forest was tested, so 54\% is not a rate for repeat LiDAR in general. The 95th percentile still carries part of the effect, no label we tried is safe with a bad pair, and the cause of the difference between the surveys is not identified. The inventory measures dominant trees on displaced plots over a wider area, so its agreement with a label is a check on size and not a calibration. In New York 421 of 12,344 locked cells had no measured change.
+\item \textbf{The survey checks.} The label question of protocol v10 and the pair questions of protocol v12 were registered; the rest was planned after the Georgia score. The new pairs lie mostly in the Southeast, have 12 to 24 tiles each and share second surveys, so a single pair is uncertain (Section~\ref{sec:checks}). Seventeen of the 35 are in North Carolina, and no tropical or boreal forest was tested, so 54\% is not a rate for repeat LiDAR in general. The six western pairs cover four areas, too few for a rate of their own, and hold few leafless trees. The 95th percentile still carries part of the effect, no label we tried is safe with a bad pair, and the cause of the difference between the surveys is not identified. The inventory measures dominant trees on displaced plots over a wider area, so its agreement with a label is a check on size and not a calibration. In New York 421 of 12,344 locked cells had no measured change.
 \item \textbf{North Carolina.} The region was found only after two of our own rules on its size were changed, before any height change was read. Its label overstates growth, 62 of 8,476 locked cells have no measured change, and the interval of 5.9~years is the shortest of all.
 \item \textbf{Georgia.} The region has 60 blocks, exactly the minimum. 445 of 16,252 locked cells have no measured change. Its interval of 9.94 years is longer than in any training region, and it was sampled more densely (300 tiles on a small footprint).
 \item \textbf{Retrospective population.} Screening uses fire perimeters and loss maps from after the forecast
@@ -1162,7 +1188,7 @@ gave WEAK gains in both regions and failed in Delmarva.
 (Sections~\ref{sec:posthoc-baselines} and~\ref{sec:v9}).
 
 \textbf{The label measured the surveys as well as the trees.} In Georgia the second survey reached the ground through leafless crowns far more often than the
-first, so mean height fell while tree tops barely moved and nearby plots grew. A registered test in New York found the same false loss, and North Carolina showed the reverse. In 35 further pairs mean height was more than 20~cm per year off the field plots in about half, and in more than a third once mapped forest loss is left out. Tree tops halve that error. The gap between the two labels points to a bad pair but misses a third of them, and we cannot name the cause.
+first, so mean height fell while tree tops barely moved and nearby plots grew. A registered test in New York found the same false loss, and North Carolina showed the reverse. In 35 further pairs mean height was more than 20~cm per year off the field plots in about half, and in more than a third once mapped forest loss is left out. Tree tops halve that error. In six western pairs mean height stayed within 20~cm per year of the plots, so the problem is common in the pairs we could check but not universal. The gap between the two labels points to a bad pair but misses a third of them, and we cannot name the cause.
 
 \textbf{Growth from field plots transfers.} A growth curve built from public inventory plots, with a small learned correction, beat no change and constant growth in a sealed test in North Carolina (Section~\ref{sec:v11}). An older model moved to the inventory level did slightly better there, so the field plots matter more than the form of the model. Alone, the curve beat no change by 0.57~m, constant growth by 0.20~m and a single local growth rate by 0.10~m over 35 new pairs (Section~\ref{sec:v12}).
 

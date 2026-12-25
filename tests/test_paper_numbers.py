@@ -132,6 +132,24 @@ def new_pair_claims():
     yield f"flagged {bad['bad_flagged']} of the {bad['bad']} bad pairs ({100 * bad['found']:.0f}\\%, 80\\% required) and passed {bad['good_passed']} of the {bad['good']} others"
 
 
+def western_claims():
+    """Protocol v13: the same rules in the western United States."""
+    west = load("protocol_v13/answers")
+    pairs, main = west["pairs"], west["main_set"]
+    errors = sorted(p["E"] for p in pairs)
+    assert (main["pairs"], main["bad_pairs"], main["groups"]) == (6, 0, 4)
+    assert max(map(abs, errors[:4])) < 2 and [round(e) for e in errors[4:]] == [14, 14]
+    yield "within 2\\,cm per year in four pairs and lay 14\\,cm above them in two"
+    beyond = [p["E_25km"] for p in pairs if abs(p["E_25km"]) > 20]
+    yield f"with only the plots within 25\\,km, one of these reaches {beyond[0]:.0f}"
+    assert len(beyond) == 1
+    low, high = main["tops_closer_ci95_groups"]
+    yield f"(mean gain ${main['tops_closer_mean_cm']:.1f}$, ${low:.1f}$ to {high:.1f})"
+    cells = sum(p["cells"] for p in pairs)
+    yield f"({cells:,} cells in four areas"
+    yield f"Only {100 * sum(p['leafless_cells'] for p in pairs) / cells:.0f}\\% of the cells are deciduous or wetland"
+
+
 def region_claims():
     """The sealed regions, with registered numbers and corrected labels."""
     nc = CLEAN["north_carolina"]["clean"]
@@ -165,9 +183,6 @@ def region_claims():
     low, high = (100 * v for v in p["ci95"])
     yield f"{p['n_plots']} hardwood plots within 100\\,km gained {100 * p['rate_m_per_year']:.1f}\\,cm per year ({low:.1f} to {high:.1f})"
 
-    without, with_georgia = (load(f"label_check/{f}")["regions"]["south_carolina"]["mean"]["gains"]["P2_vs_zero"] for f in ("without_georgia", "holdout"))  # fmt: skip
-    a, b = triple(without, 2), triple(with_georgia, 2)
-    yield f"from {a[0]}\\,m ({a[1]} to {a[2]}) into {b[0]}\\,m ({b[1]} to {b[2]})"
     moved = [m["0.137"] for m in load("label_check/shift_effect").values()]
     tops, mean = [-m["p95"] for m in moved], [m["mean"] for m in moved]
     yield f"lowers the upper canopy by {min(tops):.2f} to {max(tops):.2f}\\,m and raises mean height by {min(mean):.2f} to {max(mean):.2f}\\,m"
@@ -202,9 +217,17 @@ def review_claims():
     yield f"{checks['pairs']['pairs_by_state']['NC']} of the {PAIRS['pairs']} pairs in North Carolina"
 
 
-@pytest.mark.parametrize("sentence", [*new_pair_claims(), *region_claims(), *review_claims()])  # fmt: skip
+@pytest.mark.parametrize("sentence", [*new_pair_claims(), *western_claims(), *region_claims(), *review_claims()])  # fmt: skip
 def test_sentence_matches_the_result_files(sentence):
     assert sentence in TEXT
+
+
+def test_long_paper_georgia_as_training_data():
+    """What adding Georgia to the training regions does to South Carolina."""
+    without, with_georgia = (load(f"label_check/{f}")["regions"]["south_carolina"]["mean"]["gains"]["P2_vs_zero"] for f in ("without_georgia", "holdout"))  # fmt: skip
+    a, b = triple(without, 2), triple(with_georgia, 2)
+    assert f"was {a[0]}~m ({a[1]} to {a[2]}) when four regions" in LONG
+    assert f"${b[0].strip('$')}$~m (${b[1].strip('$')}$ to ${b[2].strip('$')}$)" in LONG
 
 
 def test_range_of_the_no_change_error():
