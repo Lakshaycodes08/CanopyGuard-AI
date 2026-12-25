@@ -99,6 +99,7 @@ tests/         offline tests, including checks of the numbers in the paper and i
 | What was fixed before scoring | [`docs/protocols/`](docs/protocols/README.md) |
 | The result behind a number | [`reports/`](reports/README.md) |
 | The script behind a result | [`scripts/`](scripts/README.md) |
+| How to follow a number of the paper by hand | [`docs/check_the_paper.md`](docs/check_the_paper.md) |
 
 ## Setup
 

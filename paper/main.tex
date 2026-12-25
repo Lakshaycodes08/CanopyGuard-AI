@@ -925,6 +925,76 @@ The mean distance from the plots was 24.1~cm per year for mean height and 11.7 f
 \paragraph{No cause can be named.}
 We compared the change in the share of pixels where first returns reach the ground with the change in six settings: flying height, pulse rate, energy, echoes per crown pulse, point density and scan angle. None has a rank correlation whose 99.2\% interval excludes zero. The largest is flying height (0.44, $-0.20$ to 0.83). A linear model of all six predicts left-out surveys worse than their mean does.
 
+\subsection{How firm are these results? (post hoc)}\label{sec:checks}
+The checks below were planned (\texttt{docs/protocols/posthoc\_review\_checks.md}) after all results were known, on regions and pairs that were already open. They change no verdict and are reported whichever way they came out (\texttt{reports/review\_checks}).
+
+\paragraph{The alignment.}
+All 1,711 scored tiles of the seven eastern regions were built three more times from the points: without moving the second survey, and with its recorded shift lengthened by 0.5~m in one direction and in the opposite one. Half a metre is about the largest shift we found. No verdict on the corrected label changes, no gain moves by more than 0.005~m, and the median rates move by at most 0.3~cm per year. Two halves of the tiles of a file give shifts that put the error of the recorded one at 0.09~m (median over 90 files, largest 0.48~m). In New York the shifts are about as large as their error, but this does not matter for the results. What did harm was the interpolation of the finished surface, not the size of the shift. Sonoma was not part of this check.
+
+\paragraph{Surfaces that did not change.}
+Roofs were found in the first survey of each eastern region, in developed land within 5~km of the scored tiles, 77 to 286 per region. Their median change lies between $-0.11$~m (New York) and 0.08~m (Georgia), and at least 93\% of the roofs in every region changed by less than half a metre. No height offset between two surveys comes near the disagreement with field plots, which reaches several metres. Roofs are flat, so the old interpolation leaves them almost as they were; they test the heights, not the alignment.
+
+A second test splits the flight lines of the second survey into two sets that saw the same trees in the same survey. In the three regions with more than 100 cells of tree height (South Carolina, Illinois and New York) the tree tops of the two sets differ by a median of at most 0.04~m when points are moved. The old step with a move of 0.25~m lowers them by 0.39 to 0.82~m. Mean height differs by at most 0.06~m with moved points and by up to 0.71~m with the old step at the recorded shift. In Delmarva, Georgia, Maine and North Carolina fewer than 100 cells were covered by both sets. There the two sets differ by much more in places, up to several metres in the ten cells of North Carolina, so those values say little.
+
+\paragraph{The field plots.}
+The 35 pairs have between 65 and 1,647 plots within 100~km. With plots within 50~km, 18 of the 30 pairs that keep 30 plots or more are bad, and within 150~km 19 of 35. Matching the plots to the forest types of the cells gives 17 of 34. One to three pairs change sides each time. If the tiles and the plots are both resampled, 8 pairs lie beyond 20~cm per year with their whole interval, 3 lie wholly within it, and the other 24 cannot be decided one by one. If every pair truly agreed with its plots, sampling error alone would make about 2 of the 35 bad.
+
+\paragraph{The limit and single pairs.}
+With a limit of 10, 15, 25 or 30~cm per year instead of 20, 29, 26, 17 or 11 pairs are bad. Leaving out one second survey at a time moves the share between 50 and 58\%, and one state between 44 and 61\%; it is lowest without North Carolina. The advantage of tree tops stays between 9.4 and 13.6~cm per year, and the gain of the growth curve over no change between 0.45 and 0.62~m.
+
+\paragraph{Reliable and unreliable pairs side by side.}
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Reliable and unreliable pairs of protocol v12, medians over pairs}\label{tab:sides}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \head{Reliable} & \multicolumn{2}{c}{Unreliable}\\
+\cmidrule(l){3-4}
+& & \head{Too little growth} & \head{Too much growth}\\
+\midrule
+Pairs & 16 & 14 & 5\\
+Mean height (cm per year) & 16.1 & $-3.1$ & 83.7\\
+Tree tops (cm per year) & 19.6 & 16.3 & 52.5\\
+Field plots (cm per year) & 27.3 & 27.1 & 37.7\\
+Low first returns, first survey (\%) & 13.5 & 12.0 & 30.4\\
+Low first returns, second survey (\%) & 11.5 & 20.9 & 7.4\\
+Change (percentage points) & $-1.7$ & 7.1 & $-22.1$\\
+Years between surveys & 7.8 & 9.2 & 5.9\\
+\bottomrule
+\end{tabular}
+\tablenote{Low first returns: share of 1~m pixels in leafless forest where the first return lies near the ground. The change is the median of the changes, not the difference of the medians. Source: \texttt{reports/review\_checks/compare\_pairs.json}.}
+\end{table}
+Field plots grew at about the same rate in both groups (Table~\ref{tab:sides}). What differs is how deep the two surveys saw. The more the share of low first returns rose, the further mean height fell short of the plots (rank correlation $-0.71$, $-0.92$ to $-0.38$; $-0.76$, $-0.91$ to $-0.48$ without mapped loss). Low pixels enter the mean, so part of this link is arithmetic, but the plots are independent of it. Season does not settle the matter: of 19 pairs known to be flown without leaves both times, 13 are bad.
+
+As a warning sign the change in low first returns separates bad pairs about as well as the gap between the labels (area under the ROC curve 0.84, 0.67 to 0.96, against 0.87, 0.73 to 0.98). Flying height does less well (0.71, 0.53 to 0.89), and point density and scan angle hardly at all (0.52 and 0.56). These values come from the pairs on which they were looked for. A new rule would need new pairs.
+
+\paragraph{One recipe for all methods.}
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Every method with the same error measures, on corrected labels}\label{tab:recipe}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+& \multicolumn{4}{c}{Eight regions: MAE as a share of no change} & \multicolumn{4}{c}{35 pairs, tree tops (m)}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+& \multicolumn{2}{c}{Mean height} & \multicolumn{2}{c}{Tree tops} & & & &\\
+Method & Reliable & Bad & Reliable & Bad & MAE & Median & RMSE & Bias\\
+\midrule
+No change & 1.00 & 1.00 & 1.00 & 1.00 & 4.33 & 2.82 & 6.32 & 0.20\\
+Constant growth & 0.98 & 1.14 & 0.87 & 0.99 & 3.97 & 2.12 & 6.40 & 1.27\\
+One plot rate & 0.93 & 1.05 & 0.85 & 0.90 & 3.86 & 1.78 & 6.56 & 2.07\\
+Growth curve & 0.88 & 1.04 & 0.80 & 0.89 & 3.76 & 1.70 & 6.47 & 1.97\\
+Pooled model, all other regions & 1.34 & 1.17 & 1.04 & 0.98 & --- & --- & --- & ---\\
+Pooled model, reliable pairs only & 1.02 & 1.12 & 0.97 & 0.94 & --- & --- & --- & ---\\
+\bottomrule
+\end{tabular}
+\tablenote{Regions are held out in turn; columns are means over the five reliable regions (Sonoma, Maine, Illinois, Delmarva, South Carolina) and the three bad ones. Sonoma is counted as reliable although it has too few plots for a check. Median: median absolute error. RMSE: root mean square error. Bias: predicted minus measured change. Sources: \texttt{compare\_models.json}, \texttt{pair\_errors.json}.}
+\end{table}
+\begin{figure}[ht]\centering\includegraphics[width=0.92\textwidth]{figs/fig_methods.pdf}\caption{Error of each method as a share of the error of no change when the region is held out, for both labels, on corrected labels. Left of the line the method beats no change. Post hoc.}\label{fig:methods}\end{figure}
+We also held out all eight regions in turn with a single recipe (Table~\ref{tab:recipe}, Fig.~\ref{fig:methods}). Trained on all other regions, the pooled model with the mean-height label is a third worse than no change in the reliable regions, because the three bad pairs are now part of its training data. Trained only on the reliable pairs it is level with no change (1.02 of its error), and with the tree-top label slightly better (0.97). The growth curve, which sees no LiDAR change, has the lowest mean error for both labels (0.88 and 0.80). It does not win everywhere: constant growth is better in Maine and Illinois, and no change in Sonoma.
+
+The ranking depends on the error measure. On the 35 pairs the curve has the lowest mean and median absolute error, but by root mean square error it is no better than no change (6.47 against 6.32~m; mean difference $-0.15$~m, $-0.30$ to 0.03). Cells that lost trees dominate that measure, and none of these methods foresees losses.
+
 \subsection{Terrain sensitivity (protocol v5, part A)}\label{sec:terrain}
 Recomputing terrain on a buffered grid changed no decision label and no point estimate by more than 0.002~m, so the registered results stand. Removing the four terrain predictors altogether, a post hoc column because truth was already open, triggered the pre-set reporting rule (a changed label or a move above 0.05~m) in three cases: Illinois v3 squared-error zero-shot, $-0.125$ to $-0.058$~m (FAIL both); Illinois v4 absolute-error zero-shot, $+0.072$ to $+0.125$~m (WEAK both); and Maine v4 absolute-error zero-shot, $+0.140$ (WEAK) to $+0.174$~m (0.103 to 0.246~m, above the pass bar). The last does not replace the registered WEAK. The Maine first-sample row is compared with the loss-free lock (amendment 1 to v5).
 
@@ -1050,7 +1120,7 @@ there is no independent server timestamp for the plan before fitting.
 \section{Limitations}\label{sec:limits}
 \begin{itemize}
 \item \textbf{A label flaw found after scoring.} The second survey of every region was resampled with bilinear interpolation before its height was taken (Section~\ref{sec:correction}). We corrected it for all scored tiles of the eight regions, but the early Maine and Illinois tests, the calibration study, the noise estimates and Sections~\ref{sec:v56} to~\ref{sec:diagnostics} use the registered label, and so did the choice of model settings in Section~\ref{sec:curve}. The correction moves mean change by 0.01 to 0.44~m, less than most effects reported here but not less than all of them.
-\item \textbf{The survey checks.} The label question of protocol v10 and the pair questions of protocol v12 were registered; the rest was planned after the Georgia score. The new pairs lie mostly in the Southeast, have 12 to 24 tiles each and share second surveys, so a single pair is uncertain. The 95th percentile still carries part of the effect, no label we tried is safe with a bad pair, and the cause of the difference between the surveys is not identified. The inventory measures dominant trees on displaced plots over a wider area, so its agreement with a label is a check on size and not a calibration. In New York 421 of 12,344 locked cells had no measured change.
+\item \textbf{The survey checks.} The label question of protocol v10 and the pair questions of protocol v12 were registered; the rest was planned after the Georgia score. The new pairs lie mostly in the Southeast, have 12 to 24 tiles each and share second surveys, so a single pair is uncertain (Section~\ref{sec:checks}). Seventeen of the 35 are in North Carolina, and no tropical or boreal forest was tested, so 54\% is not a rate for repeat LiDAR in general. The 95th percentile still carries part of the effect, no label we tried is safe with a bad pair, and the cause of the difference between the surveys is not identified. The inventory measures dominant trees on displaced plots over a wider area, so its agreement with a label is a check on size and not a calibration. In New York 421 of 12,344 locked cells had no measured change.
 \item \textbf{North Carolina.} The region was found only after two of our own rules on its size were changed, before any height change was read. Its label overstates growth, 62 of 8,476 locked cells have no measured change, and the interval of 5.9~years is the shortest of all.
 \item \textbf{Georgia.} The region has 60 blocks, exactly the minimum. 445 of 16,252 locked cells have no measured change. Its interval of 9.94 years is longer than in any training region, and it was sampled more densely (300 tiles on a small footprint).
 \item \textbf{Retrospective population.} Screening uses fire perimeters and loss maps from after the forecast
