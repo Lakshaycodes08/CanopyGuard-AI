@@ -40,6 +40,8 @@ Models B and C make New York and North Carolina a different test from the first 
 | New York | -1.09 | FAIL |
 | North Carolina | 0.86 | PASS |
 
+Lock and score times of these five predictions are in [lock_record.md](lock_record.md).
+
 The five tests are a sequence, not five independent replications. Three passes in five is not a success rate.
 
 ## The shift in New York
