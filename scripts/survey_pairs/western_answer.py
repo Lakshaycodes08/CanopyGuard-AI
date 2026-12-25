@@ -50,7 +50,10 @@ def row(name, rec, sealed, rng):
     # interval of E from resampling tiles with P held fixed
     parts = [g.to_numpy() for _, g in m.groupby(sealed["tile_id"])]
     draws = [
-        np.median(np.concatenate([parts[i] for i in rng.integers(0, len(parts), len(parts))])) - r["P"]
+        np.median(
+            np.concatenate([parts[i] for i in rng.integers(0, len(parts), len(parts))])
+        )
+        - r["P"]
         for _ in range(1000)
     ]
     r["E_ci95"] = np.percentile(draws, (2.5, 97.5)).tolist()
@@ -84,7 +87,10 @@ def main(work, lock_path, dest):
         raise SystemExit(f"{dest} exists; the questions are answered once")
     lock = json.loads(Path(lock_path).read_text())
     for name, rec in lock["pairs"].items():
-        if A.R.C.sha256_file(work / "sealed" / f"{name}.parquet") != rec["sealed_sha256"]:
+        if (
+            A.R.C.sha256_file(work / "sealed" / f"{name}.parquet")
+            != rec["sealed_sha256"]
+        ):
             raise SystemExit(f"the sealed file of {name} has changed")
     rng = np.random.default_rng(A.SEED)
     rows = []
@@ -97,7 +103,9 @@ def main(work, lock_path, dest):
     t = pd.DataFrame(rows)
     t["group"] = group_of(list(zip(t["first"], t["second"], strict=True)))
     out = {
-        "main_set": summary(t[t["main_set"]].reset_index(drop=True)) if t["main_set"].any() else None,
+        "main_set": summary(t[t["main_set"]].reset_index(drop=True))
+        if t["main_set"].any()
+        else None,
         "all_pairs": summary(t),
         "pairs": json.loads(t.to_json(orient="records")),
     }

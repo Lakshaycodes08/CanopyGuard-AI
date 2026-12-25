@@ -55,7 +55,16 @@ def main(work, dest):
     R.S.write(dest, out)
     print({k: v for k, v in out.items() if k != "pairs"})
     for k, r in records.items():
-        print(k, r["tiles"], r["cells"], r["enough"], r["main_set"], r["plots"]["same_years_100km"], r["plots"]["same_years_50km"], r["plots"]["same_years_25km"])
+        print(
+            k,
+            r["tiles"],
+            r["cells"],
+            r["enough"],
+            r["main_set"],
+            r["plots"]["same_years_100km"],
+            r["plots"]["same_years_50km"],
+            r["plots"]["same_years_25km"],
+        )
 
 
 if __name__ == "__main__":

@@ -29,7 +29,9 @@ def main(work, lock_path, dest):
             continue
         sealed = pd.read_parquet(work / "sealed" / f"{name}.parquet")
         first, last = (int(y) for y in rec["years"])
-        clean = X.hansen_clean(sealed["x"].to_numpy(), sealed["y"].to_numpy(), rec["epsg"], first, last)
+        clean = X.hansen_clean(
+            sealed["x"].to_numpy(), sealed["y"].to_numpy(), rec["epsg"], first, last
+        )
         if clean.sum() < MIN_CELLS:
             print(name, "too few cells left", int(clean.sum()))
             continue
@@ -43,7 +45,21 @@ def main(work, lock_path, dest):
     out = {"all_pairs": W.summary(t), "pairs": json.loads(t.to_json(orient="records"))}
     W.A.R.S.write(dest, out)
     for r in out["pairs"]:
-        print(r["pair"][:50], "loss", round(r["loss_share"], 2), "cells", r["cells"], "M", round(r["M"]), "T", round(r["T"]), "E", round(r["E"]), "bad", r["bad"])
+        print(
+            r["pair"][:50],
+            "loss",
+            round(r["loss_share"], 2),
+            "cells",
+            r["cells"],
+            "M",
+            round(r["M"]),
+            "T",
+            round(r["T"]),
+            "E",
+            round(r["E"]),
+            "bad",
+            r["bad"],
+        )
 
 
 if __name__ == "__main__":
