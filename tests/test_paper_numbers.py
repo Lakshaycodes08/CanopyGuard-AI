@@ -69,9 +69,14 @@ def table_rows():
 
 @pytest.mark.parametrize("row", list(table_rows()), ids=lambda r: r[0])
 def test_table_of_registered_tests(row):
-    name, cells, mae, gain, clean, against_constant = row
+    name, _, mae, gain, clean, against_constant = row
     line = re.search(rf"\\(?:mid|top|bottom)?(?:rule)? ?{re.escape(name)}\*?.*?\\\\", TEXT)[0]  # fmt: skip
-    assert f"& {cells:,} & {num(mae['zero'], 2)} & {cell(gain)} & {gain['decision'][:5]}" in line  # fmt: skip
+    region = {"N. Carolina": "north_carolina", "New York": "newyork", "S. Carolina": "south_carolina"}.get(name, name.lower())  # fmt: skip
+    error = "---"
+    if region in RATES:
+        r = RATES[region]
+        error = f"${100 * (r['rate_mean']['median'] - r['plots']['all']):+.0f}$"
+    assert f"& {error} & {num(mae['zero'], 2)} & {cell(gain)} & {gain['decision'][:5]}" in line  # fmt: skip
     after = "---" if clean is None else cell(clean)
     assert f"& {after} & {cell(against_constant)}" in line
 
@@ -87,7 +92,7 @@ def test_table_of_rates(region):
         r["hardwood"]["mean"],
         r["hardwood"]["tops"],
     ]
-    assert " & ".join(num(100 * r, 1) for r in rates) in TEXT
+    assert " & ".join(num(100 * r, 1) for r in rates) in LONG
 
 
 def cm(result):
@@ -107,30 +112,30 @@ def new_pair_claims():
     yield f"beat no change by {zero[0]}\\,m (95\\% interval {zero[1]} to {zero[2]}), constant growth by {const[0]}\\,m ({const[1]} to {const[2]}) and the median rate of the nearest plots by {plots[0]}\\,m ({plots[1]} to {plots[2]})"
     yield f"It beat no change by {zero[0]}\\,m ({zero[1]} to {zero[2]}; better in {all35[0]['pairs_better']} of the {PAIRS['pairs']} pairs), constant growth by {const[0]}\\,m ({const[1]} to {const[2]}; {all35[1]['pairs_better']} pairs) and the median rate of the plots within 100\\,km by {plots[0]}\\,m ({plots[1]} to {plots[2]}; {all35[2]['pairs_better']} pairs)"
     mae = MODELS["all"]["mae"]
-    yield f"The MAE is still {mae['CURVE']:.2f}\\,m, against {mae['zero']:.2f}\\,m for no change"
-    for some, words in ((unflagged, "pairs that are not flagged"), (no_loss, "post hoc, in cells without mapped forest loss~\\cite{hansen2013}")):  # fmt: skip
+    yield f"the MAE is {mae['CURVE']:.2f}\\,m, against {mae['zero']:.2f}\\,m for no change"
+    for some, words in ((unflagged, "pairs that are not flagged"), (no_loss, "post hoc, in cells without mapped forest loss")):  # fmt: skip
         a, b, c = (f"{g['gain_m']:.2f}" for g in some)
         yield f"{words} ({a}, {b} and {c}\\,m)"
     bad = PAIRS["flag_G"]
     low, high = (100 * v for v in PAIRS["bad_share_ci95"])
     yield f"In {bad['bad']} of the {PAIRS['pairs']} pairs, {100 * PAIRS['bad_share']:.0f}\\% ({low:.0f} to {high:.0f})"
-    yield f"without cells of mapped loss {NO_LOSS['surveys']['flag_G']['bad']} pairs remain"
+    yield f"without cells of mapped loss~\\cite{{hansen2013}} {NO_LOSS['surveys']['flag_G']['bad']} pairs remain"
+    yield f"in {bad['bad']} of {PAIRS['pairs']} further survey pairs, {NO_LOSS['surveys']['flag_G']['bad']} once mapped forest loss is left out"
     low, high = PAIRS["tree_tops_closer_ci95"]
     yield f"was {PAIRS['mean_distance_T_P']:.1f}\\,cm per year against {PAIRS['mean_distance_M_P']:.1f}, a gain of {PAIRS['tree_tops_closer_cm']:.1f} ({low:.1f} to {high:.1f})"
     low, high = PAIRS["spearman_G_E_ci95"]
-    yield f"(rank correlation {PAIRS['spearman_G_E']:.2f}, {low:.2f} to {high:.2f}; Fig."
+    yield f"(rank correlation {PAIRS['spearman_G_E']:.2f}, {low:.2f} to {high:.2f})"
     yield f"flagged {bad['bad_flagged']} of the {bad['bad']} bad pairs ({100 * bad['found']:.0f}\\%, 80\\% required) and passed {bad['good_passed']} of the {bad['good']} others"
 
 
 def region_claims():
     """The sealed regions, with registered numbers and corrected labels."""
     nc = CLEAN["north_carolina"]["clean"]
-    a, b = triple(nc["INV_vs_no_change"], 2), triple(nc["NEW_vs_INV"], 2)
-    yield f"already gains {a[0]}\\,m ({a[1]} to {a[2]}), and the model adds {b[0]}\\,m ({b[1]} to {b[2]})"
     lost = nc["secondary_holm"]["NEW_vs_P2_INV"]
     yield f"by {-lost['improvement_m']:.2f}\\,m ({-lost['ci95_hi']:.2f} to {-lost['ci95_lo']:.2f})"
-    g, k = (triple(nc["excess_removed"][n], 2) for n in ("NEW_zero", "NEW_CONST"))
-    yield f"excess over the plots, {nc['excess_over_plots_m']:.2f}\\,m, the two gains are {g[0]} ({g[1]} to {g[2]}) and {k[0]}\\,m ({k[1]} to {k[2]})"
+    g = triple(nc["excess_removed"]["NEW_zero"], 2)
+    won = V11["H1_NEW_vs_no_change"]["improvement_m"]
+    yield f"gain of {won:.2f}\\,m, but with the excess growth taken out of the label the gain is {g[0]}\\,m ({g[1]} to {g[2]})"
     r = RATES["north_carolina"]
     yield f"rose by {100 * r['rate_mean']['median']:.0f}\\,cm per year and tree tops by {100 * r['rate_p95']['median']:.0f}, against {100 * r['plots']['all']:.0f} in the plots"
     retry = load("label_check/model_checks")["regions"]
@@ -139,20 +144,19 @@ def region_claims():
     assert retry["sonoma"]["final_vs"]["no_change"]["ci95"][1] < 0
     lost = {r for r, v in retry.items() if v["final_vs"]["CONST"]["ci95"][1] < 0}
     assert lost == {"maine", "illinois"}
-    yield f"by {gains['newyork']['gain_m']:.2f}\\,m in New York to {gains['delmarva']['gain_m']:.2f}\\,m in Delmarva"
 
+    r = RATES["georgia"]
+    yield f"loss of {-100 * r['rate_mean']['median']:.1f}\\,cm per year. Field plots of the same years grew by {100 * r['plots']['all']:.1f}\\,cm per year"
     d = cm(V10["H1_label"]["closer_by"])
-    e = cm(CLEAN["newyork"]["clean"]["H1_label"]["closer_by"])
-    yield f"by {d[0]}\\,cm per year as scored ({d[1]} to {d[2]}) and by {e[0]}\\,cm with the corrected label ({e[1]} to {e[2]})"
+    yield f"by {d[0]}\\,cm per year as scored ({d[1]} to {d[2]})"
     lost = V10["H2_P2_INV_vs_no_change"]
-    yield f"lost to no change by {-lost['improvement_m']:.3f}\\,m ({-lost['ci95_hi']:.3f} to {-lost['ci95_lo']:.3f})"
+    yield f"The model still failed, by {-lost['improvement_m']:.3f}\\,m ({-lost['ci95_hi']:.3f} to {-lost['ci95_lo']:.3f})"
     raw = load("protocol_v10/survey_check")["points"]["cells"]["deciduous"]
-    yield f"{100 * raw['first_low_a']:.0f}\\% of first-return pixels in deciduous cells lay below 2\\,m in 2016 and {100 * raw['first_low_b']:.0f}\\% in 2022"
+    yield f"from {100 * raw['first_low_a']:.0f}\\% to {100 * raw['first_low_b']:.0f}\\%"
     raw = load("survey_effect/points_georgia")["cells"]["deciduous"]
     yield f"{100 * raw['first_low_a']:.0f}\\% of the 1\\,m pixels hit by a first return lay below 2\\,m in 2010 and {100 * raw['first_low_b']:.0f}\\% in 2020"
-    yield f"same drop (${raw['first_dmean']:.1f}$\\,m)"
     dec = CELLS["georgia"]["by_cover"]["deciduous"]
-    yield f"fell by {-dec['change_mean']:.1f}\\,m (median over cells), but the 99th percentile rose by {dec['change_p99']:.1f}\\,m"
+    yield f"fell by {-dec['change_mean']:.1f}\\,m but the 99th percentile rose by {dec['change_p99']:.1f}\\,m"
     p = load("survey_effect/inventory_same_years")["georgia"]["hardwood"]
     low, high = (100 * v for v in p["ci95"])
     yield f"{p['n_plots']} hardwood plots within 100\\,km gained {100 * p['rate_m_per_year']:.1f}\\,cm per year ({low:.1f} to {high:.1f})"
@@ -166,9 +170,8 @@ def region_claims():
 
     first = load("maine_protocol/maine_protocol_v1_results")["populations"]
     first = first["primary_unscreened"]["secondary_pairwise_unadjusted_apply_holm_when_reporting"]["lgbm_B"]["B0_nochange"]  # fmt: skip
-    yield f"(best ${first['improvement_m']:.3f}$\\,m, ${first['ci95_lo']:.3f}$ to {first['ci95_hi']:.3f})"
     second, illinois = (load(f"maine_protocol/{f}")["populations"]["primary_unscreened"]["primary_comparison"] for f in ("maine_confirmatory_v2_results", "illinois_v3_results"))  # fmt: skip
-    yield f"gained {second['improvement_m']:.3f}\\,m ({second['ci95'][0]:.3f} to {second['ci95'][1]:.3f}; {second['decision']}), and in Illinois it lost {-illinois['improvement_m']:.3f}\\,m ({illinois['decision']})"
+    yield f"(${first['improvement_m']:.3f}$ and {second['improvement_m']:.3f}\\,m in Maine, ${illinois['improvement_m']:.3f}$\\,m in Illinois)"
 
 
 @pytest.mark.parametrize("sentence", [*new_pair_claims(), *region_claims()])
@@ -178,6 +181,13 @@ def test_sentence_matches_the_result_files(sentence):
 
 def test_gains_of_the_curve_lie_above_zero():
     assert all(g["ci95"][0] > 0 for some in curve_gains() for g in some)
+
+
+def test_both_labels_stay_near_the_plots_in_the_four_sound_regions():
+    for region in ("south_carolina", "delmarva", "illinois", "maine"):
+        r = RATES[region]
+        for label in ("rate_mean", "rate_p95"):
+            assert abs(r[label]["median"] - r["plots"]["all"]) < 0.10
 
 
 def test_tree_tops_are_reliably_closer_only_where_the_text_says_so():
