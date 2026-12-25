@@ -103,6 +103,7 @@ tests/         offline tests, including checks of the numbers in the paper and i
 
 | To find | Look in |
 |---|---|
+| A guide for reviewers: folders, tests, a live demo, common questions | [`docs/reviewer_guide.md`](docs/reviewer_guide.md) |
 | A short summary of every test | [`docs/START_HERE.md`](docs/START_HERE.md) |
 | What was fixed before scoring | [`docs/protocols/`](docs/protocols/README.md) |
 | Training regions, model and hashes of every regional test | [`docs/protocols/model_versions.md`](docs/protocols/model_versions.md) |
