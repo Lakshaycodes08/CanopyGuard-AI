@@ -13,7 +13,7 @@ Open the result file, find the value, tick the line.
 
 | In the paper | Result file in `reports/` | Script |
 |---|---|---|
-| Table I, registered gain and verdict: N. Carolina | `protocol_v11/v11_results.json` | `maine_protocol/v11_score.py` |
+| Table I, locked gain and verdict: N. Carolina | `protocol_v11/v11_results.json` | `maine_protocol/v11_score.py` |
 | New York | `protocol_v10/v10_results.json` | `maine_protocol/v10_score.py` |
 | Georgia | `protocol_v9/v9_results.json` | `maine_protocol/v9_score.py` |
 | S. Carolina | `protocol_v7/v7_results.json` | `maine_protocol/score_locked.py` |

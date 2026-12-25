@@ -16,6 +16,8 @@ For readers who want to check that predictions came before results. Each lock fi
 
 The commits show the order of lock and result. They cannot prove that nobody opened the data earlier; for that the reader has our word and the scripts, which refuse to score when a hash differs.
 
+"Locked" means committed to this repository, not registered in a public registry. Training regions, models and hashes of every test are in [model_versions.md](model_versions.md).
+
 ## How scored regions influenced later work
 A region was open once it had been scored. No region influenced its own test, but later tests did learn from earlier ones:
 
