@@ -69,7 +69,7 @@ def table_rows():
     names = {"south_carolina": "S. Carolina", "delmarva": "Delmarva", "illinois": "Illinois", "maine": "Maine", "sonoma": "Sonoma"}  # fmt: skip
     for region, name in names.items():
         p, f = ph[region], frozen[region]
-        clean = CLEAN[region]["clean"]["P2_vs_no_change"] if region in CLEAN else None
+        clean = CLEAN[region]["clean"]["P2_vs_no_change"]
         yield name, f["n_cells"], p["mae_m"], f, clean, p["P2_vs_CONST"]
 
 
@@ -82,9 +82,9 @@ def test_table_of_registered_tests(row):
     if region in RATES:
         r = RATES[region]
         error = f"${100 * (r['rate_mean']['median'] - r['plots']['all']):+.0f}$"
-    assert f"& {error} & {cell(gain)} & {gain['decision'][:5]}" in line  # fmt: skip
-    after = "---" if clean is None else cell(clean)
-    assert f"& {after} & {cell(against_constant)}" in line
+    both = f"{cell(gain)} & {gain['decision'][:5]} & {cell(clean)} & {clean['decision'][:5]}"  # fmt: skip
+    assert f"& {error} & {both}" in line.replace("UNDER.", "UNDER")
+    assert f"& {cell(against_constant)}" in line
 
 
 @pytest.mark.parametrize("region", ORDER)
@@ -141,8 +141,11 @@ def western_claims():
     assert max(map(abs, errors[:4])) < 2 and [round(e) for e in errors[4:]] == [14, 14]
     yield "within 2\\,cm per year in four pairs and lay 14\\,cm above them in two"
     beyond = [p["E_25km"] for p in pairs if abs(p["E_25km"]) > 20]
-    yield f"with only the plots within 25\\,km, one of these reaches {beyond[0]:.0f}"
+    yield f"one of which reaches {beyond[0]:.0f} with only the plots within 25\\,km"
     assert len(beyond) == 1
+    outside = [p for p in pairs if "Placer" not in p["pair"]]
+    assert len(outside) == 4 and all(abs(p["E"]) < 20 for p in outside)
+    yield "none of six pairs is bad, and none of the four outside Placer County"
     low, high = main["tops_closer_ci95_groups"]
     yield f"(mean gain ${main['tops_closer_mean_cm']:.1f}$, ${low:.1f}$ to {high:.1f})"
     cells = sum(p["cells"] for p in pairs)
@@ -156,8 +159,8 @@ def region_claims():
     lost = nc["secondary_holm"]["NEW_vs_P2_INV"]
     yield f"by {-lost['improvement_m']:.2f}\\,m ({-lost['ci95_hi']:.2f} to {-lost['ci95_lo']:.2f})"
     g = triple(nc["excess_removed"]["NEW_zero"], 2)
-    won = V11["H1_NEW_vs_no_change"]["improvement_m"]
-    yield f"gain of {won:.2f}\\,m, but with the excess growth taken out of the label the gain is {g[0]}\\,m ({g[1]} to {g[2]})"
+    won = [k["H1_NEW_vs_no_change"]["improvement_m"] for k in (V11, nc)]
+    yield f"on both labels ({won[0]:.2f} and {won[1]:.2f}\\,m), but with the excess growth taken out of the label the gain is {g[0]}\\,m ({g[1]} to {g[2]})"
     r = RATES["north_carolina"]
     yield f"rose by {100 * r['rate_mean']['median']:.0f}\\,cm per year and the upper canopy by {100 * r['rate_p95']['median']:.0f}, against {100 * r['plots']['all']:.0f} in the plots"
     retry = load("label_check/model_checks")["regions"]
@@ -172,20 +175,15 @@ def region_claims():
     d = cm(V10["H1_label"]["closer_by"])
     yield f"by {d[0]}\\,cm per year as scored ({d[1]} to {d[2]})"
     lost = V10["H2_P2_INV_vs_no_change"]
-    yield f"The model still failed, by {-lost['improvement_m']:.3f}\\,m ({-lost['ci95_hi']:.3f} to {-lost['ci95_lo']:.3f})"
+    after = CLEAN["newyork"]["clean"]["H2_P2_INV_vs_no_change"]
+    a = triple(after, 2)
+    yield f"The model failed as registered, by {-lost['improvement_m']:.3f}\\,m ({-lost['ci95_hi']:.3f} to {-lost['ci95_lo']:.3f}); on the corrected label it would be {after['decision']}, with a gain of {a[0]}\\,m ({a[1]} to {a[2]})"
     raw = load("protocol_v10/survey_check")["points"]["cells"]["deciduous"]
     yield f"from {100 * raw['first_low_a']:.0f}\\% to {100 * raw['first_low_b']:.0f}\\%"
     raw = load("survey_effect/points_georgia")["cells"]["deciduous"]
     yield f"{100 * raw['first_low_a']:.0f}\\% of the 1\\,m pixels hit by a first return lay below 2\\,m in 2010 and {100 * raw['first_low_b']:.0f}\\% in 2020"
     dec = CELLS["georgia"]["by_cover"]["deciduous"]
     yield f"fell by {-dec['change_mean']:.1f}\\,m but the 99th percentile rose by {dec['change_p99']:.1f}\\,m"
-    p = load("survey_effect/inventory_same_years")["georgia"]["hardwood"]
-    low, high = (100 * v for v in p["ci95"])
-    yield f"{p['n_plots']} hardwood plots within 100\\,km gained {100 * p['rate_m_per_year']:.1f}\\,cm per year ({low:.1f} to {high:.1f})"
-
-    moved = [m["0.137"] for m in load("label_check/shift_effect").values()]
-    tops, mean = [-m["p95"] for m in moved], [m["mean"] for m in moved]
-    yield f"lowers the upper canopy by {min(tops):.2f} to {max(tops):.2f}\\,m and raises mean height by {min(mean):.2f} to {max(mean):.2f}\\,m"
 
     first = load("maine_protocol/maine_protocol_v1_results")["populations"]
     first = first["primary_unscreened"]["secondary_pairwise_unadjusted_apply_holm_when_reporting"]["lgbm_B"]["B0_nochange"]  # fmt: skip
@@ -207,17 +205,56 @@ def review_claims():
     yield f"{a['bad']} of {a['pairs']} and {b['bad']} of {b['pairs']} pairs are bad; with plots matched to the forest types of the pair, {c['bad']} of {c['pairs']}"
     n = [limits[str(k)]["bad"] for k in (10, 15, 25, 30)]
     yield f"{n[0]}, {n[1]}, {n[2]} or {n[3]} pairs are bad"
-    state = checks["pairs"]["left_out"]["one state"]["bad_share"]
-    yield f"one state at a time gives {100 * state['min']['value']:.0f} to {100 * state['max']['value']:.0f}\\%"
-    yield f"{near['whole_interval_beyond_limit']} pairs lie wholly beyond 20\\,cm and {near['whole_interval_within_limit']} wholly within it. Sampling error alone would make about {near['expected_bad_if_all_pairs_agreed']:.0f} of the {PAIRS['pairs']} pairs bad"
-    roofs = [r["roofs"] for r in load("review_checks/unchanged")["roofs"].values()]
-    yield f"On {min(roofs)} to {max(roofs)} roofs in each of these regions"
+    yield f"Sampling error alone would make about {near['expected_bad_if_all_pairs_agreed']:.0f} pairs bad"
+    state = {k: f"{v['bad']} of {v['pairs']}" for k, v in checks["pairs"]["by_state"].items()}  # fmt: skip
+    rest = [checks["pairs"]["by_state"][k] for k in ("SC", "MI", "WI")]
+    assert len(state) == 7 and sum(r["bad"] for r in rest) == 0
+    yield f"{state['NC']} in North Carolina, {state['GA']} in Georgia, {state['VA']} in Virginia, {state['AL']} in Alabama, and none of {sum(r['pairs'] for r in rest)} elsewhere"
     fewest, _, most = near["plots_within_100km"]
     yield f"{fewest} to {most:,} for each new pair"
     yield f"{checks['pairs']['pairs_by_state']['NC']} of the {PAIRS['pairs']} pairs in North Carolina"
 
 
-@pytest.mark.parametrize("sentence", [*new_pair_claims(), *western_claims(), *region_claims(), *review_claims()])  # fmt: skip
+def same_trees_claims():
+    """Moved points against moved surfaces where nothing changed (post hoc)."""
+    r = load("review_checks/raster_or_points")["all"]
+    raster, points = r["recorded"]["raster"], r["recorded"]["points"]
+    yield f"({r['tiles']} tiles, {r['cells']:,} cells, post hoc)"
+    yield f"was {points['p95']['mae']:.2f}\\,m with moved points and {raster['p95']['mae']:.2f}\\,m with moved surfaces, for mean height {points['mean']['mae']:.2f} and {raster['mean']['mae']:.2f}\\,m"
+    yield f"{-raster['p95']['bias']:.2f}\\,m too low and mean height {raster['mean']['bias']:.2f}\\,m too high, and lost {100 * raster['pixels']['beside a gap']['lost']:.0f}\\% of the canopy pixels beside gaps"
+    better = -r["recorded"]["extra_pixel_mae_of_raster, all"]["value"]
+    yield f"At single pixels moved surfaces were {better:.2f}\\,m better"
+
+
+def test_long_paper_table_of_moved_points_and_surfaces():
+    names = {"left": "Left displaced", "raster": "Moved surface (first method)", "points": "Moved points (corrected method)", "points_off": "Moved points, 10 cm off"}  # fmt: skip
+    ways = load("review_checks/raster_or_points")["all"]
+    for shift in ("recorded", "quarter"):
+        for way, name in names.items():
+            w = ways[shift][way]
+            values = [num(w[m][q], 2) for m in ("mean", "p95") for q in ("bias", "mae", "rmse")]  # fmt: skip
+            assert f"{name} & {' & '.join(values).replace('$-0.00$', '0.00')}" in LONG
+
+
+def test_long_paper_roofs_and_states():
+    roofs = [r["roofs"] for r in load("review_checks/unchanged")["roofs"].values()]
+    assert f"{min(roofs)} to {max(roofs)} per region" in LONG
+    pairs = load("review_checks/pairs")
+    state = pairs["left_out"]["one state"]["bad_share"]
+    assert (
+        f"one state between {100 * state['min']['value']:.0f} and {100 * state['max']['value']:.0f}\\%"
+        in LONG
+    )
+    n = {k: (v["bad"], v["pairs"]) for k, v in pairs["by_state"].items()}
+    assert (
+        f"{n['NC'][0]} of {n['NC'][1]} in North Carolina, {n['GA'][0]} of {n['GA'][1]} in Georgia"
+        in LONG
+    )
+    much = {k: v["too_much_growth"] for k, v in pairs["by_state"].items()}
+    assert much["NC"] == sum(much.values()) == 5
+
+
+@pytest.mark.parametrize("sentence", [*new_pair_claims(), *western_claims(), *region_claims(), *review_claims(), *same_trees_claims()])  # fmt: skip
 def test_sentence_matches_the_result_files(sentence):
     assert sentence in TEXT
 

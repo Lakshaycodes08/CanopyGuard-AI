@@ -45,3 +45,11 @@ For every region: scored cells, tiles and 5 km blocks. For every model and basel
 4. Limit: 29, 26, 17 and 11 bad pairs at 10, 15, 25 and 30 cm per year. One state left out: 44 to 61%.
 5. Warning signs: the change in low first returns does about as well as the gap between the labels (0.84 against 0.87). No new rule is made from this.
 6. Errors: the growth curve has the lowest mean and median absolute error on the 35 pairs, but not a lower root mean square error than no change.
+
+## Correction (2026-12-25, later the same day)
+The script of item 2 had a sign error in the "one forest, one day" part: before the old interpolation brought the second set back, the script moved it by the shift in the wrong direction. `scripts/review_checks/unchanged.py` is fixed and was run again. The points results are the same. The old step changed a little: at the recorded shift mean height differs by up to 0.60 m (0.71 before), and with 0.25 m the tree tops fall by 0.38 to 0.83 m (0.39 to 0.82 before). No label, score or number of the IGARSS paper used that part. A larger test of the same question is in `posthoc_raster_or_points.md`.
+
+`pairs.json` now also counts the bad pairs by state.
+
+## What had been seen of the western pairs before protocol v13
+A second review asked whether the Placer County pairs were unseen. They were not all unseen. On 2026-12-11 the search for a second region had computed canopy height change for Placer 2012 against Sierra Nevada 2 (12 tiles, median 0.35 m in 9.1 years) and rejected it as a test region. It had not been compared with field plots. The other Placer pair shares the first survey and had not been opened. The limit of 500 km2 was set after the overlap areas of all western pairs were known and before any height was read. No height or change of the Calaveras, Malheur and Kittitas pairs had been seen. Without Placer four pairs in three areas remain (3,597 cells) and none is bad.

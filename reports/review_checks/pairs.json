@@ -278,6 +278,43 @@
   "MI": 1,
   "WI": 1
  },
+ "by_state": {
+  "NC": {
+   "pairs": 17,
+   "bad": 11,
+   "too_much_growth": 5
+  },
+  "GA": {
+   "pairs": 7,
+   "bad": 5,
+   "too_much_growth": 0
+  },
+  "SC": {
+   "pairs": 4,
+   "bad": 0,
+   "too_much_growth": 0
+  },
+  "AL": {
+   "pairs": 3,
+   "bad": 1,
+   "too_much_growth": 0
+  },
+  "VA": {
+   "pairs": 2,
+   "bad": 2,
+   "too_much_growth": 0
+  },
+  "MI": {
+   "pairs": 1,
+   "bad": 0,
+   "too_much_growth": 0
+  },
+  "WI": {
+   "pairs": 1,
+   "bad": 0,
+   "too_much_growth": 0
+  }
+ },
  "warning_signs": {
   "gap between the labels": {
    "pairs": 35,
