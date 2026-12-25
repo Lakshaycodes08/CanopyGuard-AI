@@ -32,3 +32,16 @@ For the 35 pairs, how well each quantity separates bad pairs from the others (ar
 
 ## 6. Sample sizes and errors
 For every region: scored cells, tiles and 5 km blocks. For every model and baseline, on the corrected label: mean and median absolute error, root mean square error, 90th percentile of the absolute error and mean error.
+
+## Additions (2026-12-25, after items 3, 4 and 5 had been read)
+- A second, longer review arrived. It asks for one table with the same error measures for every method. All eight regions are therefore held out in turn by one recipe: no change, constant growth, one plot rate, the growth curve, the pooled model trained on all other regions, and the pooled model trained only on regions whose surveys agree with field plots. Both labels are scored.
+- It asks for a side by side comparison of reliable and unreliable pairs: low first returns, both height changes, plot growth and season, for the 35 pairs and the seven eastern regions.
+- The number of pairs that sampling error alone would push over the limit is estimated from the intervals of item 3.
+
+## Results (2026-12-25)
+1. Alignment: no verdict on the corrected label changes, no gain moves by more than 0.005 m, no median rate by more than 0.3 cm per year. The recorded shift has an error of 0.09 m (median of 90 files). Two tile files hold no scored cell and give no table.
+2. Unchanged surfaces: roofs differ by -0.11 to +0.08 m between the surveys. One forest seen twice by the same survey: tree tops within 0.04 m where more than 100 cells were covered; the other four regions have too few cells to say much.
+3. Field plots: 18 of 30 pairs are bad at 50 km, 19 of 35 at 150 km, 17 of 34 with forest types matched. 8 pairs lie wholly beyond the limit and 3 wholly within it.
+4. Limit: 29, 26, 17 and 11 bad pairs at 10, 15, 25 and 30 cm per year. One state left out: 44 to 61%.
+5. Warning signs: the change in low first returns does about as well as the gap between the labels (0.84 against 0.87). No new rule is made from this.
+6. Errors: the growth curve has the lowest mean and median absolute error on the 35 pairs, but not a lower root mean square error than no change.

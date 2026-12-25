@@ -1,0 +1,633 @@
+{
+ "all": {
+  "pairs": 35,
+  "bad_share": 0.5428571428571428,
+  "tree_tops_closer_cm": 12.408123035751428,
+  "gain over no change": 0.5674076051142856,
+  "gain over constant": 0.20480686111999993,
+  "gain over one plot rate": 0.09856053034571437
+ },
+ "by_limit": {
+  "10": {
+   "bad": 29,
+   "share": 0.8285714285714286,
+   "ci95": [
+    0.7142857142857143,
+    0.9333870967741927
+   ],
+   "bad_at_tree_tops": 17,
+   "warning_sign": {
+    "bad": 29,
+    "good": 6,
+    "bad_flagged": 23,
+    "good_passed": 4,
+    "found": 0.7931034482758621,
+    "passed": 0.6666666666666666
+   }
+  },
+  "15": {
+   "bad": 26,
+   "share": 0.7428571428571429,
+   "ci95": [
+    0.5588235294117647,
+    0.896551724137931
+   ],
+   "bad_at_tree_tops": 9,
+   "warning_sign": {
+    "bad": 26,
+    "good": 9,
+    "bad_flagged": 17,
+    "good_passed": 8,
+    "found": 0.6538461538461539,
+    "passed": 0.8888888888888888
+   }
+  },
+  "20": {
+   "bad": 19,
+   "share": 0.5428571428571428,
+   "ci95": [
+    0.3793103448275862,
+    0.71875
+   ],
+   "bad_at_tree_tops": 5,
+   "warning_sign": {
+    "bad": 19,
+    "good": 16,
+    "bad_flagged": 12,
+    "good_passed": 14,
+    "found": 0.631578947368421,
+    "passed": 0.875
+   }
+  },
+  "25": {
+   "bad": 17,
+   "share": 0.4857142857142857,
+   "ci95": [
+    0.2972972972972973,
+    0.6774193548387096
+   ],
+   "bad_at_tree_tops": 3,
+   "warning_sign": {
+    "bad": 17,
+    "good": 18,
+    "bad_flagged": 6,
+    "good_passed": 16,
+    "found": 0.35294117647058826,
+    "passed": 0.8888888888888888
+   }
+  },
+  "30": {
+   "bad": 11,
+   "share": 0.3142857142857143,
+   "ci95": [
+    0.14285714285714285,
+    0.5238392857142853
+   ],
+   "bad_at_tree_tops": 0,
+   "warning_sign": {
+    "bad": 11,
+    "good": 24,
+    "bad_flagged": 1,
+    "good_passed": 24,
+    "found": 0.09090909090909091,
+    "passed": 1.0
+   }
+  },
+  "40": {
+   "bad": 5,
+   "share": 0.14285714285714285,
+   "ci95": [
+    0.0,
+    0.34285714285714286
+   ],
+   "bad_at_tree_tops": 0,
+   "warning_sign": {
+    "bad": 5,
+    "good": 30,
+    "bad_flagged": 0,
+    "good_passed": 30,
+    "found": 0.0,
+    "passed": 1.0
+   }
+  }
+ },
+ "left_out": {
+  "one pair": {
+   "bad_share": {
+    "min": {
+     "value": 0.5294117647058824,
+     "without": "AL_TriCounty_2010"
+    },
+    "max": {
+     "value": 0.5588235294117647,
+     "without": "AL_BlountCo_2010"
+    }
+   },
+   "tree_tops_closer_cm": {
+    "min": {
+     "value": 11.841568154882353,
+     "without": "NC_NashCo_2014"
+    },
+    "max": {
+     "value": 13.580208832314705,
+     "without": "NC_BladenCo_2014"
+    }
+   },
+   "gain over no change": {
+    "min": {
+     "value": 0.5311416118352942,
+     "without": "NC_HalifaxCo_2014"
+    },
+    "max": {
+     "value": 0.5966673503205882,
+     "without": "NC_NewHanoverCo_2014"
+    }
+   },
+   "gain over constant": {
+    "min": {
+     "value": 0.17752302373235293,
+     "without": "NC_HalifaxCo_2014"
+    },
+    "max": {
+     "value": 0.22419465708235292,
+     "without": "NC_NewHanoverCo_2014"
+    }
+   },
+   "gain over one plot rate": {
+    "min": {
+     "value": 0.08692397040294123,
+     "without": "SC_SaludaCo_2010"
+    },
+    "max": {
+     "value": 0.10980360230294123,
+     "without": "NC_EdgecombeCo_2014"
+    }
+   }
+  },
+  "one second survey": {
+   "bad_share": {
+    "min": {
+     "value": 0.5,
+     "without": "NC_HurricaneFlorence_11_2020"
+    },
+    "max": {
+     "value": 0.5806451612903226,
+     "without": "NC_HurricaneFlorence_10_2020"
+    }
+   },
+   "tree_tops_closer_cm": {
+    "min": {
+     "value": 10.896532953128125,
+     "without": "NC_HurricaneFlorence_11_2020"
+    },
+    "max": {
+     "value": 13.680073121422575,
+     "without": "GA_Statewide_B5_2018"
+    }
+   },
+   "gain over no change": {
+    "min": {
+     "value": 0.49561739157499995,
+     "without": "NC_HurricaneFlorence_11_2020"
+    },
+    "max": {
+     "value": 0.6073119508741935,
+     "without": "GA_Statewide_B5_2018"
+    }
+   },
+   "gain over constant": {
+    "min": {
+     "value": 0.15551258893437497,
+     "without": "NC_HurricaneFlorence_11_2020"
+    },
+    "max": {
+     "value": 0.23036758868484844,
+     "without": "NC_HurFlo_NOAA_14_2020"
+    }
+   },
+   "gain over one plot rate": {
+    "min": {
+     "value": 0.08666702410606066,
+     "without": "SC_SavannahPeeDee_2_2019"
+    },
+    "max": {
+     "value": 0.11543834202187506,
+     "without": "NC_HurricaneFlorence_11_2020"
+    }
+   }
+  },
+  "one state": {
+   "bad_share": {
+    "min": {
+     "value": 0.4444444444444444,
+     "without": "NC"
+    },
+    "max": {
+     "value": 0.6129032258064516,
+     "without": "SC"
+    }
+   },
+   "tree_tops_closer_cm": {
+    "min": {
+     "value": 9.35307296845,
+     "without": "NC"
+    },
+    "max": {
+     "value": 13.573237022622576,
+     "without": "SC"
+    }
+   },
+   "gain over no change": {
+    "min": {
+     "value": 0.4530489017277778,
+     "without": "NC"
+    },
+    "max": {
+     "value": 0.6173689667928571,
+     "without": "GA"
+    }
+   },
+   "gain over constant": {
+    "min": {
+     "value": 0.11294203259444441,
+     "without": "NC"
+    },
+    "max": {
+     "value": 0.22614116412857146,
+     "without": "GA"
+    }
+   },
+   "gain over one plot rate": {
+    "min": {
+     "value": 0.07950480266071437,
+     "without": "GA"
+    },
+    "max": {
+     "value": 0.13594073819444452,
+     "without": "NC"
+    }
+   }
+  }
+ },
+ "pairs_by_state": {
+  "NC": 17,
+  "GA": 7,
+  "SC": 4,
+  "AL": 3,
+  "VA": 2,
+  "MI": 1,
+  "WI": 1
+ },
+ "warning_signs": {
+  "gap between the labels": {
+   "pairs": 35,
+   "auc": 0.8651315789473685,
+   "ci95": [
+    0.7301573570604712,
+    0.9776810515873016
+   ]
+  },
+  "share of low first returns": {
+   "pairs": 35,
+   "auc": 0.8355263157894737,
+   "ci95": [
+    0.6701388888888888,
+    0.9590643274853801
+   ]
+  },
+  "point density": {
+   "pairs": 35,
+   "auc": 0.5230263157894737,
+   "ci95": [
+    0.330402711323764,
+    0.7176874816912411
+   ]
+  },
+  "scan angle": {
+   "pairs": 35,
+   "auc": 0.555921052631579,
+   "ci95": [
+    0.37825747282608696,
+    0.7015896358543416
+   ]
+  },
+  "echoes per pulse": {
+   "pairs": 35,
+   "auc": 0.2730263157894737,
+   "ci95": [
+    0.0784313725490196,
+    0.46104315942678004
+   ]
+  },
+  "flying height": {
+   "pairs": 35,
+   "auc": 0.7072368421052632,
+   "ci95": [
+    0.5259728234728235,
+    0.8875018491124259
+   ]
+  },
+  "pulse rate": {
+   "pairs": 35,
+   "auc": 0.4161184210526316,
+   "ci95": [
+    0.23333333333333334,
+    0.6090534027376129
+   ]
+  },
+  "gap_limit_that_finds_80_percent": {
+   "limit_cm": 14.1283839087,
+   "found": 16,
+   "good_flagged": 3,
+   "good": 16
+  }
+ },
+ "seasons": {
+  "pairs_with_both_dates": 21,
+  "both_leaf_off": 19,
+  "bad_among_both_leaf_off": 13,
+  "second_survey_leaf_off": 30,
+  "flights": [
+   {
+    "pair": "AL_BlountCo_2010",
+    "bad": false,
+    "flown": [
+     null,
+     2021.0505250414144
+    ]
+   },
+   {
+    "pair": "AL_ColbertLauderdale_2011",
+    "bad": false,
+    "flown": [
+     null,
+     2021.114227354029
+    ]
+   },
+   {
+    "pair": "AL_TriCounty_2010",
+    "bad": true,
+    "flown": [
+     null,
+     2020.9683528297664
+    ]
+   },
+   {
+    "pair": "GA_Bryan_County_2010",
+    "bad": true,
+    "flown": [
+     2010.136828093117,
+     2019.2899749937615
+    ]
+   },
+   {
+    "pair": "GA_Camden_County_2010",
+    "bad": true,
+    "flown": [
+     null,
+     2019.3068901384142
+    ]
+   },
+   {
+    "pair": "GA_Heard_County_2010",
+    "bad": true,
+    "flown": [
+     null,
+     2020.0757810456112
+    ]
+   },
+   {
+    "pair": "GA_McIntosh_County_2010",
+    "bad": false,
+    "flown": [
+     null,
+     2019.3040985079374
+    ]
+   },
+   {
+    "pair": "GA_PotatoCreek_2009",
+    "bad": true,
+    "flown": [
+     null,
+     2020.0198454034175
+    ]
+   },
+   {
+    "pair": "GA_Walton_County_2010",
+    "bad": true,
+    "flown": [
+     null,
+     2020.0238484011115
+    ]
+   },
+   {
+    "pair": "GA_Wayne_Long_McIntosh_2010",
+    "bad": false,
+    "flown": [
+     null,
+     2019.3042164435278
+    ]
+   },
+   {
+    "pair": "MI_DickinsonCo-NRCS_2012",
+    "bad": false,
+    "flown": [
+     2012.8769262392393,
+     2020.385926291026
+    ]
+   },
+   {
+    "pair": "NC_BladenCo_2014",
+    "bad": false,
+    "flown": [
+     2014.1465419969852,
+     2019.9470364025137
+    ]
+   },
+   {
+    "pair": "NC_BrunswickCo_2014",
+    "bad": true,
+    "flown": [
+     2014.1464045889022,
+     2020.0159185839034
+    ]
+   },
+   {
+    "pair": "NC_ColumbusCo_2014",
+    "bad": true,
+    "flown": [
+     2014.1681029614601,
+     2020.0181979652125
+    ]
+   },
+   {
+    "pair": "NC_DuplinCo_2014",
+    "bad": false,
+    "flown": [
+     2014.1359200752968,
+     2020.024123953886
+    ]
+   },
+   {
+    "pair": "NC_EdgecombeCo_2014",
+    "bad": true,
+    "flown": [
+     2014.140347706711,
+     2020.0517365804544
+    ]
+   },
+   {
+    "pair": "NC_GreeneCo_2014",
+    "bad": false,
+    "flown": [
+     2014.1324486999924,
+     2019.955831184987
+    ]
+   },
+   {
+    "pair": "NC_HalifaxCo_2014",
+    "bad": true,
+    "flown": [
+     2014.1655472097414,
+     2020.1593384954194
+    ]
+   },
+   {
+    "pair": "NC_JohnstonCo_2014",
+    "bad": true,
+    "flown": [
+     2014.1084966514745,
+     2020.02518721337
+    ]
+   },
+   {
+    "pair": "NC_LenoirCo_2014",
+    "bad": true,
+    "flown": [
+     2014.1295924157316,
+     2019.958203968179
+    ]
+   },
+   {
+    "pair": "NC_NashCo_2014",
+    "bad": true,
+    "flown": [
+     2014.1463312393826,
+     2020.0155088882725
+    ]
+   },
+   {
+    "pair": "NC_NewHanoverCo_2014",
+    "bad": true,
+    "flown": [
+     2014.153767673507,
+     2019.9122817313923
+    ]
+   },
+   {
+    "pair": "NC_PenderCo_2014",
+    "bad": false,
+    "flown": [
+     2014.1594198346506,
+     2019.9091775117706
+    ]
+   },
+   {
+    "pair": "NC_RobesonCo_2014",
+    "bad": true,
+    "flown": [
+     2014.1867136420353,
+     2020.01549736535
+    ]
+   },
+   {
+    "pair": "NC_SampsonCo_2014",
+    "bad": false,
+    "flown": [
+     2014.1081632144333,
+     2020.0239335708811
+    ]
+   },
+   {
+    "pair": "NC_VanceCo_2014",
+    "bad": true,
+    "flown": [
+     2014.1619095193503,
+     2020.0813084334432
+    ]
+   },
+   {
+    "pair": "NC_WayneCo_2014",
+    "bad": false,
+    "flown": [
+     2014.1360292864786,
+     2020.0239350156485
+    ]
+   },
+   {
+    "pair": "NC_WilsonCo_2014",
+    "bad": true,
+    "flown": [
+     2014.135996723518,
+     2019.9583986436912
+    ]
+   },
+   {
+    "pair": "SC_BerkeleyCo_2009",
+    "bad": false,
+    "flown": [
+     null,
+     2017.170551225061
+    ]
+   },
+   {
+    "pair": "SC_FlorenceCo_2009",
+    "bad": false,
+    "flown": [
+     null,
+     2020.090661198073
+    ]
+   },
+   {
+    "pair": "SC_RichlandCo_2010",
+    "bad": false,
+    "flown": [
+     null,
+     2020.0153303160241
+    ]
+   },
+   {
+    "pair": "SC_SaludaCo_2010",
+    "bad": false,
+    "flown": [
+     null,
+     2020.0240231589744
+    ]
+   },
+   {
+    "pair": "VA_LoudounCo_2012",
+    "bad": true,
+    "flown": [
+     2012.2576973559826,
+     2022.972851609842
+    ]
+   },
+   {
+    "pair": "VA_NRCS-Lot2_2011",
+    "bad": true,
+    "flown": [
+     null,
+     2020.924427509342
+    ]
+   },
+   {
+    "pair": "WI_Bayfield_TL_2016",
+    "bad": false,
+    "flown": [
+     2015.8156034095923,
+     2022.3904923522955
+    ]
+   }
+  ]
+ }
+}
