@@ -57,7 +57,7 @@ REGIONS = {
     "delmarva": ("Delmarva*", "o", -75.7, 38.25, (5, -2), "left"),
     "illinois": ("Illinois", "D", -90.8, 39.6, (-6, -1), "right"),
     "maine": ("Maine", "s", -69.2, 44.9, (-6, 4), "right"),
-    "sonoma": ("Sonoma", "v", -122.82, 38.65, (-5, -14), "left"),
+    "sonoma": ("Sonoma", "v", -122.82, 38.65, (-6, -23), "left"),
 }
 
 
@@ -170,7 +170,7 @@ def panel_distance(ax, tops, mean, size, apart=0):
 def plot_distance(states):
     """The figure of the short paper: where, and how far each label is from the plots."""
     fig, axes = plt.subplots(
-        1, 3, figsize=(7.0, 2.2), layout="constrained", width_ratios=(1.3, 1, 1)
+        1, 3, figsize=(7.0, 2.1), layout="constrained", width_ratios=(1.3, 1, 1)
     )
     fig.get_layout_engine().set(wspace=0.06)
     panel_map(axes[0], states, western=True)
@@ -209,7 +209,7 @@ def penetration():
     x = np.array([r["low_second"] - r["low_first"] for r in rows])
     y = np.array([r["E"] for r in rows])
     bad = np.abs(y) > LIMIT
-    fig, ax = plt.subplots(figsize=(3.4, 1.85), layout="constrained")
+    fig, ax = plt.subplots(figsize=(3.4, 1.7), layout="constrained")
     ax.axhspan(-LIMIT, LIMIT, color="#EFEFEC", zorder=0)
     ax.axhline(0, color=GREY, lw=0.7, zorder=1)
     ax.axvline(0, color=GREY, lw=0.7, ls=":", zorder=1)

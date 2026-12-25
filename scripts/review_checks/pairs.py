@@ -49,6 +49,13 @@ def answers(t, limit=20):
     return out | {f"gain over {k}": float((t[v] - t["CURVE"]).mean()) for k, v in GAINS.items()}  # fmt: skip
 
 
+def by_state(t):
+    """Pairs, bad pairs and pairs with too much growth in each state."""
+    bad, groups = t["E"].abs() > 20, t["state"]
+    out = pd.DataFrame({"pairs": groups.groupby(groups).size(), "bad": bad.groupby(groups).sum(), "too_much_growth": (t["E"] > 20).groupby(groups).sum()})  # fmt: skip
+    return out.sort_values("pairs", ascending=False).astype(int).to_dict("index")
+
+
 def by_limit(t):
     out = {}
     for limit in LIMITS_CM:
@@ -133,6 +140,7 @@ def main(dest):
         "by_limit": by_limit(t),
         "left_out": {k: left_out(t, c) for k, c in (("one pair", "pair"), ("one second survey", "second"), ("one state", "state"))},
         "pairs_by_state": t["state"].value_counts().to_dict(),
+        "by_state": by_state(t),
         "warning_signs": warning_signs(t),
         "seasons": seasons(t),
     }  # fmt: skip

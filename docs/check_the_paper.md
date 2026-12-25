@@ -18,11 +18,11 @@ Open the result file, find the value, tick the line.
 | Georgia | `protocol_v9/v9_results.json` | `maine_protocol/v9_score.py` |
 | S. Carolina | `protocol_v7/v7_results.json` | `maine_protocol/score_locked.py` |
 | Delmarva, Illinois, Maine, Sonoma | `protocol_v6/loro_v6_results.json` | `maine_protocol/score_locked.py` |
-| Table I, corrected gain | `label_check/rescored.json` | `label_check/rescore.py` |
+| Table I, corrected gain and verdict | `label_check/rescored.json` | `label_check/rescore.py` |
 | Table I, gain over constant | the protocol files above; for the last five rows `posthoc_baselines/posthoc_baselines.json` | `posthoc_baselines/posthoc_baselines.py` |
 | Table I, survey error; Fig. 1b | `label_check/rates.json` | `label_check/rates.py` |
-| Effect of moving a finished surface (Section II-B) | `label_check/shift_effect.json` | `label_check/shift_effect.py` |
-| Other alignments, roofs, flight lines (Section II-B) | `review_checks/align.json`, `review_checks/unchanged.json` | `review_checks/align_score.py`, `review_checks/unchanged.py` |
+| Moved points against moved surfaces (Section II-B) | `review_checks/raster_or_points.json` | `review_checks/raster_or_points.py` |
+| Other alignments (Section II-B) | `review_checks/align.json` | `review_checks/align_score.py` |
 | Georgia: field plots, first returns, height percentiles | `survey_effect/inventory_same_years.json`, `survey_effect/points_georgia.json`, `label_check/effect.json` | `survey_effect/inventory_same_years.py`, `survey_effect/points.py`, `survey_effect/labels.py` |
 | New York: first returns | `protocol_v10/survey_check.json` | `survey_effect/new_york.py` |
 | 19 of 35 pairs, distances, warning sign; Fig. 1c | `protocol_v12/surveys.json` | `survey_pairs/answer.py` |
@@ -32,7 +32,7 @@ Open the result file, find the value, tick the line.
 | Table II | `review_checks/pair_errors.json` | `review_checks/pair_errors.py` |
 | Fig. 2, rank correlation -0.71 | `review_checks/compare_pairs.json` | `review_checks/compare_pairs.py` |
 | Other distances to plots | `review_checks/field_plots.json` | `review_checks/field_plots.py` |
-| Other limits, pairs left out, seasons | `review_checks/pairs.json` | `review_checks/pairs.py` |
+| Other limits, counts by state, seasons | `review_checks/pairs.json` | `review_checks/pairs.py` |
 
 ## 3. Read the code that decides the results (about 3 hours, easy to split)
 | Part | Files | Ask while reading |

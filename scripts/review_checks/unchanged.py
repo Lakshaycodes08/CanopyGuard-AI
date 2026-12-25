@@ -195,7 +195,7 @@ def lines(cells, files, work, region):
         v = {"first": RB.surface(one, box), "points": RB.surface(two, box)}
         for name, by in (("recorded", shift), ("quarter", {k: OTHER_M * u for k, u in unit.items()})):  # fmt: skip
             away = RB.surface(moved(two, by, -1.0), box)
-            v[f"old_{name}"] = apply_horizontal_shift(away, {k: -by[k] for k in unit}, 1.0)  # fmt: skip
+            v[f"old_{name}"] = apply_horizontal_shift(away, by, 1.0)
         d = {}
         for name, chm in v.items():
             q = P.cell_values(chm)

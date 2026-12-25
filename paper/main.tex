@@ -926,7 +926,7 @@ The mean distance from the plots was 24.1~cm per year for mean height and 11.7 f
 We compared the change in the share of pixels where first returns reach the ground with the change in six settings: flying height, pulse rate, energy, echoes per crown pulse, point density and scan angle. None has a rank correlation whose 99.2\% interval excludes zero. The largest is flying height (0.44, $-0.20$ to 0.83). A linear model of all six predicts left-out surveys worse than their mean does.
 
 \subsection{Six western pairs (protocol v13)}\label{sec:v13}
-The 35 pairs are all in the East and Southeast, where many crowns are leafless in winter. A further protocol (\texttt{docs/protocols/western\_pairs\_v13.md}) was frozen to ask whether the same disagreement occurs in the West, with the code and rules of protocol v12. The public archive holds eight western pairs with a gap of 5.5 to 12 years and at least 500~km\textsuperscript{2} in common. One has too few forest tiles and one, in Montana, has too few cells and too thin a first survey. Six pairs in four areas remain. The Placer surveys had been looked at in our first search for regions, where they failed as a test region. The changes were opened once, and no model was scored.
+The 35 pairs are all in the East and Southeast, where many crowns are leafless in winter. A further protocol (\texttt{docs/protocols/western\_pairs\_v13.md}) was frozen to ask whether the same disagreement occurs in the West, with the code and rules of protocol v12. The public archive holds eight western pairs with a gap of 5.5 to 12 years and at least 500~km\textsuperscript{2} in common. One has too few forest tiles and one, in Montana, has too few cells and too thin a first survey. Six pairs in four areas remain. These pairs are not all unseen. In our first search for regions we had computed the change in canopy height for one of the two Placer pairs, Sierra Nevada block 2, on 12 tiles (median 0.35~m in 9.1 years), and Placer failed there as a test region. We had not compared it with field plots. The second Placer pair shares its first survey. The limit of 500~km\textsuperscript{2} was set after we had seen the overlap areas of all western pairs, but before any height was read. No height or change of the Calaveras, Malheur and Kittitas pairs had been seen. The changes were opened once, and no model was scored.
 
 \begin{table}[ht]
 \centering\footnotesize
@@ -947,9 +947,9 @@ Kittitas, WA & 11.4 & 786 & 26.3 & 23.5 & 12.1 & 14.2 & 17.8 & 21.3\\
 \end{tabular}
 \end{table}
 
-No pair is bad (Table~\ref{tab:west}). The four pairs in the Sierra Nevada agree with the plots within 2~cm per year. The other two lie 14~cm per year above them, and with only the plots within 25~km Kittitas would cross the limit of 20. Without cells of mapped forest loss, a second run fixed in advance, there is still no bad pair. Tree tops are no closer to the plots than mean height: the mean difference over the four areas is $-0.3$~cm per year ($-3.3$ to 2.6). The warning sign flags none of the six, which is right, but it had nothing to find.
+No pair is bad (Table~\ref{tab:west}). The four pairs in the Sierra Nevada agree with the plots within 2~cm per year. The other two lie 14~cm per year above them, and with only the plots within 25~km Kittitas would cross the limit of 20. Without cells of mapped forest loss, a second run fixed in advance, there is still no bad pair. Tree tops are no closer to the plots than mean height: the mean difference over the four areas is $-0.3$~cm per year ($-3.3$ to 2.6). The warning sign flags none of the six, which is right, but it had nothing to find. Without the two Placer pairs, four pairs in three areas remain (3,597 cells): none is bad, the two in Calaveras stay within 2~cm per year of the plots, and tree tops are closer by 1.6~cm per year on average, with too few areas for an interval.
 
-Four areas cannot give a rate, and only 7\% of the 5,426 cells are deciduous or wetland forest. What these pairs do show is that the disagreement is not a property of every repeat survey. Few leafless trees would fit the pattern in the East, but these pairs do not test that explanation.
+Four areas cannot give a rate, and only 7\% of the 5,426 cells are deciduous or wetland forest. What these pairs do show is that the disagreement is not a property of every repeat survey. Few leafless trees would fit the pattern in the East, but these pairs do not test that explanation. Nor does none of 6 against 19 of 35 prove a difference between East and West: in the East the count also changes from state to state (Section~\ref{sec:checks}).
 
 \subsection{How firm are these results? (post hoc)}\label{sec:checks}
 The checks below were planned (\texttt{docs/protocols/posthoc\_review\_checks.md}) after all results were known, on regions and pairs that were already open. They change no verdict and are reported whichever way they came out (\texttt{reports/review\_checks}).
@@ -960,13 +960,42 @@ All 1,711 scored tiles of the seven eastern regions were built three more times 
 \paragraph{Surfaces that did not change.}
 Roofs were found in the first survey of each eastern region, in developed land within 5~km of the scored tiles, 77 to 286 per region. Their median change lies between $-0.11$~m (New York) and 0.08~m (Georgia), and at least 93\% of the roofs in every region changed by less than half a metre. No height offset between two surveys comes near the disagreement with field plots, which reaches several metres. Roofs are flat, so the old interpolation leaves them almost as they were; they test the heights, not the alignment.
 
-A second test splits the flight lines of the second survey into two sets that saw the same trees in the same survey. In the three regions with more than 100 cells of tree height (South Carolina, Illinois and New York) the tree tops of the two sets differ by a median of at most 0.04~m when points are moved. The old step with a move of 0.25~m lowers them by 0.39 to 0.82~m. Mean height differs by at most 0.06~m with moved points and by up to 0.71~m with the old step at the recorded shift. In Delmarva, Georgia, Maine and North Carolina fewer than 100 cells were covered by both sets. There the two sets differ by much more in places, up to several metres in the ten cells of North Carolina, so those values say little.
+A second test splits the flight lines of the second survey into two sets that saw the same trees in the same survey. In the three regions with more than 100 cells of tree height (South Carolina, Illinois and New York) the tree tops of the two sets differ by a median of at most 0.04~m when points are moved. The old step with a move of 0.25~m lowers them by 0.38 to 0.83~m. Mean height differs by at most 0.06~m with moved points and by up to 0.60~m with the old step at the recorded shift. (A sign error in the script of this check first moved the second set the wrong way; it is fixed and the numbers are from the new run. It touched no label and no score.) In Delmarva, Georgia, Maine and North Carolina fewer than 100 cells were covered by both sets. There the two sets differ by much more in places, up to several metres in the ten cells of North Carolina, so those values say little.
+
+\paragraph{Moving the points or the finished surface.}
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Error of each way of lining up two sets of flight lines of one survey (m)}\label{tab:moved}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{Mean height} & \multicolumn{3}{c}{Tree tops}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+& \head{Bias} & \head{MAE} & \head{RMSE} & \head{Bias} & \head{MAE} & \head{RMSE}\\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Displaced by the recorded shift}}\\
+Left displaced & 0.05 & 0.60 & 1.09 & 0.00 & 0.30 & 0.78\\
+Moved surface (first method) & 0.31 & 0.69 & 1.19 & $-0.21$ & 0.49 & 0.98\\
+Moved points (corrected method) & 0.05 & 0.61 & 1.10 & 0.00 & 0.30 & 0.78\\
+Moved points, 10 cm off & 0.05 & 0.61 & 1.10 & 0.00 & 0.31 & 0.78\\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Displaced by 0.25 m}}\\
+Left displaced & 0.05 & 0.61 & 1.09 & 0.00 & 0.31 & 0.78\\
+Moved surface (first method) & 0.30 & 0.69 & 1.18 & $-0.48$ & 0.66 & 1.09\\
+Moved points (corrected method) & 0.05 & 0.61 & 1.10 & 0.00 & 0.30 & 0.78\\
+Moved points, 10 cm off & 0.05 & 0.60 & 1.09 & 0.00 & 0.31 & 0.78\\
+\bottomrule
+\end{tabular}
+\tablenote{Post hoc. 118 tiles, 3,426 cells of 30~m. The true change is zero.}
+\end{table}
+Is the corrected label better, and not only different? We took up to 48 tiles per eastern region and compared the two sets of flight lines of the second survey again, now against each other as reference and copy (\texttt{docs/protocols/posthoc\_raster\_or\_points.md}). The copy was displaced by a known shift and then treated in four ways (Table~\ref{tab:moved}). With moved points the error of tree tops is 0.30~m, with a moved surface 0.49~m, a difference of 0.18~m (0.12 to 0.26). For mean height the difference is 0.08~m (0.04 to 0.13). The moved surface puts tree tops too low and mean height too high, and an error of 10~cm in the shift does no harm. It drops 8\% of all pixels and 13\% of the canopy pixels beside a gap, against 2\% inside the canopy, which is why mean height rises.
+
+Two results go the other way. Leaving the copy displaced was as good as moving its points, so for shifts this small the gain comes from not interpolating and not from the alignment. And at single 1~m pixels, with the recorded shift, the moved surface had the slightly smaller error, by 0.03~m (0.01 to 0.04), because interpolation also smooths noise. On roofs seen by both surveys (132 tiles) the two ways agree inside the roof (0.22~m), and at its edge moved points are better by 0.02~m (0.01 to 0.03).
 
 \paragraph{The field plots.}
 The 35 pairs have between 65 and 1,647 plots within 100~km. With plots within 50~km, 18 of the 30 pairs that keep 30 plots or more are bad, and within 150~km 19 of 35. Matching the plots to the forest types of the cells gives 17 of 34. One to three pairs change sides each time. If the tiles and the plots are both resampled, 8 pairs lie beyond 20~cm per year with their whole interval, 3 lie wholly within it, and the other 24 cannot be decided one by one. If every pair truly agreed with its plots, sampling error alone would make about 2 of the 35 bad.
 
 \paragraph{The limit and single pairs.}
-With a limit of 10, 15, 25 or 30~cm per year instead of 20, 29, 26, 17 or 11 pairs are bad. Leaving out one second survey at a time moves the share between 50 and 58\%, and one state between 44 and 61\%; it is lowest without North Carolina. The advantage of tree tops stays between 9.4 and 13.6~cm per year, and the gain of the growth curve over no change between 0.45 and 0.62~m.
+With a limit of 10, 15, 25 or 30~cm per year instead of 20, 29, 26, 17 or 11 pairs are bad. Leaving out one second survey at a time moves the share between 50 and 58\%, and one state between 44 and 61\%; it is lowest without North Carolina. The advantage of tree tops stays between 9.4 and 13.6~cm per year, and the gain of the growth curve over no change between 0.45 and 0.62~m. By state, the bad pairs are 11 of 17 in North Carolina, 5 of 7 in Georgia, 2 of 2 in Virginia, 1 of 3 in Alabama, and none of 4 in South Carolina, 1 in Michigan and 1 in Wisconsin. All five pairs with too much growth are in North Carolina.
 
 \paragraph{Reliable and unreliable pairs side by side.}
 \begin{table}[ht]
@@ -1019,7 +1048,7 @@ Pooled model, reliable pairs only & 1.02 & 1.12 & 0.97 & 0.94 & --- & --- & --- 
 \begin{figure}[ht]\centering\includegraphics[width=0.92\textwidth]{figs/fig_methods.pdf}\caption{Error of each method as a share of the error of no change when the region is held out, for both labels, on corrected labels. Left of the line the method beats no change. Post hoc.}\label{fig:methods}\end{figure}
 We also held out all eight regions in turn with a single recipe (Table~\ref{tab:recipe}, Fig.~\ref{fig:methods}). Trained on all other regions, the pooled model with the mean-height label is a third worse than no change in the reliable regions, because the three bad pairs are now part of its training data. Trained only on the reliable pairs it is level with no change (1.02 of its error), and with the tree-top label slightly better (0.97). The growth curve, which sees no LiDAR change, has the lowest mean error for both labels (0.88 and 0.80). It does not win everywhere: constant growth is better in Maine and Illinois, and no change in Sonoma.
 
-The ranking depends on the error measure. On the 35 pairs the curve has the lowest mean and median absolute error, but by root mean square error it is no better than no change (6.47 against 6.32~m; mean difference $-0.15$~m, $-0.30$ to 0.03). Cells that lost trees dominate that measure, and none of these methods foresees losses.
+The ranking depends on the error measure. On the 35 pairs the curve has the lowest mean and median absolute error, but by root mean square error it is no better than no change (6.47 against 6.32~m; mean difference $-0.15$~m, $-0.30$ to 0.03). Cells that lost trees dominate that measure, and none of these methods foresees losses. A method that always predicts growth is therefore closer in most cells and much further off in the few that were cut or damaged. The same losses make it predict too much on average, by 1.97~m for the curve against 0.20~m for no change.
 
 \subsection{Terrain sensitivity (protocol v5, part A)}\label{sec:terrain}
 Recomputing terrain on a buffered grid changed no decision label and no point estimate by more than 0.002~m, so the registered results stand. Removing the four terrain predictors altogether, a post hoc column because truth was already open, triggered the pre-set reporting rule (a changed label or a move above 0.05~m) in three cases: Illinois v3 squared-error zero-shot, $-0.125$ to $-0.058$~m (FAIL both); Illinois v4 absolute-error zero-shot, $+0.072$ to $+0.125$~m (WEAK both); and Maine v4 absolute-error zero-shot, $+0.140$ (WEAK) to $+0.174$~m (0.103 to 0.246~m, above the pass bar). The last does not replace the registered WEAK. The Maine first-sample row is compared with the loss-free lock (amendment 1 to v5).
