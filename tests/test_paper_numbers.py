@@ -115,10 +115,8 @@ def new_pair_claims():
     """Protocol v12: the growth curve and the survey pairs."""
     all35, unflagged, no_loss = curve_gains()
     zero, const, plots = (triple(g, 2) for g in all35)
-    yield f"beat no change by {zero[0]}\\,m (95\\% interval {zero[1]} to {zero[2]}), constant growth by {const[0]}\\,m ({const[1]} to {const[2]}) and the median rate of the nearest plots by {plots[0]}\\,m ({plots[1]} to {plots[2]})"
+    yield f"than no change, by {zero[0]}\\,m (95\\% interval {zero[1]} to {zero[2]}), and than constant growth, by {const[0]}\\,m ({const[1]} to {const[2]})"
     yield f"It beat no change by {zero[0]}\\,m ({zero[1]} to {zero[2]}; better in {all35[0]['pairs_better']} of the {PAIRS['pairs']} pairs), constant growth by {const[0]}\\,m ({const[1]} to {const[2]}; {all35[1]['pairs_better']} pairs) and the median rate of the plots within 100\\,km by {plots[0]}\\,m ({plots[1]} to {plots[2]}; {all35[2]['pairs_better']} pairs)"
-    mae = MODELS["all"]["mae"]
-    yield f"the MAE is {mae['CURVE']:.2f}\\,m, against {mae['zero']:.2f}\\,m for no change"
     for some, words in ((unflagged, "pairs that are not flagged"), (no_loss, "post hoc, in cells without mapped forest loss")):  # fmt: skip
         a, b, c = (f"{g['gain_m']:.2f}" for g in some)
         yield f"{words} ({a}, {b} and {c}\\,m)"
@@ -126,7 +124,7 @@ def new_pair_claims():
     low, high = (100 * v for v in PAIRS["bad_share_ci95"])
     yield f"In {bad['bad']} of the {PAIRS['pairs']} pairs, {100 * PAIRS['bad_share']:.0f}\\% ({low:.0f} to {high:.0f})"
     yield f"without cells of mapped loss~\\cite{{hansen2013}} {NO_LOSS['surveys']['flag_G']['bad']} pairs remain"
-    yield f"In {bad['bad']} of {PAIRS['pairs']} further survey pairs, {NO_LOSS['surveys']['flag_G']['bad']} once mapped forest loss is left out"
+    yield f"{bad['bad']} of {PAIRS['pairs']} further pairs differed from the plots by more than 20\\,cm per year"
     low, high = PAIRS["tree_tops_closer_ci95"]
     yield f"was {PAIRS['mean_distance_T_P']:.1f}\\,cm per year against {PAIRS['mean_distance_M_P']:.1f}, a gain of {PAIRS['tree_tops_closer_cm']:.1f} ({low:.1f} to {high:.1f})"
     low, high = PAIRS["spearman_G_E_ci95"]
@@ -143,7 +141,7 @@ def region_claims():
     won = V11["H1_NEW_vs_no_change"]["improvement_m"]
     yield f"gain of {won:.2f}\\,m, but with the excess growth taken out of the label the gain is {g[0]}\\,m ({g[1]} to {g[2]})"
     r = RATES["north_carolina"]
-    yield f"rose by {100 * r['rate_mean']['median']:.0f}\\,cm per year and tree tops by {100 * r['rate_p95']['median']:.0f}, against {100 * r['plots']['all']:.0f} in the plots"
+    yield f"rose by {100 * r['rate_mean']['median']:.0f}\\,cm per year and the upper canopy by {100 * r['rate_p95']['median']:.0f}, against {100 * r['plots']['all']:.0f} in the plots"
     retry = load("label_check/model_checks")["regions"]
     gains = {r: v["final_vs"]["no_change"] for r, v in retry.items() if r != "sonoma"}
     assert len(gains) == 6 and all(g["ci95"][0] > 0 for g in gains.values())
@@ -172,7 +170,7 @@ def region_claims():
     yield f"from {a[0]}\\,m ({a[1]} to {a[2]}) into {b[0]}\\,m ({b[1]} to {b[2]})"
     moved = [m["0.137"] for m in load("label_check/shift_effect").values()]
     tops, mean = [-m["p95"] for m in moved], [m["mean"] for m in moved]
-    yield f"lowers tree tops by {min(tops):.2f} to {max(tops):.2f}\\,m and raises mean height by {min(mean):.2f} to {max(mean):.2f}\\,m"
+    yield f"lowers the upper canopy by {min(tops):.2f} to {max(tops):.2f}\\,m and raises mean height by {min(mean):.2f} to {max(mean):.2f}\\,m"
 
     first = load("maine_protocol/maine_protocol_v1_results")["populations"]
     first = first["primary_unscreened"]["secondary_pairwise_unadjusted_apply_holm_when_reporting"]["lgbm_B"]["B0_nochange"]  # fmt: skip
@@ -180,7 +178,31 @@ def region_claims():
     yield f"(${first['improvement_m']:.3f}$ and {second['improvement_m']:.3f}\\,m in Maine, ${illinois['improvement_m']:.3f}$\\,m in Illinois)"
 
 
-@pytest.mark.parametrize("sentence", [*new_pair_claims(), *region_claims()])
+def review_claims():
+    """The post hoc checks asked for in review."""
+    checks = {k: load(f"review_checks/{k}") for k in ("pairs", "field_plots", "compare_pairs")}  # fmt: skip
+    near, limits = checks["field_plots"]["summary"], checks["pairs"]["by_limit"]
+    low = checks["compare_pairs"]["rank_correlation_of_low_returns_and_error"]
+    every, kept = low["all cells"], low["without mapped loss"]
+    yield f"(rank correlation ${every['value']:.2f}$)"
+    yield f"(rank correlation ${every['value']:.2f}$, ${every['ci95'][0]:.2f}$ to ${every['ci95'][1]:.2f}$; ${kept['value']:.2f}$ without mapped loss)"
+    s = checks["pairs"]["seasons"]
+    yield f"of {s['both_leaf_off']} pairs known to be flown without leaves both times, {s['bad_among_both_leaf_off']} are bad"
+    a, b, c = (near[k] for k in ("50km", "150km", "types_matched"))
+    yield f"{a['bad']} of {a['pairs']} and {b['bad']} of {b['pairs']} pairs are bad; with plots matched to the forest types of the pair, {c['bad']} of {c['pairs']}"
+    n = [limits[str(k)]["bad"] for k in (10, 15, 25, 30)]
+    yield f"{n[0]}, {n[1]}, {n[2]} or {n[3]} pairs are bad"
+    state = checks["pairs"]["left_out"]["one state"]["bad_share"]
+    yield f"one state at a time gives {100 * state['min']['value']:.0f} to {100 * state['max']['value']:.0f}\\%"
+    yield f"{near['whole_interval_beyond_limit']} pairs lie wholly beyond 20\\,cm and {near['whole_interval_within_limit']} wholly within it. Sampling error alone would make about {near['expected_bad_if_all_pairs_agreed']:.0f} of the {PAIRS['pairs']} pairs bad"
+    roofs = [r["roofs"] for r in load("review_checks/unchanged")["roofs"].values()]
+    yield f"On {min(roofs)} to {max(roofs)} roofs in each of these regions"
+    fewest, _, most = near["plots_within_100km"]
+    yield f"{fewest} to {most:,} for each new pair"
+    yield f"{checks['pairs']['pairs_by_state']['NC']} of the {PAIRS['pairs']} pairs in North Carolina"
+
+
+@pytest.mark.parametrize("sentence", [*new_pair_claims(), *region_claims(), *review_claims()])  # fmt: skip
 def test_sentence_matches_the_result_files(sentence):
     assert sentence in TEXT
 
@@ -188,6 +210,24 @@ def test_sentence_matches_the_result_files(sentence):
 def test_range_of_the_no_change_error():
     errors = [mae["zero"] for _, _, mae, *_ in table_rows()]
     assert f"an MAE of {min(errors):.2f} to {max(errors):.2f}\\,m" in TEXT
+
+
+def test_table_of_errors_on_the_pairs():
+    methods = load("review_checks/pair_errors")["methods"]
+    for name, m in methods.items():
+        row = " & ".join(f"{m[k]:.2f}" for k in ("mae", "median_error", "rmse", "bias"))
+        assert f"{name.capitalize()} & {row}" in TEXT
+    # the paper says that the curve is no better than no change by this measure
+    assert methods["growth curve"]["rmse_gain_over_no_change"]["value"] < 0
+
+
+def test_alignment_and_roofs_change_nothing():
+    for ways in load("review_checks/align").values():
+        gains = [w["gain"].get("gain_m", w["gain"].get("improvement_m")) for w in ways.values()]  # fmt: skip
+        assert max(gains) - min(gains) < 0.01
+        assert len({w["gain"]["decision"] for w in ways.values()}) == 1
+    roofs = load("review_checks/unchanged")["roofs"].values()
+    assert round(max(abs(r["points"]["value"]) for r in roofs), 2) == 0.11
 
 
 def test_gains_of_the_curve_lie_above_zero():
