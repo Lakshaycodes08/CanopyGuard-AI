@@ -5,6 +5,7 @@ Plan: `docs/protocols/posthoc_review_checks.md`. Code: `scripts/review_checks`. 
 | File | Question |
 |---|---|
 | `align.json`, `align_halves.json` | Do the corrected results depend on how the surveys are lined up, and how well is the shift known? |
+| `offsets.json` | How far were the two surveys of a test region apart, horizontally? One value per tile file, estimated from the ground surfaces when the tiles were built (`scripts/review_checks/offsets.py`): 0.03 to 0.54 m over 97 files in the seven eastern regions. The largest one (Georgia, 0.54 m) is itself uncertain by 0.48 m. Sonoma has one shift of 0.11 m. The new pairs were not shifted. |
 | `unchanged.json` | What do roofs, and one forest seen twice by the same survey, show? |
 | `raster_or_points.json` | Which way of lining up two surveys is closer to the truth where nothing changed? Plan: `docs/protocols/posthoc_raster_or_points.md` |
 | `field_plots.json` | Are the plots a fair yardstick at 25 to 150 km, by forest type, and with their sampling error? |

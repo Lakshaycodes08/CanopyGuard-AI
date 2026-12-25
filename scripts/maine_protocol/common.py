@@ -15,6 +15,7 @@ SEED = 42
 TILE_SEED = 2027
 N_TILES = 100
 DELTA_M = 0.10
+# Maine v1 rule (frozen); later protocols use 60, set in score_locked.py
 MIN_BLOCKS = 30
 FOREST_MIN_H_M = 5.0
 CELL_PX = 30  # 30 m cells from 1 m CHM
