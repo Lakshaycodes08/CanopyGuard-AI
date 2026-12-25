@@ -29,6 +29,7 @@ Sonoma (California, first training region), central Maine, Illinois (Pike and Sc
 | post hoc | the labels, after a flaw in our own alignment step was found | rebuilt for the seven eastern regions; with the corrected label Maine would be FAIL and New York WEAK, the rest unchanged |
 | post hoc | checks asked for in review | other alignments change no corrected verdict and no gain by 1 cm; roofs agree within 11 cm; more than half of the pairs stay bad at every plot distance from 25 to 150 km; details in reports/review_checks |
 | v12 | the growth curve alone, and the survey pairs themselves, on 35 new pairs in seven states | the curve beats no change, a constant and the plots' own rate; 19 pairs mislead; tree tops are the safer label; the warning sign misses its 80% rule; no cause named |
+| v13 | the survey pairs only, on six pairs in California, Oregon and Washington | none is more than 20 cm per year off the field plots; two lie 14 cm above them; four areas are too few for a rate |
 
 ## Labels
 Improvement is the drop in mean absolute error against no change, with a 95% interval from resampling 5 km blocks.
@@ -42,11 +43,11 @@ A WEAK is never reported as a pass.
 | What | Where |
 |---|---|
 | Protocol texts and amendments | docs/protocols/ |
-| Lock hashes and results | reports/maine_protocol/, reports/protocol_v4/ to protocol_v12/ |
+| Lock hashes and results | reports/maine_protocol/, reports/protocol_v4/ to protocol_v13/ |
 | Build and scoring code | scripts/maine_protocol/ (guide: scripts/README.md) |
 | Survey analysis | reports/survey_effect/, scripts/survey_effect/ |
 | Corrected labels and everything recomputed with them | reports/label_check/, scripts/label_check/ |
-| The 35 new survey pairs | reports/protocol_v12/, scripts/survey_pairs/ |
+| The 35 eastern and 6 western survey pairs | reports/protocol_v12/, reports/protocol_v13/, scripts/survey_pairs/ |
 | Long manuscript and 4-page version | paper/main.tex, paper/igarss/igarss_ieeetran.tex |
 | Where each number comes from | docs/claims_log.md, docs/archive/claims_log_sonoma.md |
 | Data, locks, sealed truth (not in git) | on the project computer |

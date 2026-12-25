@@ -24,7 +24,7 @@ The IGARSS 2027 paper is due on 11 January 2027.
 ## Open
 - [x] New York (protocol v10) was scored once on 2026-12-24. Both papers report it: the label question passed and the model failed.
 - [x] North Carolina (protocol v11) was scored once on 2026-12-24. Both papers report it: both questions passed, with the survey pair's bias stated beside the result.
-- [x] The 35 new survey pairs (protocol v12) were scored once on 2026-12-24. Both papers report them.
+- [x] The 35 new survey pairs (protocol v12) were scored once on 2026-12-24, and the six western pairs (protocol v13) once on 2026-12-25. Both papers report them.
 - [x] The flaw in the aligned labels is described in both papers, with registered and corrected gains side by side.
 - [ ] Optional archive deposit (Zenodo or OSF) of predictions and truth files.
 - [ ] The IGARSS text fills exactly four pages. After any edit, check that page 5 still starts with the references.
