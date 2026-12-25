@@ -115,7 +115,7 @@ def new_pair_claims():
     """Protocol v12: the growth curve and the survey pairs."""
     all35, unflagged, no_loss = curve_gains()
     zero, const, plots = (triple(g, 2) for g in all35)
-    yield f"than no change, by {zero[0]}\\,m (95\\% interval {zero[1]} to {zero[2]}), and than constant growth, by {const[0]}\\,m ({const[1]} to {const[2]})"
+    yield f"than no change, by {zero[0]}\\,m (95\\% interval {zero[1]} to {zero[2]})"
     yield f"It beat no change by {zero[0]}\\,m ({zero[1]} to {zero[2]}; better in {all35[0]['pairs_better']} of the {PAIRS['pairs']} pairs), constant growth by {const[0]}\\,m ({const[1]} to {const[2]}; {all35[1]['pairs_better']} pairs) and the median rate of the plots within 100\\,km by {plots[0]}\\,m ({plots[1]} to {plots[2]}; {all35[2]['pairs_better']} pairs)"
     for some, words in ((unflagged, "pairs that are not flagged"), (no_loss, "post hoc, in cells without mapped forest loss")):  # fmt: skip
         a, b, c = (f"{g['gain_m']:.2f}" for g in some)
