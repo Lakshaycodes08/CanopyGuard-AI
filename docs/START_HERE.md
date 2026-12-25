@@ -26,7 +26,7 @@ Sonoma (California, first training region), central Maine, Illinois (Pike and Sc
 | v10 | tree-top label and inventory level on New York | label question PASS, model against no change FAIL (prediction-locked) |
 | post hoc | 540 model settings on the seven open regions | a growth curve from field plots plus a small learned part has the lowest error |
 | v11 | that model on North Carolina, against no change and a constant rate | both PASS (prediction-locked) |
-| post hoc | the labels, after a flaw in our own alignment step was found | rebuilt for the seven eastern regions; with the corrected label Maine would be FAIL and New York WEAK, the rest unchanged |
+| post hoc | the labels, after a flaw in our own alignment step was found | rebuilt for the seven eastern regions; with the corrected label Maine would be FAIL and the shifted model of New York WEAK; the pooled model on mean height keeps all five verdicts |
 | post hoc | checks asked for in review | other alignments change no corrected verdict and no gain by 1 cm; roofs agree within 11 cm; more than half of the pairs stay bad at every plot distance from 25 to 150 km; details in reports/review_checks |
 | post hoc | moving points against moving the finished surface, on the same trees seen twice by one survey | error of the upper canopy 0.30 against 0.49 m, of mean height 0.61 against 0.69 m; no gain at single pixels |
 | v12 | the growth curve alone, and the survey pairs themselves, on 35 new pairs in seven states | the curve beats no change, a constant and the plots' own rate; 19 pairs mislead; tree tops are the safer label; the warning sign misses its 80% rule; no cause named |
@@ -58,7 +58,7 @@ A WEAK is never reported as a pass.
 `python -m ruff check .`, `python -m pytest`, and `python scripts/maine_protocol/score_locked.py check` (verifies locked v5 and v6 predictions against their hashes; reads no truth; needs the work folder). Scored results are never rescored.
 
 ## Points to keep stating
-- Delmarva, South Carolina and Georgia are the prediction-locked tests of pooled training: two passes and one failure. New York tests the tree-top label and the inventory level: the label passes, the model fails. North Carolina tests the growth-curve model: both questions pass.
+- The same pooled model on mean height was locked in all five regions: it passes in Delmarva, South Carolina and North Carolina and fails in Georgia and New York. In the last two regions scored it was a secondary result. The main questions there were other setups: in New York the tree-top label (pass) and the pooled model shifted to plot growth (fail), in North Carolina the growth-curve model (both questions pass).
 - The North Carolina surveys exaggerate growth, and the survey check, which looked only for false loss, let the pair through. With the corrected label and the excess removed the gains are 1.09 and 0.73 m. The pooled model at inventory level did slightly better there (0.06 m as locked).
 - Locked verdicts stay as scored. Corrected numbers always stand beside them and are post hoc. All eight regions are corrected.
 - The gain of the curve over a single plot rate is small (0.10 m) beside an error of 3.76 m.

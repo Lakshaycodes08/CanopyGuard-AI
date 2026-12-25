@@ -36,12 +36,12 @@ flowchart LR
 
 *Points right of zero beat the guess of no change. The dashed line is the 0.10 m margin set before scoring.*
 
-Gain is the drop in mean absolute error against assuming no change, in metres. Brackets are 95% intervals from resampling 5 km blocks.
+The table shows the same pooled model and the same label, mean canopy height, in every region. Gain is the drop in mean absolute error against assuming no change, in metres. Brackets are 95% intervals from resampling 5 km blocks.
 
 | Region | Surveys | Gain (m) | Verdict | Gain, corrected label |
 |---|---|---|---|---|
-| North Carolina * (growth-curve model, tree-top label) | 2014, 2020 | 1.40 [1.20, 1.59] | PASS | 1.46 [1.26, 1.65] |
-| New York * (pooled model at inventory level, tree-top label) | 2016, 2022 | -0.11 [-0.14, -0.08] | FAIL | 0.07 [0.03, 0.10] |
+| North Carolina * | 2014, 2020 | 0.86 [0.75, 0.97] | PASS | 0.85 [0.74, 0.96] |
+| New York * | 2016, 2022 | -1.09 [-1.19, -0.99] | FAIL | -1.16 [-1.26, -1.05] |
 | Georgia * | 2010, 2020 | -0.99 [-1.12, -0.86] | FAIL | -1.17 [-1.29, -1.03] |
 | South Carolina * | 2011, 2020 | 1.12 [0.94, 1.33] | PASS | 0.97 [0.79, 1.18] |
 | Delmarva * | 2012, 2021 | 0.35 [0.25, 0.45] | PASS | 0.33 [0.23, 0.43] |
@@ -49,9 +49,17 @@ Gain is the drop in mean absolute error against assuming no change, in metres. B
 | Maine | 2015, 2023 | 0.18 [0.05, 0.32] | WEAK | 0.05 [-0.09, 0.19] |
 | Sonoma, California | 2013, 2022 | -0.48 [-0.63, -0.33] | UNDERPOWERED | -0.49 [-0.64, -0.34] |
 
-\* Prediction-locked: hashes of the predictions were committed before the change data were read. The regions were tested one after another, and each scored region joined the training data of the next. In the other three the change data were already open. Rows without a note use the pooled model and mean canopy height. PASS means the whole interval lies above 0.10 m. WEAK means a smaller or less certain gain, and UNDERPOWERED means too few blocks to judge.
+\* Prediction-locked: hashes of the predictions were committed before the change data were read. The regions were tested one after another, and each scored region joined the training data of the next. In the other three the change data were already open. In New York and North Carolina this comparison was locked and scored in the same run as a secondary result; the main question of those two tests used another setup, shown below. The five outcomes are not independent replications, so three passes in five is not a success rate. PASS means the whole interval lies above 0.10 m. WEAK means a smaller or less certain gain, and UNDERPOWERED means too few blocks to judge.
 
-The last column was added later. While preparing the final test we found that our own alignment step had blurred the second survey slightly, so we rebuilt the measured changes of all eight regions and compared the same predictions again. The verdicts stay as they were scored. By the same rule Maine would drop to FAIL and New York would rise to WEAK; the others would not change ([details](reports/label_check/README.md)).
+Other setups, scored on tree-top height:
+
+| Region and model | Gain (m) | Verdict | Gain, corrected label |
+|---|---|---|---|
+| North Carolina, growth curve plus a small LightGBM (main question) | 1.40 [1.20, 1.59] | PASS | 1.46 [1.26, 1.65] |
+| New York, pooled model shifted to the growth of field plots (main question) | -0.11 [-0.14, -0.08] | FAIL | 0.07 [0.03, 0.10] |
+| New York, pooled model without the shift | -0.30 [-0.35, -0.24] | FAIL | 0.04 [-0.02, 0.09] |
+
+The last column was added later. While preparing the final test we found that our own alignment step had blurred the second survey slightly, so we rebuilt the measured changes of all eight regions and compared the same predictions again. The verdicts stay as they were scored. By the same rule Maine would drop to FAIL and the shifted model of New York would rise to WEAK; the others would not change ([details](reports/label_check/README.md)).
 
 ### The final test: 35 new survey pairs
 

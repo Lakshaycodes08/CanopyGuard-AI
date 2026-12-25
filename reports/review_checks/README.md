@@ -11,5 +11,6 @@ Plan: `docs/protocols/posthoc_review_checks.md`. Code: `scripts/review_checks`. 
 | `pairs.json` | Does the count of bad pairs hang on the limit, on one pair, one survey or one state? How many are bad in each state? Which warning signs separate them? |
 | `compare_pairs.json` | What differs between reliable and unreliable pairs? |
 | `pair_errors.json` | Error measures of every simple method on the 35 pairs |
+| `same_model.json` | What does the same pooled model do in all five prediction-locked regions, and do the plots behind the shift in New York also serve the survey check? |
 | `compare_models.json` | Every method on all eight regions with one recipe |
 

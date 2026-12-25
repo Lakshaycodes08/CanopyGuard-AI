@@ -27,13 +27,14 @@ def load(name):
 
 
 def gains():
-    """Region label and registered comparison with no change, newest test first."""
+    """The same pooled model on mean height against no change, newest test first."""
     v6 = load("protocol_v6/loro_v6_results")
     v9 = load("protocol_v9/v9_results")["primary"]
-    v10, v11 = load("protocol_v10/v10_results"), load("protocol_v11/v11_results")
+    same = load("review_checks/same_model")
+    nc, ny = (same[r]["P2_vs_no_change"] for r in ("north_carolina", "newyork"))
     return [
-        ("North Carolina*", v11["H1_NEW_vs_no_change"]),
-        ("New York*", v10["H2_P2_INV_vs_no_change"]),
+        ("North Carolina*", nc | {"decision": nc["rule"]}),
+        ("New York*", ny | {"decision": ny["rule"]}),
         ("Georgia*", v9["H2_P2_vs_no_change"]),
         ("South Carolina*", load("protocol_v7/v7_results")["primary_P2_vs_B0"]),
         ("Delmarva*", v6["delmarva"]["primary_P2_vs_B0"]),

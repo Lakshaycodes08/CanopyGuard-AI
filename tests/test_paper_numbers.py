@@ -39,6 +39,7 @@ CLEAN, RATES = load("label_check/rescored"), load("label_check/rates")
 CELLS, DISTANCE = load("label_check/effect"), load("label_check/label_distance")
 PAIRS, MODELS = load("protocol_v12/surveys")["main_set"]["surveys"], load("protocol_v12/models")["main_set"]  # fmt: skip
 NO_LOSS = load("protocol_v12/without_loss")["main_set"]
+SAME = load("review_checks/same_model")
 
 
 def num(x, digits, math=True):
@@ -61,8 +62,12 @@ def cell(result):
 
 def table_rows():
     ph = POSTHOC
-    yield "N. Carolina", V11["n_cells"], V11["descriptive"]["change_p95"]["mae_m"], V11["H1_NEW_vs_no_change"], CLEAN["north_carolina"]["clean"]["H1_NEW_vs_no_change"], V11["H2_NEW_vs_constant"]  # fmt: skip
-    yield "New York", V10["n_cells"], V10["descriptive"]["change_p95"]["mae_m"], V10["H2_P2_INV_vs_no_change"], CLEAN["newyork"]["clean"]["H2_P2_INV_vs_no_change"], V10["secondary_holm"]["P2_INV_vs_CONST"]  # fmt: skip
+    for name, region in (("N. Carolina", "north_carolina"), ("New York", "newyork")):
+        r = SAME[region]
+        locked = r["P2_vs_no_change"]
+        clean = r["corrected_label_by_alignment"]["recorded"]
+        mae = {"zero": r["mae_no_change_m"]}
+        yield name, r["cells"], mae, locked | {"decision": locked["rule"]}, clean | {"decision": clean["rule"]}, r["P2_vs_CONST"]  # fmt: skip
     yield "Georgia", V9["n_cells"], V9["mae_m"], V9["primary"]["H2_P2_vs_no_change"], CLEAN["georgia"]["clean"]["P2_vs_no_change"], V9["primary"]["H1_P2_vs_CONST"]  # fmt: skip
     frozen = {r: V6[r]["primary_P2_vs_B0"] for r in V6}
     frozen["south_carolina"] = V7["primary_P2_vs_B0"]
@@ -76,7 +81,7 @@ def table_rows():
 @pytest.mark.parametrize("row", list(table_rows()), ids=lambda r: r[0])
 def test_table_of_registered_tests(row):
     name, _, _, gain, clean, against_constant = row
-    line = re.search(rf"\\(?:mid|top|bottom)?(?:rule)? ?{re.escape(name)}\*?.*?\\\\", TEXT)[0]  # fmt: skip
+    line = re.search(rf"{re.escape(name)}(?:\\textsuperscript{{a}})? & 20.*?\\\\", TEXT)[0]  # fmt: skip
     region = {"N. Carolina": "north_carolina", "New York": "newyork", "S. Carolina": "south_carolina"}.get(name, name.lower())  # fmt: skip
     error = "---"
     if region in RATES:
@@ -85,6 +90,30 @@ def test_table_of_registered_tests(row):
     both = f"{cell(gain)} & {gain['decision'][:5]} & {cell(clean)} & {clean['decision'][:5]}"  # fmt: skip
     assert f"& {error} & {both}" in line.replace("UNDER.", "UNDER")
     assert f"& {cell(against_constant)}" in line
+
+
+def test_other_setups_in_the_table():
+    clean = {r: CLEAN[r]["clean"] for r in ("north_carolina", "newyork")}
+    plain = [d["descriptive"]["change_p95"]["gain_over_no_change"]["P2"] for d in (V10, clean["newyork"])]  # fmt: skip
+    rows = {
+        "N. Carolina, growth curve": (V11["H1_NEW_vs_no_change"], clean["north_carolina"]["H1_NEW_vs_no_change"], V11["H2_NEW_vs_constant"]),
+        "New York, pooled, shifted": (V10["H2_P2_INV_vs_no_change"], clean["newyork"]["H2_P2_INV_vs_no_change"], V10["secondary_holm"]["P2_INV_vs_CONST"]),
+        "New York, pooled, unshifted": (*(g | {"decision": "FAIL"} for g in plain), V10["secondary_holm"]["P2_vs_CONST"]),
+    }  # fmt: skip
+    assert all(g["ci95_lo"] <= 0 and g["improvement_m"] <= 0.10 for g in plain)
+    for name, (locked, new, constant) in rows.items():
+        line = re.search(rf"{re.escape(name)}.*?\\\\", TEXT)[0]
+        assert f"{cell(locked)} & {locked['decision']} & {cell(new)} & {new['decision']} & {cell(constant)}" in line  # fmt: skip
+
+
+def test_one_model_in_five_regions():
+    """Same verdicts on both labels, and other alignments of the second survey change none."""
+    rows = {r[0]: (r[3]["decision"], r[4]["decision"]) for r in table_rows()}
+    want = {"N. Carolina": "PASS", "New York": "FAIL", "Georgia": "FAIL", "S. Carolina": "PASS", "Delmarva": "PASS"}  # fmt: skip
+    assert {k: rows[k] for k in want} == {k: (v, v) for k, v in want.items()}
+    for region, verdict in (("north_carolina", "PASS"), ("newyork", "FAIL")):
+        ways = SAME[region]["corrected_label_by_alignment"].values()
+        assert {w["rule"] for w in ways} == {verdict}
 
 
 @pytest.mark.parametrize("region", ORDER)
@@ -116,8 +145,8 @@ def new_pair_claims():
     all35, unflagged, no_loss = curve_gains()
     zero, const, plots = (triple(g, 2) for g in all35)
     yield f"than no change, by {zero[0]}\\,m (95\\% interval {zero[1]} to {zero[2]})"
-    yield f"On the same {PAIRS['pairs']} pairs it did, by {plots[0]}\\,m ({plots[1]} to {plots[2]}; better in {all35[2]['pairs_better']} of the {PAIRS['pairs']} pairs)"
-    yield f"It also beat no change by {zero[0]}\\,m ({zero[1]} to {zero[2]}; {all35[0]['pairs_better']} pairs) and constant growth by {const[0]}\\,m ({const[1]} to {const[2]}; {all35[1]['pairs_better']} pairs)"
+    yield f"On the same {PAIRS['pairs']} pairs it did, by {plots[0]}\\,m ({plots[1]} to {plots[2]})"
+    yield f"It also beat no change by {zero[0]}\\,m ({zero[1]} to {zero[2]}) and constant growth by {const[0]}\\,m ({const[1]} to {const[2]})"
     assert all(g["ci95"][0] > 0 for g in (*unflagged, *no_loss))
     yield f"The gains hold in the {MODELS['unflagged']['pairs']} unflagged pairs"
     yield "the gains hold without mapped loss"
@@ -159,8 +188,8 @@ def region_claims():
     lost = nc["secondary_holm"]["NEW_vs_P2_INV"]
     yield f"by {-lost['improvement_m']:.2f}\\,m ({-lost['ci95_hi']:.2f} to {-lost['ci95_lo']:.2f})"
     g = triple(nc["excess_removed"]["NEW_zero"], 2)
-    won = [k["H1_NEW_vs_no_change"]["improvement_m"] for k in (V11, nc)]
-    yield f"on both labels ({won[0]:.2f} and {won[1]:.2f}\\,m), but with the excess growth taken out of the label the gain is {g[0]}\\,m ({g[1]} to {g[2]})"
+    won = nc["H1_NEW_vs_no_change"]["improvement_m"]
+    yield f"gained {won:.2f}\\,m on the corrected label, but {g[0]}\\,m ({g[1]} to {g[2]}) with the excess growth taken out"
     r = RATES["north_carolina"]
     yield f"rose by {100 * r['rate_mean']['median']:.0f}\\,cm per year and the upper canopy by {100 * r['rate_p95']['median']:.0f}, against {100 * r['plots']['all']:.0f} in the plots"
     retry = load("label_check/model_checks")["regions"]
@@ -176,9 +205,15 @@ def region_claims():
     yield f"loss of {-100 * r['rate_mean']['median']:.1f}\\,cm per year, {-cover['all']['change_mean']:.1f}\\,m in {years:.1f} years. Field plots of the same years grew by {100 * r['plots']['all']:.1f}\\,cm per year"
     d = cm(V10["H1_label"]["closer_by"])
     yield f"by {d[0]}\\,cm per year as scored ({d[1]} to {d[2]})"
-    lost = V10["H2_P2_INV_vs_no_change"]
-    after = CLEAN["newyork"]["clean"]["H2_P2_INV_vs_no_change"]
-    yield f"The model failed as locked, by {-lost['improvement_m']:.3f}\\,m ({-lost['ci95_hi']:.3f} to {-lost['ci95_lo']:.3f}), and would be {after['decision']} on the corrected label"
+    lost = [-V9["primary"]["H2_P2_vs_no_change"]["improvement_m"], -SAME["newyork"]["P2_vs_no_change"]["improvement_m"]]  # fmt: skip
+    yield f"where it was {lost[0]:.2f} and {lost[1]:.2f}\\,m worse than no change"
+    lock, plots = load("protocol_v10/v10_lock"), SAME["newyork"]["field_plots"]
+    medians = lock["median_predictions_m"]
+    yield f"shifted by ${medians['P2_INV'] - medians['P2']:.2f}$\\,m, so that their median equals the median growth of {plots['plots_for_the_forecast']:,} plots within 100\\,km, last visited by {plots['last_forecast_visit_year']}"
+    locked = V10["descriptive"]["change_p95"]["gain_over_no_change"]
+    yield f"The shift cut the loss from {-locked['P2']['improvement_m']:.2f} to {-locked['P2_INV']['improvement_m']:.2f}\\,m, still a {V10['H2_P2_INV_vs_no_change']['decision']}"
+    rates = [100 * plots[f"check_rate{k}_m_per_year"] for k in ("_without_shared_plots", "")]  # fmt: skip
+    yield f"{plots['plots_in_both']} of the {plots['plots_for_the_check']} plots that check the pair also set the shift, with an earlier interval; without them the check gives {rates[0]:.0f} instead of {rates[1]:.0f}\\,cm per year"
     raw = load("protocol_v10/survey_check")["points"]["cells"]["deciduous"]
     yield f"from {100 * raw['first_low_a']:.0f}\\% to {100 * raw['first_low_b']:.0f}\\%"
     raw = load("survey_effect/points_georgia")["cells"]["deciduous"]
@@ -202,15 +237,13 @@ def review_claims():
     s = checks["pairs"]["seasons"]
     yield f"of {s['both_leaf_off']} pairs known to be flown without leaves both times, {s['bad_among_both_leaf_off']} are bad"
     a, b, c = (near[k] for k in ("50km", "150km", "types_matched"))
-    yield f"{a['bad']} of {a['pairs']} and {b['bad']} of {b['pairs']} pairs are bad; with plots matched by forest type, {c['bad']} of {c['pairs']}"
+    yield f"{a['bad']} of {a['pairs']} and {b['bad']} of {b['pairs']} pairs are bad; with plots matched by forest type, {c['bad']} of {c['pairs']}; with a limit"
     n = [limits[str(k)]["bad"] for k in (10, 15, 25, 30)]
-    yield f"{n[0]}, {n[1]}, {n[2]} or {n[3]} pairs are bad"
+    yield f"of 10, 15, 25 or 30\\,cm per year, {n[0]}, {n[1]}, {n[2]} or {n[3]}."
     yield f"Sampling error alone would make about {near['expected_bad_if_all_pairs_agreed']:.0f} pairs bad"
-    state = {k: f"{v['bad']} of {v['pairs']}" for k, v in checks["pairs"]["by_state"].items()}  # fmt: skip
-    rest = [checks["pairs"]["by_state"][k] for k in ("SC", "MI", "WI")]
-    assert len(state) == 7 and sum(r["bad"] for r in rest) == 0
+    nc = checks["pairs"]["by_state"]["NC"]
     other = [v for k, v in checks["pairs"]["by_state"].items() if k != "NC"]
-    yield f"{state['NC'].replace('of', 'of the')} in North Carolina and {sum(v['bad'] for v in other)} of the other {sum(v['pairs'] for v in other)}: {state['GA']} in Georgia, {state['VA']} in Virginia, {state['AL']} in Alabama and none of {sum(r['pairs'] for r in rest)} in South Carolina, Michigan and Wisconsin"
+    yield f"{nc['bad']} of the {nc['pairs']} in North Carolina and {sum(v['bad'] for v in other)} of the other {sum(v['pairs'] for v in other)}."
     yield f"draw whole second surveys, {PAIRS['second_surveys']} in all"
     fewest, _, most = near["plots_within_100km"]
     yield f"{fewest} to {most:,} for each new pair"
@@ -222,13 +255,9 @@ def same_trees_claims():
     r = load("review_checks/raster_or_points")["all"]
     raster, points = r["recorded"]["raster"], r["recorded"]["points"]
     yield f"({r['tiles']} random tiles, {r['cells']:,} forest cells, post hoc)"
-    paired = {}
-    for k in ("p95", "mean"):
-        d = r["recorded"][f"extra_{k}_mae_of_raster"]
-        paired[k] = [d["value"], *d["ci95"]]
-    a, b = paired["p95"], paired["mean"]
-    yield f"was {points['p95']['mae']:.2f}\\,m with moved points and {raster['p95']['mae']:.2f}\\,m with moved surfaces (paired difference {a[0]:.2f}, 95\\% interval {a[1]:.2f} to {a[2]:.2f} from resampling tiles), for mean height {points['mean']['mae']:.2f} and {raster['mean']['mae']:.2f}\\,m ({b[0]:.2f}, {b[1]:.2f} to {b[2]:.2f})"
-    yield f"Moved surfaces lost {100 * raster['pixels']['beside a gap']['lost']:.0f}\\% of the canopy pixels beside gaps"
+    d = r["recorded"]["extra_p95_mae_of_raster"]
+    a = [d["value"], *d["ci95"]]
+    yield f"was {points['p95']['mae']:.2f}\\,m with moved points and {raster['p95']['mae']:.2f}\\,m with moved surfaces (paired difference {a[0]:.2f}, 95\\% interval {a[1]:.2f} to {a[2]:.2f} from resampling tiles), for mean height {points['mean']['mae']:.2f} and {raster['mean']['mae']:.2f}\\,m."
     better = -r["recorded"]["extra_pixel_mae_of_raster, all"]["value"]
     yield f"At single pixels moved surfaces were {better:.2f}\\,m better"
 

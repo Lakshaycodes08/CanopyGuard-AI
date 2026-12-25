@@ -1,0 +1,146 @@
+{
+ "newyork": {
+  "cells": 11923,
+  "blocks": 96,
+  "mae_no_change_m": 3.2655080909412666,
+  "P2_vs_no_change": {
+   "improvement_m": -1.0868563463393242,
+   "ci95_lo": -1.1872028431370922,
+   "ci95_hi": -0.9889054146139701,
+   "rule": "FAIL"
+  },
+  "P2_vs_CONST": {
+   "improvement_m": -0.28326703320049995,
+   "ci95_lo": -0.3847710535257622,
+   "ci95_hi": -0.18334526224444792
+  },
+  "corrected_label_by_alignment": {
+   "recorded": {
+    "improvement_m": -1.1586778655402485,
+    "ci95_lo": -1.2644880026067895,
+    "ci95_hi": -1.0549046568633935,
+    "rule": "FAIL",
+    "P2_vs_CONST": {
+     "improvement_m": -0.2991179655833017,
+     "ci95_lo": -0.4038606430530333,
+     "ci95_hi": -0.19518283687744764
+    }
+   },
+   "none": {
+    "improvement_m": -1.1585540625957882,
+    "ci95_lo": -1.264366089859579,
+    "ci95_hi": -1.0549657365570455,
+    "rule": "FAIL",
+    "P2_vs_CONST": {
+     "improvement_m": -0.2987810123464679,
+     "ci95_lo": -0.40339324791623515,
+     "ci95_hi": -0.19494125001505344
+    }
+   },
+   "plus": {
+    "improvement_m": -1.1591465235712537,
+    "ci95_lo": -1.2650454425693647,
+    "ci95_hi": -1.055428710355244,
+    "rule": "FAIL",
+    "P2_vs_CONST": {
+     "improvement_m": -0.29962003223296263,
+     "ci95_lo": -0.40438678095662006,
+     "ci95_hi": -0.19584701645004216
+    }
+   },
+   "minus": {
+    "improvement_m": -1.1580973594261899,
+    "ci95_lo": -1.2635766126551544,
+    "ci95_hi": -1.054363570672418,
+    "rule": "FAIL",
+    "P2_vs_CONST": {
+     "improvement_m": -0.29972564722399214,
+     "ci95_lo": -0.4045079235729393,
+     "ci95_hi": -0.19595940159082398
+    }
+   }
+  },
+  "field_plots": {
+   "plots_for_the_forecast": 1242,
+   "plots_for_the_check": 192,
+   "plots_in_both": 167,
+   "forecast_rate_m_per_year": 0.053123630085924634,
+   "forecast_rate_without_shared_plots_m_per_year": 0.05857242105931342,
+   "check_rate_m_per_year": 0.18185053746831106,
+   "check_rate_without_shared_plots_m_per_year": 0.1687464696756007,
+   "last_forecast_visit_year": 2016
+  }
+ },
+ "north_carolina": {
+  "cells": 8414,
+  "blocks": 82,
+  "mae_no_change_m": 6.502687174312896,
+  "P2_vs_no_change": {
+   "improvement_m": 0.8606608655055858,
+   "ci95_lo": 0.751982902035529,
+   "ci95_hi": 0.968141822806185,
+   "rule": "PASS"
+  },
+  "P2_vs_CONST": {
+   "improvement_m": 0.4601240599056334,
+   "ci95_lo": 0.38303150025822336,
+   "ci95_hi": 0.5387721420873689
+  },
+  "corrected_label_by_alignment": {
+   "recorded": {
+    "improvement_m": 0.8506558572185047,
+    "ci95_lo": 0.7409602526162282,
+    "ci95_hi": 0.9593650606094655,
+    "rule": "PASS",
+    "P2_vs_CONST": {
+     "improvement_m": 0.4558324299858754,
+     "ci95_lo": 0.37764902725853233,
+     "ci95_hi": 0.5347088062327384
+    }
+   },
+   "none": {
+    "improvement_m": 0.8506592497000401,
+    "ci95_lo": 0.7408294474723418,
+    "ci95_hi": 0.959430718126814,
+    "rule": "PASS",
+    "P2_vs_CONST": {
+     "improvement_m": 0.45563628563746406,
+     "ci95_lo": 0.3774674988596732,
+     "ci95_hi": 0.5344634100201542
+    }
+   },
+   "plus": {
+    "improvement_m": 0.8499686513199826,
+    "ci95_lo": 0.7400550950899208,
+    "ci95_hi": 0.9589570004905961,
+    "rule": "PASS",
+    "P2_vs_CONST": {
+     "improvement_m": 0.45638870504706897,
+     "ci95_lo": 0.3783011761383203,
+     "ci95_hi": 0.5350951638598646
+    }
+   },
+   "minus": {
+    "improvement_m": 0.8503684993887218,
+    "ci95_lo": 0.7403994508702708,
+    "ci95_hi": 0.9590739709473493,
+    "rule": "PASS",
+    "P2_vs_CONST": {
+     "improvement_m": 0.4552029105066929,
+     "ci95_lo": 0.37708672859063597,
+     "ci95_hi": 0.5342791435522091
+    }
+   }
+  },
+  "field_plots": {
+   "plots_for_the_forecast": 1186,
+   "plots_for_the_check": 431,
+   "plots_in_both": 277,
+   "forecast_rate_m_per_year": 0.32827390755124664,
+   "forecast_rate_without_shared_plots_m_per_year": 0.29387361803313833,
+   "check_rate_m_per_year": 0.3805114565619519,
+   "check_rate_without_shared_plots_m_per_year": 0.46550448466634786,
+   "last_forecast_visit_year": 2014
+  }
+ }
+}
