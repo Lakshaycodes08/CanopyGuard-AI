@@ -148,7 +148,8 @@ def new_pair_claims():
     yield f"On the same {PAIRS['pairs']} pairs it did, by {plots[0]}\\,m ({plots[1]} to {plots[2]})"
     yield f"It also beat no change by {zero[0]}\\,m ({zero[1]} to {zero[2]}) and constant growth by {const[0]}\\,m ({const[1]} to {const[2]})"
     assert all(g["ci95"][0] > 0 for g in (*unflagged, *no_loss))
-    yield f"The gains hold in the {MODELS['unflagged']['pairs']} unflagged pairs"
+    missed = PAIRS["flag_G"]["bad"] - PAIRS["flag_G"]["bad_flagged"]
+    yield f"The gains hold in the {MODELS['unflagged']['pairs']} pairs not flagged, {missed} of which are bad"
     yield "the gains hold without mapped loss"
     bad = PAIRS["flag_G"]
     low, high = (100 * v for v in PAIRS["bad_share_ci95"])
@@ -171,7 +172,7 @@ def western_claims():
     assert max(map(abs, errors[:4])) < 2 and [round(e) for e in errors[4:]] == [14, 14]
     yield "within 2\\,cm per year in four pairs and lay 14\\,cm above them in two"
     beyond = [p["E_25km"] for p in pairs if abs(p["E_25km"]) > 20]
-    yield f"one of which reaches {beyond[0]:.0f} with only the plots within 25\\,km"
+    yield f"one of which reaches {beyond[0]:.0f} with plots within 25\\,km"
     assert len(beyond) == 1
     outside = [p for p in pairs if "Placer" not in p["pair"]]
     assert len(outside) == 4 and all(abs(p["E"]) < 20 for p in outside)
@@ -179,7 +180,6 @@ def western_claims():
     assert main["tops_closer_ci95_groups"][0] < 0  # the upper canopy was no closer
     cells = sum(p["cells"] for p in pairs)
     yield f"({cells:,} cells in four areas"
-    yield f"Only {100 * sum(p['leafless_cells'] for p in pairs) / cells:.0f}\\% of cells are deciduous or wetland"
 
 
 def region_claims():
@@ -257,7 +257,9 @@ def same_trees_claims():
     yield f"({r['tiles']} random tiles, {r['cells']:,} forest cells, post hoc)"
     d = r["recorded"]["extra_p95_mae_of_raster"]
     a = [d["value"], *d["ci95"]]
-    yield f"was {points['p95']['mae']:.2f}\\,m with moved points and {raster['p95']['mae']:.2f}\\,m with moved surfaces (paired difference {a[0]:.2f}, 95\\% interval {a[1]:.2f} to {a[2]:.2f} from resampling tiles), for mean height {points['mean']['mae']:.2f} and {raster['mean']['mae']:.2f}\\,m."
+    d = r["recorded"]["extra_mean_mae_of_raster"]
+    b = [d["value"], *d["ci95"]]
+    yield f"was {points['p95']['mae']:.2f}\\,m with moved points and {raster['p95']['mae']:.2f}\\,m with moved surfaces (paired difference {a[0]:.2f}, 95\\% interval {a[1]:.2f} to {a[2]:.2f} from resampling tiles), for mean height {points['mean']['mae']:.2f} and {raster['mean']['mae']:.2f}\\,m ({b[0]:.2f}, {b[1]:.2f} to {b[2]:.2f})."
     better = -r["recorded"]["extra_pixel_mae_of_raster, all"]["value"]
     yield f"At single pixels moved surfaces were {better:.2f}\\,m better"
 

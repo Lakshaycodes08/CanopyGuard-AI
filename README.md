@@ -136,7 +136,7 @@ python scripts/maine_protocol/v11_score.py <work folder> check
 
 ## Data
 
-All inputs are public: USGS 3DEP and Sonoma County LiDAR, Landsat Collection 2, NLCD 2011, Hansen forest loss, and the USDA Forest Inventory and Analysis database. No data is stored in this repository. A public archive of the cell-level predictions and measured changes is planned.
+All inputs are public: USGS 3DEP and Sonoma County LiDAR, Landsat Collection 2, NLCD 2011, Hansen forest loss, and the USDA Forest Inventory and Analysis database. [docs/reproduce.md](docs/reproduce.md) lists versions, survey names and the order of the scripts. No data is stored in this repository. A public archive of the cell-level predictions and measured changes is planned.
 
 ## Citation
 
