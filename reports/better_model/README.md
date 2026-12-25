@@ -23,6 +23,8 @@ Five regions with a sound survey pair, and the two doubtful ones below.
 
 ## Gain of the new model in metres (95% interval, 5 km blocks)
 
+These gains use the tree-top label as it was before the interpolation flaw was found. On the corrected label (`reports/label_check/model_checks.json`) the model beats no change in all six eastern regions, but loses to constant growth in Maine by 0.06 m (0.02 to 0.10) and in Illinois by 0.11 m (0.07 to 0.16), and to no change in Sonoma by 0.16 m (0.09 to 0.24). The papers quote the corrected values.
+
 | Region | against no change | against constant growth | against pooled model at field-plot rate |
 |---|---|---|---|
 | Maine | 0.185 (0.137 to 0.235) | 0.006 (-0.024 to 0.036) | 0.104 (0.065 to 0.144) |

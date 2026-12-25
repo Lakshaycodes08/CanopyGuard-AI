@@ -92,7 +92,7 @@ Sonoma & 2013--22 & --- & \ci{$-0.48$}{$-0.63$}{$-0.33$} & UNDER. & \ci{$-0.49$}
 \end{tabular*}
 
 \vspace{3pt}
-\parbox{\textwidth}{Survey error: growth in mean height minus that of field plots (cm/yr), post hoc. Gain: reduction in MAE [95\% interval]; no change has an MAE of 1.34 to 6.50\,m. \textsuperscript{a}Locked and scored in the same run as a secondary result; the verdict applies the same rule. \textsuperscript{b}Main question of that region's protocol. \textsuperscript{c}Post hoc. \textsuperscript{d}Constant locked, comparison computed after scoring.}
+\parbox{\textwidth}{Survey error: growth in mean height minus that of field plots (cm/yr), post hoc. Gain: reduction in MAE [95\% interval]; no change has an MAE of 1.34 to 6.50\,m. \textsuperscript{a}Secondary result, locked and scored in the same run, same verdict rule. \textsuperscript{b}Main question there. \textsuperscript{c}Post hoc. \textsuperscript{d}Constant locked before the change data were opened; comparison computed after scoring.}
 \end{table*}
 
 \subsection{Models and baselines}\label{sec:base}
@@ -117,7 +117,7 @@ A locked protocol fixed these rules, then took all 63 pairs left in our screens,
 Scored on mean height, the pooled model passed in Delmarva, South Carolina and North Carolina and failed in Georgia and New York, where it was 0.99 and 1.09\,m worse than no change (Table~\ref{tab:main}). The corrected label changes none of these five verdicts; Maine would fall from WEAK to FAIL. Constant growth did better than the model in Delmarva and New York and as well in Georgia and Maine. Three earlier tests, trained on Sonoma alone, were at most weak.
 
 \subsection{Georgia: the surveys differ, the forest grew}
-Every method predicted growth in Georgia, but over all cells the LiDAR showed a loss of 27.2\,cm per year, 2.7\,m in 9.9 years. Field plots of the same years grew by 30.1\,cm per year. In deciduous cells, 41\% of all, mean height fell by 4.7\,m but the 99th percentile rose by 0.5\,m: the crowns kept their height while more ground came into view. There, 2\% of the 1\,m pixels hit by a first return lay below 2\,m in 2010 and 39\% in 2020. Both were flown in winter, so leaf-off alone cannot explain it.
+Every method predicted growth in Georgia, but over all cells the LiDAR showed a loss of 27.2\,cm per year, 2.7\,m in 9.9 years. Field plots of the same years grew by 30.1\,cm per year. In deciduous cells, 41\% of all, mean height fell by 4.7\,m but the 99th percentile rose by 0.5\,m: crowns kept their height while more ground showed. There, 2\% of the 1\,m pixels hit by a first return lay below 2\,m in 2010 and 39\% in 2020. Both were flown in winter, so leaf-off alone cannot explain it.
 
 \subsection{New York repeats the error, North Carolina inverts it}\label{sec:ny}
 A new locked protocol tested this reading in New York. Mean height again fell, by 40\,cm per year, while the plots grew by 18. The label test passed: the upper canopy was closer to the plots than mean height, by 35.4\,cm per year as scored (31.8 to 38.8), though it fell short too. Low first returns in deciduous cells again jumped, from 8\% to 43\%.
@@ -161,17 +161,17 @@ Growth curve & 3.76 & 1.70 & 6.47 & 1.97\\
 \end{table}
 \emph{Fixed before scoring:} predictions, comparisons and one rule, that the curve must beat the median rate of the plots within 100\,km. On the same 35 pairs it did, by 0.10\,m (0.05 to 0.14). It also beat no change by 0.57\,m (0.39 to 0.76) and constant growth by 0.20\,m (0.10 to 0.33). The gains hold in the 21 pairs not flagged, 7 of which are bad.
 
-\emph{Post hoc:} the gains hold without mapped loss. The curve lowers the typical error, but not the root mean square error (RMSE) or the bias (Table~\ref{tab:errors}): it predicts growth where trees were cut or fell, and RMSE weighs large errors most. With the small LightGBM it lost to constant growth in Maine and Illinois and to no change in Sonoma.
+\emph{Post hoc:} the gains hold without mapped loss. The curve lowers the typical error, not the root mean square error (RMSE) or bias (Table~\ref{tab:errors}): it predicts growth where trees were lost. Outside the main tests, the North Carolina model (curve plus small LightGBM, upper canopy), refitted without the region tested, lost to constant growth in Maine and Illinois and to no change in Sonoma.
 
 \section{Discussion}
 Without a check of the pair, a verdict says little: in Georgia every method that predicted growth lost, and the North Carolina pair favors them all. Screens on forest cover, point density and ground elevation miss the problem: ours passed all three bad test regions. It is not inevitable~\cite{gretler2026}. The growth curve has seen no LiDAR change and still beats no change, so beating no change does not prove learned growth.
 
 We suggest four steps. (1) Compare growth in mean height with field plots of the same years. (2) Report the upper canopy beside the mean; a wide gap is a warning, a small one clears nothing. (3) Report constant growth and a field-plot growth curve beside no change. (4) Align points.
 
-\emph{Limits.} All 35 pairs are eastern, 17 of the 35 in North Carolina, so 54\% is not a rate for all LiDAR surveys. Six pairs in four western areas give no rate and do not prove western surveys reliable. Tropical and boreal forests were not tested. Field plots are no perfect truth: they describe the dominant trees of a wider area. The upper canopy still moves with the sensor. Laser noise alone, in Maine and Illinois (post hoc), would give 29 to 45\% of the pooled model's error. Up to 15\% of a region's cells lacked a measured change.
+\emph{Limits.} All 35 pairs are eastern, 17 of the 35 in North Carolina, so 54\% is no general rate. Six western pairs give no rate and do not prove the West reliable. Tropical and boreal forests are untested. Field plots are no perfect truth: they describe the dominant trees of a wider area. The upper canopy still moves with the sensor. Laser noise alone, in Maine and Illinois (post hoc), would give 29 to 45\% of the pooled model's error. Up to 15\% of a region's cells lacked a measured change.
 
 \section{Conclusions}
-The same pooled model failed two of five prediction-locked tests, both on survey pairs that field plots contradict, as they do 19 of 35 further eastern pairs. Check the pair before the model.
+The same pooled model failed two of five locked tests, both on survey pairs that field plots contradict, as they do 19 of 35 further eastern pairs. Check the pair before the model.
 
 \section*{Acknowledgment}
 The authors conceived the study, chose its direction, made the final decisions and wrote the paper. Claude Code (Anthropic) was used to create and edit the software code and to help plan the tests. The authors checked the code and results and take full responsibility for the work. \todo{text written, code and results checked by the authors}
