@@ -3,7 +3,7 @@
 The IGARSS 2027 paper is due on 11 January 2027.
 
 ## Only the authors can fill these (red in the IGARSS draft)
-- [x] Author spellings and order, departments, corresponding author; no funding to declare.
+- [x] Author spellings and order, departments; no funding to declare. Lakshay Rawat is the corresponding author in the online form; the paper does not print this, since the kit does not ask for it.
 - [x] E-mail addresses of all authors.
 - [ ] ORCIDs of Pankaj Khurana and Sushama Nagpal. The paper kit does not ask for ORCIDs in the PDF, so the draft no longer waits for them, but [IEEE requires one from every conference author](https://conferences.ieeeauthorcenter.ieee.org/become-an-ieee-conference-author/orcid-get-credit-for-your-work/).
 - [ ] A postal address for every author (asked by the form).
