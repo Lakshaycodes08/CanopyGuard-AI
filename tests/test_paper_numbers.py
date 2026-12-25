@@ -116,14 +116,16 @@ def new_pair_claims():
     all35, unflagged, no_loss = curve_gains()
     zero, const, plots = (triple(g, 2) for g in all35)
     yield f"than no change, by {zero[0]}\\,m (95\\% interval {zero[1]} to {zero[2]})"
-    yield f"It beat no change by {zero[0]}\\,m ({zero[1]} to {zero[2]}; better in {all35[0]['pairs_better']} of the {PAIRS['pairs']} pairs), constant growth by {const[0]}\\,m ({const[1]} to {const[2]}; {all35[1]['pairs_better']} pairs) and the median rate of the plots within 100\\,km by {plots[0]}\\,m ({plots[1]} to {plots[2]}; {all35[2]['pairs_better']} pairs)"
+    yield f"On the same {PAIRS['pairs']} pairs it did, by {plots[0]}\\,m ({plots[1]} to {plots[2]}; better in {all35[2]['pairs_better']} of the {PAIRS['pairs']} pairs)"
+    yield f"It also beat no change by {zero[0]}\\,m ({zero[1]} to {zero[2]}; {all35[0]['pairs_better']} pairs) and constant growth by {const[0]}\\,m ({const[1]} to {const[2]}; {all35[1]['pairs_better']} pairs)"
     assert all(g["ci95"][0] > 0 for g in (*unflagged, *no_loss))
-    yield f"The gains hold in the {MODELS['unflagged']['pairs']} pairs that are not flagged and, post hoc, without mapped loss"
+    yield f"The gains hold in the {MODELS['unflagged']['pairs']} unflagged pairs"
+    yield "the gains hold without mapped loss"
     bad = PAIRS["flag_G"]
     low, high = (100 * v for v in PAIRS["bad_share_ci95"])
     yield f"In {bad['bad']} of the {PAIRS['pairs']} pairs, {100 * PAIRS['bad_share']:.0f}\\% ({low:.0f} to {high:.0f})"
     yield f"without cells of mapped loss~\\cite{{hansen2013}} {NO_LOSS['surveys']['flag_G']['bad']} pairs remain"
-    yield f"{bad['bad']} of {PAIRS['pairs']} further pairs differed from the plots by more than 20\\,cm per year"
+    yield f"{bad['bad']} of {PAIRS['pairs']} further eastern pairs"
     low, high = PAIRS["tree_tops_closer_ci95"]
     yield f"was {PAIRS['mean_distance_T_P']:.1f}\\,cm per year against {PAIRS['mean_distance_M_P']:.1f}, a gain of {PAIRS['tree_tops_closer_cm']:.1f} ({low:.1f} to {high:.1f})"
     low, high = PAIRS["spearman_G_E_ci95"]
@@ -144,16 +146,15 @@ def western_claims():
     assert len(beyond) == 1
     outside = [p for p in pairs if "Placer" not in p["pair"]]
     assert len(outside) == 4 and all(abs(p["E"]) < 20 for p in outside)
-    yield "none of six pairs is bad, and none of the four outside Placer County"
-    low, high = main["tops_closer_ci95_groups"]
-    yield f"(mean gain ${main['tops_closer_mean_cm']:.1f}$, ${low:.1f}$ to {high:.1f})"
+    yield "none of six pairs is bad, nor any of the four outside Placer County"
+    assert main["tops_closer_ci95_groups"][0] < 0  # the upper canopy was no closer
     cells = sum(p["cells"] for p in pairs)
     yield f"({cells:,} cells in four areas"
-    yield f"Only {100 * sum(p['leafless_cells'] for p in pairs) / cells:.0f}\\% of the cells are deciduous or wetland"
+    yield f"Only {100 * sum(p['leafless_cells'] for p in pairs) / cells:.0f}\\% of cells are deciduous or wetland"
 
 
 def region_claims():
-    """The sealed regions, with registered numbers and corrected labels."""
+    """The regional tests, with locked numbers and corrected labels."""
     nc = CLEAN["north_carolina"]["clean"]
     lost = nc["secondary_holm"]["NEW_vs_P2_INV"]
     yield f"by {-lost['improvement_m']:.2f}\\,m ({-lost['ci95_hi']:.2f} to {-lost['ci95_lo']:.2f})"
@@ -177,7 +178,7 @@ def region_claims():
     yield f"by {d[0]}\\,cm per year as scored ({d[1]} to {d[2]})"
     lost = V10["H2_P2_INV_vs_no_change"]
     after = CLEAN["newyork"]["clean"]["H2_P2_INV_vs_no_change"]
-    yield f"The model failed as registered, by {-lost['improvement_m']:.3f}\\,m ({-lost['ci95_hi']:.3f} to {-lost['ci95_lo']:.3f}), and would be {after['decision']} on the corrected label"
+    yield f"The model failed as locked, by {-lost['improvement_m']:.3f}\\,m ({-lost['ci95_hi']:.3f} to {-lost['ci95_lo']:.3f}), and would be {after['decision']} on the corrected label"
     raw = load("protocol_v10/survey_check")["points"]["cells"]["deciduous"]
     yield f"from {100 * raw['first_low_a']:.0f}\\% to {100 * raw['first_low_b']:.0f}\\%"
     raw = load("survey_effect/points_georgia")["cells"]["deciduous"]
@@ -185,10 +186,9 @@ def region_claims():
     dec = cover["deciduous"]
     yield f"In deciduous cells, {100 * dec['n'] / cover['all']['n']:.0f}\\% of all, mean height fell by {-dec['change_mean']:.1f}\\,m but the 99th percentile rose by {dec['change_p99']:.1f}\\,m"
 
-    first = load("maine_protocol/maine_protocol_v1_results")["populations"]
-    first = first["primary_unscreened"]["secondary_pairwise_unadjusted_apply_holm_when_reporting"]["lgbm_B"]["B0_nochange"]  # fmt: skip
-    second, illinois = (load(f"maine_protocol/{f}")["populations"]["primary_unscreened"]["primary_comparison"] for f in ("maine_confirmatory_v2_results", "illinois_v3_results"))  # fmt: skip
-    yield f"(${first['improvement_m']:.3f}$ and {second['improvement_m']:.3f}\\,m in Maine, ${illinois['improvement_m']:.3f}$\\,m in Illinois)"
+    fell, grew = ([100 * f(RATES[r]) for r in ("georgia", "newyork")] for f in (lambda r: -r["rate_mean"]["median"], lambda r: r["plots"]["all"]))  # fmt: skip
+    yield f"mean canopy height from LiDAR fell, by {fell[0]:.0f} and {fell[1]:.0f}\\,cm per year, while field plots grew by {grew[0]:.0f} and {grew[1]:.0f}"
+    yield f"Mean height again fell, by {fell[1]:.0f}\\,cm per year, while the plots grew by {grew[1]:.0f}"
 
 
 def review_claims():
@@ -202,7 +202,7 @@ def review_claims():
     s = checks["pairs"]["seasons"]
     yield f"of {s['both_leaf_off']} pairs known to be flown without leaves both times, {s['bad_among_both_leaf_off']} are bad"
     a, b, c = (near[k] for k in ("50km", "150km", "types_matched"))
-    yield f"{a['bad']} of {a['pairs']} and {b['bad']} of {b['pairs']} pairs are bad; with plots matched to the forest types of the pair, {c['bad']} of {c['pairs']}"
+    yield f"{a['bad']} of {a['pairs']} and {b['bad']} of {b['pairs']} pairs are bad; with plots matched by forest type, {c['bad']} of {c['pairs']}"
     n = [limits[str(k)]["bad"] for k in (10, 15, 25, 30)]
     yield f"{n[0]}, {n[1]}, {n[2]} or {n[3]} pairs are bad"
     yield f"Sampling error alone would make about {near['expected_bad_if_all_pairs_agreed']:.0f} pairs bad"
@@ -210,11 +210,11 @@ def review_claims():
     rest = [checks["pairs"]["by_state"][k] for k in ("SC", "MI", "WI")]
     assert len(state) == 7 and sum(r["bad"] for r in rest) == 0
     other = [v for k, v in checks["pairs"]["by_state"].items() if k != "NC"]
-    yield f"{state['NC']} in North Carolina and {sum(v['bad'] for v in other)} of {sum(v['pairs'] for v in other)} elsewhere: {state['GA']} in Georgia, {state['VA']} in Virginia, {state['AL']} in Alabama and none of {sum(r['pairs'] for r in rest)} in three other states"
+    yield f"{state['NC'].replace('of', 'of the')} in North Carolina and {sum(v['bad'] for v in other)} of the other {sum(v['pairs'] for v in other)}: {state['GA']} in Georgia, {state['VA']} in Virginia, {state['AL']} in Alabama and none of {sum(r['pairs'] for r in rest)} in South Carolina, Michigan and Wisconsin"
     yield f"draw whole second surveys, {PAIRS['second_surveys']} in all"
     fewest, _, most = near["plots_within_100km"]
     yield f"{fewest} to {most:,} for each new pair"
-    yield f"{checks['pairs']['pairs_by_state']['NC']} of the {PAIRS['pairs']} pairs in North Carolina"
+    yield f"{checks['pairs']['pairs_by_state']['NC']} of the {PAIRS['pairs']} in North Carolina"
 
 
 def same_trees_claims():
@@ -225,9 +225,10 @@ def same_trees_claims():
     paired = {}
     for k in ("p95", "mean"):
         d = r["recorded"][f"extra_{k}_mae_of_raster"]
-        paired[k] = f"{d['value']:.2f}, {d['ci95'][0]:.2f} to {d['ci95'][1]:.2f}"
-    yield f"was {points['p95']['mae']:.2f}\\,m with moved points and {raster['p95']['mae']:.2f}\\,m with moved surfaces (paired difference {paired['p95']}), for mean height {points['mean']['mae']:.2f} and {raster['mean']['mae']:.2f}\\,m ({paired['mean']})"
-    yield f"{-raster['p95']['bias']:.2f}\\,m too low and mean height {raster['mean']['bias']:.2f}\\,m too high, and lost {100 * raster['pixels']['beside a gap']['lost']:.0f}\\% of the canopy pixels beside gaps"
+        paired[k] = [d["value"], *d["ci95"]]
+    a, b = paired["p95"], paired["mean"]
+    yield f"was {points['p95']['mae']:.2f}\\,m with moved points and {raster['p95']['mae']:.2f}\\,m with moved surfaces (paired difference {a[0]:.2f}, 95\\% interval {a[1]:.2f} to {a[2]:.2f} from resampling tiles), for mean height {points['mean']['mae']:.2f} and {raster['mean']['mae']:.2f}\\,m ({b[0]:.2f}, {b[1]:.2f} to {b[2]:.2f})"
+    yield f"Moved surfaces lost {100 * raster['pixels']['beside a gap']['lost']:.0f}\\% of the canopy pixels beside gaps"
     better = -r["recorded"]["extra_pixel_mae_of_raster, all"]["value"]
     yield f"At single pixels moved surfaces were {better:.2f}\\,m better"
 

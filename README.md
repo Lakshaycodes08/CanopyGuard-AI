@@ -10,7 +10,7 @@ This repository holds the code, protocols and results for the paper **"Is It Gro
 
 ![Map of the regions and survey pairs, the warning sign for bad pairs, and canopy heights in Georgia](docs/figures/survey_effect.png)
 
-*(a) The eight regions, with an asterisk for confirmatory ones, and the new survey pairs (circles). (b) How far mean canopy height is from field plots, against its distance from the tree tops; pairs outside the grey bands are suspect. (c) Canopy heights in Georgia deciduous forest: in the 2020 survey, many more pixels lie near the ground.*
+*(a) The eight regions, with an asterisk for prediction-locked ones, and the new survey pairs (circles). (b) How far mean canopy height is from field plots, against its distance from the tree tops; pairs outside the grey bands are suspect. (c) Canopy heights in Georgia deciduous forest: in the 2020 survey, many more pixels lie near the ground.*
 
 ## How it works
 
@@ -20,14 +20,14 @@ flowchart LR
     B["12 years of Landsat<br/>and land cover"] --> D
     C["Field plots<br/>growth by height and forest type"] --> D
     D --> E["Predictions locked<br/>hashes committed"]
-    F["Second LiDAR survey<br/>kept sealed"] --> G["Scored once"]
+    F["Second LiDAR survey<br/>kept closed"] --> G["Scored once"]
     E --> G
 ```
 
 1. **Predictors.** Everything the model sees is older than the change it predicts.
 2. **Models.** The main model is LightGBM, trained on several regions together. The latest one starts from growth curves of public field plots and adds a small LightGBM correction.
 3. **Baselines.** Each model is compared with two simple guesses: nothing changed, and every stand grew at one typical rate.
-4. **Sealed tests.** In the five confirmatory regions and the 35 new pairs the protocol was written first and the hashes of the predictions were committed. Only then was the measured change opened and scored, once. Failures are reported like passes.
+4. **Prediction-locked tests, one region after another.** In five regions and the 35 new pairs the protocol was written first and the hashes of the predictions were committed. Only then was the measured change opened and scored, once. Failures are reported like passes.
 5. **Survey check.** The LiDAR change is compared with field plots measured in the same years, to see whether the surveys themselves can be trusted.
 
 ## Results
@@ -49,7 +49,7 @@ Gain is the drop in mean absolute error against assuming no change, in metres. B
 | Maine | 2015, 2023 | 0.18 [0.05, 0.32] | WEAK | 0.05 [-0.09, 0.19] |
 | Sonoma, California | 2013, 2022 | -0.48 [-0.63, -0.33] | UNDERPOWERED | -0.49 [-0.64, -0.34] |
 
-\* Confirmatory region. In the other three the truth was already open. Rows without a note use the pooled model and mean canopy height. PASS means the whole interval lies above 0.10 m. WEAK means a smaller or less certain gain, and UNDERPOWERED means too few blocks to judge.
+\* Prediction-locked: hashes of the predictions were committed before the change data were read. The regions were tested one after another, and each scored region joined the training data of the next. In the other three the change data were already open. Rows without a note use the pooled model and mean canopy height. PASS means the whole interval lies above 0.10 m. WEAK means a smaller or less certain gain, and UNDERPOWERED means too few blocks to judge.
 
 The last column was added later. While preparing the final test we found that our own alignment step had blurred the second survey slightly, so we rebuilt the measured changes of all eight regions and compared the same predictions again. The verdicts stay as they were scored. By the same rule Maine would drop to FAIL and New York would rise to WEAK; the others would not change ([details](reports/label_check/README.md)).
 
@@ -74,7 +74,7 @@ The mean error is still 3.76 m, against 4.33 m for no change.
 5. **The LiDAR alone gives a warning, but not a reliable one.** A large gap between mean-height change and tree-top change found 12 of the 19 bad pairs. We had asked for 80%, so this check failed its test.
 6. **A pass needs the same care as a failure.** The North Carolina surveys exaggerate growth. With the excess over the field plots removed, the corrected gain of 1.46 m falls to 1.09 m.
 
-The survey analysis was done after the Georgia score and is marked post hoc throughout. The comparison of labels in New York and the questions about the 35 pairs were registered before scoring.
+The survey analysis was done after the Georgia score and is marked post hoc throughout. The comparison of labels in New York and the questions about the 35 pairs were locked before scoring.
 
 ### Limits
 
@@ -97,6 +97,7 @@ tests/         offline tests, including checks of the numbers in the paper and i
 |---|---|
 | A short summary of every test | [`docs/START_HERE.md`](docs/START_HERE.md) |
 | What was fixed before scoring | [`docs/protocols/`](docs/protocols/README.md) |
+| Training regions, model and hashes of every regional test | [`docs/protocols/model_versions.md`](docs/protocols/model_versions.md) |
 | When each test was locked and scored | [`docs/protocols/lock_record.md`](docs/protocols/lock_record.md) |
 | The result behind a number | [`reports/`](reports/README.md) |
 | The script behind a result | [`scripts/`](scripts/README.md) |

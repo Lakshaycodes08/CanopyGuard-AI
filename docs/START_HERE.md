@@ -18,14 +18,14 @@ Sonoma (California, first training region), central Maine, Illinois (Pike and Sc
 | v3 | Sonoma model on Illinois | FAIL |
 | v4 | local calibration | helps; a local median does about as well |
 | v5 | terrain, laser noise, Delmarva | Sonoma models FAIL on Delmarva |
-| v6 | pooled training, one region held out | Delmarva PASS (confirmatory); Illinois PASS, Maine WEAK, Sonoma UNDERPOWERED (truth already open) |
-| v7 | pooled training on South Carolina | PASS (confirmatory) |
+| v6 | pooled training, one region held out | Delmarva PASS (prediction-locked); Illinois PASS, Maine WEAK, Sonoma UNDERPOWERED (truth already open) |
+| v7 | pooled training on South Carolina | PASS (prediction-locked) |
 | v8 | climate and region features | draft, never run |
-| v9 | pooled training on Georgia, against a constant rate and against no change | both FAIL (confirmatory) |
+| v9 | pooled training on Georgia, against a constant rate and against no change | both FAIL (prediction-locked) |
 | post hoc | why Georgia failed | the two surveys see leafless crowns differently; a tree-top label fits field plots better |
-| v10 | tree-top label and inventory level on New York | label question PASS, model against no change FAIL (confirmatory) |
+| v10 | tree-top label and inventory level on New York | label question PASS, model against no change FAIL (prediction-locked) |
 | post hoc | 540 model settings on the seven open regions | a growth curve from field plots plus a small learned part has the lowest error |
-| v11 | that model on North Carolina, against no change and a constant rate | both PASS (confirmatory) |
+| v11 | that model on North Carolina, against no change and a constant rate | both PASS (prediction-locked) |
 | post hoc | the labels, after a flaw in our own alignment step was found | rebuilt for the seven eastern regions; with the corrected label Maine would be FAIL and New York WEAK, the rest unchanged |
 | post hoc | checks asked for in review | other alignments change no corrected verdict and no gain by 1 cm; roofs agree within 11 cm; more than half of the pairs stay bad at every plot distance from 25 to 150 km; details in reports/review_checks |
 | post hoc | moving points against moving the finished surface, on the same trees seen twice by one survey | error of the upper canopy 0.30 against 0.49 m, of mean height 0.61 against 0.69 m; no gain at single pixels |
@@ -51,16 +51,16 @@ A WEAK is never reported as a pass.
 | The 35 eastern and 6 western survey pairs | reports/protocol_v12/, reports/protocol_v13/, scripts/survey_pairs/ |
 | Long manuscript and 4-page version | paper/main.tex, paper/igarss/igarss_ieeetran.tex |
 | Where each number comes from | docs/claims_log.md, docs/archive/claims_log_sonoma.md |
-| Data, locks, sealed truth (not in git) | on the project computer |
+| Data, locks, closed change data (not in git) | on the project computer |
 | Data deposit, not yet uploaded | on the project computer |
 
 ## Checking it
 `python -m ruff check .`, `python -m pytest`, and `python scripts/maine_protocol/score_locked.py check` (verifies locked v5 and v6 predictions against their hashes; reads no truth; needs the work folder). Scored results are never rescored.
 
 ## Points to keep stating
-- Delmarva, South Carolina and Georgia are the confirmatory tests of pooled training: two passes and one failure. New York tests the tree-top label and the inventory level: the label passes, the model fails. North Carolina tests the growth-curve model: both questions pass.
-- The North Carolina surveys exaggerate growth, and the survey check, which looked only for false loss, let the pair through. With the corrected label and the excess removed the gains are 1.09 and 0.73 m. The pooled model at inventory level did slightly better there (0.06 m as registered).
-- Registered verdicts stay as scored. Corrected numbers always stand beside them and are post hoc. All eight regions are corrected.
+- Delmarva, South Carolina and Georgia are the prediction-locked tests of pooled training: two passes and one failure. New York tests the tree-top label and the inventory level: the label passes, the model fails. North Carolina tests the growth-curve model: both questions pass.
+- The North Carolina surveys exaggerate growth, and the survey check, which looked only for false loss, let the pair through. With the corrected label and the excess removed the gains are 1.09 and 0.73 m. The pooled model at inventory level did slightly better there (0.06 m as locked).
+- Locked verdicts stay as scored. Corrected numbers always stand beside them and are post hoc. All eight regions are corrected.
 - The gain of the curve over a single plot rate is small (0.10 m) beside an error of 3.76 m.
 - The survey analysis and the tree-top label are post hoc, except the New York comparison of labels and the questions of v12. Tree tops are reliably closer to the field plots in Illinois, South Carolina, Georgia, New York and North Carolina, and tie in Maine and Delmarva.
 - The pooled model under-predicts mean height growth in Delmarva and South Carolina (2.2 m and 1.5 m).
