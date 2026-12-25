@@ -1,0 +1,531 @@
+{
+ "protocol": "docs/protocols/western_pairs_v13.md",
+ "pairs_enough": 6,
+ "pairs_main_set": 6,
+ "pairs": {
+  "CA_CalaverasTuolumne_2011__CA_SierraNevada_12_B22": {
+   "a": "CA_CalaverasTuolumne_2011",
+   "b": "CA_SierraNevada_12_B22",
+   "epsg": 32610,
+   "tiles": 23,
+   "cells": 849,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 5.424791666666667,
+     "first_returns_per_m2": 2.476684027777778,
+     "first_share": 0.46804134201651354,
+     "returns_per_pulse": 2.134459197142635,
+     "angle_deg": 7.641991578372589,
+     "ground_z": 818.25,
+     "years": null,
+     "height_above_ground_m": 949.1459520686167,
+     "main_gap_us": 10.0
+    },
+    {
+     "points_per_m2": 13.89282986111111,
+     "first_returns_per_m2": 9.025086805555556,
+     "first_share": 0.5912833392593994,
+     "returns_per_pulse": 1.6922932536641067,
+     "angle_deg": 7.897258173259454,
+     "ground_z": 819.46,
+     "years": [
+      2022.4171513505253,
+      2022.4199122905234,
+      2022.4449594437763
+     ],
+     "height_above_ground_m": 2179.56217488813,
+     "main_gap_us": 1.37
+    }
+   ],
+   "years": [
+    2011.12,
+    2022.4199122905234
+   ],
+   "plots": {
+    "same_years_25km": {
+     "plots": 25,
+     "rate": 0.050344784057235845
+    },
+    "before_25km": {
+     "plots": 8,
+     "rate": 0.047518882924776296
+    },
+    "same_years_50km": {
+     "plots": 69,
+     "rate": 0.04229424485043845
+    },
+    "before_50km": {
+     "plots": 23,
+     "rate": 0.11457190666197227
+    },
+    "same_years_100km": {
+     "plots": 185,
+     "rate": 0.021344547797242923
+    },
+    "before_100km": {
+     "plots": 61,
+     "rate": 0.0754204603353293
+    }
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "707bd6982bec75e488da24d3c1387b9ba92e1ff468d79435321c0d86e3a63f4e"
+  },
+  "CA_CalaverasTuolumne_2011__CA_SierraNevada_3_2022": {
+   "a": "CA_CalaverasTuolumne_2011",
+   "b": "CA_SierraNevada_3_2022",
+   "epsg": 32610,
+   "tiles": 23,
+   "cells": 818,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 5.318090277777777,
+     "first_returns_per_m2": 2.4269097222222222,
+     "first_share": 0.452867479185361,
+     "returns_per_pulse": 2.2108853774768,
+     "angle_deg": 7.06006006006006,
+     "ground_z": 583.71,
+     "years": null,
+     "height_above_ground_m": 957.2166068038889,
+     "main_gap_us": 10.0
+    },
+    {
+     "points_per_m2": 13.68,
+     "first_returns_per_m2": 6.726996527777778,
+     "first_share": 0.5407120542553628,
+     "returns_per_pulse": 1.8545540580802327,
+     "angle_deg": 4.478038436197131,
+     "ground_z": 594.02,
+     "years": [
+      2021.8967166174132,
+      2021.8970996094108,
+      2021.9217464376895
+     ],
+     "height_above_ground_m": 2184.851653183785,
+     "main_gap_us": 1.31
+    }
+   ],
+   "years": [
+    2011.12,
+    2021.8970996094108
+   ],
+   "plots": {
+    "same_years_25km": {
+     "plots": 19,
+     "rate": 0.04229424485043845
+    },
+    "before_25km": {
+     "plots": 10,
+     "rate": 0.06521304149878984
+    },
+    "same_years_50km": {
+     "plots": 43,
+     "rate": 0.061749637889541534
+    },
+    "before_50km": {
+     "plots": 19,
+     "rate": 0.08861867378459239
+    },
+    "same_years_100km": {
+     "plots": 127,
+     "rate": 0.03567086821214293
+    },
+    "before_100km": {
+     "plots": 57,
+     "rate": 0.07741514971887709
+    }
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "6ab3f8b9c87032ca3bc52d460b6002e8dab00a738f61007795e2e47ba3af7f35"
+  },
+  "CA_PlacerCo_2012__CA_SierraNevada_2_2022": {
+   "a": "CA_PlacerCo_2012",
+   "b": "CA_SierraNevada_2_2022",
+   "epsg": 32610,
+   "tiles": 21,
+   "cells": 823,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 4.229704861111111,
+     "first_returns_per_m2": 2.4975694444444443,
+     "first_share": 0.5388870506587934,
+     "returns_per_pulse": 1.860612119590031,
+     "angle_deg": 8.024098203543973,
+     "ground_z": 339.61,
+     "years": [
+      2012.8014337649122,
+      2012.8018881111257,
+      2012.8048740672687
+     ],
+     "height_above_ground_m": 917.6946065964933,
+     "main_gap_us": 14.0
+    },
+    {
+     "points_per_m2": 14.176475694444445,
+     "first_returns_per_m2": 6.773645833333333,
+     "first_share": 0.5088343475781395,
+     "returns_per_pulse": 1.966698696040158,
+     "angle_deg": 4.059872757757413,
+     "ground_z": 334.955,
+     "years": [
+      2021.8998059770772,
+      2021.9053909810061,
+      2021.9080224717773
+     ],
+     "height_above_ground_m": 2259.627107608428,
+     "main_gap_us": 1.31
+    }
+   ],
+   "years": [
+    2012.8018881111257,
+    2021.9053909810061
+   ],
+   "plots": {
+    "same_years_25km": {
+     "plots": 6,
+     "rate": 0.20704946821699066
+    },
+    "before_25km": {
+     "plots": 10,
+     "rate": 0.16985304608137303
+    },
+    "same_years_50km": {
+     "plots": 15,
+     "rate": 0.11914395485724208
+    },
+    "before_50km": {
+     "plots": 39,
+     "rate": 0.13069120358134492
+    },
+    "same_years_100km": {
+     "plots": 68,
+     "rate": 0.07727738444886037
+    },
+    "before_100km": {
+     "plots": 126,
+     "rate": 0.09388365872363622
+    }
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "999d60d0d5a6e544955825377c4dc56abd0fddf2ea6506d76316dd7dc560ace2"
+  },
+  "CA_PlacerCo_2012__CA_SierraNevada_5_2022": {
+   "a": "CA_PlacerCo_2012",
+   "b": "CA_SierraNevada_5_2022",
+   "epsg": 32610,
+   "tiles": 24,
+   "cells": 1006,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 5.842604166666666,
+     "first_returns_per_m2": 4.2653211805555555,
+     "first_share": 0.7393366392157651,
+     "returns_per_pulse": 1.3533981102373616,
+     "angle_deg": 7.48679327668178,
+     "ground_z": 2203.5,
+     "years": [
+      2012.4704369579133,
+      2012.4717482181259,
+      2012.4734452798336
+     ],
+     "height_above_ground_m": 917.4815237763279,
+     "main_gap_us": 14.0
+    },
+    {
+     "points_per_m2": 10.473567708333334,
+     "first_returns_per_m2": 7.04677951388889,
+     "first_share": 0.625102515247048,
+     "returns_per_pulse": 1.6666629669220794,
+     "angle_deg": 9.249864593108756,
+     "ground_z": 2210.1,
+     "years": [
+      2022.4199299430077,
+      2022.589098785167,
+      2022.6333758545497
+     ],
+     "height_above_ground_m": 2125.9287125090145,
+     "main_gap_us": 1.31
+    }
+   ],
+   "years": [
+    2012.4717482181259,
+    2022.589098785167
+   ],
+   "plots": {
+    "same_years_25km": {
+     "plots": 18,
+     "rate": 0.06120526689469452
+    },
+    "before_25km": {
+     "plots": 20,
+     "rate": 0.11563601545979289
+    },
+    "same_years_50km": {
+     "plots": 55,
+     "rate": 0.07898057299744103
+    },
+    "before_50km": {
+     "plots": 55,
+     "rate": 0.09446815734533373
+    },
+    "same_years_100km": {
+     "plots": 137,
+     "rate": 0.07708177429039492
+    },
+    "before_100km": {
+     "plots": 149,
+     "rate": 0.09139750385378206
+    }
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "a45e4a2e5438158d46d0861731c78c23e7866d747421e1f28aa5434b563e7dc4"
+  },
+  "MT_Helena_2012__MT_StatewideP4_4_B22": {
+   "a": "MT_Helena_2012",
+   "b": "MT_StatewideP4_4_B22",
+   "epsg": 32612,
+   "tiles": 12,
+   "cells": 194,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 0.6745052083333334,
+     "first_returns_per_m2": 0.5325347222222222,
+     "first_share": 0.7846891110179022,
+     "returns_per_pulse": 1.2753486929997222,
+     "angle_deg": 8.64124737125491,
+     "ground_z": 1489.2150000000001,
+     "years": [
+      2012.3525364023862,
+      2012.3526981793939,
+      2012.3536666804032
+     ],
+     "height_above_ground_m": 2376.6130592560094,
+     "main_gap_us": 11.23
+    },
+    {
+     "points_per_m2": 5.122361111111111,
+     "first_returns_per_m2": 3.5377083333333337,
+     "first_share": 0.6938776586001123,
+     "returns_per_pulse": 1.4431885634297357,
+     "angle_deg": 10.875904804052553,
+     "ground_z": 1490.1100000000001,
+     "years": [
+      2022.5810565034187,
+      2022.5851380349295,
+      2022.7124430584704
+     ],
+     "height_above_ground_m": 2733.2949441216697,
+     "main_gap_us": 1.91
+    }
+   ],
+   "years": [
+    2012.3526981793939,
+    2022.5851380349295
+   ],
+   "plots": {
+    "same_years_25km": {
+     "plots": 16,
+     "rate": 0.06662333898586772
+    },
+    "before_25km": {
+     "plots": 0,
+     "rate": null
+    },
+    "same_years_50km": {
+     "plots": 41,
+     "rate": 0.052685914757915064
+    },
+    "before_50km": {
+     "plots": 0,
+     "rate": null
+    },
+    "same_years_100km": {
+     "plots": 109,
+     "rate": 0.04346162377622685
+    },
+    "before_100km": {
+     "plots": 0,
+     "rate": null
+    }
+   },
+   "enough": false,
+   "main_set": false,
+   "sealed_sha256": "b20676440a97d9f4188dbe7ccc54e63db3c6c2457fb5165f12efe0b320290760"
+  },
+  "OR_Malheur_USFS_2010__OR_UpperJohnDay_1_2020": {
+   "a": "OR_Malheur_USFS_2010",
+   "b": "OR_UpperJohnDay_1_2020",
+   "epsg": 32611,
+   "tiles": 24,
+   "cells": 1144,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 14.580711805555556,
+     "first_returns_per_m2": 10.103663194444444,
+     "first_share": 0.7596312014078648,
+     "returns_per_pulse": 1.3165806752255642,
+     "angle_deg": 7.175911495666713,
+     "ground_z": 1560.22,
+     "years": [
+      2010.632954169603,
+      2010.6332123303637,
+      2010.6333874104837
+     ],
+     "height_above_ground_m": 1097.9833544674448,
+     "main_gap_us": 10.0
+    },
+    {
+     "points_per_m2": 9.59771701388889,
+     "first_returns_per_m2": 5.276232638888889,
+     "first_share": 0.5536684176531383,
+     "returns_per_pulse": 1.8876848557606047,
+     "angle_deg": 8.12965296394558,
+     "ground_z": 1565.185,
+     "years": [
+      2020.5848222299408,
+      2020.613914849692,
+      2020.6345784010418
+     ],
+     "height_above_ground_m": 1698.859088810024,
+     "main_gap_us": 2.03
+    }
+   ],
+   "years": [
+    2010.6332123303637,
+    2020.613914849692
+   ],
+   "plots": {
+    "same_years_25km": {
+     "plots": 71,
+     "rate": 0.06820726028544712
+    },
+    "before_25km": {
+     "plots": 0,
+     "rate": null
+    },
+    "same_years_50km": {
+     "plots": 193,
+     "rate": 0.061514454074731974
+    },
+    "before_50km": {
+     "plots": 0,
+     "rate": null
+    },
+    "same_years_100km": {
+     "plots": 364,
+     "rate": 0.07374718967893974
+    },
+    "before_100km": {
+     "plots": 0,
+     "rate": null
+    }
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "e64801d1a1ab81ebe984b4907ecda576dfe939d8a368a730c929d42a436a19b3"
+  },
+  "WA_KittitasCounty_2011__WA_CentralWildfire_2_D22": {
+   "a": "WA_KittitasCounty_2011",
+   "b": "WA_CentralWildfire_2_D22",
+   "epsg": 32610,
+   "tiles": 22,
+   "cells": 786,
+   "z_scale": [
+    1.0,
+    1.0
+   ],
+   "settings": [
+    {
+     "points_per_m2": 2.056302083333333,
+     "first_returns_per_m2": 1.0148524305555555,
+     "first_share": 0.4987574766298911,
+     "returns_per_pulse": 2.010429505577396,
+     "angle_deg": 4.362956835596387,
+     "ground_z": 654.0375,
+     "years": [
+      2011.2955386192502,
+      2011.2988517310741,
+      2011.2991026013615
+     ],
+     "height_above_ground_m": 1220.4416663007787,
+     "main_gap_us": 14.31
+    },
+    {
+     "points_per_m2": 5.0724479166666665,
+     "first_returns_per_m2": 2.6441666666666666,
+     "first_share": 0.4860551023200613,
+     "returns_per_pulse": 2.1158677502892638,
+     "angle_deg": 7.804679375253164,
+     "ground_z": 654.2125,
+     "years": [
+      2022.7234493406836,
+      2022.7235865772348,
+      2022.7237298711104
+     ],
+     "height_above_ground_m": 2447.4263261913256,
+     "main_gap_us": 1.31
+    }
+   ],
+   "years": [
+    2011.2988517310741,
+    2022.7235865772348
+   ],
+   "plots": {
+    "same_years_25km": {
+     "plots": 78,
+     "rate": 0.04988726889520416
+    },
+    "before_25km": {
+     "plots": 0,
+     "rate": null
+    },
+    "same_years_50km": {
+     "plots": 134,
+     "rate": 0.08443515861351891
+    },
+    "before_50km": {
+     "plots": 0,
+     "rate": null
+    },
+    "same_years_100km": {
+     "plots": 332,
+     "rate": 0.12092282687389627
+    },
+    "before_100km": {
+     "plots": 0,
+     "rate": null
+    }
+   },
+   "enough": true,
+   "main_set": true,
+   "sealed_sha256": "af19410bfaa8f4031c1b3c8cbe9e1a988f1fd5d18b6370caeda4819903940ec3"
+  }
+ }
+}

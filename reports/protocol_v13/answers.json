@@ -1,0 +1,360 @@
+{
+ "main_set": {
+  "pairs": 6,
+  "groups": 4,
+  "bad_pairs": 0,
+  "groups_with_a_bad_pair": 0,
+  "flag_v12": {
+   "bad": 0,
+   "good": 6,
+   "bad_flagged": 0,
+   "good_passed": 6,
+   "found": null,
+   "passed": 1.0
+  },
+  "flag_mean_only": {
+   "bad": 0,
+   "good": 6,
+   "bad_flagged": 0,
+   "good_passed": 6,
+   "found": null,
+   "passed": 1.0
+  },
+  "tops_closer_mean_cm": -0.3413664964244809,
+  "tops_closer_in_pairs": 4,
+  "tops_closer_ci95_groups": [
+   -3.280674523649146,
+   2.5895907339294
+  ]
+ },
+ "all_pairs": {
+  "pairs": 6,
+  "groups": 4,
+  "bad_pairs": 0,
+  "groups_with_a_bad_pair": 0,
+  "flag_v12": {
+   "bad": 0,
+   "good": 6,
+   "bad_flagged": 0,
+   "good_passed": 6,
+   "found": null,
+   "passed": 1.0
+  },
+  "flag_mean_only": {
+   "bad": 0,
+   "good": 6,
+   "bad_flagged": 0,
+   "good_passed": 6,
+   "found": null,
+   "passed": 1.0
+  },
+  "tops_closer_mean_cm": -0.3413664964244809,
+  "tops_closer_in_pairs": 4,
+  "tops_closer_ci95_groups": [
+   -3.280674523649146,
+   2.5895907339294
+  ]
+ },
+ "pairs": [
+  {
+   "pair": "CA_CalaverasTuolumne_2011__CA_SierraNevada_12_B22",
+   "second": "CA_SierraNevada_12_B22",
+   "main_set": true,
+   "years": 11.2999122905,
+   "cells": 849,
+   "leafless_cells": 102,
+   "M": 0.5767207451,
+   "T": 2.8342262138,
+   "P": 2.1344547797,
+   "D": -0.0263378842,
+   "height": 0.831316716,
+   "rate": 1.9877743532,
+   "echoes": -0.785780237,
+   "density": 1.2930875426,
+   "angle": 0.2552665949,
+   "energy": 3.6504077851,
+   "G": -2.2575054687,
+   "E": -1.5577340346,
+   "M_ci95": [
+    -3.9712572808,
+    3.6733009186
+   ],
+   "T_ci95": [
+    -1.8914561809,
+    5.0197004991
+   ],
+   "G_ci95": [
+    -3.6577910014,
+    -0.5263087562
+   ],
+   "first": "CA_CalaverasTuolumne_2011",
+   "plots_100km": 185,
+   "plots_25km": 25,
+   "P_25km": 5.0344784057,
+   "E_25km": -4.4577576606,
+   "plots_50km": 69,
+   "P_50km": 4.229424485,
+   "E_50km": -3.65270374,
+   "P_100km": 2.1344547797,
+   "E_100km": -1.5577340346,
+   "E_ci95": [
+    -5.9803040423,
+    1.908048683
+   ],
+   "bad": false,
+   "flagged": false,
+   "tops_closer_cm": 0.8579626006,
+   "group": "CA_SierraNevada_3_2022"
+  },
+  {
+   "pair": "CA_CalaverasTuolumne_2011__CA_SierraNevada_3_2022",
+   "second": "CA_SierraNevada_3_2022",
+   "main_set": true,
+   "years": 10.7770996094,
+   "cells": 818,
+   "leafless_cells": 146,
+   "M": 1.8765852094,
+   "T": 4.763049481,
+   "P": 3.5670868212,
+   "D": 0.0501561935,
+   "height": 0.8252735067,
+   "rate": 2.0325579558,
+   "echoes": -0.4114184615,
+   "density": 1.0195100341,
+   "angle": -2.5820216239,
+   "energy": 3.6831049692,
+   "G": -2.8864642716,
+   "E": -1.6905016118,
+   "M_ci95": [
+    -0.5143439531,
+    3.6392150674
+   ],
+   "T_ci95": [
+    2.7828929718,
+    6.2029575897
+   ],
+   "G_ci95": [
+    -4.5792607644,
+    -1.2800582907
+   ],
+   "first": "CA_CalaverasTuolumne_2011",
+   "plots_100km": 127,
+   "plots_25km": 19,
+   "P_25km": 4.229424485,
+   "E_25km": -2.3528392756,
+   "plots_50km": 43,
+   "P_50km": 6.174963789,
+   "E_50km": -4.2983785795,
+   "P_100km": 3.5670868212,
+   "E_100km": -1.6905016118,
+   "E_ci95": [
+    -4.1076235424,
+    0.0445842492
+   ],
+   "bad": false,
+   "flagged": false,
+   "tops_closer_cm": 0.494538952,
+   "group": "CA_SierraNevada_3_2022"
+  },
+  {
+   "pair": "CA_PlacerCo_2012__CA_SierraNevada_2_2022",
+   "second": "CA_SierraNevada_2_2022",
+   "main_set": true,
+   "years": 9.1035028699,
+   "cells": 823,
+   "leafless_cells": 45,
+   "M": 7.0724438625,
+   "T": 12.1031145425,
+   "P": 7.7277384449,
+   "D": null,
+   "height": 0.9010904193,
+   "rate": 2.3690301924,
+   "echoes": -0.0103670288,
+   "density": 0.9977214331,
+   "angle": -3.9642254458,
+   "energy": 4.171211031,
+   "G": -5.03067068,
+   "E": -0.6552945824,
+   "M_ci95": [
+    5.1676503172,
+    9.6209143836
+   ],
+   "T_ci95": [
+    9.9765921165,
+    14.9112678127
+   ],
+   "G_ci95": [
+    -6.1852425611,
+    -3.9797781072
+   ],
+   "first": "CA_PlacerCo_2012",
+   "plots_100km": 68,
+   "plots_25km": 6,
+   "P_25km": 20.7049468217,
+   "E_25km": -13.6325029592,
+   "plots_50km": 15,
+   "P_50km": 11.9143954857,
+   "E_50km": -4.8419516232,
+   "P_100km": 7.7277384449,
+   "E_100km": -0.6552945824,
+   "E_ci95": [
+    -2.5642524657,
+    2.2790303539
+   ],
+   "bad": false,
+   "flagged": false,
+   "tops_closer_cm": -3.7200815153,
+   "group": "CA_SierraNevada_5_2022"
+  },
+  {
+   "pair": "CA_PlacerCo_2012__CA_SierraNevada_5_2022",
+   "second": "CA_SierraNevada_5_2022",
+   "main_set": true,
+   "years": 10.117350567,
+   "cells": 1006,
+   "leafless_cells": 1,
+   "M": 8.2632137787,
+   "T": 13.1230142624,
+   "P": 7.708177429,
+   "D": null,
+   "height": 0.8403315849,
+   "rate": 2.3690301924,
+   "echoes": -0.1252047204,
+   "density": 0.5020532217,
+   "angle": 1.7630713164,
+   "energy": 4.0496933622,
+   "G": -4.8598004837,
+   "E": 0.5550363496,
+   "M_ci95": [
+    6.667006277,
+    10.60184531
+   ],
+   "T_ci95": [
+    10.3108266187,
+    15.5022598273
+   ],
+   "G_ci95": [
+    -5.9919844772,
+    -2.8456926058
+   ],
+   "first": "CA_PlacerCo_2012",
+   "plots_100km": 137,
+   "plots_25km": 18,
+   "P_25km": 6.1205266895,
+   "E_25km": 2.1426870892,
+   "plots_50km": 55,
+   "P_50km": 7.8980572997,
+   "E_50km": 0.3651564789,
+   "P_100km": 7.708177429,
+   "E_100km": 0.5550363496,
+   "E_ci95": [
+    -1.0693159612,
+    3.0507113395
+   ],
+   "bad": false,
+   "flagged": false,
+   "tops_closer_cm": -4.8598004837,
+   "group": "CA_SierraNevada_5_2022"
+  },
+  {
+   "pair": "OR_Malheur_USFS_2010__OR_UpperJohnDay_1_2020",
+   "second": "OR_UpperJohnDay_1_2020",
+   "main_set": true,
+   "years": 9.9807025193,
+   "cells": 1144,
+   "leafless_cells": 0,
+   "M": 21.5157994571,
+   "T": 19.1115423206,
+   "P": 7.3747189679,
+   "D": null,
+   "height": 0.4364817184,
+   "rate": 1.5945492999,
+   "echoes": null,
+   "density": -0.6496857229,
+   "angle": 0.9537414683,
+   "energy": 2.4675127368,
+   "G": 2.4042571365,
+   "E": 14.1410804892,
+   "M_ci95": [
+    19.4294257413,
+    24.1838522048
+   ],
+   "T_ci95": [
+    16.6077690051,
+    21.8543198232
+   ],
+   "G_ci95": [
+    1.1068844341,
+    3.5982339421
+   ],
+   "first": "OR_Malheur_USFS_2010",
+   "plots_100km": 364,
+   "plots_25km": 71,
+   "P_25km": 6.8207260285,
+   "E_25km": 14.6950734285,
+   "plots_50km": 193,
+   "P_50km": 6.1514454075,
+   "E_50km": 15.3643540496,
+   "P_100km": 7.3747189679,
+   "E_100km": 14.1410804892,
+   "E_ci95": [
+    11.892906467,
+    16.8049712374
+   ],
+   "bad": false,
+   "flagged": false,
+   "tops_closer_cm": 2.4042571365,
+   "group": "OR_UpperJohnDay_1_2020"
+  },
+  {
+   "pair": "WA_KittitasCounty_2011__WA_CentralWildfire_2_D22",
+   "second": "WA_CentralWildfire_2_D22",
+   "main_set": true,
+   "years": 11.4247348462,
+   "cells": 786,
+   "leafless_cells": 112,
+   "M": 26.2529618301,
+   "T": 23.4780374987,
+   "P": 12.0922826874,
+   "D": -0.1419593774,
+   "height": 0.6958241785,
+   "rate": 2.3909314564,
+   "echoes": -0.7490924717,
+   "density": 0.9576127425,
+   "angle": 3.4417225397,
+   "energy": 3.7825798134,
+   "G": 2.7749243314,
+   "E": 14.1606791428,
+   "M_ci95": [
+    20.3048329195,
+    29.2819230229
+   ],
+   "T_ci95": [
+    20.4508244679,
+    27.3700400834
+   ],
+   "G_ci95": [
+    -1.0115492905,
+    5.1361947376
+   ],
+   "first": "WA_KittitasCounty_2011",
+   "plots_100km": 332,
+   "plots_25km": 78,
+   "P_25km": 4.9887268895,
+   "E_25km": 21.2642349406,
+   "plots_50km": 134,
+   "P_50km": 8.4435158614,
+   "E_50km": 17.8094459688,
+   "P_100km": 12.0922826874,
+   "E_100km": 14.1606791428,
+   "E_ci95": [
+    7.9184829789,
+    17.433802995
+   ],
+   "bad": false,
+   "flagged": false,
+   "tops_closer_cm": 2.7749243314,
+   "group": "WA_CentralWildfire_2_D22"
+  }
+ ]
+}
