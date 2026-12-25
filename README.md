@@ -97,6 +97,7 @@ tests/         offline tests, including checks of the numbers in the paper and i
 |---|---|
 | A short summary of every test | [`docs/START_HERE.md`](docs/START_HERE.md) |
 | What was fixed before scoring | [`docs/protocols/`](docs/protocols/README.md) |
+| When each test was locked and scored | [`docs/protocols/lock_record.md`](docs/protocols/lock_record.md) |
 | The result behind a number | [`reports/`](reports/README.md) |
 | The script behind a result | [`scripts/`](scripts/README.md) |
 | How to follow a number of the paper by hand | [`docs/check_the_paper.md`](docs/check_the_paper.md) |
@@ -108,11 +109,11 @@ git clone https://github.com/Lakshaycodes08/CanopyGuard-AI.git
 cd CanopyGuard-AI
 uv venv --python 3.11 --seed
 source .venv/bin/activate
-uv pip install -e ".[dev]"
+uv pip install -e ".[dev,models]"
 make check
 ```
 
-`make check` runs the linter and all tests offline. The model scripts also need `uv pip install -e ".[models]"`. `environment.yml` is the full environment that CI uses.
+`make check` runs the linter and all tests offline, in a few minutes. `environment.yml` is the full environment that CI uses.
 
 ## Checking the results
 

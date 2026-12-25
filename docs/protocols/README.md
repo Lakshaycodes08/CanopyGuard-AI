@@ -28,6 +28,8 @@ One text per protocol, written and hashed before the data it governs was built o
 | post hoc | Checks asked for in review of the paper | posthoc_review_checks.md | reports/review_checks/ |
 | post hoc | Moved points against moved surfaces where nothing changed | posthoc_raster_or_points.md | reports/review_checks/raster_or_points.json |
 
+The order of every lock and result, with links to the commits, is in [lock_record.md](lock_record.md).
+
 Historical folder name: reports/maine_protocol holds the v1 to v3 material for both Maine and Illinois because it was created first; folders were not renamed so that the paper and the lock records keep pointing at the right files.
 
 Rules that apply to every protocol: predictions are hashed before the truth is opened; scoring needs the project owner's explicit go; a result is reported whatever it shows.

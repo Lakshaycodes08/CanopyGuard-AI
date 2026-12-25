@@ -117,9 +117,8 @@ def new_pair_claims():
     zero, const, plots = (triple(g, 2) for g in all35)
     yield f"than no change, by {zero[0]}\\,m (95\\% interval {zero[1]} to {zero[2]})"
     yield f"It beat no change by {zero[0]}\\,m ({zero[1]} to {zero[2]}; better in {all35[0]['pairs_better']} of the {PAIRS['pairs']} pairs), constant growth by {const[0]}\\,m ({const[1]} to {const[2]}; {all35[1]['pairs_better']} pairs) and the median rate of the plots within 100\\,km by {plots[0]}\\,m ({plots[1]} to {plots[2]}; {all35[2]['pairs_better']} pairs)"
-    for some, words in ((unflagged, "pairs that are not flagged"), (no_loss, "post hoc, in cells without mapped forest loss")):  # fmt: skip
-        a, b, c = (f"{g['gain_m']:.2f}" for g in some)
-        yield f"{words} ({a}, {b} and {c}\\,m)"
+    assert all(g["ci95"][0] > 0 for g in (*unflagged, *no_loss))
+    yield f"The gains hold in the {MODELS['unflagged']['pairs']} pairs that are not flagged and, post hoc, without mapped loss"
     bad = PAIRS["flag_G"]
     low, high = (100 * v for v in PAIRS["bad_share_ci95"])
     yield f"In {bad['bad']} of the {PAIRS['pairs']} pairs, {100 * PAIRS['bad_share']:.0f}\\% ({low:.0f} to {high:.0f})"
@@ -171,19 +170,20 @@ def region_claims():
     assert lost == {"maine", "illinois"}
 
     r = RATES["georgia"]
-    yield f"loss of {-100 * r['rate_mean']['median']:.1f}\\,cm per year. Field plots of the same years grew by {100 * r['plots']['all']:.1f}\\,cm per year"
+    years = load("protocol_v9/v9_lock")["baseline_years"]
+    cover = CELLS["georgia"]["by_cover"]
+    yield f"loss of {-100 * r['rate_mean']['median']:.1f}\\,cm per year, {-cover['all']['change_mean']:.1f}\\,m in {years:.1f} years. Field plots of the same years grew by {100 * r['plots']['all']:.1f}\\,cm per year"
     d = cm(V10["H1_label"]["closer_by"])
     yield f"by {d[0]}\\,cm per year as scored ({d[1]} to {d[2]})"
     lost = V10["H2_P2_INV_vs_no_change"]
     after = CLEAN["newyork"]["clean"]["H2_P2_INV_vs_no_change"]
-    a = triple(after, 2)
-    yield f"The model failed as registered, by {-lost['improvement_m']:.3f}\\,m ({-lost['ci95_hi']:.3f} to {-lost['ci95_lo']:.3f}); on the corrected label it would be {after['decision']}, with a gain of {a[0]}\\,m ({a[1]} to {a[2]})"
+    yield f"The model failed as registered, by {-lost['improvement_m']:.3f}\\,m ({-lost['ci95_hi']:.3f} to {-lost['ci95_lo']:.3f}), and would be {after['decision']} on the corrected label"
     raw = load("protocol_v10/survey_check")["points"]["cells"]["deciduous"]
     yield f"from {100 * raw['first_low_a']:.0f}\\% to {100 * raw['first_low_b']:.0f}\\%"
     raw = load("survey_effect/points_georgia")["cells"]["deciduous"]
     yield f"{100 * raw['first_low_a']:.0f}\\% of the 1\\,m pixels hit by a first return lay below 2\\,m in 2010 and {100 * raw['first_low_b']:.0f}\\% in 2020"
-    dec = CELLS["georgia"]["by_cover"]["deciduous"]
-    yield f"fell by {-dec['change_mean']:.1f}\\,m but the 99th percentile rose by {dec['change_p99']:.1f}\\,m"
+    dec = cover["deciduous"]
+    yield f"In deciduous cells, {100 * dec['n'] / cover['all']['n']:.0f}\\% of all, mean height fell by {-dec['change_mean']:.1f}\\,m but the 99th percentile rose by {dec['change_p99']:.1f}\\,m"
 
     first = load("maine_protocol/maine_protocol_v1_results")["populations"]
     first = first["primary_unscreened"]["secondary_pairwise_unadjusted_apply_holm_when_reporting"]["lgbm_B"]["B0_nochange"]  # fmt: skip
@@ -209,7 +209,9 @@ def review_claims():
     state = {k: f"{v['bad']} of {v['pairs']}" for k, v in checks["pairs"]["by_state"].items()}  # fmt: skip
     rest = [checks["pairs"]["by_state"][k] for k in ("SC", "MI", "WI")]
     assert len(state) == 7 and sum(r["bad"] for r in rest) == 0
-    yield f"{state['NC']} in North Carolina, {state['GA']} in Georgia, {state['VA']} in Virginia, {state['AL']} in Alabama, and none of {sum(r['pairs'] for r in rest)} elsewhere"
+    other = [v for k, v in checks["pairs"]["by_state"].items() if k != "NC"]
+    yield f"{state['NC']} in North Carolina and {sum(v['bad'] for v in other)} of {sum(v['pairs'] for v in other)} elsewhere: {state['GA']} in Georgia, {state['VA']} in Virginia, {state['AL']} in Alabama and none of {sum(r['pairs'] for r in rest)} in three other states"
+    yield f"draw whole second surveys, {PAIRS['second_surveys']} in all"
     fewest, _, most = near["plots_within_100km"]
     yield f"{fewest} to {most:,} for each new pair"
     yield f"{checks['pairs']['pairs_by_state']['NC']} of the {PAIRS['pairs']} pairs in North Carolina"
@@ -219,8 +221,12 @@ def same_trees_claims():
     """Moved points against moved surfaces where nothing changed (post hoc)."""
     r = load("review_checks/raster_or_points")["all"]
     raster, points = r["recorded"]["raster"], r["recorded"]["points"]
-    yield f"({r['tiles']} tiles, {r['cells']:,} cells, post hoc)"
-    yield f"was {points['p95']['mae']:.2f}\\,m with moved points and {raster['p95']['mae']:.2f}\\,m with moved surfaces, for mean height {points['mean']['mae']:.2f} and {raster['mean']['mae']:.2f}\\,m"
+    yield f"({r['tiles']} random tiles, {r['cells']:,} forest cells, post hoc)"
+    paired = {}
+    for k in ("p95", "mean"):
+        d = r["recorded"][f"extra_{k}_mae_of_raster"]
+        paired[k] = f"{d['value']:.2f}, {d['ci95'][0]:.2f} to {d['ci95'][1]:.2f}"
+    yield f"was {points['p95']['mae']:.2f}\\,m with moved points and {raster['p95']['mae']:.2f}\\,m with moved surfaces (paired difference {paired['p95']}), for mean height {points['mean']['mae']:.2f} and {raster['mean']['mae']:.2f}\\,m ({paired['mean']})"
     yield f"{-raster['p95']['bias']:.2f}\\,m too low and mean height {raster['mean']['bias']:.2f}\\,m too high, and lost {100 * raster['pixels']['beside a gap']['lost']:.0f}\\% of the canopy pixels beside gaps"
     better = -r["recorded"]["extra_pixel_mae_of_raster, all"]["value"]
     yield f"At single pixels moved surfaces were {better:.2f}\\,m better"
@@ -358,10 +364,9 @@ def noise_claim():
 
 
 def test_noise_share():
-    ranges, low, high = noise_claim()
-    maine, illinois = (f"{a:.2f} to {b:.2f}\\,m" for a, b in ranges.values())
+    _, low, high = noise_claim()
     share = f"{low:.0f} to {high:.0f}\\%"
-    assert f"{maine} in Maine and {illinois} in Illinois, {share}" in TEXT
+    assert f"would give {share} of the pooled model's error" in TEXT
     assert f"it is {share}" in LONG
 
 

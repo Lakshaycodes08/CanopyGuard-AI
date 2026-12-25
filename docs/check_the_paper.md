@@ -41,7 +41,7 @@ Open the result file, find the value, tick the line.
 | Models and scoring | `scripts/transfer_diagnostics/run.py`, `scripts/maine_protocol/score_locked.py`, `scripts/maine_protocol/v11_score.py` | Is the tested region absent from training? Is the gain baseline error minus model error? Does the rule match the paper (0.10 m, 60 blocks)? |
 | Survey pairs and field plots | `scripts/survey_pairs/plots.py`, `measure.py`, `answer.py` | Are only plots used that were visited twice within the LiDAR period? Is the limit 20 cm per year? Are second surveys resampled, not cells? |
 
-Then compare the commit dates of a lock file and its result file, for example `git log --format=%ad reports/protocol_v11/`. The lock must come first.
+Then open the two commits of each protocol in `docs/protocols/lock_record.md`. The lock must come first.
 
 ## 4. Write down what was done
 Note who checked which part, on what date and what was found, in the pull request or in a file under `docs/audits/`. Only then is the sentence "The authors checked the code and results" true.
