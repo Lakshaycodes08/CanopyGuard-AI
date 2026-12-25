@@ -75,4 +75,4 @@ A region was open once it had been scored. No region influenced its own test, bu
 - The model of v11 was chosen on the seven regions open at that time: 540 settings, then a second round of 15 for the growth level only. The measure was the mean absolute error divided by that of no change, averaged over the five regions without a doubtful survey pair, each left out in turn. The model was frozen on 24 December at 03:30 UTC ([3df7c35](https://github.com/Lakshaycodes08/CanopyGuard-AI/commit/3df7c35)), before the first candidate for the next region was screened. North Carolina took no part in it.
 - The rules for bad pairs and the warning sign of v12 came from the seven eastern regions.
 
-The archived files were compared with the committed hashes on 25 December 2026. Predictions and sealed data of v9, v10 and v11, the predictions and all 61 sealed files of v12 and all 7 of v13 match.
+The archived files were compared with the committed hashes on 25 December 2026. The predictions of all four regions of v6 and of v7, predictions and sealed data of v9, v10 and v11, the predictions and all 61 sealed files of v12 and all 7 of v13 match.
