@@ -1,7 +1,9 @@
 """Figures of the survey effect for the papers, from committed result files only.
 
 fig_survey_effect.pdf   test regions and survey pairs, the warning sign, and Georgia hardwood canopy heights
-fig_plot_distance.pdf   how far mean height and tree tops are from field plots, by test region and by new survey pair
+fig_plot_distance.pdf   how far mean height and upper canopy are from field plots, by test region and by new survey pair
+fig_penetration.pdf     change in low first returns against the disagreement with field plots, one point per new pair
+fig_methods.pdf         error of every baseline and model as a share of the error of no change, region by region
 fig_label_ladder.pdf    gains over no change with the tree-top label, each of the six regions open before New York held out in turn
 
 The state outlines are Natural Earth 1:110m (public domain), passed as a GeoJSON file.
@@ -44,6 +46,8 @@ plt.rcParams.update(
         "pdf.fonttype": 42,
     }
 )
+# the IGARSS paper kit asks for 10 pt or more in figures as well
+BIG = {k: 10 for k in ("font.size", "axes.labelsize", "axes.titlesize", "xtick.labelsize", "ytick.labelsize", "legend.fontsize")}  # fmt: skip
 # name, marker, lon, lat, label offset in points, horizontal alignment
 REGIONS = {
     "north_carolina": ("N. Carolina*", "p", -78.25, 36.25, (10, -5), "left"),
@@ -51,7 +55,7 @@ REGIONS = {
     "georgia": ("Georgia*", "P", -84.93, 32.73, (-6, -9), "right"),
     "south_carolina": ("S. Carolina*", "^", -83.1, 34.8, (-6, 1), "right"),
     "delmarva": ("Delmarva*", "o", -75.7, 38.25, (5, -2), "left"),
-    "illinois": ("Illinois", "D", -90.8, 39.6, (-3, 6), "center"),
+    "illinois": ("Illinois", "D", -90.8, 39.6, (-6, -4), "right"),
     "maine": ("Maine", "s", -69.2, 44.9, (-6, 4), "right"),
     "sonoma": ("Sonoma", "v", -122.82, 38.65, (6, -2), "left"),
 }
@@ -82,7 +86,7 @@ def panel_map(ax, states):
             off,
             textcoords="offset points",
             ha=ha,
-            fontsize=9,
+            fontsize=plt.rcParams["legend.fontsize"],
             path_effects=HALO,
         )
     ax.set_aspect("equal")
@@ -149,7 +153,9 @@ def panel_distance(ax, tops, mean, size):
     ax.axvline(0, color=DARK, lw=0.8, zorder=1)
     ax.hlines(rows, tops, mean, color="#C4C4C0", lw=0.8, zorder=1)
     ax.plot(mean, rows, "o", color=ORANGE, ms=size, label="Mean height")
-    ax.plot(tops, rows, "D", color=BLUE, mfc="white", ms=size - 0.8, label="Tree tops")
+    ax.plot(
+        tops, rows, "D", color=BLUE, mfc="white", ms=size - 0.8, label="Upper canopy"
+    )
     ax.set_xlim(-65, 60)
     ax.set_ylim(-0.7, len(mean) - 0.3)
     ax.set_xlabel("Difference from plots (cm yr$^{-1}$)")
@@ -160,8 +166,9 @@ def panel_distance(ax, tops, mean, size):
 def plot_distance(states):
     """The figure of the short paper: where, and how far each label is from the plots."""
     fig, axes = plt.subplots(
-        1, 3, figsize=(7.1, 2.75), layout="constrained", width_ratios=(1.35, 1, 1)
+        1, 3, figsize=(7.0, 2.4), layout="constrained", width_ratios=(1.3, 1, 1)
     )
+    fig.get_layout_engine().set(wspace=0.06)
     panel_map(axes[0], states)
     rates = load("label_check/rates")
     mean, tops = (
@@ -175,12 +182,67 @@ def plot_distance(states):
     new.sort(key=lambda r: r["E"], reverse=True)
     panel_distance(axes[2], [r["T"] - r["P"] for r in new], [r["E"] for r in new], 3.4)
     axes[2].set_yticks([])
+    for ax in axes[1:]:
+        ax.set_xlabel("LiDAR minus plots (cm yr$^{-1}$)", fontsize=10)
     titles = ("(a) Regions and pairs", "(b) Test regions", "(c) 35 new pairs")
     for ax, title in zip(axes, titles, strict=True):
-        ax.set_title(title, loc="left", fontsize=9.5, pad=3)
+        ax.set_title(title, loc="left", pad=3)
     handles, labels = axes[1].get_legend_handles_labels()
     fig.legend(handles, labels, loc="outside upper right", ncols=2, frameon=False)
     fig.savefig(OUT / "fig_plot_distance.pdf")
+
+
+def penetration():
+    """Pairs whose second survey sees deeper into the crowns show too little growth."""
+    rows = load("review_checks/compare_pairs")["pairs"]
+    x = np.array([r["low_second"] - r["low_first"] for r in rows])
+    y = np.array([r["E"] for r in rows])
+    bad = np.abs(y) > LIMIT
+    fig, ax = plt.subplots(figsize=(3.4, 2.05), layout="constrained")
+    ax.axhspan(-LIMIT, LIMIT, color="#EFEFEC", zorder=0)
+    ax.axhline(0, color=GREY, lw=0.7, zorder=1)
+    ax.axvline(0, color=GREY, lw=0.7, ls=":", zorder=1)
+    ax.plot(x[bad], y[bad], "o", color=ORANGE, ms=5, label="Bad pair")
+    ax.plot(x[~bad], y[~bad], "D", color=BLUE, mfc="white", ms=4.4, label="Other pair")
+    ax.set_xlabel("Change in low first returns (% points)")
+    ax.set_ylabel("Mean height minus\nplots (cm yr$^{-1}$)")
+    ax.set_xlim(-52, 34)
+    ax.set_yticks((-40, -20, 0, 20, 40, 60))
+    ax.legend(frameon=False, loc="upper right", handletextpad=0.1)
+    fig.savefig(OUT / "fig_penetration.pdf")
+
+
+METHODS = {
+    "constant growth": ("Constant growth", "s", GREY),
+    "growth curve": ("Growth curve", "D", GREEN),
+    "pooled model": ("Pooled model, all pairs", "o", ORANGE),
+    "pooled model, reliable pairs only": (
+        "Pooled model, reliable pairs only",
+        "^",
+        BLUE,
+    ),
+}
+
+
+def methods():
+    """Mean absolute error of every method as a share of that of no change, for both labels."""
+    d = load("review_checks/compare_models")["regions"]
+    order = [r for r in REGIONS if r in d]
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.2), sharey=True, layout="constrained")  # fmt: skip
+    rows = np.arange(len(order))[::-1]
+    for ax, label in zip(axes, ("mean height", "tree tops"), strict=True):
+        ax.axvline(1, color=DARK, lw=0.9, zorder=1)
+        for k, (name, marker, color) in METHODS.items():
+            v = [d[r][label][k]["mae"] / d[r][label]["no change"]["mae"] for r in order]
+            ax.plot(v, rows, marker, color=color, ms=5.5, mec="white", mew=0.4, label=name)  # fmt: skip
+        ax.hlines(rows, 0.4, 2, color="#E4E4E0", lw=0.6, zorder=0)
+        ax.set_title(f"Label: {label}", loc="left", fontsize=10)
+        ax.set_xlabel("Error as a share of the error of no change")
+        ax.set_xlim(left=0.4)
+    axes[0].set_yticks(rows, [REGIONS[r][0].rstrip("*") for r in order])
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncols=2, frameon=False)
+    fig.savefig(OUT / "fig_methods.pdf")
 
 
 def ladder():
@@ -246,7 +308,10 @@ def main(states):
     for ax, letter in zip(axes, "abc", strict=True):
         ax.set_title(f"({letter})", loc="left", fontsize=9.5, pad=3)
     fig.savefig(OUT / "fig_survey_effect.pdf")
-    plot_distance(states)
+    with plt.rc_context(BIG):
+        plot_distance(states)
+        penetration()
+    methods()
     ladder()
 
 

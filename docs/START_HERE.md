@@ -27,6 +27,7 @@ Sonoma (California, first training region), central Maine, Illinois (Pike and Sc
 | post hoc | 540 model settings on the seven open regions | a growth curve from field plots plus a small learned part has the lowest error |
 | v11 | that model on North Carolina, against no change and a constant rate | both PASS (confirmatory) |
 | post hoc | the labels, after a flaw in our own alignment step was found | rebuilt for the seven eastern regions; with the corrected label Maine would be FAIL and New York WEAK, the rest unchanged |
+| post hoc | checks asked for in review | other alignments change no corrected verdict and no gain by 1 cm; roofs agree within 11 cm; more than half of the pairs stay bad at every plot distance from 25 to 150 km; details in reports/review_checks |
 | v12 | the growth curve alone, and the survey pairs themselves, on 35 new pairs in seven states | the curve beats no change, a constant and the plots' own rate; 19 pairs mislead; tree tops are the safer label; the warning sign misses its 80% rule; no cause named |
 
 ## Labels

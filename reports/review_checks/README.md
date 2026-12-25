@@ -1,0 +1,14 @@
+# Checks asked for in review (post hoc, 2026-12-25)
+
+Plan: `docs/protocols/posthoc_review_checks.md`. Code: `scripts/review_checks`. Regions and pairs were already open, no model was tuned and no registered verdict changes.
+
+| File | Question |
+|---|---|
+| `align.json`, `align_halves.json` | Do the corrected results depend on how the surveys are lined up, and how well is the shift known? |
+| `unchanged.json` | What do roofs, and one forest seen twice by the same survey, show? |
+| `field_plots.json` | Are the plots a fair yardstick at 25 to 150 km, by forest type, and with their sampling error? |
+| `pairs.json` | Does the count of bad pairs hang on the limit, on one pair, one survey or one state? Which warning signs separate them? |
+| `compare_pairs.json` | What differs between reliable and unreliable pairs? |
+| `pair_errors.json` | Error measures of every simple method on the 35 pairs |
+| `compare_models.json` | Every method on all eight regions with one recipe |
+
