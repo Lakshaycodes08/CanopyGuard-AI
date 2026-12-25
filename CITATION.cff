@@ -7,6 +7,7 @@ repository-code: https://github.com/Lakshaycodes08/CanopyGuard-AI
 authors:
   - given-names: Lakshay
     family-names: Rawat
+    orcid: https://orcid.org/0009-0008-9157-1760
   - name: CanopyGuard-AI contributors
 preferred-citation:
   type: unpublished
@@ -15,7 +16,7 @@ preferred-citation:
   notes: Manuscript in preparation
   url: https://github.com/Lakshaycodes08/CanopyGuard-AI
   authors:
-    - {given-names: Lakshay, family-names: Rawat, affiliation: &nsut "Netaji Subhas University of Technology"}
+    - {given-names: Lakshay, family-names: Rawat, orcid: "https://orcid.org/0009-0008-9157-1760", affiliation: &nsut "Netaji Subhas University of Technology"}
     - {given-names: Rehaan, family-names: Delmotra, affiliation: *nsut}
     - {given-names: Priyal, family-names: Anand, affiliation: *nsut}
     - {given-names: Satvik, family-names: Bhat, affiliation: *nsut}
