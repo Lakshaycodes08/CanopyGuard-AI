@@ -1,0 +1,1238 @@
+{
+"CA_AlamedaCo_1_2021": {
+"median_flight_date": "2021-06-30",
+"points": 39579348591
+},
+"CA_AlamedaCo_2006": {
+"median_flight_date": null,
+"points": 2910147
+},
+"CA_AlamedaCo_2_2021": {
+"median_flight_date": "2019-07-05",
+"points": 26097078802
+},
+"CA_AlamedaCo_3_2021": {
+"median_flight_date": "2021-06-21",
+"points": 35811005634
+},
+"CA_CalaverasTuolumne_2011": {
+"median_flight_date": null,
+"points": 16524444596
+},
+"CA_CaliforniaGaps_1_B23": {
+"median_flight_date": "2023-11-03",
+"points": 53750573371
+},
+"CA_CaliforniaGaps_3_B23": {
+"median_flight_date": "2023-09-09",
+"points": 55840054389
+},
+"CA_CaliforniaGaps_4_B23": {
+"median_flight_date": "2023-10-16",
+"points": 149288494854
+},
+"CA_CarrHirzDeltaFires_1_2019": {
+"median_flight_date": "2019-10-21",
+"points": 178322998175
+},
+"CA_CarrHirzDeltaFires_2_2019": {
+"median_flight_date": "2019-10-23",
+"points": 205437066934
+},
+"CA_ContraCostaCo_2007": {
+"median_flight_date": null,
+"points": 6168983
+},
+"CA_ContraCosta_1_2022": {
+"median_flight_date": "2022-04-18",
+"points": 7582596462
+},
+"CA_DayFire_2007": {
+"median_flight_date": null,
+"points": 11428994376
+},
+"CA_FEMALevee_1_D23": {
+"median_flight_date": "2023-05-25",
+"points": 16331658299
+},
+"CA_FEMALevee_2_D23": {
+"median_flight_date": "2023-05-31",
+"points": 34361688667
+},
+"CA_FEMAR9Estrella_2019": {
+"median_flight_date": "2019-12-17",
+"points": 13569325859
+},
+"CA_FEMAR9Fresno_1_2019": {
+"median_flight_date": "2020-01-15",
+"points": 8691008794
+},
+"CA_FEMAR9Fresno_2_2019": {
+"median_flight_date": "2019-12-12",
+"points": 12672441895
+},
+"CA_FEMAR9PanocheSanLuis_2019": {
+"median_flight_date": "2020-01-18",
+"points": 4616255308
+},
+"CA_FEMAR9Southeast_1_D24": {
+"median_flight_date": "2024-06-07",
+"points": 147998149766
+},
+"CA_FEMAR9Southeast_2_D24": {
+"median_flight_date": "2024-06-11",
+"points": 135298291814
+},
+"CA_FEMA_Z1_2018": {
+"median_flight_date": "2018-03-30",
+"points": 5468602112
+},
+"CA_FEMA_Z4_B1_2018": {
+"median_flight_date": "2018-03-31",
+"points": 46246018795
+},
+"CA_FEMA_Z4_B2_2018": {
+"median_flight_date": "2018-02-09",
+"points": 56736178128
+},
+"CA_FEMA_Z4_QL1_2018": {
+"median_flight_date": "2018-02-18",
+"points": 588139151
+},
+"CA_LassenNP_2020": {
+"median_flight_date": "2020-10-12",
+"points": 4642900288
+},
+"CA_LosAngeles_1_B23": {
+"median_flight_date": "2023-10-05",
+"points": 216929315374
+},
+"CA_LosAngeles_2_B23": {
+"median_flight_date": "2023-12-02",
+"points": 3596410915
+},
+"CA_LowerBearCreek_2020": {
+"median_flight_date": "2020-12-11",
+"points": 2225982767
+},
+"CA_MountainPass_B1_2019": {
+"median_flight_date": "2019-09-30",
+"points": 47823398674
+},
+"CA_NoCAL_Wildfires_PlumasNF_B2_2018": {
+"median_flight_date": "2018-07-19",
+"points": 121032110815
+},
+"CA_NoCAL_Wildfires_TL_QL1_2018": {
+"median_flight_date": "2018-07-09",
+"points": 301172826
+},
+"CA_NoCAL_Wildfires_TL_QL2_2018": {
+"median_flight_date": "2019-01-26",
+"points": 4771630916
+},
+"CA_NorthCoastRanges_1_B23": {
+"median_flight_date": "2023-10-18",
+"points": 310613383730
+},
+"CA_NorthCoastRanges_2_B23": {
+"median_flight_date": "2023-09-23",
+"points": 186415389199
+},
+"CA_NorthernCA_1_B22": {
+"median_flight_date": "2022-09-14",
+"points": 95945998233
+},
+"CA_NorthernCA_2_B22": {
+"median_flight_date": "2022-09-07",
+"points": 41404561446
+},
+"CA_NorthernCA_3_B22": {
+"median_flight_date": "2022-10-07",
+"points": 175000624749
+},
+"CA_NorthernCA_4_B22": {
+"median_flight_date": "2022-09-15",
+"points": 144316220566
+},
+"CA_NorthernCA_5_B22": {
+"median_flight_date": "2022-10-14",
+"points": 467342738780
+},
+"CA_NorthernCA_7_B22": {
+"median_flight_date": "2022-10-01",
+"points": 169027465681
+},
+"CA_NorthernCA_8_B22": {
+"median_flight_date": "2022-10-17",
+"points": 23274413
+},
+"CA_OrangeCo_2011": {
+"median_flight_date": "2012-02-09",
+"points": 6325827165
+},
+"CA_PlacerCo_2012": {
+"median_flight_date": "2012-10-19",
+"points": 4961233219
+},
+"CA_SE_Fault_Zone_2017": {
+"median_flight_date": "2017-08-10",
+"points": 70344831408
+},
+"CA_SaltonSea_2010": {
+"median_flight_date": null,
+"points": 7150136823
+},
+"CA_SaltonSea_EarthMRI_1_2021": {
+"median_flight_date": "2021-11-05",
+"points": 67528233219
+},
+"CA_SaltonSea_EarthMRI_2_2021": {
+"median_flight_date": "2021-11-12",
+"points": 78599337433
+},
+"CA_SaltonSea_EarthMRI_3_D21": {
+"median_flight_date": "2021-11-09",
+"points": 164903738442
+},
+"CA_SaltonSea_EarthMRI_4_2021": {
+"median_flight_date": "2021-11-18",
+"points": 173459537
+},
+"CA_SanBern_EMRI_1_2021": {
+"median_flight_date": "2021-11-06",
+"points": 5019570793
+},
+"CA_SanBern_EMRI_2_2021": {
+"median_flight_date": "2021-11-07",
+"points": 31009456401
+},
+"CA_SanDiegoQL2_2014": {
+"median_flight_date": "2014-11-20",
+"points": 12300754157
+},
+"CA_SanDiego_2015_C17_1": {
+"median_flight_date": "2015-11-06",
+"points": 29199902928
+},
+"CA_SanFrancisco_1_B23": {
+"median_flight_date": "2023-04-20",
+"points": 13088433078
+},
+"CA_SanJoaquin_1_2021": {
+"median_flight_date": "2021-04-21",
+"points": 73172475693
+},
+"CA_SanJoaquin_2_2021": {
+"median_flight_date": "2021-03-27",
+"points": 104027083761
+},
+"CA_SanJoaquin_3_2021": {
+"median_flight_date": "2021-03-31",
+"points": 104980007461
+},
+"CA_SanJoaquin_4_2021": {
+"median_flight_date": "2021-03-24",
+"points": 113032304185
+},
+"CA_SanJoaquin_5_2021": {
+"median_flight_date": "2021-03-14",
+"points": 76982234325
+},
+"CA_SanJoaquin_6_2021": {
+"median_flight_date": "2021-03-03",
+"points": 74297363539
+},
+"CA_SanJoaquin_7_2021": {
+"median_flight_date": "2021-02-24",
+"points": 84376517594
+},
+"CA_SanJoaquin_8_Reflight_2021": {
+"median_flight_date": "2021-04-13",
+"points": 10688840
+},
+"CA_SanJoaquin_9_Reflight_2021": {
+"median_flight_date": "2021-03-13",
+"points": 51533102
+},
+"CA_SantaClaraCounty_2020": {
+"median_flight_date": "2020-04-15",
+"points": 170420824394
+},
+"CA_SantaCruzCounty_2020": {
+"median_flight_date": "2020-04-14",
+"points": 41808461973
+},
+"CA_Scripps-Apr_2004": {
+"median_flight_date": null,
+"points": 186415844
+},
+"CA_Scripps-Apr_2005": {
+"median_flight_date": null,
+"points": 422432488
+},
+"CA_Scripps-Dec_2002": {
+"median_flight_date": null,
+"points": 121703264
+},
+"CA_Scripps-Mar_2003": {
+"median_flight_date": null,
+"points": 126916578
+},
+"CA_Scripps-Mar_2006": {
+"median_flight_date": null,
+"points": 401726948
+},
+"CA_Scripps-May_2002": {
+"median_flight_date": null,
+"points": 126671805
+},
+"CA_Scripps-Oct_2003": {
+"median_flight_date": null,
+"points": 214541866
+},
+"CA_Scripps-Oct_2005": {
+"median_flight_date": null,
+"points": 530317000
+},
+"CA_Scripps-Sep_2002": {
+"median_flight_date": null,
+"points": 165137184
+},
+"CA_Scripps-Sep_2004": {
+"median_flight_date": null,
+"points": 501546868
+},
+"CA_SierraNevada_10_2022": {
+"median_flight_date": "2022-07-10",
+"points": 217230952208
+},
+"CA_SierraNevada_11_B22": {
+"median_flight_date": "2022-06-09",
+"points": 116017921962
+},
+"CA_SierraNevada_12_B22": {
+"median_flight_date": "2022-06-03",
+"points": 80477047491
+},
+"CA_SierraNevada_13_B22": {
+"median_flight_date": "2022-07-05",
+"points": 198520183293
+},
+"CA_SierraNevada_14_B22": {
+"median_flight_date": "2022-06-12",
+"points": 317779980390
+},
+"CA_SierraNevada_1_2022": {
+"median_flight_date": "2021-11-12",
+"points": 85746055677
+},
+"CA_SierraNevada_2_2022": {
+"median_flight_date": "2021-11-25",
+"points": 113402525862
+},
+"CA_SierraNevada_3_2022": {
+"median_flight_date": "2021-11-30",
+"points": 74844994179
+},
+"CA_SierraNevada_4_2022": {
+"median_flight_date": "2021-11-22",
+"points": 240568897924
+},
+"CA_SierraNevada_5_2022": {
+"median_flight_date": "2022-06-28",
+"points": 185247678989
+},
+"CA_SierraNevada_6_2022": {
+"median_flight_date": "2022-06-15",
+"points": 152533548398
+},
+"CA_SierraNevada_7_2022": {
+"median_flight_date": "2022-06-01",
+"points": 67047751424
+},
+"CA_SierraNevada_8_2022": {
+"median_flight_date": "2022-07-06",
+"points": 157251870834
+},
+"CA_SierraNevada_9_2022": {
+"median_flight_date": "2022-07-21",
+"points": 267767109849
+},
+"CA_SolanoCounty_1_A23": {
+"median_flight_date": "2023-02-12",
+"points": 43643317040
+},
+"CA_UpperSouthAmerican_Eldorado_2019": {
+"median_flight_date": "2019-10-29",
+"points": 278540573208
+},
+"ID_AdamsCo_1_2019": {
+"median_flight_date": "2019-10-02",
+"points": 70065051818
+},
+"ID_AdamsCo_2_2019": {
+"median_flight_date": "2019-10-03",
+"points": 21118796753
+},
+"ID_CityofRocks_2011": {
+"median_flight_date": null,
+"points": 1104788091
+},
+"ID_CoeurDAlene_2009": {
+"median_flight_date": null,
+"points": 130420891
+},
+"ID_DryCreek_2007": {
+"median_flight_date": null,
+"points": 212678268
+},
+"ID_NCentral_1_D22": {
+"median_flight_date": "2023-07-01",
+"points": 224240059228
+},
+"ID_NCentral_2_D22": {
+"median_flight_date": "2023-07-19",
+"points": 253672063517
+},
+"ID_NorthForkPayette_1_2020": {
+"median_flight_date": "2020-09-12",
+"points": 143948505129
+},
+"ID_NorthernID_1_2019": {
+"median_flight_date": "2020-07-15",
+"points": 121860137680
+},
+"ID_NorthernID_2_2019": {
+"median_flight_date": "2020-06-24",
+"points": 145662789718
+},
+"ID_SouthernGaps_1_D23": {
+"median_flight_date": "2023-10-09",
+"points": 75043485374
+},
+"ID_SouthernID_10_2018": {
+"median_flight_date": "2020-09-04",
+"points": 72343214770
+},
+"ID_SouthernID_12_2018": {
+"median_flight_date": "2020-08-02",
+"points": 249602111340
+},
+"ID_SouthernID_13_2018": {
+"median_flight_date": "2020-09-09",
+"points": 15600641033
+},
+"ID_SouthernID_14_2018": {
+"median_flight_date": "2019-11-06",
+"points": 119088408144
+},
+"ID_SouthernID_15_2018": {
+"median_flight_date": "2019-10-12",
+"points": 145841437159
+},
+"ID_SouthernID_16_SA2_2018": {
+"median_flight_date": "2020-07-06",
+"points": 5333655549
+},
+"ID_SouthernID_17_2018": {
+"median_flight_date": "2019-11-09",
+"points": 124689869021
+},
+"ID_SouthernID_18_2018": {
+"median_flight_date": "2020-07-14",
+"points": 35381113164
+},
+"ID_SouthernID_19_2018": {
+"median_flight_date": "2020-06-26",
+"points": 190532775221
+},
+"ID_SouthernID_1_2018": {
+"median_flight_date": "2019-10-06",
+"points": 33001351479
+},
+"ID_SouthernID_20_2018": {
+"median_flight_date": "2020-06-19",
+"points": 126189047434
+},
+"ID_SouthernID_21_2018": {
+"median_flight_date": "2019-10-28",
+"points": 39863694659
+},
+"ID_SouthernID_22_2018": {
+"median_flight_date": "2020-07-08",
+"points": 41906943111
+},
+"ID_SouthernID_23_2018": {
+"median_flight_date": "2020-05-28",
+"points": 18882050
+},
+"ID_SouthernID_24_2018": {
+"median_flight_date": "2019-10-25",
+"points": 60166459
+},
+"ID_SouthernID_2_2018": {
+"median_flight_date": "2019-10-06",
+"points": 99346227694
+},
+"ID_SouthernID_3_SA2_2018": {
+"median_flight_date": "2019-09-27",
+"points": 8138630571
+},
+"ID_SouthernID_4_SA2_2018": {
+"median_flight_date": "2019-10-28",
+"points": 13942110780
+},
+"ID_SouthernID_5_2018": {
+"median_flight_date": "2019-10-07",
+"points": 43387942327
+},
+"ID_SouthernID_6_2018": {
+"median_flight_date": "2019-10-12",
+"points": 34882722124
+},
+"ID_SouthernID_7_SA1_2018": {
+"median_flight_date": "2020-05-30",
+"points": 2734693516
+},
+"ID_SouthernID_9_2018": {
+"median_flight_date": "2020-06-19",
+"points": 27030708319
+},
+"ID_USGSTributary_2008": {
+"median_flight_date": null,
+"points": 5976130
+},
+"MT_DNRC_1_2018": {
+"median_flight_date": "2019-05-30",
+"points": 1475402407
+},
+"MT_HCW_1_2021": {
+"median_flight_date": "2021-09-21",
+"points": 97507750487
+},
+"MT_HCW_2_2021": {
+"median_flight_date": "2021-09-25",
+"points": 140481256747
+},
+"MT_Helena_2012": {
+"median_flight_date": "2012-05-09",
+"points": 1252200566
+},
+"MT_NRCS_B1_QL1_2018": {
+"median_flight_date": "2018-07-05",
+"points": 3299852279
+},
+"MT_NRCS_B1_QL2_2018": {
+"median_flight_date": "2018-07-07",
+"points": 17948656583
+},
+"MT_NRCS_B2_2018": {
+"median_flight_date": "2018-06-28",
+"points": 26098419436
+},
+"MT_RavalliGraniteCusterPowderRiver_2_2019": {
+"median_flight_date": "2020-04-27",
+"points": 36253650966
+},
+"MT_RavalliGraniteCusterPowder_1_2019": {
+"median_flight_date": "2020-07-27",
+"points": 42951669350
+},
+"MT_RavalliGraniteCusterPowder_4_2019": {
+"median_flight_date": "2020-07-31",
+"points": 139313914515
+},
+"MT_SageGrouse_2010": {
+"median_flight_date": null,
+"points": 2557104911
+},
+"MT_StatewideP4_1_B22": {
+"median_flight_date": "2022-07-28",
+"points": 31019431761
+},
+"MT_StatewideP4_2_B22": {
+"median_flight_date": "2022-07-28",
+"points": 90451535018
+},
+"MT_StatewideP4_3_B22": {
+"median_flight_date": "2022-08-01",
+"points": 17655104002
+},
+"MT_StatewideP4_4_B22": {
+"median_flight_date": "2022-08-16",
+"points": 74084228814
+},
+"MT_StatewideP4_5_B22": {
+"median_flight_date": "2022-08-25",
+"points": 125933967164
+},
+"MT_StatewideP4_6_B22": {
+"median_flight_date": "2022-08-29",
+"points": 65044255187
+},
+"MT_StatewideP4_7_B22": {
+"median_flight_date": "2022-09-04",
+"points": 12489594039
+},
+"MT_StatewideP4_8_B22": {
+"median_flight_date": "2022-06-26",
+"points": 141112945397
+},
+"MT_StatewideP4_9_B22": {
+"median_flight_date": "2022-08-27",
+"points": 131310453856
+},
+"MT_Statewide_P2_1_2020": {
+"median_flight_date": "2020-10-13",
+"points": 23493388194
+},
+"MT_Statewide_P2_2_2020": {
+"median_flight_date": "2020-09-03",
+"points": 76634763552
+},
+"MT_Statewide_P2_3_2020": {
+"median_flight_date": "2021-05-27",
+"points": 31569671971
+},
+"MT_Statewide_P2_4_2020": {
+"median_flight_date": "2020-09-12",
+"points": 26701833583
+},
+"MT_Statewide_P2_5_2020": {
+"median_flight_date": "2020-10-05",
+"points": 219418665456
+},
+"MT_Statewide_P3_1_B21": {
+"median_flight_date": "2021-10-18",
+"points": 110953672769
+},
+"MT_Statewide_P3_2_B21": {
+"median_flight_date": "2021-10-20",
+"points": 79372789693
+},
+"MT_Statewide_P3_3_B21": {
+"median_flight_date": "2021-09-15",
+"points": 58206510278
+},
+"MT_Statewide_P3_4_B21": {
+"median_flight_date": "2021-10-18",
+"points": 31968744561
+},
+"MT_Statewide_P3_5_B21": {
+"median_flight_date": "2021-10-02",
+"points": 141779561672
+},
+"NV_ClarkCo_1_B22": {
+"median_flight_date": "2022-07-12",
+"points": 15494069771
+},
+"NV_ClarkCo_2_B22": {
+"median_flight_date": "2022-07-08",
+"points": 44840034755
+},
+"NV_ClarkCounty_B1_2018": {
+"median_flight_date": "2018-04-15",
+"points": 5369142498
+},
+"NV_EastCentral_1_D21": {
+"median_flight_date": "2022-07-15",
+"points": 179225690018
+},
+"NV_EastCentral_2_D21": {
+"median_flight_date": "2021-11-06",
+"points": 66017448249
+},
+"NV_EastCentral_3_D21": {
+"median_flight_date": "2022-07-03",
+"points": 156331809606
+},
+"NV_EastCentral_4_D21": {
+"median_flight_date": "2022-05-24",
+"points": 148773531195
+},
+"NV_EastCentral_5_D21": {
+"median_flight_date": "2021-11-06",
+"points": 232106077757
+},
+"NV_Humboldt_1_2021": {
+"median_flight_date": "2021-09-30",
+"points": 92369741165
+},
+"NV_Humboldt_2_2021": {
+"median_flight_date": "2021-09-30",
+"points": 56463663468
+},
+"NV_Humboldt_3_2021": {
+"median_flight_date": "2021-09-23",
+"points": 70226288628
+},
+"NV_LasVegasValley_2010": {
+"median_flight_date": null,
+"points": 737148986
+},
+"NV_NWElko_1_D20": {
+"median_flight_date": "2020-10-17",
+"points": 101158676310
+},
+"NV_NWElko_2_D20": {
+"median_flight_date": "2020-10-23",
+"points": 144495488628
+},
+"NV_NyeNE_1_D23": {
+"median_flight_date": "2023-06-26",
+"points": 208309483234
+},
+"NV_Southern_1_D23": {
+"median_flight_date": "2023-10-19",
+"points": 251212071248
+},
+"NV_Southern_2_D23": {
+"median_flight_date": "2023-10-31",
+"points": 163124585704
+},
+"NV_Southern_3_D23": {
+"median_flight_date": "2023-09-06",
+"points": 201171239451
+},
+"NV_Southern_5_D23": {
+"median_flight_date": "2023-08-08",
+"points": 217661621447
+},
+"NV_USFSR4_1_D23": {
+"median_flight_date": "2023-08-07",
+"points": 7504461424
+},
+"NV_USFSR4_2_D23": {
+"median_flight_date": "2023-08-28",
+"points": 35241800313
+},
+"NV_WestCentralEarthMRI_1_2020": {
+"median_flight_date": "2020-10-24",
+"points": 100597154425
+},
+"NV_WestCentralEarthMRI_2_2020": {
+"median_flight_date": "2020-10-28",
+"points": 73389709978
+},
+"NV_WestCentralEarthMRI_3_2020": {
+"median_flight_date": "2020-10-18",
+"points": 58137798772
+},
+"NV_WestCentralEarthMRI_4_2020": {
+"median_flight_date": "2020-10-24",
+"points": 54389509049
+},
+"NV_WestCentralEarthMRI_5_2020": {
+"median_flight_date": "2020-11-03",
+"points": 73329991590
+},
+"NV_WestCentralEarthMRI_6_2020": {
+"median_flight_date": "2020-10-24",
+"points": 41679139408
+},
+"OR_HarneySilver_1_2020": {
+"median_flight_date": "2014-11-08",
+"points": 944763066
+},
+"OR_HarneySilver_2_2020": {
+"median_flight_date": "2017-08-31",
+"points": 17342893729
+},
+"OR_HarneySilver_3_2020": {
+"median_flight_date": "2017-08-30",
+"points": 356365633
+},
+"OR_HarneySilver_4_2020": {
+"median_flight_date": "2020-07-28",
+"points": 14732132937
+},
+"OR_Klamath_2018": {
+"median_flight_date": "2018-09-17",
+"points": 10370633212
+},
+"OR_MKRC_Topobathy_2021": {
+"median_flight_date": "2021-07-28",
+"points": 2935859907
+},
+"OR_Malheur_1_A22": {
+"median_flight_date": "2022-07-06",
+"points": 39166645884
+},
+"OR_Malheur_USFS_2010": {
+"median_flight_date": null,
+"points": 14210012435
+},
+"OR_McKenzieRiver_1_2021": {
+"median_flight_date": "2021-07-05",
+"points": 58414109803
+},
+"OR_NRCSUSGS_1_2019": {
+"median_flight_date": "2019-10-31",
+"points": 46274330607
+},
+"OR_NRCSUSGS_2_2019": {
+"median_flight_date": "2019-11-07",
+"points": 33282882123
+},
+"OR_NRCSUSGS_3_2019": {
+"median_flight_date": "2019-11-10",
+"points": 71120120987
+},
+"OR_NRCSUSGS_4_2019": {
+"median_flight_date": "2020-03-05",
+"points": 67543002566
+},
+"OR_NRCSUSGS_5_2019": {
+"median_flight_date": "2019-10-10",
+"points": 12356011969
+},
+"OR_OLCMetro_2019": {
+"median_flight_date": "2019-07-25",
+"points": 32359310582
+},
+"OR_PoleCreek_2013": {
+"median_flight_date": "2013-10-10",
+"points": 2842693299
+},
+"OR_SWCentralSycan_1_B21": {
+"median_flight_date": "2021-10-02",
+"points": 230615584820
+},
+"OR_SWCentralSycan_2_B21": {
+"median_flight_date": "2020-06-25",
+"points": 10256132278
+},
+"OR_SWCentralSycan_3_B21": {
+"median_flight_date": "2021-10-17",
+"points": 19515617638
+},
+"OR_SWCentralSycan_4_B21": {
+"median_flight_date": "2022-07-19",
+"points": 1187387436
+},
+"OR_SouthEast_1_D22": {
+"median_flight_date": "2022-10-27",
+"points": 238176788262
+},
+"OR_SouthEast_2_D22": {
+"median_flight_date": "2023-06-01",
+"points": 102977494613
+},
+"OR_SouthEast_3_D22": {
+"median_flight_date": "2023-06-05",
+"points": 90190092865
+},
+"OR_SouthEast_4_D22": {
+"median_flight_date": "2023-07-01",
+"points": 74506328236
+},
+"OR_SouthEast_5_D22": {
+"median_flight_date": "2023-06-30",
+"points": 126105287580
+},
+"OR_SouthEast_6_D22": {
+"median_flight_date": "2023-07-17",
+"points": 106094046713
+},
+"OR_SouthEast_7_D22": {
+"median_flight_date": "2023-06-15",
+"points": 92139186440
+},
+"OR_SouthEast_8_D22": {
+"median_flight_date": "2023-08-05",
+"points": 133196961559
+},
+"OR_UmatillaWallowaWhitman_1_B22": {
+"median_flight_date": "2022-08-28",
+"points": 30700480700
+},
+"OR_UpperJohnDay_1_2020": {
+"median_flight_date": "2020-08-10",
+"points": 212557554084
+},
+"OR_WWildfires_1_A22": {
+"median_flight_date": "2022-08-18",
+"points": 70117796490
+},
+"OR_WWildfires_2_A22": {
+"median_flight_date": "2020-05-11",
+"points": 101482411345
+},
+"UT_Brianhead_2018": {
+"median_flight_date": "2018-09-09",
+"points": 19038976739
+},
+"UT_FishSprings_Topobathymetric_D22": {
+"median_flight_date": "2022-09-24",
+"points": 2181029423
+},
+"UT_FlamingGorge_1_2020": {
+"median_flight_date": "2020-09-18",
+"points": 49267458612
+},
+"UT_FlamingGorge_2_2020": {
+"median_flight_date": "2020-08-10",
+"points": 27888305066
+},
+"UT_FlamingGorge_3_2020": {
+"median_flight_date": "2020-10-09",
+"points": 68017386059
+},
+"UT_FlamingGorge_4_2020": {
+"median_flight_date": "2020-09-11",
+"points": 17276390122
+},
+"UT_FlamingGorge_5_2020": {
+"median_flight_date": "2020-09-24",
+"points": 216692369122
+},
+"UT_KaneCo_2019": {
+"median_flight_date": "2019-11-07",
+"points": 94801203046
+},
+"UT_Ogden-FEMA_2011": {
+"median_flight_date": null,
+"points": 12310590
+},
+"UT_StatewideCenSouth_1_2020": {
+"median_flight_date": "2020-10-03",
+"points": 48567952914
+},
+"UT_StatewideCenSouth_2_2020": {
+"median_flight_date": "2020-10-05",
+"points": 1499212061
+},
+"UT_StatewideCenSouth_3_2020": {
+"median_flight_date": "2020-10-11",
+"points": 27907649775
+},
+"UT_StatewideNCentral_1_2020": {
+"median_flight_date": "2020-05-05",
+"points": 6827981662
+},
+"UT_StatewideNCentral_3_2020": {
+"median_flight_date": "2020-05-09",
+"points": 3677746092
+},
+"UT_StatewideNCentral_4_2020": {
+"median_flight_date": "2020-06-19",
+"points": 67888431134
+},
+"UT_StatewideSouth_1_2020": {
+"median_flight_date": "2020-05-16",
+"points": 52281986514
+},
+"UT_StatewideSouth_2_2020": {
+"median_flight_date": "2020-05-07",
+"points": 1990361616
+},
+"UT_StatewideSouth_3_2020": {
+"median_flight_date": "2020-06-14",
+"points": 158631667395
+},
+"UT_StrawberryRiver_2019": {
+"median_flight_date": "2019-08-15",
+"points": 4534122544
+},
+"UT_WestEast_1_B22": {
+"median_flight_date": "2022-10-21",
+"points": 1238332469
+},
+"UT_WestEast_2_B22": {
+"median_flight_date": "2022-06-09",
+"points": 55352063427
+},
+"UT_WestEast_4_B22": {
+"median_flight_date": "2022-09-05",
+"points": 72810065657
+},
+"UT_WestEast_5_B22": {
+"median_flight_date": "2022-09-03",
+"points": 119357312326
+},
+"UT_WestEast_6_B22": {
+"median_flight_date": "2022-08-30",
+"points": 70195954054
+},
+"UT_WestEast_7_B22": {
+"median_flight_date": "2022-09-05",
+"points": 98028493086
+},
+"UT_WestEast_8_B22": {
+"median_flight_date": "2022-09-04",
+"points": 108347799346
+},
+"UT_WestEast_9_B22": {
+"median_flight_date": "2022-09-12",
+"points": 132967181684
+},
+"WA_CentralWildfire_1_D22": {
+"median_flight_date": "2022-09-30",
+"points": 240251758772
+},
+"WA_CentralWildfire_2_D22": {
+"median_flight_date": "2022-09-19",
+"points": 248324114890
+},
+"WA_ChehalisRiverTB_Topobathy_1_D23": {
+"median_flight_date": "2023-08-26",
+"points": 6125545902
+},
+"WA_ColumbiaValley_1_2018": {
+"median_flight_date": "2019-11-25",
+"points": 96967943742
+},
+"WA_ColumbiaValley_2_2018": {
+"median_flight_date": "2019-11-07",
+"points": 83754576302
+},
+"WA_ColumbiaValley_3_2018": {
+"median_flight_date": "2019-11-29",
+"points": 85112015840
+},
+"WA_DNR_3DEP_Processing_1_2019": {
+"median_flight_date": "2019-05-01",
+"points": 60970621037
+},
+"WA_EasternCascades_1_2019": {
+"median_flight_date": "2020-04-06",
+"points": 70566788832
+},
+"WA_EasternCascades_2_2019": {
+"median_flight_date": "2019-11-20",
+"points": 9152100863
+},
+"WA_EasternCascades_3_2019": {
+"median_flight_date": "2019-11-08",
+"points": 11851071463
+},
+"WA_EasternCascades_4_2019": {
+"median_flight_date": "2020-08-06",
+"points": 7655009853
+},
+"WA_EasternCascades_5_2019": {
+"median_flight_date": "2020-08-05",
+"points": 60474218013
+},
+"WA_EasternCascades_6_2019": {
+"median_flight_date": "2020-08-13",
+"points": 169236169836
+},
+"WA_ElwhaRiver_2012": {
+"median_flight_date": "2012-10-17",
+"points": 1372666821
+},
+"WA_FEMAHQ_B1_QL1_2018": {
+"median_flight_date": "2018-08-12",
+"points": 652534873
+},
+"WA_FEMAHQ_B1_QL2_2018": {
+"median_flight_date": "2018-11-09",
+"points": 34593754060
+},
+"WA_FEMAHQ_B2B_2018": {
+"median_flight_date": "2019-04-02",
+"points": 20634727182
+},
+"WA_FEMAHQ_B2C_2018": {
+"median_flight_date": "2019-05-04",
+"points": 5706128022
+},
+"WA_KingCo_1_2021": {
+"median_flight_date": "2021-04-14",
+"points": 30991978247
+},
+"WA_KittitasCounty_2011": {
+"median_flight_date": null,
+"points": 1477969339
+},
+"WA_Nisqually_Bathymetric_2020": {
+"median_flight_date": "2020-11-08",
+"points": 4986770906
+},
+"WA_Nisqually_TopoBathy_1_2020": {
+"median_flight_date": "2020-11-08",
+"points": 4986770906
+},
+"WA_NorthCentral_1_2021": {
+"median_flight_date": "2022-03-20",
+"points": 102689005754
+},
+"WA_NorthCentral_2_2021": {
+"median_flight_date": "2021-08-31",
+"points": 166158783736
+},
+"WA_NorthCentral_3_2021": {
+"median_flight_date": "2021-09-21",
+"points": 127466872082
+},
+"WA_NorthEast_1_B22": {
+"median_flight_date": "2022-07-25",
+"points": 269734963720
+},
+"WA_NorthEast_2_B22": {
+"median_flight_date": "2022-07-10",
+"points": 166814533953
+},
+"WA_Pasco_1_2020": {
+"median_flight_date": "2020-10-28",
+"points": 29676609277
+},
+"WA_PierceCounty_1_2020": {
+"median_flight_date": "2020-04-13",
+"points": 59348004619
+},
+"WA_ThurstonCo_1_2021": {
+"median_flight_date": "2021-03-31",
+"points": 15920699661
+},
+"WY_FEMA_East_B1_2019": {
+"median_flight_date": "2019-06-24",
+"points": 34895002892
+},
+"WY_FEMA_East_B2_2019": {
+"median_flight_date": "2019-06-27",
+"points": 28851012370
+},
+"WY_FEMA_East_B3_2019": {
+"median_flight_date": "2019-07-10",
+"points": 42055826901
+},
+"WY_FEMA_East_B4_2019": {
+"median_flight_date": "2019-07-31",
+"points": 35200644321
+},
+"WY_FEMA_East_B5_2019": {
+"median_flight_date": "2019-07-14",
+"points": 43836700393
+},
+"WY_FEMA_East_B6_2019": {
+"median_flight_date": "2019-08-05",
+"points": 30948770607
+},
+"WY_FEMA_East_B7_2019": {
+"median_flight_date": "2019-08-21",
+"points": 37468317458
+},
+"WY_FEMA_East_B8_2019": {
+"median_flight_date": "2019-08-31",
+"points": 43276595668
+},
+"WY_FEMA_East_B9_2019": {
+"median_flight_date": "2019-08-17",
+"points": 101655570782
+},
+"WY_GoshenCounty_B1_2017": {
+"median_flight_date": "2016-10-23",
+"points": 17499674575
+},
+"WY_GrandTetonNP_1_D22": {
+"median_flight_date": "2022-09-23",
+"points": 37257677080
+},
+"WY_GrandTetonNP_2_D22": {
+"median_flight_date": "2023-09-20",
+"points": 114479747
+},
+"WY_GrandTetonNP_3_D22": {
+"median_flight_date": "2023-09-19",
+"points": 71322227279
+},
+"WY_Laramie_1_2021": {
+"median_flight_date": "2021-06-20",
+"points": 28612230367
+},
+"WY_NConverse_1_2020": {
+"median_flight_date": "2021-07-05",
+"points": 72448869740
+},
+"WY_NConverse_2_2020": {
+"median_flight_date": "2021-07-19",
+"points": 83467386376
+},
+"WY_NConverse_3_2020": {
+"median_flight_date": "2021-08-09",
+"points": 85063529279
+},
+"WY_NConverse_4_2020": {
+"median_flight_date": "2022-08-09",
+"points": 63144082573
+},
+"WY_NConverse_5_2020": {
+"median_flight_date": "2021-06-01",
+"points": 28483563529
+},
+"WY_NConverse_6_2020": {
+"median_flight_date": "2021-07-23",
+"points": 19610788
+},
+"WY_NConverse_7_2020": {
+"median_flight_date": "2021-07-30",
+"points": 4694553
+},
+"WY_Sheridan_1_2020": {
+"median_flight_date": "2020-08-04",
+"points": 70635621849
+},
+"WY_Sheridan_2_2020": {
+"median_flight_date": "2020-07-25",
+"points": 39145158461
+},
+"WY_SouthCentral_1_2020": {
+"median_flight_date": "2020-06-04",
+"points": 46959822643
+},
+"WY_SouthCentral_2_2020": {
+"median_flight_date": "2020-06-14",
+"points": 85360565507
+},
+"WY_SouthCentral_3_2020": {
+"median_flight_date": "2020-08-31",
+"points": 53261472916
+},
+"WY_SouthCentral_4_2020": {
+"median_flight_date": "2020-08-11",
+"points": 6461432760
+},
+"WY_SouthCentral_5_2020": {
+"median_flight_date": "2020-09-06",
+"points": 269723151265
+},
+"WY_Southwest_1_2020": {
+"median_flight_date": "2020-08-17",
+"points": 31390102079
+},
+"WY_Southwest_2_2020": {
+"median_flight_date": "2020-06-27",
+"points": 65172484168
+},
+"WY_Southwest_3_2020": {
+"median_flight_date": "2020-06-20",
+"points": 12473612833
+},
+"WY_Southwest_4_2020": {
+"median_flight_date": "2020-07-24",
+"points": 96800057313
+},
+"WY_YellowstoneNP_1RF_2020": {
+"median_flight_date": "2021-09-13",
+"points": 5306053
+},
+"WY_YellowstoneNP_1_2020": {
+"median_flight_date": "2020-09-23",
+"points": 24675784264
+},
+"WY_YellowstoneNP_2RF_2020": {
+"median_flight_date": "2020-09-29",
+"points": 16982933
+},
+"WY_YellowstoneNP_2_2020": {
+"median_flight_date": "2020-10-06",
+"points": 183753966673
+},
+"WY_YellowstoneNP_3_2020": {
+"median_flight_date": "2020-10-04",
+"points": 107554418314
+}
+}

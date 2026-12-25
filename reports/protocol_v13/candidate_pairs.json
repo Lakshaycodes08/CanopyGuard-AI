@@ -1,0 +1,122 @@
+[
+ {
+  "a": "CA_CalaverasTuolumne_2011",
+  "ya": 2011.12,
+  "b": "CA_SierraNevada_12_B22",
+  "yb": 2022.46,
+  "gap": 11.3,
+  "area_km2": 1966
+ },
+ {
+  "a": "CA_CalaverasTuolumne_2011",
+  "ya": 2011.12,
+  "b": "CA_SierraNevada_3_2022",
+  "yb": 2021.88,
+  "gap": 10.8,
+  "area_km2": 2536
+ },
+ {
+  "a": "CA_CalaverasTuolumne_2011",
+  "ya": 2011.12,
+  "b": "CA_SierraNevada_5_2022",
+  "yb": 2022.46,
+  "gap": 11.3,
+  "area_km2": 44
+ },
+ {
+  "a": "CA_PlacerCo_2012",
+  "ya": 2012.79,
+  "b": "CA_NoCAL_Wildfires_TL_QL2_2018",
+  "yb": 2019.04,
+  "gap": 6.2,
+  "area_km2": 51
+ },
+ {
+  "a": "CA_PlacerCo_2012",
+  "ya": 2012.79,
+  "b": "CA_SierraNevada_2_2022",
+  "yb": 2021.88,
+  "gap": 9.1,
+  "area_km2": 1007
+ },
+ {
+  "a": "CA_PlacerCo_2012",
+  "ya": 2012.79,
+  "b": "CA_SierraNevada_5_2022",
+  "yb": 2022.46,
+  "gap": 9.7,
+  "area_km2": 683
+ },
+ {
+  "a": "CA_PlacerCo_2012",
+  "ya": 2012.79,
+  "b": "CA_SierraNevada_6_2022",
+  "yb": 2022.46,
+  "gap": 9.7,
+  "area_km2": 138
+ },
+ {
+  "a": "CA_PlacerCo_2012",
+  "ya": 2012.79,
+  "b": "CA_SierraNevada_8_2022",
+  "yb": 2022.54,
+  "gap": 9.8,
+  "area_km2": 47
+ },
+ {
+  "a": "CA_PlacerCo_2012",
+  "ya": 2012.79,
+  "b": "CA_UpperSouthAmerican_Eldorado_2019",
+  "yb": 2019.79,
+  "gap": 7.0,
+  "area_km2": 162
+ },
+ {
+  "a": "CA_SE_Fault_Zone_2017",
+  "ya": 2017.62,
+  "b": "CA_CaliforniaGaps_4_B23",
+  "yb": 2023.79,
+  "gap": 6.2,
+  "area_km2": 323
+ },
+ {
+  "a": "MT_Helena_2012",
+  "ya": 2012.38,
+  "b": "MT_StatewideP4_4_B22",
+  "yb": 2022.62,
+  "gap": 10.2,
+  "area_km2": 1640
+ },
+ {
+  "a": "OR_Malheur_USFS_2010",
+  "ya": 2010.12,
+  "b": "OR_UpperJohnDay_1_2020",
+  "yb": 2020.62,
+  "gap": 10.5,
+  "area_km2": 1816
+ },
+ {
+  "a": "WA_KittitasCounty_2011",
+  "ya": 2011.12,
+  "b": "WA_CentralWildfire_2_D22",
+  "yb": 2022.71,
+  "gap": 11.6,
+  "area_km2": 522
+ },
+ {
+  "a": "WA_KittitasCounty_2011",
+  "ya": 2011.12,
+  "b": "WA_EasternCascades_1_2019",
+  "yb": 2020.29,
+  "gap": 9.2,
+  "area_km2": 871
+ },
+ {
+  "a": "WA_KittitasCounty_2011",
+  "ya": 2011.12,
+  "b": "WA_EasternCascades_5_2019",
+  "yb": 2020.62,
+  "gap": 9.5,
+  "area_km2": 125
+ }
+]
