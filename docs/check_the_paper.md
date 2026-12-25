@@ -1,6 +1,6 @@
 # Checking the paper by hand
 
-For the authors, and for anyone who wants to follow a number of the IGARSS paper back to its source. Nothing here needs the large data files, except where it says so.
+For the authors, and for anyone who wants to follow a number of the IGARSS paper back to its source. Data sources and the order of the scripts are in [reproduce.md](reproduce.md). Nothing here needs the large data files, except where it says so.
 
 ## 1. Run the automatic check (5 minutes)
 ```bash

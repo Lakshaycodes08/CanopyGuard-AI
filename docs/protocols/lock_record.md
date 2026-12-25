@@ -18,6 +18,19 @@ The commits show the order of lock and result. They cannot prove that nobody ope
 
 "Locked" means committed to this repository, not registered in a public registry. Training regions, models and hashes of every test are in [model_versions.md](model_versions.md).
 
+## What was known about Delmarva
+The region came from an earlier search that had measured canopy change on 34 tiles there: a median rise of 3.8 m, 8.9 years apart. So the size of its growth was known when it was chosen. The test used other tiles, none within 300 m of a tile of that search. Their changes were first read by the scoring run, after the predictions had been committed. All later regions were chosen without any height.
+
+Locking hides the outcome of a test. It does not make the choice of regions blind: all pairs come from one archive, and the later regions had to pass the screens on forest cover, point density and ground elevation.
+
+## Why the entry rules changed for New York and North Carolina
+Both changes were written down before any height of the new region was read.
+
+- **New York (v10, amendment 1).** Every pair 7 to 9 years apart had been screened, and the last four did not pass. The allowed gap was widened to 6 to 11 years.
+- **North Carolina (v11, amendments 1 and 2).** None of the 50 remaining pairs passed. The least number of 5 km blocks was lowered from 70 to 60, the number a test needs. Franklin County alone would have given about 57 blocks with cells to score, so neighbouring counties from the same survey campaigns that passed the same limits were added. Only Warren County did.
+
+A smaller size limit makes intervals wider, not narrower. A wider gap changes how much growth there is to predict, which is why gains are not compared between regions.
+
 ## How scored regions influenced later work
 A region was open once it had been scored. No region influenced its own test, but later tests did learn from earlier ones:
 

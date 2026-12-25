@@ -27,6 +27,7 @@ The IGARSS 2027 paper is due on 11 January 2027.
 - [x] The 35 new survey pairs (protocol v12) were scored once on 2026-12-24, and the six western pairs (protocol v13) once on 2026-12-25. Both papers report them.
 - [x] The flaw in the aligned labels is described in both papers, with registered and corrected gains side by side.
 - [ ] Optional archive deposit (Zenodo or OSF) of predictions and truth files.
+- [x] Final list of 44 points (25 December): numbers compared with the result files again; the paired interval for mean height, the draws of the bootstrap, what was known about Delmarva and the reason for the changed entry rules added; data versions and script order in [reproduce.md](reproduce.md). From here on only errors and the authors' own text change the paper.
 - [ ] The IGARSS text fills exactly four pages. After any edit, check that page 5 still starts with the references.
 
 ---
