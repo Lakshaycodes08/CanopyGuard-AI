@@ -30,8 +30,7 @@
 \author{\IEEEauthorblockN{\normalsize Lakshay Rawat\affil{1}\,\orcidlink{0009-0008-9157-1760}, Rehaan Delmotra\affil{2}\,\orcidlink{0009-0001-1585-9470}, Priyal Anand\affil{1}\,\orcidlink{0009-0006-8409-8069}, Satvik Bhat\affil{2}\,\orcidlink{0009-0001-8732-4504}, Pankaj Khurana\affil{1} and Sushama Nagpal\affil{2}}
 \IEEEauthorblockA{\affil{1}Department of Biological Sciences and Engineering, \affil{2}Department of Computer Science and Engineering\\
 Netaji Subhas University of Technology, New Delhi 110078, India\\
-\{lakshay.rawat.ug23,\,rehaan.delmotra.ug23,\,priyal.anand.ug23,\,satvik.bhat.ug23,\,pankaj.khurana,\,sushma.nagpal\}@nsut.ac.in\\
-Corresponding author: Lakshay Rawat}}
+\{lakshay.rawat.ug23,\,rehaan.delmotra.ug23,\,priyal.anand.ug23,\,satvik.bhat.ug23,\,pankaj.khurana,\,sushma.nagpal\}@nsut.ac.in}}
 \setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
 \begin{document}
 \maketitle
@@ -161,7 +160,7 @@ Growth curve & 3.76 & 1.70 & 6.47 & 1.97\\
 \end{table}
 \emph{Fixed before scoring:} predictions, comparisons and one rule, that the curve must beat the median rate of the plots within 100\,km. On the same 35 pairs it did, by 0.10\,m (0.05 to 0.14). It also beat no change by 0.57\,m (0.39 to 0.76) and constant growth by 0.20\,m (0.10 to 0.33). The gains hold in the 21 pairs not flagged, 7 of which are bad.
 
-\emph{Post hoc:} the gains hold without mapped loss. The curve lowers the typical error, not the root mean square error (RMSE) or bias (Table~\ref{tab:errors}): it predicts growth where trees were lost. Outside the main tests, the North Carolina model (curve plus small LightGBM, upper canopy), refitted without the region tested, lost to constant growth in Maine and Illinois and to no change in Sonoma.
+\emph{Post hoc:} the gains hold without mapped loss. The curve lowers the typical error, not the root mean square error (RMSE) or bias (Table~\ref{tab:errors}): it predicts growth where trees were lost, and RMSE weighs large errors most. Outside the main tests, the North Carolina model (curve plus small LightGBM, upper canopy), refitted without the region tested, lost to constant growth in Maine and Illinois and to no change in Sonoma.
 
 \section{Discussion}
 Without a check of the pair, a verdict says little: in Georgia every method that predicted growth lost, and the North Carolina pair favors them all. Screens on forest cover, point density and ground elevation miss the problem: ours passed all three bad test regions. It is not inevitable~\cite{gretler2026}. The growth curve has seen no LiDAR change and still beats no change, so beating no change does not prove learned growth.
