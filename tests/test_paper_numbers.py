@@ -120,7 +120,7 @@ def new_pair_claims():
     low, high = (100 * v for v in PAIRS["bad_share_ci95"])
     yield f"In {bad['bad']} of the {PAIRS['pairs']} pairs, {100 * PAIRS['bad_share']:.0f}\\% ({low:.0f} to {high:.0f})"
     yield f"without cells of mapped loss~\\cite{{hansen2013}} {NO_LOSS['surveys']['flag_G']['bad']} pairs remain"
-    yield f"in {bad['bad']} of {PAIRS['pairs']} further survey pairs, {NO_LOSS['surveys']['flag_G']['bad']} once mapped forest loss is left out"
+    yield f"In {bad['bad']} of {PAIRS['pairs']} further survey pairs, {NO_LOSS['surveys']['flag_G']['bad']} once mapped forest loss is left out"
     low, high = PAIRS["tree_tops_closer_ci95"]
     yield f"was {PAIRS['mean_distance_T_P']:.1f}\\,cm per year against {PAIRS['mean_distance_M_P']:.1f}, a gain of {PAIRS['tree_tops_closer_cm']:.1f} ({low:.1f} to {high:.1f})"
     low, high = PAIRS["spearman_G_E_ci95"]
