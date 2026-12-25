@@ -18,7 +18,7 @@ preferred-citation:
   authors:
     - {given-names: Lakshay, family-names: Rawat, orcid: "https://orcid.org/0009-0008-9157-1760", affiliation: &nsut "Netaji Subhas University of Technology"}
     - {given-names: Rehaan, family-names: Delmotra, orcid: "https://orcid.org/0009-0001-1585-9470", affiliation: *nsut}
-    - {given-names: Priyal, family-names: Anand, affiliation: *nsut}
-    - {given-names: Satvik, family-names: Bhat, affiliation: *nsut}
+    - {given-names: Priyal, family-names: Anand, orcid: "https://orcid.org/0009-0006-8409-8069", affiliation: *nsut}
+    - {given-names: Satvik, family-names: Bhat, orcid: "https://orcid.org/0009-0001-8732-4504", affiliation: *nsut}
     - {given-names: Pankaj, family-names: Khurana, affiliation: *nsut}
     - {given-names: Sushama, family-names: Nagpal, affiliation: *nsut}
