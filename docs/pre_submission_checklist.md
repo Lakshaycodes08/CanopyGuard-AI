@@ -1,22 +1,23 @@
-# Pre-submission checklist (status 2026-12-24)
+# Pre-submission checklist (status 2026-12-25)
 
 The IGARSS 2027 paper is due on 11 January 2027.
 
 ## Only the authors can fill these (red in the IGARSS draft)
-- [ ] Author spellings and order; department of each student author.
-- [ ] Corresponding author, e-mail addresses, ORCIDs.
-- [ ] Funding and acknowledgements, or "none".
-- [ ] AI-use disclosure: IEEE asks for the name of the system, where it was used and how much. State how the text was reviewed.
+- [x] Author spellings and order, departments, corresponding author; no funding to declare.
+- [ ] E-mail addresses of the three other students; ORCIDs of the five co-authors; a postal address for every author (asked by the form).
+- [ ] AI-use disclosure: the wording is approved. It holds once the submitted text is the authors' own and they have checked the code and results (docs/check_the_paper.md).
 - [x] Rough download date of the Sonoma LiDAR: September 2026. The project log has the 2013-2022 run starting on Colab on 24 September, and the result files are dated 29 September. The points were read again on 24 December.
 - [ ] Every co-author has read the paper and agrees to the submission.
 - [ ] Author names and order typed in the form must match the PDF exactly. File name: first author's last name, `rawat.pdf`.
-- [ ] Student Paper Competition only: a signed statement from the faculty advisor, also due on 11 January.
+- [ ] Student Paper Competition only: tick the option during submission; the faculty advisor of the first author completes the attestation, also by 11 January.
+- [ ] Student Paper Competition only: the first author is a student under 33 and enrolled when submitting, is a member of IEEE and GRSS, did more than 60% of the work, submits only one paper to it, and presents in person ([rules](https://www.grss-ieee.org/resources/awards/ieee-grss-student-prize-paper-awards/)).
+- [ ] The IEEE copyright form is signed online; a link appears after the upload.
 
 ## Settled since 18 December
 - Repository address and the access dates of the seven eastern regions are in the paper.
-- Template: the public paper kit asks for IEEEtran conference style on A4, four pages with references not counted. The draft follows it. The kit says nothing about anonymous review.
+- Template: the draft uses the class and structure of the official LaTeX template (Introduction, Methodology, Results, Discussion). Where the printed template and the written paper kit differ (caption size, left margin, title and headings), it follows the kit. References are not counted in the four pages. The kit says nothing about anonymous review.
 - Both tables and the main result sentences of the IGARSS draft are rebuilt from the result files by tests/test_paper_numbers.py (44 checks, all pass on 24 December). References are numbered in order of citation. Corrected on the way: two references out of order, a table 5 pt too wide, and Georgia's gap between the two labels (-25 cm per year, as the table gives; -26 came from a slightly different set of cells).
-- PDF: A4, all fonts embedded, no Type 3 fonts, no security, about 0.2 MB, readable in grey. The written margins in the kit (19 mm left, 25 mm top) differ from the official LaTeX template, which the draft follows.
+- PDF: US Letter, text area 178 x 229 mm, left margin 19 mm, type of 10 to 12 pt, no page numbers, all fonts embedded, no Type 3 fonts, no security, about 0.2 MB, readable in grey.
 - New references (Begliomini 2026, Boudras 2026, Wasser 2013 and the survey-effect papers) were checked on Crossref or arXiv. Boudras 2026 was read in full.
 - Exact-phrase web searches of five sentences found no match outside this repository. This is a spot check, not a similarity report.
 
