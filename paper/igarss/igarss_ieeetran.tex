@@ -29,13 +29,13 @@
 \newcommand{\affil}[1]{\textsuperscript{#1}}
 \author{\IEEEauthorblockN{Lakshay Rawat\affil{1}\,\orcidlink{0009-0008-9157-1760}, Rehaan Delmotra\affil{2}, Priyal Anand\affil{1}, Satvik Bhat\affil{2}, Pankaj Khurana\affil{1} and Sushama Nagpal\affil{2}}
 \IEEEauthorblockA{\affil{1}Department of Biological Sciences and Engineering, \affil{2}Department of Computer Science and Engineering\\
-Netaji Subhas University of Technology, New Delhi, India\\
+Netaji Subhas University of Technology, New Delhi 110078, India\\
 \{lakshay.rawat.ug23, pankaj.khurana, sushma.nagpal\}@nsut.ac.in\\
 Corresponding author: Lakshay Rawat \quad \todo{e-mails and ORCIDs of the co-authors}}}
 \begin{document}
 \maketitle
 \begin{abstract}
-Models of canopy height change are judged against repeat airborne LiDAR. When a model fails, either the model is wrong or the two surveys differ for reasons other than growth. We scored trained models once each in five new regions of the eastern United States, under rules fixed in advance. Three of these model tests passed and two failed. In both failures mean canopy height fell in the LiDAR while field plots of the same years grew. Separately, and without any model, we compared 35 further survey pairs with field plots. In 19 pairs, growth in mean canopy height differed from the plots by more than 20\,cm per year. The deeper the second survey saw, the less growth it showed (rank correlation $-0.71$). Growth in the upper canopy lay closer to the plots, 12 against 24\,cm per year. On the same pairs a growth curve built only from public field plots had a lower mean absolute error than no change, by 0.57\,m (95\% interval 0.39 to 0.76), and than constant growth, by 0.20\,m (0.10 to 0.33). Repeat LiDAR should be checked against field plots and the upper canopy before it is used to judge a model.
+Models that map forest growth from space are judged against repeat airborne LiDAR. A model can fail such a test because it is wrong, or because the two surveys differ for reasons other than growth. When can a survey pair be trusted? We scored trained models once each in five new regions of the eastern United States. Three passed and two failed; in both failures LiDAR showed a loss while field plots grew. In a separate check, growth in mean canopy height differed from field plots by more than 20\,cm per year in 19 of 35 further pairs. The deeper the second survey saw, the less growth it showed (rank correlation $-0.71$). The upper canopy lay closer to the plots. A growth curve from public field plots had a lower mean absolute error than no change, by 0.57\,m (95\% interval 0.39 to 0.76). Repeat LiDAR can judge a growth model only after the survey pair itself has been checked.
 \end{abstract}
 \begin{IEEEkeywords}canopy height, forest growth, airborne LiDAR, forest inventory, reference data\end{IEEEkeywords}
 
@@ -44,17 +44,17 @@ Satellites now map forest height over whole continents~\cite{potapov2021,lang202
 
 Repeat airborne LiDAR has measured forest growth for two decades~\cite{yu2004,naesset2005}, and in one conifer plantation it agreed with field plots~\cite{hopkinson2008}. It is now used to judge satellite models of change. Schwartz et al.\ recover yearly growth only after averaging over coarse areas~\cite{schwartz2025}, Gaber et al.\ find negative $R^2$ for height increases~\cite{gaber2026}, and Boudras et al.\ predict growth in four held-out zones, but with too small an amplitude~\cite{boudras2026}. None of the three reports a no-change baseline for growth.
 
-Two surveys can also differ without any growth. Leaf-off flights, pulse density and sensor settings all shift canopy heights~\cite{naesset2005b,heiskanen2024,fischer2024,begliomini2026}. Correcting the elevation offsets of four surveys in Ontario raised the growth measured over 13 years from 1.92 to 2.63\,m~\cite{riofrio2022}. For land cover, small errors in the reference data are known to distort both the accuracy of a change map and the amount of change~\cite{foody2010}. What survey differences do to a test of a canopy change model has, to our knowledge, not been shown. Our search of the literature was not exhaustive.
+Two surveys can also differ without any growth. Leaf-off flights, pulse density and sensor settings all shift canopy heights~\cite{naesset2005b,heiskanen2024,fischer2024,begliomini2026}. Correcting the elevation offsets of four surveys in Ontario raised the growth measured over 13 years from 1.92 to 2.63\,m~\cite{riofrio2022}. For land cover, small errors in the reference data are known to distort both the accuracy of a change map and the amount of change~\cite{foody2010}. What survey differences do to a test of a canopy change model has, to our knowledge, not been shown, though our search was not exhaustive.
 
-This paper supports three statements:
+We score trained models in sealed regions, compare 35 further survey pairs with field plots, and test a growth curve that uses no LiDAR change. The results support three statements:
 \begin{itemize}
-\item \emph{Repeat LiDAR is not always a reliable reference.} In 19 of 35 survey pairs it disagrees with field plots.
-\item \emph{This can decide the verdict on a model.} Both failed model tests came with a survey pair that field plots contradict.
-\item \emph{There is a more cautious way to test.} Field plots and the upper canopy expose doubtful pairs, and a field-plot growth curve sets a level to beat.
+\item \emph{Repeat LiDAR is not always a reliable reference:} 19 of 35 survey pairs disagree with field plots.
+\item \emph{This can decide the verdict on a model:} field plots contradict the surveys of both failed tests.
+\item \emph{A more cautious test is possible:} field plots and the upper canopy expose doubtful pairs, and a field-plot growth curve sets a level to beat.
 \end{itemize}
-\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{../figs/fig_plot_distance.pdf}\caption{LiDAR growth against field plots. (a) Test regions (asterisk: sealed) and the 61 readable pairs of the pair check (circles). (b, c) Annual growth in mean height and in the upper canopy, minus that of field plots of the same years; corrected labels. Zero means that LiDAR and plots agree. A pair is bad when mean height falls outside the gray band (20\,cm per year). Each row is a region in (b) and a survey pair in (c).}\label{fig:survey}\end{figure*}
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{../figs/fig_plot_distance.pdf}\caption{LiDAR growth against field plots. (a) Test regions (asterisk: sealed) and the 61 readable pairs of the pair check (circles). (b, c) Annual growth in mean height and in the upper canopy, minus that of field plots of the same years; corrected labels. A pair is bad when mean height falls outside the gray band (20\,cm per year).}\label{fig:survey}\end{figure*}
 
-\section{Data and Methods}
+\section{Methodology}
 \subsection{Height change labels}\label{sec:label}
 The main label is the change in \emph{mean canopy height} of a 30\,m forest cell, at least 5\,m tall at the start, between two USGS 3DEP surveys~\cite{usgs3dep} flown 6 to 10 years apart and thinned to the same local point density. The second label is the change in the \emph{upper canopy}: the 95th percentile of height in each 10\,m block, averaged over the cell. It describes the top layer of the canopy, not single trees. All predictors predate the change: canopy height, cover and terrain from the first survey, NLCD forest class~\cite{homer2015}, and the mean and trend of Landsat 5/7~\cite{landsat} indices over the 12 years before it.
 
@@ -113,7 +113,7 @@ The last protocol fixed these rules, then took all 63 pairs left in our screens,
 The pooled model passed in Delmarva and South Carolina and failed in Georgia, where it was 0.99\,m worse than no change (Table~\ref{tab:main}). Constant growth did better than the model in Delmarva and as well in Georgia and Maine. Training on Sonoma alone gave at most a weak gain in three earlier tests ($-0.073$ and 0.085\,m in Maine, $-0.125$\,m in Illinois); the first was a registered PASS, but only against a weaker baseline. The corrected labels would change two verdicts, Maine from WEAK to FAIL and New York from FAIL to WEAK.
 
 \subsection{Georgia: the surveys differ, the forest grew}
-Every method predicted growth in Georgia, and the LiDAR showed a loss of 27.2\,cm per year. Field plots of the same years grew by 30.1\,cm per year. The loss was in the hardwoods. In deciduous cells mean height fell by 4.7\,m but the 99th percentile rose by 0.5\,m, so the crowns kept their height while more of the ground came into view. Meanwhile 481 hardwood plots within 100\,km gained 22.7\,cm per year (20.2 to 25.9). Both surveys were flown in winter. In deciduous cells, 2\% of the 1\,m pixels hit by a first return lay below 2\,m in 2010 and 39\% in 2020. The 2020 pulses passed through crowns that had stopped the 2010 pulses. Leafless trees alone do not explain this, because both surveys saw them.
+Every method predicted growth in Georgia, and the LiDAR showed a loss of 27.2\,cm per year. Field plots of the same years grew by 30.1\,cm per year. The loss was in the hardwoods. In deciduous cells mean height fell by 4.7\,m but the 99th percentile rose by 0.5\,m, so the crowns kept their height while more of the ground came into view. Meanwhile 481 hardwood plots within 100\,km gained 22.7\,cm per year (20.2 to 25.9). In deciduous cells, 2\% of the 1\,m pixels hit by a first return lay below 2\,m in 2010 and 39\% in 2020. The 2020 pulses passed through crowns that had stopped the 2010 pulses. Both surveys were flown in winter, so leafless trees alone do not explain this.
 
 Georgia also harmed training. Adding it to the training regions turned the gain in South Carolina from 0.93\,m (0.76 to 1.13) into $-0.55$\,m ($-0.76$ to $-0.32$), post hoc.
 
@@ -129,10 +129,10 @@ In 19 of the 35 pairs, 54\% (38 to 72), mean height missed the plots by more tha
 
 The Georgia pattern is general (Fig.~\ref{fig:low}, post hoc). The more the share of low first returns rose between the surveys, the further mean height fell short of the plots (rank correlation $-0.71$, $-0.92$ to $-0.38$; $-0.76$ without mapped loss). Matching the season, as in~\cite{boudras2026}, is not enough: of 19 pairs known to be flown without leaves both times, 13 are bad.
 
-The gap between mean height and upper canopy follows the error too (rank correlation 0.71, 0.38 to 0.94). As a warning sign it failed its registered test: it flagged 12 of the 19 bad pairs (63\%, 80\% required) and passed 14 of the 16 others. We also compared six survey settings, among them flying height, pulse rate and point density. None explained the change in how deep the pulses reach, and the cause remains unknown.
+The gap between mean height and upper canopy follows the error too (rank correlation 0.71, 0.38 to 0.94). As a warning sign it failed its registered test: it flagged 12 of the 19 bad pairs (63\%, 80\% required) and passed 14 of the 16 others. None of six survey settings, among them flying height, pulse rate and point density, explained how deep the pulses reach. The cause remains unknown.
 
 \subsection{How firm is the count?}\label{sec:firm}
-All checks here are post hoc. With plots within 50 or 150\,km instead of 100, 18 of 30 and 19 of 35 pairs are bad; with plots matched to the forest types of the pair, 17 of 34. With a limit of 10, 15, 25 or 30\,cm per year, 29, 26, 17 or 11 pairs are bad. Leaving out one state at a time gives 44 to 61\%. Single pairs are less certain. With the sampling error of tiles and plots, 8 pairs lie wholly beyond 20\,cm and 3 wholly within it. Sampling error alone would make about 2 of the 35 pairs bad.
+All checks here are post hoc. With plots within 50 or 150\,km instead of 100, 18 of 30 and 19 of 35 pairs are bad; with plots matched to the forest types of the pair, 17 of 34. With a limit of 10, 15, 25 or 30\,cm per year, 29, 26, 17 or 11 pairs are bad. Leaving out one state at a time gives 44 to 61\%. With the sampling error of tiles and plots, 8 pairs lie wholly beyond 20\,cm and 3 wholly within it. Sampling error alone would make about 2 of the 35 pairs bad.
 
 \subsection{A growth curve from field plots is a stronger baseline}\label{sec:nc}
 \begin{table}[t]
@@ -153,24 +153,29 @@ Growth curve & 3.76 & 1.70 & 6.47 & 1.97\\
 \vspace{3pt}
 \parbox{\columnwidth}{Median: median absolute error. RMSE: root mean square error. Bias: mean of predicted minus measured.}
 \end{table}
-On the same 35 pairs the growth curve passed its registered test. It beat no change by 0.57\,m (0.39 to 0.76; better in 32 of the 35 pairs), constant growth by 0.20\,m (0.10 to 0.33; 28 pairs) and the median rate of the plots within 100\,km by 0.10\,m (0.05 to 0.14; 26 pairs). The gains hold in the 21 pairs that are not flagged (0.51, 0.13 and 0.11\,m) and, post hoc, in cells without mapped forest loss (0.94, 0.34 and 0.08\,m); all six intervals exclude zero.
+On the same 35 pairs the growth curve passed its registered test. It beat no change by 0.57\,m (0.39 to 0.76; better in 32 of the 35 pairs), constant growth by 0.20\,m (0.10 to 0.33; 28 pairs) and the median rate of the plots within 100\,km by 0.10\,m (0.05 to 0.14; 26 pairs). The gains hold in the 21 pairs that are not flagged (0.51, 0.13 and 0.11\,m) and, post hoc, in cells without mapped forest loss (0.94, 0.34 and 0.08\,m).
 
 The errors stay large, and the root mean square error, which cells that lost trees dominate, is no better than that of no change (Table~\ref{tab:errors}, post hoc). The curve does not win everywhere: with the small LightGBM added, and tested post hoc on the regions of Table~\ref{tab:main}, it lost to constant growth in Maine and Illinois and to no change in Sonoma.
 
-\section{Discussion and Limitations}
-Our screens on forest cover, point density and ground elevation passed all three bad test regions. Swiss leaf-off surveys, in contrast, gave stable canopy heights~\cite{gretler2026}. We suggest four steps for every pair. (1) Compare growth in mean height with field plots of the same years. (2) Report the change of the upper canopy beside that of the mean, and distrust a pair when the two differ widely, in either direction; a small gap does not clear it. (3) Report constant growth and a field-plot growth curve beside no change. (4) Align surveys by moving points, not finished rasters.
+\section{Discussion}
+\subsection{What the results mean}
+A survey pair can be trusted to judge a growth model only after the pair itself has been checked. Without that check a verdict says little about the model: in Georgia every method that predicted growth lost, and the North Carolina pair favors them all. Earlier work showed that surveys differ~\cite{naesset2005b,heiskanen2024,fischer2024,begliomini2026}. We add that the difference can decide a test, and that screens on forest cover, point density and ground elevation miss it: ours passed all three bad test regions. It is not inevitable: Swiss leaf-off surveys gave stable canopy heights~\cite{gretler2026}. The growth curve has seen no LiDAR change and still beats no change. Beating no change therefore does not show that a model has learned growth from satellite data.
 
-\emph{Limits.} The regions lie in the eastern United States and one county in California, and 17 of the 35 pairs in North Carolina. The 54\% is therefore not a rate for all LiDAR surveys, and tropical and boreal forests were not tested. Field plots are no perfect truth: they describe the dominant trees of a wider area and can only check growth. We did not forecast future change. The upper canopy still moves with the sensor. Laser noise alone, measured between flight lines (post hoc), would give an MAE of 0.50 to 0.71\,m in Maine and 0.67 to 0.95\,m in Illinois, 29 to 45\% of the pooled model's error there. Up to 15\% of the cells of a region had no measured change.
+We suggest four steps for every pair. (1) Compare growth in mean height with field plots of the same years. (2) Report the change of the upper canopy beside that of the mean, and distrust a pair when they differ widely; a small gap does not clear it. (3) Report constant growth and a field-plot growth curve beside no change. (4) Align surveys by moving points, not finished rasters.
+
+\subsection{Limits}
+The regions lie in the eastern United States and one county in California, and 17 of the 35 pairs in North Carolina. So 54\% is not a rate for all LiDAR surveys, and tropical and boreal forests were not tested. Field plots are no perfect truth: they describe the dominant trees of a wider area and can only check growth. The upper canopy still moves with the sensor. Laser noise alone, measured between flight lines (post hoc), would give an MAE of 0.50 to 0.71\,m in Maine and 0.67 to 0.95\,m in Illinois, 29 to 45\% of the pooled model's error. Up to 15\% of the cells of a region had no measured change. We did not forecast future change.
 
 \section{Conclusions}
-Two of five sealed tests of canopy change models failed, both on survey pairs in which growth in mean height fell more than 50\,cm per year short of field plots. In a separate check, 19 of 35 further pairs differed from the plots by more than 20\,cm per year. A survey pair should be checked against field plots and the upper canopy before it is used to score a change model.
+Two of five sealed model tests failed, both on survey pairs that field plots contradict, and 19 of 35 further pairs differed from the plots by more than 20\,cm per year. Check the pair first, then score the model.
 
 \section*{Data and Code Availability}
-Protocols, hashes, scoring code, result files and steps to reproduce every table are at \url{github.com/Lakshaycodes08/CanopyGuard-AI}.
+Protocols, hashes, code, results and steps to reproduce every table: \url{github.com/Lakshaycodes08/CanopyGuard-AI}.
 
 \section*{Acknowledgment}
 The authors conceived the study, chose its direction, made the final decisions and wrote the paper. Claude Code (Anthropic) was used to create and edit the software code and to help plan the tests. The authors checked the code and results and take full responsibility for the work. \todo{text written, code and results checked by the authors}
 
+\IEEEtriggeratref{14}
 \begin{thebibliography}{99}
 \bibitem{potapov2021} P.~Potapov et al., ``Mapping global forest canopy height through integration of GEDI and Landsat data,'' \emph{Remote Sens. Environ.}, vol.~253, Art.~112165, 2021.
 \bibitem{lang2023} N.~Lang, W.~Jetz, K.~Schindler and J.~D.~Wegner, ``A high-resolution canopy height model of the Earth,'' \emph{Nat. Ecol. Evol.}, vol.~7, pp.~1778--1789, 2023.
