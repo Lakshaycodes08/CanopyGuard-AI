@@ -2,7 +2,7 @@
 
 Protocol: `docs/protocols/western_pairs_v13.md` (with amendment 1). Predictions were not needed; the plot rates and the hashes of the sealed change tables were fixed in `lock.json` and pushed (commits 1404c69, 90aed46) before any change was read. The changes were opened once on 2026-12-25, on the project owner's tap, with `scripts/survey_pairs/western_answer.py`; the result is `answers.json`.
 
-Eight pairs were eligible. Kittitas with Eastern Cascades 1 has 10 forest tiles, and Helena has 194 cells and 0.7 points per square metre in its first survey, so six pairs in four groups form the main set.
+Eight pairs were eligible. Kittitas with Eastern Cascades 1 has 10 forest tiles, and Helena has 194 cells and 0.7 points per square metre in its first survey, so six pairs in four groups form the main set. The sealed changes of Helena were written but never opened, and Kittitas with Eastern Cascades 1 was never read; `answers.json` holds only the six pairs.
 
 | Pair (first, second) | Years | Mean height M | Tree tops T | Plots P | M - P | Plots within 100 / 50 / 25 km |
 |---|---|---|---|---|---|---|
