@@ -3,7 +3,7 @@
 usage: western_plots.py FIA_DIR WORK [workers]
 """
 
-# ruff: noqa: E402
+# ruff: noqa: E402, E501
 from __future__ import annotations
 
 import sys
