@@ -21,10 +21,8 @@ def corrected_gain(name):
     """Gain and interval of the registered comparison on the corrected label."""
     region = {"New York": "newyork"}.get(name, name.lower().replace(" ", "_"))
     clean = load("label_check/rescored")[region]["clean"]
-    if name == "North Carolina":
-        r = clean["H1_NEW_vs_no_change"]
-    elif name == "New York":
-        r = clean["H2_P2_INV_vs_no_change"]
+    if name in ("North Carolina", "New York"):
+        r = clean["descriptive"]["change_mean"]["gain_over_no_change"]["P2_mean"]
     else:
         r = clean["P2_vs_no_change"]
         return [r["gain_m"], *r["ci95"]]
@@ -41,6 +39,23 @@ def test_result_row(region, result):
     assert high == pytest.approx(result["ci95_hi"], abs=0.0051)
     assert f"| {result['decision']} |" in row
     assert corrected == pytest.approx(corrected_gain(name), abs=0.0051)
+
+
+def test_other_setups():
+    locked = [load("protocol_v11/v11_results"), *[load("protocol_v10/v10_results")] * 2]
+    clean = load("label_check/rescored")
+    clean = [clean[r]["clean"] for r in ("north_carolina", "newyork", "newyork")]
+    names = ("growth curve plus", "pooled model shifted", "pooled model without")
+    keys = ("H1_NEW_vs_no_change", "H2_P2_INV_vs_no_change", None)
+    for name, key, *results in zip(names, keys, locked, clean, strict=True):
+        row = re.search(rf"^\|[^|]*{name}.*$", README, re.MULTILINE).group()
+        want = []
+        for d in results:
+            plain = d["descriptive"]["change_p95"]["gain_over_no_change"]
+            r = d[key] if key else plain["P2"]
+            want += [r["improvement_m"], r["ci95_lo"], r["ci95_hi"]]
+        found = list(map(float, re.findall(r"-?\d\.\d\d", row)))
+        assert found == pytest.approx(want, abs=0.0051)
 
 
 @pytest.mark.parametrize(("name", "key"), FINAL_TEST)

@@ -13,13 +13,14 @@ Open the result file, find the value, tick the line.
 
 | In the paper | Result file in `reports/` | Script |
 |---|---|---|
-| Table I, locked gain and verdict: N. Carolina | `protocol_v11/v11_results.json` | `maine_protocol/v11_score.py` |
+| Table I, N. Carolina and New York, pooled model on mean height; plots shared by shift and check | `review_checks/same_model.json` | `review_checks/same_model.py` |
+| Table I, last three rows, locked: N. Carolina | `protocol_v11/v11_results.json` | `maine_protocol/v11_score.py` |
 | New York | `protocol_v10/v10_results.json` | `maine_protocol/v10_score.py` |
 | Georgia | `protocol_v9/v9_results.json` | `maine_protocol/v9_score.py` |
 | S. Carolina | `protocol_v7/v7_results.json` | `maine_protocol/score_locked.py` |
 | Delmarva, Illinois, Maine, Sonoma | `protocol_v6/loro_v6_results.json` | `maine_protocol/score_locked.py` |
 | Table I, corrected gain and verdict | `label_check/rescored.json` | `label_check/rescore.py` |
-| Table I, gain over constant | the protocol files above; for the last five rows `posthoc_baselines/posthoc_baselines.json` | `posthoc_baselines/posthoc_baselines.py` |
+| Table I, gain over constant | the protocol files above; for S. Carolina, Delmarva, Illinois, Maine and Sonoma `posthoc_baselines/posthoc_baselines.json` | `posthoc_baselines/posthoc_baselines.py` |
 | Table I, survey error; Fig. 1b | `label_check/rates.json` | `label_check/rates.py` |
 | Moved points against moved surfaces (Section II-B) | `review_checks/raster_or_points.json` | `review_checks/raster_or_points.py` |
 | Other alignments (Section II-B) | `review_checks/align.json` | `review_checks/align_score.py` |

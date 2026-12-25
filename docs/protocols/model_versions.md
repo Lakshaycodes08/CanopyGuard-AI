@@ -28,6 +28,30 @@ The 35 eastern pairs (v12) were predicted with the growth curve alone. It has no
 - **B, pooled model at the plot growth rate.** Model A trained on the upper canopy. One number is then added to all its predictions for the new region, so that their median equals the median growth of field plots within 100 km, visited before the first survey. The pattern between cells stays that of model A; only the level comes from the plots.
 - **C, growth curve plus a small LightGBM.** The curve gives growth by height and forest type from field plots within 150 km, visited before the first survey. A LightGBM with 7 leaves and 100 trees learns what is left over in the training regions, and 0.75 of its output is added to the curve. This setting was chosen among 540 on the seven training regions (`posthoc_better_model.md`).
 
+## One model in all five regions
+
+Models B and C make New York and North Carolina a different test from the first three. The lock files of v10 and v11 also hold the predictions of model A on mean height (columns `P2_mean`), scored in the same single run and reported as description. This is the one comparison that uses the same model and the same label everywhere, so the papers now show it first. That order was chosen on 25 December 2026, after scoring, when a reader asked for it. The verdicts for the last two rows apply the common rule, which their protocols had not asked for.
+
+| Region | Gain of model A over no change, as locked (m) | By the common rule |
+|---|---|---|
+| Delmarva | 0.35 | PASS |
+| South Carolina | 1.12 | PASS |
+| Georgia | -0.99 | FAIL |
+| New York | -1.09 | FAIL |
+| North Carolina | 0.86 | PASS |
+
+The five tests are a sequence, not five independent replications. Three passes in five is not a success rate.
+
+## The shift in New York
+
+- **Size.** The rule was written on 23 December, before a region was chosen (`sixth_region_v10.md`). It adds -0.39 m to every prediction. The median then equals 5.3 cm per year, the median of 1,242 plots within 100 km whose last visit was no later than 2016, times 6.8 years.
+- **Order.** Predictions with and without the shift were hashed at 19:30 UTC on 23 December and scored at 02:20 UTC the next morning.
+- **Effect.** Without the shift the model lost to no change by 0.30 m on the upper canopy, with it by 0.11 m. Both are a FAIL.
+- **Plots and score.** Models are scored against LiDAR. No field plot enters a score.
+- **Plots and survey check.** 167 of the 192 plots that check the pair also set the shift. The visit that ends the first use begins the second one, so the periods do not overlap but the plots are the same. Without them the check gives 16.9 instead of 18.2 cm per year. In North Carolina 277 of 431 plots are shared; without them the check gives 46.6 instead of 38.1.
+
+Numbers: `reports/review_checks/same_model.json`, made by `scripts/review_checks/same_model.py`.
+
 ## Configuration
 
 The settings live in code, so the fingerprint of a configuration is the git hash of the script. The five locks carry these versions, and the files on main are still the same. `git hash-object FILE` gives the value.
