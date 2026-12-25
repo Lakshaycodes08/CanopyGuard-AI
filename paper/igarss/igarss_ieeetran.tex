@@ -21,9 +21,11 @@
 \def\subsection{\@startsection{subsection}{2}{\z@}{1.4ex plus 0.8ex minus 0.4ex}{0.4ex plus 0.3ex}{\normalfont\normalsize\bfseries}}
 \makeatother
 \newlength{\titledrop}\setlength{\titledrop}{7.5mm}
-% A gain with its 95% interval; the gain sits in a fixed box so that decimals and brackets line up.
+% A gain and the two ends of its 95% interval, each right-aligned in a box of the same width, so that decimals line up.
 \newlength{\gainwidth}
-\newcommand{\ci}[3]{\makebox[\gainwidth][r]{#1}~[#2,~#3]}
+\newcommand{\nb}[1]{\makebox[\gainwidth][r]{#1}}
+\newcommand{\ci}[3]{\nb{#1}\hspace{6pt}\nb{#2}\hspace{4pt}\nb{#3}}
+\newcommand{\cihead}{\nb{Gain}\hspace{6pt}\makebox[\dimexpr2\gainwidth+4pt][c]{95\% interval}}
 % Kit: the title starts 35 mm from the top edge and is bold, in capitals, at most 12 pt.
 \title{\vspace*{\titledrop}\large\textbf{\uppercase{Is It Growth or the Survey?\\Cross-Region Tests of Canopy Height Change\\with Repeat Airborne LiDAR}}}
 \newcommand{\affil}[1]{\textsuperscript{#1}}
@@ -65,11 +67,13 @@ In Table~\ref{tab:main}, \emph{As locked} compares the locked predictions with t
 \settowidth{\gainwidth}{$-0.00$}
 \caption{Regional tests of trained models, with the check of each survey pair}\label{tab:main}
 \setlength{\tabcolsep}{0pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcrlclcl@{}}
+% Note marks take no width, so that they do not push the numbers.
+\let\marksup\textsuperscript\renewcommand{\textsuperscript}[1]{\rlap{\marksup{#1}}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcrllll>{\hspace{2pt}}l@{\hspace{5pt}}}
 \toprule
-& & Survey & \multicolumn{4}{c}{Gain over no change (m) and verdict} & \multicolumn{1}{c@{}}{Gain over}\\
-\cmidrule{4-7}
-Region & Surveys & error & \multicolumn{2}{c}{As locked} & \multicolumn{2}{c}{Corrected label, post hoc} & \multicolumn{1}{c@{}}{constant (m)}\\
+& & & \multicolumn{2}{c}{Over no change, as locked} & \multicolumn{2}{c}{Corrected label, post hoc} & \multicolumn{1}{c@{\hspace{5pt}}}{Over constant}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-8}
+Region & Surveys & Error & \cihead & Verdict & \cihead & Verdict & \cihead\\
 \midrule
 \multicolumn{8}{@{}l}{\emph{Main result: pooled model, mean height, prediction-locked, latest first}}\\
 N. Carolina\textsuperscript{a} & 2014--20 & $+51$ & \ci{0.86}{0.75}{0.97} & PASS & \ci{0.85}{0.74}{0.96} & PASS & \ci{0.46}{0.38}{0.54}\textsuperscript{d}\\
@@ -91,7 +95,8 @@ Sonoma & 2013--22 & --- & \ci{$-0.48$}{$-0.63$}{$-0.33$} & UNDER. & \ci{$-0.49$}
 \end{tabular*}
 
 \vspace{3pt}
-\parbox{\textwidth}{Survey error: growth in mean height minus that of field plots (cm/yr), post hoc. Gain: reduction in MAE [95\% interval]; no change has an MAE of 1.34 to 6.50\,m. \textsuperscript{a}Secondary result, locked and scored in the same run, same verdict rule. \textsuperscript{b}Main question there. \textsuperscript{c}Post hoc. \textsuperscript{d}Constant locked before the change data were opened; comparison computed after scoring.}
+\let\textsuperscript\marksup
+\parbox{\textwidth}{Error: growth in mean height minus that of field plots (cm/yr), post hoc. Gain: reduction in MAE (m); no change has an MAE of 1.34 to 6.50\,m. \textsuperscript{a}Secondary result, locked and scored in the same run, same verdict rule. \textsuperscript{b}Main question there. \textsuperscript{c}Post hoc. \textsuperscript{d}Constant locked before the change data were opened; comparison computed after scoring.}
 \end{table*}
 
 \subsection{Models and baselines}\label{sec:base}
