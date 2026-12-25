@@ -12,17 +12,16 @@ git clone https://github.com/Lakshaycodes08/CanopyGuard-AI.git
 cd CanopyGuard-AI
 uv venv --python 3.11 --seed
 source .venv/bin/activate
-uv pip install -e ".[dev]"
+uv pip install -e ".[dev,models]"
 python -m pytest
 ```
 
-`python -m venv .venv` and `pip install -e ".[dev]"` work identically if uv is
+`python -m venv .venv` and `pip install -e ".[dev,models]"` work identically if uv is
 not installed. After pulling updates, rerun the install command to pick up
 dependency changes.
 
-The `models` extra adds SciPy, scikit-learn and LightGBM for the modelling
-stage. LightGBM needs an OpenMP runtime on macOS, so install that extra only
-when the modelling stage begins.
+The `models` extra adds scikit-learn and LightGBM, which the tests of the
+model scripts need. LightGBM needs an OpenMP runtime on macOS.
 
 `environment-lidar.yml` is a separate conda environment carrying PDAL and
 GDAL. It is used only for the step that turns LiDAR point clouds into canopy

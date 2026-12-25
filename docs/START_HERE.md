@@ -3,7 +3,7 @@
 State on 2026-12-24.
 
 ## What the project asks
-Using only data that existed before the first airborne laser survey, can a model predict how much 30 m forest canopy will change in height over about 6 to 10 years, better than assuming no change or one constant growth rate?
+Using only data that existed before the first airborne laser survey, can a model predict how much 30 m forest canopy will change in height over about 6 to 11 years, better than assuming no change or one constant growth rate?
 
 It began as power-line corridor vegetation forecasting. The results do not support corridor clearance forecasts; the papers are about canopy-change transfer between regions.
 
