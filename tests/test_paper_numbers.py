@@ -411,3 +411,8 @@ def test_climate_check_uses_the_wide_blocks():
     diff = load(name)["paired_minus_study"]["plus_climate"]
     low, high = diff["ci95"]
     assert f"${diff['point']:.3f}$~m (${low:.3f}$ to {high:.3f})" in LONG
+
+
+def test_offsets_between_surveys():
+    span = load("review_checks/offsets")["all"]
+    assert f"offset by {span['min']:.2f} to {span['max']:.2f}\\,m" in TEXT

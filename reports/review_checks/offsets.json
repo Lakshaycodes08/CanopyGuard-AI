@@ -1,0 +1,645 @@
+{
+ "what": "length of the horizontal offset in metres, one value per tile file",
+ "all": {
+  "files": 97,
+  "tiles": 2068,
+  "min": 0.0269,
+  "median": 0.1702,
+  "max": 0.5448
+ },
+ "by_region": {
+  "delmarva": {
+   "files": 8,
+   "tiles": 163,
+   "min": 0.2106,
+   "median": 0.2466,
+   "max": 0.3465
+  },
+  "georgia": {
+   "files": 10,
+   "tiles": 358,
+   "min": 0.0828,
+   "median": 0.1713,
+   "max": 0.5448
+  },
+  "illinois": {
+   "files": 6,
+   "tiles": 405,
+   "min": 0.0529,
+   "median": 0.0758,
+   "max": 0.3515
+  },
+  "maine": {
+   "files": 20,
+   "tiles": 324,
+   "min": 0.0329,
+   "median": 0.1107,
+   "max": 0.4289
+  },
+  "newyork": {
+   "files": 18,
+   "tiles": 314,
+   "min": 0.0274,
+   "median": 0.1595,
+   "max": 0.3433
+  },
+  "north_carolina": {
+   "files": 31,
+   "tiles": 302,
+   "min": 0.0347,
+   "median": 0.2067,
+   "max": 0.4679
+  },
+  "south_carolina": {
+   "files": 4,
+   "tiles": 202,
+   "min": 0.0269,
+   "median": 0.069,
+   "max": 0.0885
+  }
+ },
+ "files": [
+  {
+   "region": "delmarva",
+   "file": "tiles_md_b0_s2029_n3000.npz",
+   "tiles": 19,
+   "shift_m": 0.2625375401728294
+  },
+  {
+   "region": "delmarva",
+   "file": "tiles_md_b100_s2029_n3000.npz",
+   "tiles": 17,
+   "shift_m": 0.2358898895671453
+  },
+  {
+   "region": "delmarva",
+   "file": "tiles_md_b200_s2029_n3000.npz",
+   "tiles": 22,
+   "shift_m": 0.2106311705327585
+  },
+  {
+   "region": "delmarva",
+   "file": "tiles_md_b300_s2029_n3000.npz",
+   "tiles": 27,
+   "shift_m": 0.2170074883500567
+  },
+  {
+   "region": "delmarva",
+   "file": "tiles_md_b400_s2029_n3000.npz",
+   "tiles": 19,
+   "shift_m": 0.3233010516530993
+  },
+  {
+   "region": "delmarva",
+   "file": "tiles_md_b500_s2029_n3000.npz",
+   "tiles": 21,
+   "shift_m": 0.34649503603947923
+  },
+  {
+   "region": "delmarva",
+   "file": "tiles_md_b600_s2029_n3000.npz",
+   "tiles": 20,
+   "shift_m": 0.25728684381444766
+  },
+  {
+   "region": "delmarva",
+   "file": "tiles_md_b700_s2029_n3000.npz",
+   "tiles": 18,
+   "shift_m": 0.2273528095273951
+  },
+  {
+   "region": "georgia",
+   "file": "tiles_ga_b0_s2032_n3000.npz",
+   "tiles": 31,
+   "shift_m": 0.17344120041097502
+  },
+  {
+   "region": "georgia",
+   "file": "tiles_ga_b120_s2032_n3000.npz",
+   "tiles": 30,
+   "shift_m": 0.15978341591041295
+  },
+  {
+   "region": "georgia",
+   "file": "tiles_ga_b180_s2032_n3000.npz",
+   "tiles": 32,
+   "shift_m": 0.18321140794175456
+  },
+  {
+   "region": "georgia",
+   "file": "tiles_ga_b240_s2032_n3000.npz",
+   "tiles": 36,
+   "shift_m": 0.15027977242463472
+  },
+  {
+   "region": "georgia",
+   "file": "tiles_ga_b300_s2032_n3000.npz",
+   "tiles": 45,
+   "shift_m": 0.16974383641240112
+  },
+  {
+   "region": "georgia",
+   "file": "tiles_ga_b360_s2032_n3000.npz",
+   "tiles": 27,
+   "shift_m": 0.1727899591990229
+  },
+  {
+   "region": "georgia",
+   "file": "tiles_ga_b420_s2032_n3000.npz",
+   "tiles": 35,
+   "shift_m": 0.544829973477965
+  },
+  {
+   "region": "georgia",
+   "file": "tiles_ga_b480_s2032_n3000.npz",
+   "tiles": 36,
+   "shift_m": 0.2323363940496624
+  },
+  {
+   "region": "georgia",
+   "file": "tiles_ga_b540_s2032_n3000.npz",
+   "tiles": 46,
+   "shift_m": 0.13253214704365127
+  },
+  {
+   "region": "georgia",
+   "file": "tiles_ga_b60_s2032_n3000.npz",
+   "tiles": 40,
+   "shift_m": 0.08284467393864255
+  },
+  {
+   "region": "illinois",
+   "file": "tiles_il_b0_s2028_n3000.npz",
+   "tiles": 69,
+   "shift_m": 0.0719953470718768
+  },
+  {
+   "region": "illinois",
+   "file": "tiles_il_b100_s2028_n3000.npz",
+   "tiles": 74,
+   "shift_m": 0.14656909633343584
+  },
+  {
+   "region": "illinois",
+   "file": "tiles_il_b200_s2028_n3000.npz",
+   "tiles": 64,
+   "shift_m": 0.35147019788312067
+  },
+  {
+   "region": "illinois",
+   "file": "tiles_il_b300_s2028_n3000.npz",
+   "tiles": 65,
+   "shift_m": 0.07969849433960469
+  },
+  {
+   "region": "illinois",
+   "file": "tiles_il_b400_s2028_n3000.npz",
+   "tiles": 66,
+   "shift_m": 0.06314823829688362
+  },
+  {
+   "region": "illinois",
+   "file": "tiles_il_b500_s2028_n3000.npz",
+   "tiles": 67,
+   "shift_m": 0.05294534918196309
+  },
+  {
+   "region": "maine",
+   "file": "tiles_me_b1000_s2027_n2000.npz",
+   "tiles": 21,
+   "shift_m": 0.08121797830529888
+  },
+  {
+   "region": "maine",
+   "file": "tiles_me_b100_s2027_n600.npz",
+   "tiles": 21,
+   "shift_m": 0.06701678894127949
+  },
+  {
+   "region": "maine",
+   "file": "tiles_me_b1100_s2027_n2000.npz",
+   "tiles": 10,
+   "shift_m": 0.2321676118669441
+  },
+  {
+   "region": "maine",
+   "file": "tiles_me_b1200_s2027_n2000.npz",
+   "tiles": 13,
+   "shift_m": 0.221087968917352
+  },
+  {
+   "region": "maine",
+   "file": "tiles_me_b1300_s2027_n2000.npz",
+   "tiles": 13,
+   "shift_m": 0.08679429704767475
+  },
+  {
+   "region": "maine",
+   "file": "tiles_me_b1400_s2027_n2000.npz",
+   "tiles": 15,
+   "shift_m": 0.06714380090522132
+  },
+  {
+   "region": "maine",
+   "file": "tiles_me_b1500_s2027_n2000.npz",
+   "tiles": 14,
+   "shift_m": 0.08633075929238662
+  },
+  {
+   "region": "maine",
+   "file": "tiles_me_b1600_s2027_n2000.npz",
+   "tiles": 14,
+   "shift_m": 0.03291519405988669
+  },
+  {
+   "region": "maine",
+   "file": "tiles_me_b1700_s2027_n2000.npz",
+   "tiles": 17,
+   "shift_m": 0.1052097428948479
+  },
+  {
+   "region": "maine",
+   "file": "tiles_me_b1800_s2027_n2000.npz",
+   "tiles": 14,
+   "shift_m": 0.06982492391689374
+  },
+  {
+   "region": "maine",
+   "file": "tiles_me_b1900_s2027_n2000.npz",
+   "tiles": 13,
+   "shift_m": 0.1844935229215378
+  },
+  {
+   "region": "maine",
+   "file": "tiles_me_b200_s2027_n600.npz",
+   "tiles": 18,
+   "shift_m": 0.20107672664930668
+  },
+  {
+   "region": "maine",
+   "file": "tiles_me_b300_s2027_n600.npz",
+   "tiles": 17,
+   "shift_m": 0.10877302055197327
+  },
+  {
+   "region": "maine",
+   "file": "tiles_me_b400_s2027_n600.npz",
+   "tiles": 18,
+   "shift_m": 0.14594964885192427
+  },
+  {
+   "region": "maine",
+   "file": "tiles_me_b500_s2027_n600.npz",
+   "tiles": 20,
+   "shift_m": 0.11265318459768459
+  },
+  {
+   "region": "maine",
+   "file": "tiles_me_b600_s2027_n2000.npz",
+   "tiles": 16,
+   "shift_m": 0.42885092981128065
+  },
+  {
+   "region": "maine",
+   "file": "tiles_me_b700_s2027_n2000.npz",
+   "tiles": 18,
+   "shift_m": 0.13708001313101775
+  },
+  {
+   "region": "maine",
+   "file": "tiles_me_b800_s2027_n2000.npz",
+   "tiles": 16,
+   "shift_m": 0.1507742683616803
+  },
+  {
+   "region": "maine",
+   "file": "tiles_me_b900_s2027_n2000.npz",
+   "tiles": 19,
+   "shift_m": 0.10051795859447207
+  },
+  {
+   "region": "maine",
+   "file": "tiles_me_central_s2027_n100.npz",
+   "tiles": 17,
+   "shift_m": 0.12857379204176875
+  },
+  {
+   "region": "newyork",
+   "file": "tiles_ny_b0_s2032_n3000.npz",
+   "tiles": 14,
+   "shift_m": 0.10381223434643914
+  },
+  {
+   "region": "newyork",
+   "file": "tiles_ny_b120_s2032_n3000.npz",
+   "tiles": 13,
+   "shift_m": 0.17590238770409003
+  },
+  {
+   "region": "newyork",
+   "file": "tiles_ny_b150_s2032_n3000.npz",
+   "tiles": 15,
+   "shift_m": 0.14322011031974527
+  },
+  {
+   "region": "newyork",
+   "file": "tiles_ny_b180_s2032_n3000.npz",
+   "tiles": 21,
+   "shift_m": 0.25671550401173665
+  },
+  {
+   "region": "newyork",
+   "file": "tiles_ny_b210_s2032_n3000.npz",
+   "tiles": 20,
+   "shift_m": 0.3146269219249999
+  },
+  {
+   "region": "newyork",
+   "file": "tiles_ny_b240_s2032_n3000.npz",
+   "tiles": 20,
+   "shift_m": 0.12339696106468749
+  },
+  {
+   "region": "newyork",
+   "file": "tiles_ny_b270_s2032_n3000.npz",
+   "tiles": 18,
+   "shift_m": 0.20117885077711326
+  },
+  {
+   "region": "newyork",
+   "file": "tiles_ny_b300_s2032_n3000.npz",
+   "tiles": 19,
+   "shift_m": 0.1789923182709247
+  },
+  {
+   "region": "newyork",
+   "file": "tiles_ny_b30_s2032_n3000.npz",
+   "tiles": 19,
+   "shift_m": 0.13900359707575916
+  },
+  {
+   "region": "newyork",
+   "file": "tiles_ny_b330_s2032_n3000.npz",
+   "tiles": 19,
+   "shift_m": 0.21231872267890084
+  },
+  {
+   "region": "newyork",
+   "file": "tiles_ny_b360_s2032_n3000.npz",
+   "tiles": 17,
+   "shift_m": 0.027441027677548812
+  },
+  {
+   "region": "newyork",
+   "file": "tiles_ny_b390_s2032_n3000.npz",
+   "tiles": 11,
+   "shift_m": 0.14115594213493102
+  },
+  {
+   "region": "newyork",
+   "file": "tiles_ny_b420_s2032_n3000.npz",
+   "tiles": 12,
+   "shift_m": 0.3433339045302692
+  },
+  {
+   "region": "newyork",
+   "file": "tiles_ny_b450_s2032_n3000.npz",
+   "tiles": 21,
+   "shift_m": 0.04772127408190188
+  },
+  {
+   "region": "newyork",
+   "file": "tiles_ny_b480_s2032_n3000.npz",
+   "tiles": 22,
+   "shift_m": 0.1666361605414623
+  },
+  {
+   "region": "newyork",
+   "file": "tiles_ny_b510_s2032_n3000.npz",
+   "tiles": 21,
+   "shift_m": 0.14748864363061992
+  },
+  {
+   "region": "newyork",
+   "file": "tiles_ny_b60_s2032_n3000.npz",
+   "tiles": 17,
+   "shift_m": 0.15233046313853313
+  },
+  {
+   "region": "newyork",
+   "file": "tiles_ny_b90_s2032_n3000.npz",
+   "tiles": 15,
+   "shift_m": 0.25214004045371297
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_franklin_w0_b0_s2032_n3000.npz",
+   "tiles": 10,
+   "shift_m": 0.26503584663211127
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_franklin_w0_b100_s2032_n3000.npz",
+   "tiles": 11,
+   "shift_m": 0.46785110879424024
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_franklin_w0_b120_s2032_n3000.npz",
+   "tiles": 9,
+   "shift_m": 0.22778184738911922
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_franklin_w0_b140_s2032_n3000.npz",
+   "tiles": 10,
+   "shift_m": 0.20252589957830086
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_franklin_w0_b160_s2032_n3000.npz",
+   "tiles": 15,
+   "shift_m": 0.366442601235173
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_franklin_w0_b180_s2032_n3000.npz",
+   "tiles": 7,
+   "shift_m": 0.1701640678874362
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_franklin_w0_b200_s2032_n3000.npz",
+   "tiles": 12,
+   "shift_m": 0.24202572177353382
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_franklin_w0_b20_s2032_n3000.npz",
+   "tiles": 12,
+   "shift_m": 0.17990400217893987
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_franklin_w0_b220_s2032_n3000.npz",
+   "tiles": 10,
+   "shift_m": 0.405159573501602
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_franklin_w0_b240_s2032_n3000.npz",
+   "tiles": 11,
+   "shift_m": 0.24492423318242723
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_franklin_w0_b260_s2032_n3000.npz",
+   "tiles": 12,
+   "shift_m": 0.3210071183011367
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_franklin_w0_b280_s2032_n3000.npz",
+   "tiles": 5,
+   "shift_m": 0.2973408313703316
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_franklin_w0_b40_s2032_n3000.npz",
+   "tiles": 12,
+   "shift_m": 0.3193409619826432
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_franklin_w0_b60_s2032_n3000.npz",
+   "tiles": 13,
+   "shift_m": 0.20514153650589634
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_franklin_w0_b80_s2032_n3000.npz",
+   "tiles": 8,
+   "shift_m": 0.39097122656277405
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_franklin_w1_b0_s2032_n3000.npz",
+   "tiles": 10,
+   "shift_m": 0.14893656367729183
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_franklin_w1_b20_s2032_n3000.npz",
+   "tiles": 8,
+   "shift_m": 0.31919489344286195
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_franklin_w1_b40_s2032_n3000.npz",
+   "tiles": 11,
+   "shift_m": 0.16963307460516064
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_franklin_w1_b60_s2032_n3000.npz",
+   "tiles": 3,
+   "shift_m": 0.03471973502203034
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_warren_w0_b0_s2032_n3000.npz",
+   "tiles": 14,
+   "shift_m": 0.28955249955750684
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_warren_w0_b100_s2032_n3000.npz",
+   "tiles": 10,
+   "shift_m": 0.09949236151584703
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_warren_w0_b120_s2032_n3000.npz",
+   "tiles": 12,
+   "shift_m": 0.1590049370302696
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_warren_w0_b140_s2032_n3000.npz",
+   "tiles": 12,
+   "shift_m": 0.06440496875241847
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_warren_w0_b160_s2032_n3000.npz",
+   "tiles": 6,
+   "shift_m": 0.1907943919511263
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_warren_w0_b180_s2032_n3000.npz",
+   "tiles": 4,
+   "shift_m": 0.1731749693229365
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_warren_w0_b20_s2032_n3000.npz",
+   "tiles": 10,
+   "shift_m": 0.09455902918283372
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_warren_w0_b40_s2032_n3000.npz",
+   "tiles": 7,
+   "shift_m": 0.16938063643758103
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_warren_w0_b60_s2032_n3000.npz",
+   "tiles": 11,
+   "shift_m": 0.20673654732533384
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_warren_w0_b80_s2032_n3000.npz",
+   "tiles": 11,
+   "shift_m": 0.10386630830062268
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_warren_w1_b0_s2032_n3000.npz",
+   "tiles": 6,
+   "shift_m": 0.3349499365576892
+  },
+  {
+   "region": "north_carolina",
+   "file": "tiles_nc_warren_w1_b20_s2032_n3000.npz",
+   "tiles": 10,
+   "shift_m": 0.2287119585854662
+  },
+  {
+   "region": "south_carolina",
+   "file": "tiles_sc_b0_s2031_n3000.npz",
+   "tiles": 45,
+   "shift_m": 0.0713673594859723
+  },
+  {
+   "region": "south_carolina",
+   "file": "tiles_sc_b100_s2031_n3000.npz",
+   "tiles": 53,
+   "shift_m": 0.026892378102354578
+  },
+  {
+   "region": "south_carolina",
+   "file": "tiles_sc_b200_s2031_n3000.npz",
+   "tiles": 46,
+   "shift_m": 0.06657093960580698
+  },
+  {
+   "region": "south_carolina",
+   "file": "tiles_sc_b300_s2031_n3000.npz",
+   "tiles": 58,
+   "shift_m": 0.08850451965860275
+  }
+ ]
+}
