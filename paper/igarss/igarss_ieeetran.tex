@@ -73,16 +73,16 @@ In Table~\ref{tab:main}, \emph{As locked} compares the locked predictions with t
 Region & Surveys & error & \multicolumn{2}{c}{As locked} & \multicolumn{2}{c}{Corrected label, post hoc} & \multicolumn{1}{c@{}}{constant (m)}\\
 \midrule
 \multicolumn{8}{@{}l}{\emph{Main result: pooled model, mean height, prediction-locked, latest first}}\\
-N. Carolina\textsuperscript{a} & 2014--20 & $+51$ & \ci{0.86}{0.75}{0.97} & PASS & \ci{0.85}{0.74}{0.96} & PASS & \ci{0.46}{0.38}{0.54}\\
+N. Carolina\textsuperscript{a} & 2014--20 & $+51$ & \ci{0.86}{0.75}{0.97} & PASS & \ci{0.85}{0.74}{0.96} & PASS & \ci{0.46}{0.38}{0.54}\textsuperscript{c}\\
 New York\textsuperscript{a} & 2016--22 & $-59$ & \ci{$-1.09$}{$-1.19$}{$-0.99$} & FAIL & \ci{$-1.16$}{$-1.26$}{$-1.05$} & FAIL & \ci{$-0.28$}{$-0.38$}{$-0.18$}\\
 Georgia & 2010--20 & $-57$ & \ci{$-0.99$}{$-1.12$}{$-0.86$} & FAIL & \ci{$-1.17$}{$-1.29$}{$-1.03$} & FAIL & \ci{0.01}{$-0.10$}{0.12}\\
-S. Carolina & 2011--20 & $+8$ & \ci{1.12}{0.94}{1.33} & PASS & \ci{0.97}{0.79}{1.18} & PASS & \ci{0.20}{0.06}{0.35}\\
-Delmarva & 2012--21 & $+3$ & \ci{0.35}{0.25}{0.45} & PASS & \ci{0.33}{0.23}{0.43} & PASS & \ci{$-0.31$}{$-0.42$}{$-0.19$}\\
+S. Carolina & 2011--20 & $+8$ & \ci{1.12}{0.94}{1.33} & PASS & \ci{0.97}{0.79}{1.18} & PASS & \ci{0.20}{0.06}{0.35}\textsuperscript{c}\\
+Delmarva & 2012--21 & $+3$ & \ci{0.35}{0.25}{0.45} & PASS & \ci{0.33}{0.23}{0.43} & PASS & \ci{$-0.31$}{$-0.42$}{$-0.19$}\textsuperscript{c}\\
 \addlinespace
 \multicolumn{8}{@{}l}{\emph{Same model and label, regions previously open or partly known}}\\
-Illinois & 2015--23 & $+9$ & \ci{0.59}{0.48}{0.70} & PASS & \ci{0.55}{0.44}{0.67} & PASS & \ci{0.32}{0.25}{0.40}\\
-Maine & 2015--23 & $+1$ & \ci{0.18}{0.05}{0.32} & WEAK & \ci{0.05}{$-0.09$}{0.19} & FAIL & \ci{$-0.07$}{$-0.17$}{0.03}\\
-Sonoma & 2013--22 & --- & \ci{$-0.48$}{$-0.63$}{$-0.33$} & UNDER. & \ci{$-0.49$}{$-0.64$}{$-0.34$} & UNDER. & \ci{0.37}{0.33}{0.42}\\
+Illinois & 2015--23 & $+9$ & \ci{0.59}{0.48}{0.70} & PASS & \ci{0.55}{0.44}{0.67} & PASS & \ci{0.32}{0.25}{0.40}\textsuperscript{c}\\
+Maine & 2015--23 & $+1$ & \ci{0.18}{0.05}{0.32} & WEAK & \ci{0.05}{$-0.09$}{0.19} & FAIL & \ci{$-0.07$}{$-0.17$}{0.03}\textsuperscript{c}\\
+Sonoma & 2013--22 & --- & \ci{$-0.48$}{$-0.63$}{$-0.33$} & UNDER. & \ci{$-0.49$}{$-0.64$}{$-0.34$} & UNDER. & \ci{0.37}{0.33}{0.42}\textsuperscript{c}\\
 \addlinespace
 \multicolumn{8}{@{}l}{\emph{Other setups, upper canopy, prediction-locked}}\\
 \multicolumn{3}{@{}l}{N. Carolina, growth curve\textsuperscript{b}} & \ci{1.40}{1.20}{1.59} & PASS & \ci{1.46}{1.26}{1.65} & PASS & \ci{0.99}{0.83}{1.14}\\
@@ -92,11 +92,11 @@ Sonoma & 2013--22 & --- & \ci{$-0.48$}{$-0.63$}{$-0.33$} & UNDER. & \ci{$-0.49$}
 \end{tabular*}
 
 \vspace{3pt}
-\parbox{\textwidth}{Survey error: growth in mean height minus that of field plots (cm/yr), post hoc. Gain: reduction in MAE [95\% interval]; no change has an MAE of 1.34 to 6.50\,m. \textsuperscript{a}Locked and scored in the same run as a secondary result; the verdict applies the same rule. \textsuperscript{b}Main question of that region's protocol.}
+\parbox{\textwidth}{Survey error: growth in mean height minus that of field plots (cm/yr), post hoc. Gain: reduction in MAE [95\% interval]; no change has an MAE of 1.34 to 6.50\,m. \textsuperscript{a}Locked and scored in the same run as a secondary result; the verdict applies the same rule. \textsuperscript{b}Main question of that region's protocol. \textsuperscript{c}Post hoc; in N. Carolina the constant was locked.}
 \end{table*}
 
 \subsection{Models and baselines}\label{sec:base}
-The \emph{pooled model} is LightGBM~\cite{ke2017} with absolute-error loss. It is trained on the other regions open at the time, with equal total weight, predicts change per year, has the same settings in every test while its training regions change, and is compared with \emph{no change} and with \emph{constant growth}, the median annual change of the training regions. This constant, not the model, was added after four regions had been scored; Georgia's main test used it.
+The \emph{pooled model} is LightGBM~\cite{ke2017} with absolute-error loss. It is trained on the other regions open at the time, with equal total weight, predicts change per year, has the same settings in every test while its training regions change, and is compared with \emph{no change} and with \emph{constant growth}, the median annual change of the training regions. The constant, not the model, came after South Carolina had been scored. It was locked for Georgia (its main test), New York and North Carolina; comparisons in earlier regions are post hoc.
 
 The \emph{growth curve} uses no LiDAR change at all. It is the median annual height change of plots of the US Forest Inventory and Analysis program~\cite{bechtold2005,fiadb} within 150\,km, last visited before the first survey, as a function of plot height and forest type. Plot height is the basal-area-weighted mean of dominant and codominant trees. In North Carolina a small LightGBM trained on the other regions was added; it came from a search over 540 settings for the lowest MAE relative to no change, with each of the five open regions without a doubtful pair left out in turn, and was fixed before that region was chosen.
 
@@ -122,7 +122,7 @@ Every method predicted growth in Georgia, but over all cells the LiDAR showed a 
 \subsection{New York repeats the error, North Carolina inverts it}\label{sec:ny}
 A new locked protocol tested this reading in New York. Mean height again fell, by 40\,cm per year, while the plots grew by 18. The label test passed: the upper canopy was closer to the plots than mean height, by 35.4\,cm per year as scored (31.8 to 38.8), though it fell short too. Low first returns in deciduous cells again jumped, from 8\% to 43\%.
 
-This protocol also asked whether field plots can set the level of a forecast. All upper-canopy predictions were shifted by $-0.39$\,m, so that their median equals the median growth of 1,242 plots within 100\,km, last visited by 2016. Rule and shifted predictions were locked before any New York change was read. The shift cut the loss from 0.30 to 0.11\,m, still a FAIL. No plot enters the score. But 167 of the 192 plots that check the pair also set the shift, with an earlier interval; without them the check gives 17 instead of 18\,cm per year, which shows low sensitivity, not independent validation.
+This protocol also asked whether field plots can set the level of a forecast. All upper-canopy predictions were shifted by $-0.39$\,m, so that their median equals the median growth of 1,242 plots within 100\,km, last visited by 2016. Rule and shifted predictions were locked before any New York change was read. The shift cut the loss from 0.30 to 0.11\,m, still a FAIL. No plot enters the score. But 167 of the 192 plots that check the pair also set the shift, with an earlier interval; without them the plots grew by 17, not 18\,cm per year. The gap to LiDAR hardly changes, but the check is not independent.
 
 North Carolina errs the other way: mean height rose by 89\,cm per year and the upper canopy by 60, against 38 in the plots. The growth-curve model gained 1.46\,m on the corrected label, but 1.09\,m (0.89 to 1.27) with the excess growth taken out, and the pooled model shifted to the plots did slightly better, by 0.08\,m (0.03 to 0.13), both post hoc. In the four other eastern regions both labels stay within 10\,cm per year of the plots (Fig.~\ref{fig:survey}b).
 

@@ -50,7 +50,7 @@ The five tests are a sequence, not five independent replications. Three passes i
 - **Order.** Predictions with and without the shift were hashed at 19:30 UTC on 23 December and scored at 02:20 UTC the next morning.
 - **Effect.** Without the shift the model lost to no change by 0.30 m on the upper canopy, with it by 0.11 m. Both are a FAIL.
 - **Plots and score.** Models are scored against LiDAR. No field plot enters a score.
-- **Plots and survey check.** 167 of the 192 plots that check the pair also set the shift. The visit that ends the first use begins the second one, so the periods do not overlap but the plots are the same. Without them the check gives 16.9 instead of 18.2 cm per year. In North Carolina 277 of 431 plots are shared; without them the check gives 46.6 instead of 38.1.
+- **Plots and survey check.** 167 of the 192 plots that check the pair also set the shift. The visit that ends the first use begins the second one, so the periods do not overlap but the plots are the same. Without them the plots grew by 16.9 instead of 18.2 cm per year (median, same radius and years), so the gap to LiDAR moves from about -59 to -57. The check hardly depends on the shared plots, but it is not independent. In North Carolina 277 of 431 plots are shared; without them the plots grew by 46.6 instead of 38.1.
 
 Numbers: `reports/review_checks/same_model.json`, made by `scripts/review_checks/same_model.py`.
 

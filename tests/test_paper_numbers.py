@@ -89,7 +89,9 @@ def test_table_of_registered_tests(row):
         error = f"${100 * (r['rate_mean']['median'] - r['plots']['all']):+.0f}$"
     both = f"{cell(gain)} & {gain['decision'][:5]} & {cell(clean)} & {clean['decision'][:5]}"  # fmt: skip
     assert f"& {error} & {both}" in line.replace("UNDER.", "UNDER")
-    assert f"& {cell(against_constant)}" in line
+    # Only Georgia and New York had this comparison in the scoring run; the others are marked post hoc.
+    mark = "" if name in ("Georgia", "New York") else r"\textsuperscript{c}"
+    assert f"& {cell(against_constant)}{mark}\\\\" in line
 
 
 def test_other_setups_in_the_table():
@@ -213,7 +215,7 @@ def region_claims():
     locked = V10["descriptive"]["change_p95"]["gain_over_no_change"]
     yield f"The shift cut the loss from {-locked['P2']['improvement_m']:.2f} to {-locked['P2_INV']['improvement_m']:.2f}\\,m, still a {V10['H2_P2_INV_vs_no_change']['decision']}"
     rates = [100 * plots[f"check_rate{k}_m_per_year"] for k in ("_without_shared_plots", "")]  # fmt: skip
-    yield f"{plots['plots_in_both']} of the {plots['plots_for_the_check']} plots that check the pair also set the shift, with an earlier interval; without them the check gives {rates[0]:.0f} instead of {rates[1]:.0f}\\,cm per year"
+    yield f"{plots['plots_in_both']} of the {plots['plots_for_the_check']} plots that check the pair also set the shift, with an earlier interval; without them the plots grew by {rates[0]:.0f}, not {rates[1]:.0f}\\,cm per year"
     raw = load("protocol_v10/survey_check")["points"]["cells"]["deciduous"]
     yield f"from {100 * raw['first_low_a']:.0f}\\% to {100 * raw['first_low_b']:.0f}\\%"
     raw = load("survey_effect/points_georgia")["cells"]["deciduous"]
