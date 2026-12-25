@@ -8,9 +8,15 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-TEXT = re.sub(
-    r"\s+", " ", (ROOT / "paper/igarss/igarss_ieeetran.tex").read_text("utf-8")
-)
+
+
+def paper(path):
+    """The source on one line, with table gains written as 'gain [low, high]'."""
+    text = re.sub(r"\s+", " ", (ROOT / path).read_text("utf-8"))
+    return re.sub(r"\\cis?\{([^}]*)\}\{([^}]*)\}\{([^}]*)\}", r"\1 [\2, \3]", text)
+
+
+TEXT = paper("paper/igarss/igarss_ieeetran.tex")
 ORDER = [
     "north_carolina",
     "newyork",
@@ -69,14 +75,14 @@ def table_rows():
 
 @pytest.mark.parametrize("row", list(table_rows()), ids=lambda r: r[0])
 def test_table_of_registered_tests(row):
-    name, _, mae, gain, clean, against_constant = row
+    name, _, _, gain, clean, against_constant = row
     line = re.search(rf"\\(?:mid|top|bottom)?(?:rule)? ?{re.escape(name)}\*?.*?\\\\", TEXT)[0]  # fmt: skip
     region = {"N. Carolina": "north_carolina", "New York": "newyork", "S. Carolina": "south_carolina"}.get(name, name.lower())  # fmt: skip
     error = "---"
     if region in RATES:
         r = RATES[region]
         error = f"${100 * (r['rate_mean']['median'] - r['plots']['all']):+.0f}$"
-    assert f"& {error} & {num(mae['zero'], 2)} & {cell(gain)} & {gain['decision'][:5]}" in line  # fmt: skip
+    assert f"& {error} & {cell(gain)} & {gain['decision'][:5]}" in line  # fmt: skip
     after = "---" if clean is None else cell(clean)
     assert f"& {after} & {cell(against_constant)}" in line
 
@@ -179,6 +185,11 @@ def test_sentence_matches_the_result_files(sentence):
     assert sentence in TEXT
 
 
+def test_range_of_the_no_change_error():
+    errors = [mae["zero"] for _, _, mae, *_ in table_rows()]
+    assert f"an MAE of {min(errors):.2f} to {max(errors):.2f}\\,m" in TEXT
+
+
 def test_gains_of_the_curve_lie_above_zero():
     assert all(g["ci95"][0] > 0 for some in curve_gains() for g in some)
 
@@ -204,7 +215,7 @@ def test_references_are_numbered_in_order_of_citation():
     assert list(dict.fromkeys(cited)) == re.findall(r"\\bibitem\{([^}]*)\}", listed)
 
 
-LONG = re.sub(r"\s+", " ", (ROOT / "paper/main.tex").read_text("utf-8"))
+LONG = paper("paper/main.tex")
 HOLDOUT, RETRY = load("label_check/holdout"), load("label_check/model_checks")
 FULL_NAMES = {"georgia": "Georgia", "south_carolina": "South Carolina", "delmarva": "Delmarva", "illinois": "Illinois", "maine": "Maine", "sonoma": "Sonoma"}  # fmt: skip
 
