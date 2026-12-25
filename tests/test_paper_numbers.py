@@ -89,8 +89,10 @@ def test_table_of_registered_tests(row):
         error = f"${100 * (r['rate_mean']['median'] - r['plots']['all']):+.0f}$"
     both = f"{cell(gain)} & {gain['decision'][:5]} & {cell(clean)} & {clean['decision'][:5]}"  # fmt: skip
     assert f"& {error} & {both}" in line.replace("UNDER.", "UNDER")
-    # Only Georgia and New York had this comparison in the scoring run; the others are marked post hoc.
-    mark = "" if name in ("Georgia", "New York") else r"\textsuperscript{c}"
+    # Only Georgia and New York had this comparison in the scoring run. In North Carolina the constant
+    # was locked but the comparison came later (d); elsewhere both came later (c).
+    letter = {"Georgia": "", "New York": "", "N. Carolina": "d"}.get(name, "c")
+    mark = rf"\textsuperscript{{{letter}}}" if letter else ""
     assert f"& {cell(against_constant)}{mark}\\\\" in line
 
 
