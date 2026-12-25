@@ -1,6 +1,7 @@
 """Figures of the survey effect for the papers, from committed result files only.
 
 fig_survey_effect.pdf   test regions and survey pairs, the warning sign, and Georgia hardwood canopy heights
+fig_plot_distance.pdf   how far mean height and tree tops are from field plots, by test region and by new survey pair
 fig_label_ladder.pdf    gains over no change with the tree-top label, each of the six regions open before New York held out in turn
 
 The state outlines are Natural Earth 1:110m (public domain), passed as a GeoJSON file.
@@ -141,6 +142,47 @@ def panel_heights(ax):
     ax.legend(frameon=False, loc="upper right", handlelength=1.6, borderaxespad=0.1)
 
 
+def panel_distance(ax, tops, mean, size):
+    """One row per region or pair: the two labels as distances from the plot rate."""
+    rows = np.arange(len(mean))[::-1]
+    ax.axvspan(-LIMIT, LIMIT, color="#EFEFEC", zorder=0)
+    ax.axvline(0, color=DARK, lw=0.8, zorder=1)
+    ax.hlines(rows, tops, mean, color="#C4C4C0", lw=0.8, zorder=1)
+    ax.plot(mean, rows, "o", color=ORANGE, ms=size, label="Mean height")
+    ax.plot(tops, rows, "D", color=BLUE, mfc="white", ms=size - 0.8, label="Tree tops")
+    ax.set_xlim(-65, 60)
+    ax.set_ylim(-0.7, len(mean) - 0.3)
+    ax.set_xlabel("Difference from plots (cm yr$^{-1}$)")
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+
+
+def plot_distance(states):
+    """The figure of the short paper: where, and how far each label is from the plots."""
+    fig, axes = plt.subplots(
+        1, 3, figsize=(7.1, 2.75), layout="constrained", width_ratios=(1.35, 1, 1)
+    )
+    panel_map(axes[0], states)
+    rates = load("label_check/rates")
+    mean, tops = (
+        [100 * (r[k]["median"] - r["plots"]["all"]) for r in rates.values()]
+        for k in ("rate_mean", "rate_p95")
+    )
+    panel_distance(axes[1], tops, mean, 5.5)
+    names = [REGIONS[r][0] for r in rates]
+    axes[1].set_yticks(range(len(names) - 1, -1, -1), names)
+    new = [r for r in load("protocol_v12/surveys")["pairs"] if r["main_set"]]
+    new.sort(key=lambda r: r["E"], reverse=True)
+    panel_distance(axes[2], [r["T"] - r["P"] for r in new], [r["E"] for r in new], 3.4)
+    axes[2].set_yticks([])
+    titles = ("(a) Regions and pairs", "(b) Test regions", "(c) 35 new pairs")
+    for ax, title in zip(axes, titles, strict=True):
+        ax.set_title(title, loc="left", fontsize=9.5, pad=3)
+    handles, labels = axes[1].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside upper right", ncols=2, frameon=False)
+    fig.savefig(OUT / "fig_plot_distance.pdf")
+
+
 def ladder():
     res = load("label_check/holdout")["regions"]
     fig, ax = plt.subplots(figsize=(3.5, 3.15), layout="constrained")
@@ -204,6 +246,7 @@ def main(states):
     for ax, letter in zip(axes, "abc", strict=True):
         ax.set_title(f"({letter})", loc="left", fontsize=9.5, pad=3)
     fig.savefig(OUT / "fig_survey_effect.pdf")
+    plot_distance(states)
     ladder()
 
 
