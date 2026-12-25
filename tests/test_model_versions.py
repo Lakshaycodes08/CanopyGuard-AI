@@ -50,6 +50,19 @@ def test_each_scored_region_joined_the_next_training_set():
     assert trained == [set(order[:5]), set(order), {*order, "newyork"}]
 
 
+def test_dated_table_of_the_pooled_model():
+    """Hash, gain and order of lock and result for the main comparison of the papers."""
+    page = (REPO / "docs/protocols/lock_record.md").read_text(encoding="utf-8")
+    hashes = {"Delmarva (v6)": FOLDS["delmarva"], **LOCKS}
+    for name, content in hashes.items():
+        line = next(x for x in page.splitlines() if x.startswith(f"| {name} | `P2"))
+        cells = line.split(" | ")
+        assert content["predictions_sha256"][:12] in cells[2]
+        assert cells[5].rstrip(" |") in row(name.split(" (")[0])
+        lock_time, result_time = (c.split(",")[0] for c in cells[3:5])
+        assert lock_time < result_time
+
+
 def test_pairs_lock():
     assert lock("protocol_v12/lock.json")["predictions_sha256"][:12] in PAGE
 

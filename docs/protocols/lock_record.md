@@ -18,6 +18,28 @@ The commits show the order of lock and result. They cannot prove that nobody ope
 
 "Locked" means committed to this repository, not registered in a public registry. Training regions, models and hashes of every test are in [model_versions.md](model_versions.md).
 
+## The pooled model on mean height, region by region
+This is the main comparison of the papers. For each region the file with the predictions of the pooled model was hashed, and the hash was on GitHub before the result was. The times are those at which GitHub received the push (UTC), taken from its activity log on 25 December 2026. They do not depend on the clock of our machine.
+
+| Region | Column in the file | Predictions, SHA-256 | Lock received | Result received | Gain (m) |
+|---|---|---|---|---|---|
+| Delmarva (v6) | `P2_equal` | `d9cc2ea3930f` | 13 Dec 05:38:22, [aa301ba](https://github.com/Lakshaycodes08/CanopyGuard-AI/commit/aa301ba) | 13 Dec 05:46:29, [495d544](https://github.com/Lakshaycodes08/CanopyGuard-AI/commit/495d544) | 0.35 |
+| South Carolina (v7) | `P2_equal` | `56d33a93edc6` | 13 Dec 10:02:14, [5c0d153](https://github.com/Lakshaycodes08/CanopyGuard-AI/commit/5c0d153) | 13 Dec 10:59:28, [438df78](https://github.com/Lakshaycodes08/CanopyGuard-AI/commit/438df78) | 1.12 |
+| Georgia (v9) | `P2_equal` | `9059a36d2f6b` | 23 Dec 16:48:19, [b8c552e](https://github.com/Lakshaycodes08/CanopyGuard-AI/commit/b8c552e) | 23 Dec 16:49:41, [72494df](https://github.com/Lakshaycodes08/CanopyGuard-AI/commit/72494df) | -0.99 |
+| New York (v10) | `P2_mean` | `a3467757b73e` | 23 Dec 19:30:26, [f616bd9](https://github.com/Lakshaycodes08/CanopyGuard-AI/commit/f616bd9) | 24 Dec 02:20:03, [a83cedb](https://github.com/Lakshaycodes08/CanopyGuard-AI/commit/a83cedb) | -1.09 |
+| North Carolina (v11) | `P2_mean` | `bae395524b6b` | 24 Dec 05:11:28, [c22f1df](https://github.com/Lakshaycodes08/CanopyGuard-AI/commit/c22f1df) | 24 Dec 05:15:42, [9e32d08](https://github.com/Lakshaycodes08/CanopyGuard-AI/commit/9e32d08) | 0.86 |
+
+All five hold. The archived prediction files were hashed again on 25 December and match the committed values in full. The model settings (`modelling.py`) are the same file in all five lock commits; only the training regions differ.
+
+Four things a reader should know:
+
+- **The constant is what came later.** The constant-growth baseline was added on 23 December, after Maine, Illinois, Delmarva and South Carolina had been scored. Its comparison is post hoc in those regions and in Sonoma, and was locked in Georgia, New York and North Carolina. The pooled model was defined in protocol v6, before Delmarva was scored.
+- **New York and North Carolina had another main question.** The pooled model on mean height was locked there and scored in the same run, as a further comparison named in the protocol. Showing it first was decided after scoring.
+- **South Carolina took two runs.** The first stopped before computing a score, because 14.7% of the cells had no measured change and a guard in the code allowed 10%. The guard was changed and the change was written down before the second run (`fourth_region_v7_amendment2.md`). The locked predictions stayed the same.
+- **What this cannot show.** The times prove that the hashes came before the published results. They do not prove that nobody looked at the data earlier.
+
+To see the times: `gh api "repos/Lakshaycodes08/CanopyGuard-AI/activity?ref=refs/heads/BRANCH"` with `loro-v6-lock`, `scoring-code-v5-v6`, `v7-oconee-lock`, `fifth-region-screen`, `sixth-region-new-york`, `new-york-result`, `seventh-region-build` or `seventh-region-score`.
+
 ## What was known about Delmarva
 The region came from an earlier search that had measured canopy change on 34 tiles there: a median rise of 3.8 m, 8.9 years apart. So the size of its growth was known when it was chosen. The test used other tiles, none within 300 m of a tile of that search. Their changes were first read by the scoring run, after the predictions had been committed. All later regions were chosen without any height.
 
