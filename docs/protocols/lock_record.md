@@ -33,12 +33,26 @@ All five hold. The archived prediction files were hashed again on 25 December an
 
 Four things a reader should know:
 
-- **The constant is what came later.** The constant-growth baseline was added on 23 December, after Maine, Illinois, Delmarva and South Carolina had been scored. Its comparison is post hoc in those regions and in Sonoma, and was locked in Georgia, New York and North Carolina. The pooled model was defined in protocol v6, before Delmarva was scored.
+- **The constant is what came later.** See the next section. The pooled model was defined in protocol v6, before Delmarva was scored.
 - **New York and North Carolina had another main question.** The pooled model on mean height was locked there and scored in the same run, as a further comparison named in the protocol. Showing it first was decided after scoring.
 - **South Carolina took two runs.** The first stopped before computing a score, because 14.7% of the cells had no measured change and a guard in the code allowed 10%. The guard was changed and the change was written down before the second run (`fourth_region_v7_amendment2.md`). The locked predictions stayed the same.
 - **What this cannot show.** The times prove that the hashes came before the published results. They do not prove that nobody looked at the data earlier.
 
 To see the times: `gh api "repos/Lakshaycodes08/CanopyGuard-AI/activity?ref=refs/heads/BRANCH"` with `loro-v6-lock`, `scoring-code-v5-v6`, `v7-oconee-lock`, `fifth-region-screen`, `sixth-region-new-york`, `new-york-result`, `seventh-region-build` or `seventh-region-score`.
+
+## The constant-growth baseline, region by region
+The last column of Table I compares the pooled model with constant growth. This baseline was introduced on 23 December ([4193b46](https://github.com/Lakshaycodes08/CanopyGuard-AI/commit/4193b46)), ten days after South Carolina, the fifth region of protocols v6 and v7, had been scored. No change was the baseline from the start and needs no prediction.
+
+| Region | Pooled model | Constant | Model against constant |
+|---|---|---|---|
+| Maine, Illinois, Sonoma | hashed in v6, change data already open | computed on 23 December | post hoc |
+| Delmarva | locked | computed on 23 December, after scoring | post hoc |
+| South Carolina | locked | computed on 23 December, after scoring | post hoc |
+| Georgia | locked | locked (`CONST`) | main question of v9, computed in the scoring run |
+| New York | locked | locked (`CONST_mean`) | further comparison, computed in the scoring run |
+| North Carolina, pooled model | locked | locked (`CONST_mean`) | post hoc: the run reported both gains over no change; their difference with its interval was computed on 25 December from the locked file |
+
+In the block "Other setups" of Table I the constant was locked and compared in the scoring run in all three rows. In North Carolina that comparison was one of the two main questions. The constant of each region is the median annual change of its training regions, so it never used the region it was tested on, also where it was computed later.
 
 ## What was known about Delmarva
 The region came from an earlier search that had measured canopy change on 34 tiles there: a median rise of 3.8 m, 8.9 years apart. So the size of its growth was known when it was chosen. The test used other tiles, none within 300 m of a tile of that search. Their changes were first read by the scoring run, after the predictions had been committed. All later regions were chosen without any height.
