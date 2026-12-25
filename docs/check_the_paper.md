@@ -26,6 +26,7 @@ Open the result file, find the value, tick the line.
 | Georgia: field plots, first returns, height percentiles | `survey_effect/inventory_same_years.json`, `survey_effect/points_georgia.json`, `label_check/effect.json` | `survey_effect/inventory_same_years.py`, `survey_effect/points.py`, `survey_effect/labels.py` |
 | New York: first returns | `protocol_v10/survey_check.json` | `survey_effect/new_york.py` |
 | 19 of 35 pairs, distances, warning sign; Fig. 1c | `protocol_v12/surveys.json` | `survey_pairs/answer.py` |
+| Six western pairs; Fig. 1c, last rows | `protocol_v13/answers.json` | `survey_pairs/western_answer.py` |
 | 13 pairs without mapped loss | `protocol_v12/without_loss.json` | `survey_pairs/without_loss.py` |
 | Gains of the growth curve | `protocol_v12/models.json` | `survey_pairs/answer.py` |
 | Table II | `review_checks/pair_errors.json` | `review_checks/pair_errors.py` |

@@ -52,12 +52,12 @@ BIG = {k: 10 for k in ("font.size", "axes.labelsize", "axes.titlesize", "xtick.l
 REGIONS = {
     "north_carolina": ("N. Carolina*", "p", -78.25, 36.25, (10, -5), "left"),
     "newyork": ("New York*", "X", -73.6, 42.5, (-7, -3), "right"),
-    "georgia": ("Georgia*", "P", -84.93, 32.73, (-6, -9), "right"),
-    "south_carolina": ("S. Carolina*", "^", -83.1, 34.8, (-6, 1), "right"),
+    "georgia": ("Georgia*", "P", -84.93, 32.73, (-6, -10), "right"),
+    "south_carolina": ("S. Carolina*", "^", -83.1, 34.8, (-6, -2), "right"),
     "delmarva": ("Delmarva*", "o", -75.7, 38.25, (5, -2), "left"),
-    "illinois": ("Illinois", "D", -90.8, 39.6, (-6, -4), "right"),
+    "illinois": ("Illinois", "D", -90.8, 39.6, (-6, -1), "right"),
     "maine": ("Maine", "s", -69.2, 44.9, (-6, 4), "right"),
-    "sonoma": ("Sonoma", "v", -122.82, 38.65, (6, -2), "left"),
+    "sonoma": ("Sonoma", "v", -122.82, 38.65, (-5, -14), "left"),
 }
 
 
@@ -65,7 +65,7 @@ def load(name):
     return json.loads((REP / f"{name}.json").read_text())
 
 
-def panel_map(ax, states):
+def panel_map(ax, states, western=False):
     to = Transformer.from_crs(4326, 5070, always_xy=True).transform
     for f in json.loads(Path(states).read_text())["features"]:
         p, g = f["properties"], f["geometry"]
@@ -75,7 +75,10 @@ def panel_map(ax, states):
         for poly in polys:
             x, y = to(*np.array(poly[0])[:, :2].T)
             ax.fill(x, y, facecolor="#F0F0EE", edgecolor="#B5B5B0", lw=0.4)
-    for at in load("protocol_v12/locations").values():
+    pairs = [*load("protocol_v12/locations").values()]
+    if western:
+        pairs += load("protocol_v13/locations").values()
+    for at in pairs:
         ax.plot(*to(*at), "o", color=BLUE, mfc="none", ms=2.2, mew=0.6)
     for label, marker, lon, lat, off, ha in REGIONS.values():
         x, y = to(lon, lat)
@@ -146,9 +149,10 @@ def panel_heights(ax):
     ax.legend(frameon=False, loc="upper right", handlelength=1.6, borderaxespad=0.1)
 
 
-def panel_distance(ax, tops, mean, size):
-    """One row per region or pair: the two labels as distances from the plot rate."""
-    rows = np.arange(len(mean))[::-1]
+def panel_distance(ax, tops, mean, size, apart=0):
+    """One row per region or pair: the two labels as distances from the plot rate. The last `apart` rows stand apart."""
+    rows = np.arange(len(mean))[::-1].astype(float)
+    rows[len(mean) - apart :] -= 3 * bool(apart)
     ax.axvspan(-LIMIT, LIMIT, color="#EFEFEC", zorder=0)
     ax.axvline(0, color=DARK, lw=0.8, zorder=1)
     ax.hlines(rows, tops, mean, color="#C4C4C0", lw=0.8, zorder=1)
@@ -157,7 +161,7 @@ def panel_distance(ax, tops, mean, size):
         tops, rows, "D", color=BLUE, mfc="white", ms=size - 0.8, label="Upper canopy"
     )
     ax.set_xlim(-65, 60)
-    ax.set_ylim(-0.7, len(mean) - 0.3)
+    ax.set_ylim(rows.min() - 0.7, len(mean) - 0.3)
     ax.set_xlabel("Difference from plots (cm yr$^{-1}$)")
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", length=0)
@@ -166,10 +170,10 @@ def panel_distance(ax, tops, mean, size):
 def plot_distance(states):
     """The figure of the short paper: where, and how far each label is from the plots."""
     fig, axes = plt.subplots(
-        1, 3, figsize=(7.0, 2.4), layout="constrained", width_ratios=(1.3, 1, 1)
+        1, 3, figsize=(7.0, 2.2), layout="constrained", width_ratios=(1.3, 1, 1)
     )
     fig.get_layout_engine().set(wspace=0.06)
-    panel_map(axes[0], states)
+    panel_map(axes[0], states, western=True)
     rates = load("label_check/rates")
     mean, tops = (
         [100 * (r[k]["median"] - r["plots"]["all"]) for r in rates.values()]
@@ -180,11 +184,18 @@ def plot_distance(states):
     axes[1].set_yticks(range(len(names) - 1, -1, -1), names)
     new = [r for r in load("protocol_v12/surveys")["pairs"] if r["main_set"]]
     new.sort(key=lambda r: r["E"], reverse=True)
-    panel_distance(axes[2], [r["T"] - r["P"] for r in new], [r["E"] for r in new], 3.4)
+    west = load("protocol_v13/answers")["pairs"]
+    west.sort(key=lambda r: r["E"], reverse=True)
+    both = new + west
+    panel_distance(
+        axes[2], [r["T"] - r["P"] for r in both], [r["E"] for r in both], 3.2, len(west)
+    )
     axes[2].set_yticks([])
+    axes[2].text(-63, len(both) - 1, "35 east", va="top")
+    axes[2].text(-63, len(west) / 2 - 3.5, "6 west", va="center")
     for ax in axes[1:]:
         ax.set_xlabel("LiDAR minus plots (cm yr$^{-1}$)", fontsize=10)
-    titles = ("(a) Regions and pairs", "(b) Test regions", "(c) 35 new pairs")
+    titles = ("(a) Regions and pairs", "(b) Test regions", "(c) New pairs")
     for ax, title in zip(axes, titles, strict=True):
         ax.set_title(title, loc="left", pad=3)
     handles, labels = axes[1].get_legend_handles_labels()
@@ -198,7 +209,7 @@ def penetration():
     x = np.array([r["low_second"] - r["low_first"] for r in rows])
     y = np.array([r["E"] for r in rows])
     bad = np.abs(y) > LIMIT
-    fig, ax = plt.subplots(figsize=(3.4, 2.05), layout="constrained")
+    fig, ax = plt.subplots(figsize=(3.4, 1.85), layout="constrained")
     ax.axhspan(-LIMIT, LIMIT, color="#EFEFEC", zorder=0)
     ax.axhline(0, color=GREY, lw=0.7, zorder=1)
     ax.axvline(0, color=GREY, lw=0.7, ls=":", zorder=1)

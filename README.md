@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Lakshaycodes08/CanopyGuard-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Lakshaycodes08/CanopyGuard-AI/actions/workflows/ci.yml)
 
-CanopyGuard-AI predicts how much forest canopy grows between two airborne laser (LiDAR) surveys, and checks those predictions in regions the models have never seen. It covers eight regions of the United States and 35 further pairs of surveys, and uses only public LiDAR, satellite and field data.
+CanopyGuard-AI predicts how much forest canopy grows between two airborne laser (LiDAR) surveys, and checks those predictions in regions the models have never seen. It covers eight regions of the United States and 41 further pairs of surveys, and uses only public LiDAR, satellite and field data.
 
 The project began with a practical need: a power utility or forester wants to know where trees are growing, but repeat LiDAR exists for few places. A model is useful there only if it works outside its training region. The project tests that, and shows that a failed test is sometimes the fault of the surveys and not of the model.
 
@@ -69,7 +69,7 @@ The mean error is still 3.76 m, against 4.33 m for no change.
 
 1. **Growth from field plots carries over to new places.** That holds on 35 new pairs. Fine patterns learned from other regions' LiDAR add little to it.
 2. **The two failures come from the surveys.** In Georgia and New York mean canopy height fell while nearby field plots grew, because the second survey saw deeper into leafless crowns.
-3. **Such pairs are common.** In 19 of the 35 new pairs mean height is more than 20 cm per year away from the field plots. Without cells of mapped forest loss it is 13.
+3. **Such pairs are common.** In 19 of the 35 new pairs mean height is more than 20 cm per year away from the field plots. Without cells of mapped forest loss it is 13. All 35 are in the East; none of six western pairs, checked later by the same rules, is that far off.
 4. **Tree tops are a safer label.** They halve the distance to the field plots, from 24 to 12 cm per year.
 5. **The LiDAR alone gives a warning, but not a reliable one.** A large gap between mean-height change and tree-top change found 12 of the 19 bad pairs. We had asked for 80%, so this check failed its test.
 6. **A pass needs the same care as a failure.** The North Carolina surveys exaggerate growth. With the excess over the field plots removed, the corrected gain of 1.46 m falls to 1.09 m.
@@ -78,7 +78,7 @@ The survey analysis was done after the Georgia score and is marked post hoc thro
 
 ### Limits
 
-These are tests in new places, not forecasts of the future. The 35 pairs lie mostly in the Southeast and have 12 to 24 small tiles each. We do not know why two surveys see the canopy differently. Within a region, the model explains only a small part of how growth varies from cell to cell. Power lines are the motivation; no result here ranks lines or plans maintenance.
+These are tests in new places, not forecasts of the future. The 35 pairs lie mostly in the Southeast and have 12 to 24 small tiles each. Six western pairs in four areas are too few for a rate. We do not know why two surveys see the canopy differently. Within a region, the model explains only a small part of how growth varies from cell to cell. Power lines are the motivation; no result here ranks lines or plans maintenance.
 
 ## Repository layout
 
